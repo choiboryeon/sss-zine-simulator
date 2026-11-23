@@ -1,46 +1,849 @@
-/* 원고: sss-zine 커밋 0877c7d 기준 */
+/* 원고: sss-zine 커밋 f03f020 기준 (최종본). 아니킨은 축약본 */
 window.DATA = {
  "pieces": [
   {
    "id": "hangsi",
    "name": {
-    "ko": "박항시 <small>VKHNC<\/small>",
-    "en": "Hangsi Park <small>VKHNC<\/small>"
+    "ko": "박항시",
+    "en": "VKHNC <small>/ˈvɑ·kɑŋ·si/<\/small>"
    },
    "plain": {
     "ko": "박항시",
-    "en": "Hangsi Park"
+    "en": "VKHNC"
    },
    "title": {
-    "ko": "호기심 에이전트를 위한 비명 생성기",
-    "en": "A Scream Generator for the Curiosity Agent"
+    "ko": "내 귀에 보정장치: 아포페니아 기계",
+    "en": "Did somebody say auditory lottery? Apophenia machine and the debit-credit double entry"
    },
    "bio": {
     "ko": "박항시는 서울에 장착된 전원 공급장치이다. 자기참조, 동종교배, 자가포식 등 세계의 이형성을 배가시키는 폐쇄회로들에 쓰인다. 위 회로의 전개를 촉진하는 음향 논변을 계산기로 작성하는 처지이다.",
-    "en": "Hangsi Park is a power supply unit installed in Seoul. It is used in closed circuits that multiply the heteromorphy of the world, such as self-reference, inbreeding, and autophagy. It is in the position of writing, on a calculator, sonic arguments that accelerate the unfolding of those circuits."
+    "en": "VKHNC(/ˈvɑ·kɑŋ·si/) is a power supply unit installed in Seoul. He is used in closed circuits such as recursion, inbreeding, autophagy, etc., where local heteromorphies grow. He is put in a position of writing on a calculator the sonic arguments that catalyze the unfolding of such circuits."
    },
    "body": {
     "ko": [
-     "영상 인코더는 다른 프레임을 참조하지 않고 단독으로 복원되는 I-프레임(intra-coded frame)을 간간이 배치한다. 그 사이의 프레임은 이미 복원된 참조 프레임의 블록을 움직임 벡터만큼 옮겨 예측하고, 그림 자체 대신 움직임 벡터와 잔차(殘差), 즉 예측과 실제의 차이를 부호화(符號化)한다. 시각효과 기법 중 하나인 데이터모싱(datamoshing)은 영상 A에서 영상 B로 넘어가는 자리의 I-프레임을 지워, B의 움직임 벡터와 잔차가 A의 마지막 그림 위에서 복원되게 한다. 그 결과는 B의 움직임이 A의 그림을 끌고 다니는 모습이다. 이때 관객은 끌려다니는 A의 그림 위로 어른거리는 B의 형상을 마주한다.",
-     "비명 생성기는 {s1:교차합성(交叉合成)}에서 시작한다. 음원 A에서는 진폭 스펙트럼만, B에서는 위상 스펙트럼만 가져와 프레임마다 다시 합친다. 여기서 최소위상(最小位相)이라는 개념이 중요해진다. 유리(有理) 전달함수로 기술되는 인과적이고 안정된 시스템은 모두 최소위상 성분과 전역통과(全域通過) 성분의 곱으로 나뉜다. 그리고 최소위상 성분의 위상은 로그 진폭과 힐베르트 변환으로 묶여 있어 진폭 스펙트럼만으로도 완전히 복원된다. 이 성분은 같은 진폭을 가진 인과적 신호 가운데 에너지가 매 순간 가장 앞쪽에 몰려 도착하는 판본이다. 진폭이 허락하는 한 가장 덜 머뭇거리며 요점부터 도착하는 사람, 에이전트가 필요로 하는 '사회적으로 존립 가능한 자기 단위'. 비명 생성기는 A의 진폭에 손대지 않으므로 이 판본을 흐트러뜨리지 않는다. 진폭이 결정하지 못하는 나머지, 곧 B의 위상이 A의 최소위상에서 벗어난 만큼은 전역통과 성분에 담긴다. 전역통과 필터는 어떤 주파수에서도 진폭으로 매겨지는 점수에는 오차를 더하지 않는다. 다만 시간 구조를 바꾸어 에너지를 흩뜨릴 뿐이다. 이력(履歷)에 남지 않는 이야기들은 이 성분 안에 산다.",
-     "음원 B의 움직임, 곧 프레임 사이 위상의 진행을 아주 작게 만들면 매 프레임이 거의 같은 위상으로 되풀이되고, 분석 프레임이 넘어가는 {s2:홉(hop)의 주기가 소리의 표면에 드러난다}. 데이터모싱에서 이웃한 블록의 움직임 벡터가 서로 어긋나는 자리에서는 그림이 블록 경계를 따라 찢기며 코덱의 블록 격자(格子)가 표면으로 떠오르듯이 말이다. 이 거친 질감의 근원은 과거 극단을 추구하는데 애용되었던 디스토션(distortion), 즉 음향기술이 증강시킨 대상의 힘이 아니라 시간을 격자로 자르는 분석 장치 자신의 박자에서 온다. 비명 생성기는 이 요철을 결함으로 지우지 않고, 에이전트는 대상이 거의 정지해 있을 때도 무엇인가 들을 수 있다. 그리고 에이전트가 듣는 것이 바로 분석의 격자라는 점에서, 이는 자기 인식의 기회이기도 하다.",
-     "이 소리를 다시 포먼트 필터(Formant filter)에 통과시키면 {s3:짐승의 그르렁거림처럼 들린다}. 에이전트는 포먼트 프로파일에서 짐승의 덩치를 읽는다. 성도(聲道)의 길이가 몸 크기에 묶여 있어 포먼트는 비교적 정직한 신호로 여겨지나, 붉은사슴처럼 후두를 끌어내려 몸집이 더 커 보이게 하는 동물도 있다<sup>1<\/sup>. 포먼트는 믿음과 검증의 대상이 되고 때로는 과장되기도 하는, 다시 말해 증언의 문제와 결부되어 있다. 기계의 단차가 포먼트를 통과해 짐승이 되는 순간, 이름 없는 잡음은 육신을 입는다. 비명 생성기는 이렇게 에이전트의 분류 행위에 목소리를 제공한다. 그 비명은 짐승의 것도 기계의 것도 아니며, 분류 자체의 것이다."
+     {
+      "h": "아포페니아 기계"
+     },
+     "아르덴티 대령은 허풍선이가 아니었다. 그는 낡은 메모들의 행간을 읽었고, 읽은 것을 스스로도 믿지 못하는 이들에게 전했으며, 그 대가로 사라졌다.",
+     "움베르토 에코의 [푸코의 진자]에 등장하는 인물인 아르덴티 대령은 고문서 한 장을 들고 주인공들이 운영하는 밀라노의 한 출판사를 찾는다. 그에 따르면 이 문서는 지구의 배꼽을 찾아, 지자기류<sup>1<\/sup>를 뜻대로 좌지우지할 힘을 얻으려는 성전기사단의 몇 세기에 걸친 무시무시하고 거대한 &lt;계획&gt;이 담긴 암호문이다. 그날 밤 그는 사라지고, 곧 경찰이 출판사로 찾아와 그의 행방을 묻는다. 에코에 따르면 대령의 고문서는 꽃집에서 작성한 장미꽃 배달명세서 그 이상도 이하도 아니다.",
+     "여러분은 에코가 특출난 이야기꾼임을 이미 알 것이다. 배달 메모 한 장 때문에 사람이 사라지지는 않는다. 행간은 거짓말쟁이를 각별히 아끼며, 발설하는 자를 벌한다.",
+     "인류가 신호를 이해하고 처리하는 능력은 두 차례의 세계대전과 냉전을 거치며 비약적으로 발전했다. 대기권 내·우주·수중에서의 핵실험을 금지하는 ‘부분적 핵실험 금지 조약(Partial Test Ban Treaty)’이 1963년 발효됨에 따라, 통상적인 지진파와 적국이 지하에서 벌이는 핵실험의 여파를 빠르게 구별해야 할 동기가 인류에게 생겼다. 이는 ‘고속 푸리에 변환(Fast Fourier Transform)’의 개발로 이어진다.",
+     "마찬가지로 공중에서 폭격기로 폭탄을 떨어트리는 공습이 1차대전을 거치며 전쟁의 주요 기술로 등장하자, 이를 탐지하고 요격할 방어술 또한 필요해진다. 레이더와 대공포가 개발된다. 그리고 레이더 측정의 오류와 대공포 제어의 부정확을 사람들이 들여다보기 시작한다. 미국의 노버트 위너가 위너 필터를 제안한다.",
+     "위너 필터는 정상성(stationarity)과 무한한 이력(infinite past)을 주요 전제로 삼는다. 정상성은, 비록 신호 자체는 무작위적이라도 평균 세기나 주파수별 전력 분포(power distribution) 등의 특질이 시간이 지나도 변하지 않는 성질을 뜻한다. 무한한 이력이란, 과거로부터 충분한 정보가 누적되었기 때문에 측정 초기의 값들이 전체 판단에 극단적 변화를 일으키지 않는다는 가정이다.",
+     "위너 필터의 구조를 간단히 수식으로 적으면 아래와 같다.",
+     {
+      "f": "X[n] = X[n-1] + k * (Z[n] - X[n-1])<br>새 추정 = 기존 추정 + 이득 * (측정 - 기존 추정)"
+     },
+     "음악에서 고음역의 잡음을 깎아내기 위해 쓰이는 저역통과필터(lowpass filter, LPF)의 1차적 형태가 위와 같다. 이득(gain) k의 값을 조절해서 기준 주파수를 걸러내려는 음역대에 맞추는 방식이다.",
+     "사물이 늘 그래왔던 대로 행동하고, 우리가 이를 익히 알고 있다면 좋을 것이다. 그렇지 않을 수도 있다. 1957년 소련이 스푸트니크 1호를 쏘아올리자, 소련이 인공위성을 지구 밖으로 보낼 줄은 몰랐던 미국은 위성 다음이 핵미사일임을 알았다. 그리고 미사일을 요격하기 위해서는 복잡한 일련의 적분 연산을 통해 얻은 고정값인 이득 k를 회로에 넣는 방식이 아니라, 시시각각 최적의 k를 향해 자동적으로 수렴하는 연산이 필요했다. 미국의 루돌프 칼만이 칼만 필터를 고안한다.",
+     "위너 필터가 신호를 각기 다른 전력을 지닌 주파수들의 합으로 다룬다면, 칼만 필터는 위치와 속도로 구성된 상태공간(state space)의 궤적으로 신호를 다룬다. 우리가 이해하기 편한 근사한 궤적에 약간의 무작위 내지 잡음이 더해진 것이 곧 신호일 때, 사물이 늘 그래왔던 대로 행동하리란 가정은 불필요하다.",
+     "무한한 이력, 다시 말해 우리가 사물의 이치를 오래 보았고 속속들이 안다는 전제 대신 칼만 필터는 직전의 측정값 하나를 가지고 추정을 갱신한다. 기존의 추정과 현재의 측정 사이의 오차를 새 추정에 반영한다는 큰 틀은 동일하지만, 칼만 필터는 추정과 그 추정에 대한 의심을 쌍으로 기록한다는 점에서 위너 필터와 다르다. 복식부기가 순행성 기억상실<sup>2<\/sup>을 허락한다.",
+     {
+      "h": "성 루카 파치올리<sup>3<\/sup>의 가호 아래: 고전 칼만 필터의 장부 정리법"
+     },
+     {
+      "h3": "세계와 측정"
+     },
+     {
+      "table": {
+       "head": [
+        "",
+        "상태(state)",
+        "측정값(measurement)"
+       ],
+       "rows": [
+        [
+         "식",
+         "Y[n] = Y[n−1] + w[n]",
+         "Z[n] = Y[n] + v[n]"
+        ],
+        [
+         "뜻",
+         "세계의 참값. 필터가 직접 알 수 없다고 가정한다.",
+         "칼만 필터에 매 단계 새로 주어지는 유일한 외부 입력."
+        ],
+        [
+         "잡음",
+         "w: 각 단계 사이 발생한 세계의 변화. 과정 잡음(process noise).",
+         "v: 측정의 부정확도. 측정 잡음(measurement noise)."
+        ],
+        [
+         "분산",
+         "Q: w의 분산. 미리 입력하는 고정값으로, 세계의 평균적 단계별 변화량에 대한 사전의 추측이다.",
+         "R: v의 분산. 미리 입력하는 고정값으로, 측정의 평균적 단계별 부정확도에 대한 사전의 추측이다."
+        ]
+       ]
+      }
+     },
+     {
+      "h3": "장부에 적는 두 값"
+     },
+     {
+      "table": {
+       "head": [
+        "",
+        "추정값(estimate): 장부의 차변(debit)",
+        "의심(doubt): 장부의 대변(credit)"
+       ],
+       "rows": [
+        [
+         "이번 단계",
+         "X[n]: n번째 단계의 측정을 반영한 사후 추정값.",
+         "P[n]: n번째 단계의 측정을 반영한 사후 의심값. 오차 X[n] − Y[n]의 분산."
+        ],
+        [
+         "최초값",
+         "X[0]: 최초 추정값. 미리 입력.",
+         "P[0]: 최초 의심값. 미리 입력."
+        ],
+        [
+         "사전값",
+         "X⁻[n]: n번째 단계의 측정 이전 사전 추정값.",
+         "P⁻[n]: n번째 단계의 측정 이전 사전 의심값."
+        ]
+       ]
+      }
+     },
+     "대변(credit)은 라틴어 단어 credere(믿다)가 어원이다. 의심을 적는 대변은 필터의 신용을 적는 장부다. 차변에 놓이는 추정값은 미래를 향한 사변적(speculative) 도약이라는 점에서 투기적(speculative)이며, 언젠가 회수되어야 할 채권 내지 투자금이다.",
+     {
+      "h3": "한 단계마다 일어나는 계산"
+     },
+     "각 단계는 추정, 측정, 갱신으로 이루어진다.",
+     "① <b>추정<\/b>: 이전 단계(n−1번째 단계)에서 갱신된 양변의 값을 이어받는다.",
+     {
+      "f": "X⁻[n] = X[n−1]<br>P⁻[n] = P[n−1] + Q"
+     },
+     {
+      "ul": [
+       "P⁻[n]의 ‘+ Q’는 단계 사이 세계의 변화를 의심에 반영한 것이다."
+      ]
+     },
+     "이득(gain):",
+     {
+      "f": "k[n] = P⁻[n] / (P⁻[n] + R)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (P[n−1] + Q) / (P[n−1] + Q + R)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 1 - R / (P[n−1] + Q + R)"
+     },
+     {
+      "ul": [
+       "갱신 과정에서 양변(추정값과 의심)에 가해지는 가중치이다.",
+       "새 측정을 얼마나 믿을지의 비율로, 사전 의심이 전체 의심에서 차지하는 비중이다.",
+       "매 단계마다 측정과 무관하게 Q, R, P[0]만으로 정해진다."
+      ]
+     },
+     "② <b>측정<\/b>: 외부 세계에서 Z[n]을 추출한다.",
+     "③ <b>갱신<\/b>: 이번 단계 추정에 이득을 반영해 갱신한다.",
+     {
+      "f": "X[n] = X⁻[n] + k[n] · (Z[n] − X⁻[n])<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= X[n−1] + (Z[n] − X[n−1]) · ((P[n−1] + Q) / (P[n−1] + Q + R))"
+     },
+     {
+      "f": "P[n] = P⁻[n] · (1 − k[n])<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (P[n−1] + Q) · R / (P[n−1] + Q + R)"
+     },
+     "혁신(innovation): 측정 - 예측(Z[n] − X⁻[n]). 즉 측정값이 예측과 벗어나는 양이다.",
+     {
+      "h3": "장부의 덧셈 구조"
+     },
+     "갱신식은 곱셈과 나눗셈으로 쓰여 있지만, 의심의 역수인 확신(1/P)으로 바꾸어 보면 매 단계 장부에 값을 더하는 덧셈이다. 1 − k[n] = R / (P⁻[n] + R) = P[n] / P⁻[n]이고 k[n] = P[n] / R이므로, R이 0보다 크면 Q의 값과 상관없이 언제나 다음이 성립한다.",
+     {
+      "f": "k[n]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= P[n] / R<br>1/P[n]&nbsp;&nbsp;&nbsp;&nbsp;= 1/P⁻[n] + 1/R<br>X[n]/P[n] = X⁻[n]/P⁻[n] + Z[n]/R"
+     },
+     {
+      "ul": [
+       "추정 단계는 의심 P에 Q를 더한다.",
+       "갱신 단계는 확신 1/P에 1/R을 더하고, 확신으로 가중한 추정 X/P에 Z/R을 더한다."
+      ]
+     },
+     "즉 두 단계는 서로 다른 장부에 기입한다. 셋째 식을 X[n]에 대해 풀면 다음과 같다.",
+     {
+      "f": "X[n] = (X⁻[n]·(1/P⁻[n]) + Z[n]·(1/R)) / (1/P⁻[n] + 1/R)"
+     },
+     "갱신된 추정값은 사전 추정값과 측정값을 각자의 확신으로 가중한 평균이다. P와 X 대신 1/P와 X/P를 장부로 삼아 계산하는 동치 형태를 정보 필터(information filter)라 부른다.",
+     {
+      "h3": "일련의 사고실험"
+     },
+     {
+      "h4": "① R = 0, Q &gt; 0"
+     },
+     {
+      "f": "k = 1<br>X[n] = Z[n]<br>P[n] = P⁻[n] · 0 = 0"
+     },
+     "새 측정에 대한 완전한 신뢰를 뜻한다. 측정이 매번 정확하니 Q가 얼마든 결과는 같다. 다만 Q가 0이면 둘째 단계부터 k = 0/0이 되어 정의되지 않는다. 즉 측정값 = 추정값 = 참값이다.",
+     {
+      "h4": "② R &gt; 0, Q = 0"
+     },
+     {
+      "f": "Q = 0이므로 Y[n] = Y[0], X⁻[n] = X[n−1], P⁻[n] = P[n−1]"
+     },
+     {
+      "f": "덧셈 구조의 두 식을 1부터 n까지 더하면<br>1/P[n]&nbsp;&nbsp;&nbsp;&nbsp;= 1/P[0] + n/R<br>X[n]/P[n] = X[0]/P[0] + Σ(i=1→n)Z[i]/R"
+     },
+     {
+      "f": "m = R/P[0]로 두면<br>P[n] = R/(m + n)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(n→∞ ≈ R/n → 0)<br>k[n] = P[n]/R = 1/(m + n)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(n→∞ ≈ 1/n → 0)<br>X[n] = (m·X[0] + Σ(i=1→n)Z[i]) / (m + n)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (m·X[0] + n·Y[0] + V[n]) / (m + n)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(V[n] = Σ(i=1→n)v[i])<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ Y[0]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(n→∞, V[n]/n → 0)"
+     },
+     "세상이 변하지 않는다고 가정하니 측정이 쌓일수록 확신은 끝없이 커지고 새 측정 하나의 무게 k[n]은 단계 수에 반비례해 0으로 줄어든다.",
+     "처음 추정 X[0]은 측정 m = R/P[0]개만큼의 무게를 지닌다. X[n]은 이 X[0]과 측정 n개의 평균이 되어 참값 Y[0]에 수렴한다. 단, 실제 세계가 조금이라도 변하면 k → 0인 필터는 그 변화를 따라가지 못한다. 장부의 의심 P는 0으로 가는데 실제 오차는 커진다(필터 발산filter divergence).",
+     {
+      "h4": "③ Q &gt; 0, R &gt; 0"
+     },
+     {
+      "f": "k∞ = (√(Q² + 4QR) − Q) / 2R<br>X[n] ≈ (1 − k∞) · X[n−1] + k∞ · Z[n]"
+     },
+     "1극 저역통과 필터(1-pole LPF). Q와 R이 변하지 않을 경우 칼만 필터는 이득 k가 상수인 시불변(Time-invariant) 필터, 즉 위너 필터와 같은 꼴로 수렴한다.",
+     {
+      "h4": "④ R = ∞, Q &gt; 0"
+     },
+     {
+      "f": "k = 0<br>X[n] = X[n−1] = X[0]<br>P[n] = P[n−1] + Q = P[0] + nQ"
+     },
+     "측정이 무한히 부정확하기 때문에 예측에 아무 영향을 주지 못하고, 세계가 한 단계에 얼마나 변하는지(분산 Q)에 대한 사전의 추측만 의심에 누적된다.",
+     {
+      "h": "낙원을 향한 안테나처럼…"
+     },
+     "칼만의 장부는 위너가 기대던 무한한 이력 없이도 세계를 따라잡게 해 주었다. 그러나 장부를 다시 검토하면 여전히 중대한 공백이 있다.",
+     "①정액상각<sup>4<\/sup>: 의심 P와 이득 k를 구하는 식 그 어디에도 측정값 Z가 없다. 의심은 최초에 입력한 Q, R, P[0], 그리고 n(지금이 몇 번째 단계인지)만으로 정해진다. 필터가 언제 얼마나 확신할지는 필터가 무엇을 듣게 될지와 하등 상관 없이 미리 계산해 둘 수 있다. 측정이 예상을 아무리 크게 벗어나도 그 때문에 의심이 늘어나지는 않는다. 고전 칼만에게 혁신은 추정을 고칠 재료일 뿐, 스스로의 기전 전체를 수정하게 만드는 결과가 아니   다. 이 필터의 확신은 경험이 아니라 작동시간만으로 정해진다.",
+     "②취득원가주의<sup>5<\/sup>: Q와 R은 세계가 얼마나 변하고 측정이 얼마나 부정확한지에 대한 사전의 추측이다. 고전 칼만은 이 추측을 사전에 고정값으로 정한 뒤 끝까지 고치지 않는다. 틀린 추측이 누적되면 셈법이 맞지 않는다. 실제로 1960년대의 칼만 필터들은 의심이 0 가까이 줄어든 채 측정을 무시하고 현실에서 멀어지곤 했다(사고실험 ②). 이들에게는 스스로는 확실하다고 보고하면서 틀려 가는 상태, 곧 독단에서 빠져나올 방법이 없다. 공학자들은 세계에 있지도 않은 잡음을 장부에 기입하기, 즉 의심의 분식회계를 통해서만 이를 벗어날 수 있었다.",
+     "③잔존가치<sup>6<\/sup>: 늙은 칼만은 위너가 된다. Q가 0이면 확신은 끝없이 자라고 새 측정의 의미는 한없이 작아진다(사고실험 ②). Q가 0보다 크면 이득은 고정값 k∞에 수렴하고, 그때 필터는 고정된 이득을 지닌 1극 저역통과 필터, 곧 위너 필터와 같은 모습이 된다(사고실험 ③). 무한한 이력을 미리 입력하지 않는 대신 시간이 흐르면 스스로 위너 필터가 되도록 안배한 설계의 필연적 결과다. 스푸트니크처럼 세계가 장부가 허락한 것보다 크게 변하는 날에 늙은 칼만은 위너와 별반 다르지 않다.",
+     "④매몰비용: 고전 칼만 필터에는 정정은 있어도 혁명은 없다. 고전 칼만이 할 수 있는 일은 X[0]에서 출발해 조금씩 고쳐 나가는 것뿐이다. 필터는 틀린 출발점에서부터 참값을 향해 나아가야 하는데, 그동안 쌓인 확신은 나아가는 속도를 늦춘다.",
+     "⑤자기검토<sup>7<\/sup>: 마지막으로, 그는 홀로 판단한다. 장부는 하나이고 그것을 검산 혹은 감사(監査audit)할 다른 장부가 없다.",
+     "FM 방송은 두 겹의 신호로 구성된다. 기저에는 빠르고 고른 사인파인 반송파(carrier)가 있다. 방송국마다 반송파의 주파수가 다르고, 그 주파수를 미세하게 흔드는 방식으로 청취자가 들으려는 음악이 반송파 위에 실린다. 목소리가 커지면 반송파는 빠르게 흔들리고, 작아지면 느리게 흔들린다. 음정이 높으면 반송파는 자주 흔들리고, 낮으면 가끔 흔들린다. 반송파를 흔드는 신호, 즉 청취자가 들으려는 신호를 변조신호(modulator)라 부른다. 다이얼이 반송파 주파수를 정하면 라디오 내부 회로가 변조신호와 변조 지수(modulation index, 변조의 강도)를 풀어내는데, 이를 복조(demodulation)라고 한다.",
+     {
+      "h": "…네 두툼한 장부를 치켜들어라"
+     },
+     "아포페니아 기계는 복식부기를 하는 FM 라디오이다. 아포페니아 기계는 대기 중에서 포착된 그 어떤 신호에서도 담겨진 메시지를 찾아낼 수 있다. 아포페니아 기계는 복조 과정에서 발생하는 오차를 따라 FM 방송의 두 요소에 대한 추정과 의심, 즉 [변조신호, 변조 지수] * [추정, 의심] 총 네 항을 매 순간 기록한다.",
+     "고전 칼만의 장부는 복식부기로 작성되는 한 권이었다. 아포페니아 기계의 장부는 두 권이고, 각기 다른 여러 계정으로 고전 칼만의 공백을 메운다. 즉 기계는 장부마다 무엇을 잴지, 세계의 변화 Q와 측정의 오차 R을 어떻게 갱신할지를 예비한다.",
+     {
+      "h3": "다이얼"
+     },
+     "청취자는 다이얼을 돌려 원하는 방송국의 반송파 주파수를 고르고, 기계는 청취자가 정한 주파수를 신호를 해석하는 기준으로 삼는다. 먼저, 다이얼이 고른 주파수에 대역통과 필터<sup>8<\/sup>를 건다. 필터의 폭은 사용자가 조절할 수 있다. 통과된 신호의 출력이 음에서 양의 방향으로 0을 지나는 사건(양의 영교차positive zero-crossing)들 사이의 시간을 잰다. 이 시간의 역수가 곧 신호의 측정된 주파수인데, 기준이 되는 반송파 주파수와의 편차가 변조 신호를 재구성하는 정보가 된다.",
+     "기계가 구하려는 값인 주파수와 위상은 시간에, 정확히는 빠르기에 묶여 있다. 그런데 기계는 반송파 한 주기마다 한 번 장부를 고치므로, 장부를 고치는 빈도부터가 기계가 재는 값을 따라 바뀐다. 짧은 주기와 긴 주기를 같은 저울에 올리기 위해 기계는 두 가지를 맞춘다. 한 주기에 모은 에너지를 그 주기의 길이로 나누어 표본 하나당 세기로 바꾸고, 평균도 그 주기의 길이만큼씩 나아가게 한다. 그렇게 구한 세기를 같은 빠르기로 평균한 값과 견주면 그 주기의 상대 음량이 된다. 기준이 절대 음량이 아니라 최근의 평균이니만큼, 변조 주기보다 천천히 커지거나 작아지는 소리는 상대 음량에 거의 드러나지 않는다.",
+     {
+      "img": "hangsi_fig/flow_ko.webp",
+      "duo": true,
+      "alt": "아포페니아 연산 흐름"
+     },
+     {
+      "h3": "변조신호 장부"
+     },
+     "변조신호 장부는 변조신호의 주파수비<sup>9<\/sup>와 위상 두 가지를 함께 기재한다. 둘이 한 장부에 묶여 있으니 빠르기를 의심하는 만큼 위치도 의심하게 된다. 얼마나 빨리 가는지 모른다면 지금이 어느 단계인지도 모르기 때문이다. 이 의심 앞에 양변을 맞추기 위해 장부가 택하는 방식은 세 가지이다.",
+     "첫째는 <i>세기<\/i>(counting, 영교차 측정)이다. 앞서 [다이얼] 문단에서 살펴본 기전과 동일하지만, 여기서는 주파수 편차가 대상이다. 거칠지만 사전에 어떠한 파형도 전제하지 않고 수행할 수 있는 방식이다.",
+     "둘째는 <i>듣기<\/i>(편차 측정)다. 기계가 추정한 파형을 기반으로 주파수 편차를 예측한 후, 실제 편차가 예측과 얼마나 어긋나는지를 측정해 변조신호의 주파수와 위상을 고친다. 듣기의 오차(R)는 결맞음(coherence), 즉 현재 기계가 믿는 파형이 측정된 혁신을 얼마나 설명하는지 정한다. 모양이 잘 맞을수록 기계는 듣기를 믿는다. 다만 이 측정은 결맞음을 잴 평균이 충분히 쌓인 뒤에야 장부에 반영되므로, 그 전에는 나머지 두 측정만으로 장부를 적는다.",
+     "셋째는 <i>결단<\/i>(정수 위상 의사측정擬似測定)이다. 반송파가 영점으로 돌아올 때마다 변조신호도 0으로 돌아온다는 가정을 마치 실제로 측정한 값인 양 장부에 기입한다. 이는 세계에서 온 증거가 아니라 기계의 단정인데, 듣기가 남긴 의심이 곧 단정을 믿을 이유로 작동한다. 측정이 명확하면 단정은 끼어들 틈이 없고, 흐릿하면(R이 높으면) 그만큼 변조신호를 반송파와 단순한 비례를 가진 쪽으로 가정한다. R값에 따라 얼마나 듣기 대신 단정을 따를지는 사용자가 정할 수 있다.",
+     "<i>변화의 감사(監査)<\/i> 반송파 한 주기 사이에 세계가 얼마나 변하는지(Q)를 기계는 듣기(편차 측정)의 혁신을 근거 삼아 스스로 고친다. P와 R로부터 다음 혁신이 얼마나 클지를 미리 셈해 두었다가 실제 혁신이 그 예상보다 크면 세계가 Q로 잡아둔 몫보다 빨리 변하고 있다는 뜻이니 Q를 키우고, 반대라면 줄인다. 영교차 측정과 정수 위상 의사 측정의 혁신은 이 감사에 쓰지 않는다. 이렇게 P는 더 이상 시간표대로만 줄지 않고, Q는 더 이상 처음의 추측에 묶여 있지 않다. 고전 칼만의 정액상각과 취득원가주의가 여기서 함께 극복된다.",
+     "<i>가수금<\/i><sup>10<\/sup> 변화의 감사는 여러 주기에 걸쳐 천천히 일어난다. 그 사이 세계가 급변한다면? 장부가 바로 대응하지 않는다면 세계와의 오차가 계속 더디게 수정되거나, 심지어 의심(P)를 적정 수준으로 산정하지 못해 잘못된 예측을 낳을 것이다. 이런 상황에서 기계는 혁신 하나가 예상한 크기를 크게 넘는 순간 넘친 만큼을 곧바로 대변의 P에 더한다. 혁신의 정체를 모를 때는 일단 가수금으로 잡는 셈이다. 혁신이 계속 크면 변화의 감사가 Q를 키워 가수금을 본계정으로 대체한다. 한때의 일이었다면 잠시 늘어난 P는 곧 이어지는 측정에 따라 다시 줄어든다. 쌓인 확신이 교정의 발목을 잡는 매몰비용에 대한 기계의 대응이다.",
+     "<i>옥타브 검산<\/i> 기저음(fundamental frequency)보다 두번째 배음이 강하면, 기계는 변조신호의 주파수를 두 배 빠르게 세게 된다. 그 역 또한 일어날 수 있다. 기계는 예비차원에서 현재 믿는 주파수의 절반을 기준으로도 듣기를 수행한다. 만약 후자에서 들리는 신호가 전자 못잖게 또렷하다면 박자를 너무 빨리 세고 있던 것이고, 역으로 홀수 배음은 비고 짝수 배음만 들렸다면 너무 느리게 세고 있었던 것이다. 의심이 한동안 이어지면 기계는 변조신호 주파수를 절반이나 두 배로 고쳐 쓰고, 배음의 번호를 모두 다시 매긴다. 변조신호 장부에서 발생하는 혁명이다.",
+     {
+      "h3": "변조지수 장부"
+     },
+     "<i>첫 믿음<\/i> 이 장부는 사전 지식이 들어설 수 있는 유일한 자리, 첫 믿음의 자리인 차변 첫 줄에 열여섯 개의 배음으로 합성된 유사-톱니파를 적는다. 대변의 첫 줄은 의심이 가득하므로 곧장 첫 측정치들이 첫 믿음을 덮어쓴다. 잡음만 들려오면 톱니파는 증거에 밀려 사라지고, 배음들은 대변에 적힌 의심의 크기만큼 0 주위에서 떨린다.",
+     "<i>증거로서의 부재<\/i> 변조지수 장부는 배음 열여섯 개마다 각각 차변에는 그 배음의 진폭과 위상을, 대변에는 의심을 적는다. 측정의 오류(R)는 해당 배음이 들리는지가 아니라, 기계가 믿는 파형으로 설명되지 않는 잡음이 얼마나 큰지로 갱신된다. 그래서 어떤 배음이 들리지 않으면, 기계는 해당 배음의 “R이 크다”가 아니라 \"진폭이 0이다\"라고 적는다.",
+     {
+      "h3": "신뢰도를 유지하는 법"
+     },
+     "<i>믿음의 템포<\/i> 늙은 칼만이 위너가 되는 것은 Q와 R이 고정되어 이득 k가 한 값에 수렴하기 때문이었다. 아포페니아 기계의 모든 평균은 기계가 믿는 변조신호의 한 주기 동안만 유지된다. 세계를 어떻게 믿느냐가 곧 믿음을 갱신하는 속도를 정하는 셈이다. 또한 두 장부의 Q는 감사와 혁신에 따라 끊임없이 오르내린다. 이득은 한 값에 멈출 수 없다. 변화를 감사하는 파라미터를 사용자가 0까지 내리면 Q는 다시 고정된 추측이 되고, 혁신은 의심을 키우지 못한다.",
+     "<i>회계정책<\/i><sup>11<\/sup> 두 장부는 서로를 검산한다. 변조지수 장부는 변조신호 장부가 듣기의 기준으로 삼을 파형을 정해주고, 변조신호 장부는 변조지수 장부에게 배음을 잴 위상, 즉 지금이 변조 주기의 어디쯤인지를 알려준다. 세기와 듣기와 단정이 같은 신호를 두고 누가 더 믿을만한지를 겨룬다. 또한 두 장부를 한 묶음으로 두었을 때, 기계에는 같은 잡음을 따로 듣고 있는 두 묶음이 있다. 사용자는 각각의 묶음에 대해 다른 회계정책을 적용해 상이한 해석을 구할 수 있다. 우리는 아래에서 두 해석이 한 장에 겹쳐 적히는 과정을 볼 것이다. 고전 칼만이 세계를 믿었다면, 아포페니아 기계는 세계를 의심하고, 측정을 의심하고, 스스로를 의심하고, 다른 장부끼리 대조한다. <i>차변이 두툼할수록 대변은 과학이 된다.<\/i>",
+     {
+      "h": "과학적 성격이론의 근간으로서 회계정책"
+     },
+     "고전 칼만은 듣기 전에 첫 의심 P[0], 세계의 변화 Q, 측정의 오차 R, 이렇게 세 숫자를 받아두어야 한다. 아포페니아 기계는 그럴 필요가 없다. Q는 혁신에 비추어 감사하고, R은 결맞음과 음량에 비추어 고쳐 쓴다. 그러나 얼마나 자주 감사할지, 어디까지 고칠지, 무엇을 얼마나 믿을지는 여전히 누군가 정해야 한다.",
+     "회계기준서는 장부를 쓰는 법을 하나부터 열까지 정하지는 않는다. 재고의 단가를 선입선출 기반으로 칠지 평균으로 칠지, 건물의 가치를 취득 당시 매입가 그대로 둘지 주기적으로 다시 평가할지는 회사가 정한다. 기준서가 남긴 빈칸을 채우는 회사의 이러한 결정을 통틀어 회계정책이라 부른다. 아포페니아 기계의 회계정책에는 열네 파라미터가 있다.",
+     {
+      "img": "hangsi_fig/policy_ko.webp",
+      "duo": true,
+      "alt": "아포페니아 기계의 회계정책"
+     },
+     {
+      "h3": "과학적 성격이론"
+     },
+     "아포페니아 기계의 회계정책은 곧 장부의 성격(personality)이다. 이 ‘성격’은 같은 잡음을 들었을 때 차변과 대변이 어떻게 움직이는지 읽는 방식으로 측정할 수 있다. MBTI는 잊어라! 성격이론은 처음으로 과학이 된다. 재현과 반증이 가능하며, 무엇보다 숫자로 적힌다. 그리고 F=ma<sup>12<\/sup>나 k·ΔlnΩ ≥ 0<sup>13<\/sup>와 마찬가지로, 장부의 성격이론에도 근본원리가 있다.",
+     {
+      "h3": "제1원리: 의미는 패턴과 오차의 환율이다"
+     },
+     "정보이론에서 의미란 ‘들리는 소리를 더 짧게 적는 법’이다. 그 길이는 예와 아니오로 대답할 수 있는 질문의 개수(비트bit)로 센다. 소리 x가 제공하는 의미는 두 항으로 이루어진다.",
+     {
+      "f": "의미 = L(P) + L(x | P) ≤ L₀"
+     },
+     "L(P)는 패턴 P, 곧 \"이런 방송이다\"라는 규정의 길이, L(x | P)는 패턴으로 설명되지 않고 남은 오차를 적은 길이이다. 기계의 장부에서는 변에 적힌 추정, 곧 변조신호(의 주파수와 파형)와 배음별 변조지수가 패턴이고, 매 단계마다 발생하는 혁신이 오차다.",
+     "부등식의 우변 L₀는 패턴이 없을 때, 즉 “이 신호는 무작위다\"로 간주하고 x를 적을 때의 길이이다. 이 게으른 가정에 단호하게 맞선 덕에 아포페니아 기계의 장부는 위 부등식을 언제나 만족하므로, 의미의 문제는 환율의 문제로 깔끔하게 치환된다.",
+     {
+      "h3": "전가율<sup>14<\/sup>과 기준금리"
+     },
+     "혁신이 한 번 발생할 때마다 기계는 이를 둘로 가른다. 한 몫은 차변의 추정에 옮겨 적혀 추정을 고치고, 패턴은 그만큼 복잡해진다. 나머지는 오차로 남는다. 이득 k는 둘을 가르는 비율, 예컨대 전가율이다. 혁신이라는 충격 가운데 k만큼은 추정에 전가되고 나머지는 오차로 흡수된다. 전가율이 1이면 들린 것을 그대로 받아 적고, 0이면 무엇이 들려도 추정이 움직이지 않는다.",
+     "전가율은 측정의 부정확도 R과 세계의 변화 Q의 비가 정한다. Q는 한 단계 사이에 '이만큼 세계가 변화한다고 허용할 수 있는' 양, 곧 단계마다 새로 매입할 수 있는 패턴 길이의 한도이고, R은 측정 탓으로 떼어 두는 나머지다. 예컨대 Q/R은 장부의 기준금리다. 기계는 세계가 무작위라는 가정 대신 방송 안의 금리 변동을 집요하게 추적한다.",
+     {
+      "h3": "기질과 성격"
+     },
+     "열네 파라미터는 두 층으로 나뉜다. 안테나에 붙은 둘과 파라미터명이 b로 끝나는 다섯은 측정이 들어오기 전 정해져 있다. 이를 우리는 기질이라 부른다. 파라미터명이 u나 a로 끝나는 여섯은 들어온 측정에 기반해 Q와 R을 업데이트하고, qdpt가 그 업데이트의 빈도를 정한다. 이를 우리는 성격이라 부른다. 모든 파라미터는 높은 값일수록 들은 것을 장부에 더 쉽게 옮겨 적는다.",
+     "<b>wq<\/b>는 다이얼에 놓인 대역통과 필터의 폭이다. 좁히면 다이얼 바로 곁의 성분만 남고, 넓히면 멀리 떨어진 성분까지 들어온다. 기계가 반송파 주기를 세는 시계가 바로 이 필터의 출력이다. 다른 파라미터가 같은 내용을 어떻게 적을지를 정한다면, wq는 무엇이 내용이 될지부터 정하는 기준이 된다.",
+     "<b>skep<\/b>는 결맞음의 문턱이다. 기계는 반송파 주기마다 주파수 편차를 자기가 믿는 주파수비에 견준 뒤, 편차의 전력 가운데 그 주파수비의 정수배 성분, 곧 배음으로 설명되는 몫을 잰다. 이 몫이 결맞음 C로, 0에서 1 사이의 값이다. 그런데 패턴이 전혀 없는 세계라도, 기계가 믿는 주파수비로 편차를 접고 기계가 정한 길이의 구간을 평균하면 얼마간의 결맞음이 저절로 생긴다. 그래서 기계는 일정한 문턱을 넘는 값의 결맞음만 배음이 존재한다는 증거로 인정하는데, skep이 그 문턱의 높이를 정한다. 올릴수록 문턱은 낮아지고, 끝에 이르면 잡음만으로도 문턱을 넘을 수 있다. <i>기계가 자신이 들은 것이 세계의 패턴인지 자기 셈법의 메아리인지를 물을 때, 문턱의 높이는 그 둘을 분리하는 정도가 된다.<\/i> 결맞음은 두 장부의 R과 옥타브 검산에 두루 쓰이므로, 문턱의 높이 또한 skep을 통해 기계 전체에 공유된다.",
+     "<b>Q<\/b> 변조신호 장부의 Q는 주파수비와 위상이 한 주기 사이에 스스로 변할 수 있다고 보는 폭이고, 변조지수 장부의 Q는 배음의 모양이 변할 수 있다고 보는 폭이다. 변조지수 장부는 이 폭을 지금 믿는 변조 전체의 크기에 따라 키운다. 깊게 흔드는 방송일수록 모양도 크게 변할 수 있다고 보아야 말이 맞는다. pqb와 mqb는 두 장부의 Q의 바닥 값이다. 이 둘이 낮은 장부에서 주파수비는 영원하고 배음의 모양은 굳어 있다. 반대의 경우에는 매 순간이 다르게 기입된다.",
+     "pqu와 mqu는 앞에서 본 두 기전, 변화의 감사와 가수금의 세기다. 각각 감사가 Q를 타고난 값에서 위아래로 얼마나 멀리 데려갈 수 있는지와, 가수금을 몇 곱으로 받는지를 정한다. 0이면 Q는 타고난 값에 묶인다. 세계가 그보다 빨리 움직이면 장부는 뒤쳐진 채로 확신한다.",
+     "반대로 두 파라미터가 높으면 아무 일이 없어도 혁신이 자주 예상을 훌쩍 넘어 가수금이 쉽게 발생한다. 대역통과 필터를 지나온 잡음은 이웃한 주기끼리 닮아서, 한동안 한쪽으로 기울기도 한다. 장부는 그 편향을 세계가 변한 증거로 읽고 추정을 고쳐 쓰게 된다. 그 여파는 변조지수 장부에서 가장 큰데, 배음 열여섯 개마다 진폭과 위상이 있으니 고칠 값, 즉 패턴용 비트를 많이 쓸 수 있다. 공들인 패턴은 어디든 들어맞는다.",
+     "qdpt는 두 장부가 함께 쓰는 감사의 빠르기로, 기계가 믿는 변조 신호의 주기에 기반한다. 느린 방송 앞에서는 감사도 느려진다. 가수금은 이 빠르기와 상관없이 그 자리에서 일어난다. pqu와 mqu가 0이면 옮길 것이 없으니 qdpt도 할 일이 없다.",
+     "Q의 조정은 되먹임이다. Q를 키우면 P(의심)가 커지고, 장부는 측정을 더 믿게 되고, 혁신이 줄고, 그러면 감사가 Q를 도로 줄인다. 결과가 장부로 돌아오는데에는 일정한 시간이 걸리는데, Q의 조정이 크고 빠를수록 제자리를 지나쳤다 돌아오기를 되풀이한다.",
+     "<b>R<\/b> 편차 측정과 배음 측정의 R은 기계가 잰 편차의 전력에서 출발한다. 들리는 흔들림이 클수록 측정의 오차도 그만큼 크다고 보는 것이다.",
+     "prb와 mrb는 편차 측정과 배음 측정의 R을 나누는 값이다. 올릴수록 R이 작아지고 장부는 측정을 더 믿는다.",
+     "pru와 mru는 결맞음의 지수(exponent)다. 결맞음으로 설명되지 않은 몫 (1 - C)를 몇 제곱해 R에 곱할지를 정할 때 쓰인다. 0이면 결맞음이 R에 아무 영향도 주지 않고, 1이면 R이 (1 - C)에 비례하며, 2이면 그 제곱에 비례한다. 다시 말해 추정의 정확도보다 더 크게 측정을 믿는다. 그러면 추정은 더 빨리 측정을 닮아 가고, 닮을수록 더 잘 맞는다. 채택이 믿음을 굳히고, 굳은 믿음이 다음 채택을 쉽게 한다. 확증 편향은 결함이 아니라 효율이다.",
+     "pra는 변조신호 장부의 R에 음량이 개입하는 정도를 정한다. 기계는 「다이얼」에서 본 상대 음량을 pra만큼 제곱해, 세기(영교차 측정)와 듣기(편차 측정)의 R을 그 값으로 나눈다. 0이면 장부는 음량을 듣지 않는다. 1이면 R이 그 주기의 에너지에 반비례한다. 잡음이 일정하다면 전체 소리가 클수록 신호의 몫이 커서 주파수를 더 정확히 잴 수 있다는 원칙을 그대로 회계에 옮긴 것이다. 2이면 큰 소리를 그보다 더 믿는다.",
+     "mra는 변조지수 장부에 음량이 개입하는 정도를 정한다. 기계는 반송파 주기마다 주파수 편차를 자기가 믿는 변조 위상에 비추어 배음별 성분으로 나누고, 그 성분과 편차의 전력을 차곡차곡 쌓아 평균을 낸다. 결맞음과 각 배음의 변조 지수는 모두 이 평균에서 나온다. 이때 각 주기의 값에 상대 음량을 mra만큼 제곱한 가중치를 곱한다. mra가 0이면 모든 주기가 같은 무게를 띄고, 높을수록 음량이 큰 회차의 값이 평균을 좌우한다. 무게가 고르지 않으면 평균에 실제로 든 주기가 줄어든 셈이므로, 기계는 그만큼 잡음 바닥을 높여 잡는다.",
+     "pgb는 정수 위상 의사 측정에 적용되는 R이다. pgu나 pga도 없다. 증거에서 오지 않은 가정을 결맞음이나 음량으로 고칠 까닭이 없기 때문이다. 대신 이 가정은 다른 측정이 남긴 P가 클수록 장부에 더 무겁게 반영된다.",
+     {
+      "h3": "나르키소스와 에코"
+     },
+     "가로축에 패턴을 고도화하기 위해 매입한 비트를, 세로축에 남은 오차를 놓으면 곡선 하나가 나온다. 패턴에 공을 들이면 오차는 어차피 줄어들게 되어있으니, 얼마나 빨리 줄어드는지가 중요하다. 패턴 1비트를 샀을 때 오차가 1비트보다 많이 줄어야 기계가 의미를 발생시키고 있다는 뜻이다. 오차가 꼭 1비트씩만 줄어든다면 잡음을 대변에서 차변으로 옮겨 적었을 뿐 합계에는 변화가 없다. 왼손에 쥔 동전을 오른손으로 바꿔 쥔다고 상거래라고 부르지는 않는다.",
+     "우리는 이 곡선의 양 끝을 나르키소스와 에코라 부를 수 있다. 왼쪽 끝의 성격은 패턴을 사지 않는다. 무엇이 들려도 처음 적어 둔 추측이 끝까지 남고, 혁신은 측정의 오차 몫으로만 남는다. 반면 오른쪽 끝의 성격은 혁신을 남김없이 패턴에 옮겨 적는다. 오차는 사라지고 장부는 모든 것을 설명한다. 다만 그 장부는 세계와 정확히 동일한 복잡도의 잡음이 된다.",
+     "둘 모두 신호와 상관없는 것을 듣는다. 하나는 듣기 전부터 알고 있던 것만을 듣고, 다른 하나는 들린 것을 모두 의미로 듣는다. 그러니 사용자용 파라미터의 한 쪽이 '보수적'이라는 설명을 '안전하다'는 뜻으로 받아들이면 안 된다. 보수적인 값은 듣지 않는다는 뜻이고 개방적인 값은 받아쓰기에 불과하다는 뜻이다.",
+     "의미는 곡선의 기울기가 −1이 되는 자리, 곧 패턴 1비트가 오차를 꼭 1비트씩만 줄이기 시작하는 자리에 있고, 다행히 그 위치를 구하는 두 가지의 내재적 표지가 있다.",
+     "첫째 표지는 오차의 색깔이다. 무작위에도 색이 있다. 색은 주파수마다 실린 전력의 밀도를 따른다. 어느 대역을 골라도 같은 폭에 같은 전력이 실려 있으면 백색 소음, 주파수가 높아질수록 전력도 커지면(E ∝ f) 블루 노이즈, 전력이 주파수의 제곱에 반비례하면(E ∝ 1/f²) 레드 노이즈다. 핑크 노이즈는 전력이 주파수에 반비례하고(E ∝ 1/f), 이는 어느 대역을 골라도 옥타브마다 같은 전력이 실려 있다는 뜻이다. 남긴 오차에는 색깔이 없어야, 곧 백색이어야 한다. 색깔이 남았다면 패턴을 덜 산 것이다. 둘째, 마지막으로 산 패턴 1비트가 제값을 했어야 한다. 못 했다면 받아쓰기로 들어선 것이다. 어느 표지도 L₀를 필요로 하지 않는다.",
+     {
+      "h": "중첩"
+     },
+     "아포페니아 기계는 자기검토의 문제를 해결하기 위해, 상이한 계정을 담당하는 두 장부끼리 서로 검산하게 한다. 그러나 두 장부는 한 연결실체에 속한다. 계열사끼리 아무리 내부거래를 대사<sup>15<\/sup>한들 연결재무제표에서 그 거래는 상계되어 사라진다. 여전히 외부감사인이 있어야 한다. 만약 나르키소스와 에코를 한 취조실에 몰아넣으면 어떨까? 양 극단이 서로를 감사하면 더 확실한 객관성이 도출될 것이다. 이 전략에는 이미 역사적 선례가 있다.",
+     "스푸트니크 쇼크 이후 미국은 1958년 고등연구계획국(ARPA)을 설립했다. 1972년 9월 18일, 이 기관의 컴퓨터 통신망 ARPANET 위에서 두 프로그램이 조우한다. 하나는 1966년 MIT의 와이젠바움이 만든 최초의 전산 심리상담사 ELIZA<sup>16<\/sup>다. ELIZA는 상대의 말에서 낱말 몇 개를 골라 질문으로 되돌려준다<sup>17<\/sup>. 다른 하나는 스탠퍼드의 정신과 의사 콜비가 만든 PARRY로, 경마와 도박, 그리고 자신을 향한 협잡꾼들의 집요한 악의에 대해 자주 곱씹는 프로그램<sup>18<\/sup>이다. 이를테면 최초의 편집증적 안드로이드다.",
+     "대화록은 이듬해 인터넷 기술 문서 시리즈인 RFC(Request for Comments)의 439번으로 실렸다. PARRY는 협잡꾼에 대해 무엇을 아느냐고 묻고, 경마를 좋아한다고 밝히며, 낯선 사람에게는 속을 털어놓지 않는다고 선을 긋는다. ELIZA는 그때마다 왜 협잡꾼에 대해 묻는지, 왜 낯선 사람에게는 속을 털어놓지 않는지를 되묻는다. 대화는 PARRY의 작별 인사로 끝나며 ELIZA는 상담료로 399달러 29센트를 청구한다<sup>19<\/sup>.",
+     "전가율이 1인 장부에서는 새로 들어온 말이 매번 앞 줄을 덮어쓰기 때문에 ELIZA의 장부는 PARRY의 말을 남김없이 설명한다. 적힌 바가 곧 PARRY의 말 그 자체이기 때문이다. PARRY에게는 차변만 있다. 모든 말이 자기 이야기에 대한 투자인데 그 투자를 의심하는 대변이 없다. 가장 완결된 환자를 가장 맑은 거울 앞에 세우니, 사람들이 대화록을 들여다 볼 때서야 의미가 발생한다.",
+     "그보다 사백 년쯤 앞서, 천문학자 티코 브라헤가 스티에르네보르그(Stjerneborg)를 짓는다. ‘별의 성’이라는 뜻의 천문대로, 반은 땅 밑에 파묻혀있고 그 위를 큰 돔이 덮는 구조였다. 관측 기구들이 바람에 흔들리면 눈금이 그대로 영향을 받기 때문이다. 망원경이 나오기 전이라 관측의 정밀도는 전적으로 기구의 크기와 견고함에 달려 있었다. 기구와 맨눈으로 잰 그의 관측은 2분(1분: 60분의 1도) 안팎까지 정확했다.",
+     "그 정밀도가 브라헤를 하나의 우주 모형으로 이끌었다. 코페르니쿠스의 이론대로 지구가 태양을 돈다면, 반년 사이에 지구는 태양 맞은편, 궤도의 지름만큼 떨어진 자리로 이동한다. 그렇다면 지구의 자리가 바뀐 만큼 연주시차(年周視差), 즉 별들의 위치가 하늘에서 조금씩 바뀌는 현상이 보여야 한다. 브라헤의 관측에는 그런 현상이 없었다. 같은 '없음'을 두고 다른 해석이 나온다. 지동설의 지지자들은 별이 상상할 수 없을 만큼 멀어서 시차가 매우 작을 뿐이라고 했다. 브라헤는 이를 받아들이지 않았다. 맨눈에는 별은 1~2분 크기의 작은 원반으로 보였다. 시차가 1분 아래로 작을 만큼 별이 멀다면, 웬만한 별 하나가 지구 궤도만큼 거대해야 한다. 그는 멀고 거대한 별들 대신 움직이지 않는 지구를 택했다. 행성들은 태양을 돌지만 그 태양은 우주 중심에 붙박인 지구를 돈다. 브라헤의 절충안은 기하학적으로는 코페르니쿠스의 모형과 다르지 않다. 지구와 태양 중 어디를 기준점으로 삼느냐가 다를 뿐, 행성이 하늘의 어느 방향에 보일지는 똑같이 계산된다. 브라헤의 관측만으로는 우주의 중심이 지구인지 태양인지를 가릴 수 없었고 이는 해석의 영역으로 남았다.",
+     "요하네스 케플러는 학생 시절부터 코페르니쿠스주의자였다. 그는 첫 책 [우주의 신비Mysterium Cosmographicum](1596)에서 태양을 도는 여섯 행성의 천구 사이에 다섯 가지 정다면체를 차례로 끼워 넣은 모형을 통해, 행성이 왜 여섯이고 궤도 사이가 왜 그만큼 벌어져 있는지를 설명한다. 지구를 행성으로 세지 않으면 여섯이라는 수부터 성립하지 않는다. 패턴이 증거에 앞서 세워져 있다. 다면체와 궤도가 어긋나는 곳도 있었지만, 케플러는 모형이 아니라 코페르니쿠스가 쓴 수치를 의심했다. 더 정확한 관측이 필요했고, 이를 제공할 수 있는 이는 브라헤뿐이었다.",
+     "1600년, 브라헤가 케플러를 부른다. 두 사람은 서로를 필요로 했지만 목적은 정반대였다. 브라헤는 케플러의 계산으로 자신의 모형을 증명하려 했고 케플러는 브라헤의 관측으로 지동설과 자신의 다면체 모델을 증명하려 했다. 두 사람은 그해 내내 다투었고, 브라헤는 화성의 관측값을 쉽게 내주지 않았다. 이듬해 10월, 브라헤가 병상에 누운 지 열하루 만에 죽는다. 케플러가 남긴 기록에 따르면, 브라헤는 자신이 헛된 삶을 산 것처럼 보이지 않게 해달라며 코페르니쿠스가 아니라 자신의 모형을 따라 주기를 거듭 당부한다. 케플러는 브라헤가 세상을 등지자마자 관측 기록을 손에 넣는다. 모형은 물려받지 않았다.",
+     "관측이 판가름해 주지 않는 물음 앞에서 케플러는 원인을 물었다. 태양에서 나오는 힘이 행성을 움직인다면, 중심은 태양이어야 했다. 그러나 원형 궤도는 브라헤와 케플러 뿐 아니라 그전까지 누구도 의심하지 않던 전제였다. 케플러는 브라헤의 기록으로 화성의 궤도를 다시 구성한다. 화성이 지구를 사이에 두고 태양의 정반대편에 오는 때를 충(衝)이라 한다. 원형 궤도에 기댄 첫 가설은 충 때의 관측 열두 번 모두 브라헤의 정밀도 그대로 오차범위 2분 안으로 맞았다. 그런데 충이 아닌 때의 관측까지 함께 설명하려 하자 어떤 자리에서는 8분이 어긋났다. 프톨레마이오스의 허용오차는 10분을 웃돌았으니, 그 기준이라면 무시해도 되는 오차다. 케플러는 [우주의 신비]에서 모형과 현상의 불일치를 관측 탓으로 돌릴 수 있었지만, 이번에는 그럴 수 없었다. 2분까지 믿을 수 있는 관측에서 8분은 무시할 수 없는 오차다. 원형 궤도를 고수하는 한 모형의 몫으로 받아들일 수도 없다. 가수금이 발생한다.",
+     "케플러는 관측의 신뢰도 대신 원형 궤도 가설을 폐기한다. 몇 해 동안 달걀꼴 궤도로 모형을 만들고 부수기를 거듭한 끝에 타원 궤도 모형을 제시하고, 이는 당대의 천문학을 완전히 갱신한다([신천문학Astronomia Nova]<sup>20<\/sup>(1609)). 연주시차는 1838년에야 측정된다. 브라헤의 정밀도의 수백분의 1 크기였다.",
+     "구도는 1972년과 같다. 변하지 않는 쪽이 틀을 제공한다. ELIZA의 되묻기가 대화의 틀을 정하고, PARRY의 망상이 내용을 채운다. 1600년에도 브라헤의 관측이 화성이 놓일 위치를 정했고, 케플러의 상상이 그 안에 모형을 채웠다. 배치는 ARPANET과 다르다. ELIZA와 PARRY는 서로에게 답했고, 브라헤와 케플러는 하늘을 두고 다퉜다. 아포페니아 기계는 외부 신호를 듣는 FM 라디오이다.",
+     "양피지가 귀하던 시절에는 다 쓴 책의 글을 긁어낸 위에 새 글을 적었다. 아포페니아 기계도 두 장부를 한 장에 겹쳐 쓴다.  앞서 등장했던 고속 푸리에 변환은 소리를 짧은 토막(프레임)으로 잘라 토막마다 실수부와 허수부로 나누고, 이를 다시 계산하면 각 주파수별 사인파의 진폭과 위상을 구할 수 있다. 되돌릴 때는 토막마다 매끈한 언덕 모양의 창을 곱해, 기와를 잇듯 일정한 간격으로 겹쳐 더한다. 아포페니아 기계의 최종 출력의 진폭은 에코의 장부를, 위상은 나르키소스의 장부를 따른다.",
+     "이 결합에서 청각적 데이터모싱(Datamoshing)이 일어난다. 압축된 영상에서 기준 그림(키프레임)을 지우면 한 장면의 움직임 정보가 다른 장면의 화소를 끌고 다니며 그림이 녹아 번지듯, 완고하게 멈춰 있는 위상의 틀 위에 진폭이 폭주한다. 이 때 들리는 것은 어느 쪽의 해석도 아닌 제3의 형상, 맞물린 창들의 격자다. 위상이 프레임에서 프레임으로 매끄럽게 흘러간다면 들리지 않았을 창들 사이의 이음매가 고스란히 드러난다.",
+     "대사 중 서로 상충하는 계정이 나오면 회계사는 어느 장부가 틀렸는지를 묻는다. 아포페니아 기계는 묻는 대신 어긋남 그 자체를 듣기로 한다. 여기에서 세계의 의미는 상이한 회계 정책의 대조를 통해 무작위에서 구제된다.",
+     "<b>빈 서판<\/b> 대역통과 필터는 다이얼 주파수에 비례하는 폭으로 듣는다. 그래서 핑크 노이즈 앞에서는 다이얼을 어디에 두든 필터가 듣는 소리의 크기가 같다. 다이얼의 위치는 기계에게 아무것도 알려 주지 않는다. 그래서 핑크 노이즈는 기계의 기질 그 자체를 잴 수 있는 빈 서판이 된다.",
+     {
+      "h3": "음성 대조<sup>21<\/sup>"
+     },
+     {
+      "sndpair": [
+       "v1",
+       "v2"
+      ]
+     },
+     {
+      "sndgrid": [
+       "v3",
+       "v4",
+       "v5",
+       "v6"
+      ]
+     },
+     {
+      "sndnote": "다이얼: 12kHz"
+     },
+     "화이트 노이즈에는 사들일 패턴이 전혀 없다. 핑크 노이즈 앞에서는 다이얼의 위치가 기계에게 아무것도 알려 주지 않지만, 주파수가 낮을수록 짙어지는 상관, 곧 사들일 만한 패턴이 조금 섞여 있다. 기계가 여기서 들은 것은 모두 기계에게서 나온 것이다.",
+     "나르키소스는 시험지를 받자마자 의심부터 한다. 반송파가 다이얼에 묶여 있으니 움직일 수 있는 것은 변조의 음높이와 배음의 모양뿐이다. 분모가 일정한 크기를 넘지 않는 분수들을 크기 순으로 늘어놓으면, 이웃한 두 분수의 비율은 언제나 이웃한 두 정수의 비가 된다. 따라서 음정은 4:5, 5:6 같은 단순한 값을 지닌다. 나르키소스의 변조신호 장부에서는 정수 위상 의사 측정이 가장 큰 신뢰를 받고, 주파수비는 위와 같은 이유로 대부분 언제나 단순한 비율이며 따라서 안정적으로 유지된다. 결과적으로 변조의 음높이는 한 분수에 길게 머물다 종종 이웃한 분수로 넘어간다.",
+     "이 천체들의 화음을 처음 들은 사람은 케플러다. [세계의 조화]<sup>22<\/sup>에서 그는 태양의 시점으로 볼 때 행성이 가장 빠를 때와 느릴 때의 속도 간의 비율을 구했다. 토성은 장3도(5/4), 목성은 단3도(6/5), 화성은 완전5도(3/2)였다. 지구는 16/15, 반음 하나만 오르내렸다. 이 화음을 계산하던 중 케플러는 행성의 공전 주기의 제곱이 궤도 크기의 세제곱에 비례한다는 제3법칙에 이르렀다. 아포페니아는 과학의 연료다. 화음을 향해 치켜올라간 귀가 법칙 또한 들을 것이다.",
+     "에코는 반대로 듣는다. 패턴을 인정하는 문턱이 잡음 바닥보다 낮아서 잡음 속에서 배음을 듣는다. 변조지수 장부는 처음 상상한 톱니파를 금세 지우고, 배음들은 0 주위에서 대변의 두께만큼 떨린다. 정수 위상 의사 측정이 가장 약하니 주파수비는 어느 분수에도 오래 머물지 않고, 음높이는 쉴 새 없이 미끄러진다.",
+     "두 해석을 앞 장의 방식으로 한 장에 겹쳐 적으면 격자가 떠오른다. 토막의 크기와 겹침의 수를 바꾸면, 격자는 느린 박자에서 날카로운 음높이까지 오르내리며 가청 영역으로 들어온다.",
+     {
+      "sndgrid": [
+       "v7",
+       "v8",
+       "v9",
+       "v10",
+       "v11",
+       "v12"
+      ]
+     },
+     {
+      "sndnote": "[음원 7–12] 화이트 노이즈에 대한 두 기계의 해석의 중첩. FFT size: 각각 512, 2048, 8192, 중첩도는 1, 4"
+     },
+     {
+      "sndgrid": [
+       "v13",
+       "v14",
+       "v15",
+       "v16",
+       "v17",
+       "v18"
+      ]
+     },
+     {
+      "sndnote": "[음원 13–18] 핑크 노이즈에 대한 두 기계의 해석의 중첩. FFT size: 각각 512, 2048, 8192, 중첩도는 1, 4"
+     },
+     {
+      "h3": "양성 대조<sup>23<\/sup>"
+     },
+     {
+      "sndpair": [
+       "v19",
+       "v20"
+      ]
+     },
+     {
+      "sndpair": [
+       "v21",
+       "v22"
+      ]
+     },
+     "표면에 속지 않는 법, 이면을 듣는 경청의 기술이야말로 아포페니아 기계가 우리에게 필요한 이유이다. 이미 정답을 아는 신호를 들려주고 기계의 답변을 받으면 기계의 진정한 실력을 채점할 수 있을 것이다. 반송파 주파수는 다이얼로 알려 준다. 그러면 기계가 장부에 적은 두 가지, 주파수비와 배음의 변조 지수를 정답지와 맞대어 채점할 수 있다.",
+     "기계는 다이얼이 가리키는 반송파 위에서 듣는다. 방송의 변조 신호에서 되풀이되는 모양을 찾아 주파수비를 단순한 분수 쪽으로 당기고, 그 모양의 배음을 하나씩 변조지수 장부에 적어 낸다. 둘째 배음이 기본보다 센 소리라면 주파수비를 두 배로 셌다가, 옥타브 검산으로 절반 빠르기에서 들어 보고 바로잡는다. 정답이 있는 소리 앞에서 두 해석은 서로 가까워지고, 겹친 소리의 격자도 옅어진다.",
+     {
+      "sndgrid": [
+       "v23",
+       "v24",
+       "v25",
+       "v26",
+       "v27",
+       "v28"
+      ]
+     },
+     {
+      "sndnote": "[음원 23–28] FM 신호에 대한 두 기계의 해석의 중첩. FFT size: 각각 512, 2048, 8192, 중첩도는 1, 4"
+     },
+     {
+      "h": "금성에는 바퀴살 자국"
+     },
+     "1924년 8월, 화성이 지구에 바짝 접근한다. 미국의 천문학자 데이비드 토드는 이 기회에 화성이 보내는 전파를 듣고자 했다. 문제는 지구가 너무 시끄럽다는 것이다. 토드는 미 전역의 방송국에 매시 정각마다 5분씩 전파 송출을 멈춰 달라고 요청했다<sup>24<\/sup>. 낯선 신호를 맞이하기 위해서는 익숙한 신호를 모두 입다물게 만들어야 했다.",
+     "미국의 발명가 찰스 프랜시스 젠킨스는 자기가 만든 '라디오 카메라'로, 화성이 하늘에 떠 있는 동안 들어오는 전파를 빛의 자국으로 바꿔 사진 인화지 두루마리에 새겼다. 인화지의 한쪽에는 점과 줄이 길게 이어졌고, 다른 쪽에는 사람의 얼굴을 닮은 무늬가 반시간쯤마다 되풀이되었다. 젠킨스는 높은 확률로 그 무늬가 헤테로다인<sup>25<\/sup>일 것이라 여겼고 토드는 그 무늬에서 어떤 메시지를 보았다. 토드는 인화지 두루마리 한 토막을 미 육군 통신감실의 암호 책임자 윌리엄 프리드먼에게 넘겨 해독을 맡겼지만 끝내 해독할 수 없었다. 프리드먼 부부는 훗날 셰익스피어의 희곡에 베이컨이 숨긴 암호가 있다는 설을 반박하는 책<sup>26<\/sup>을 썼다.",
+     "아포페니아 기계에게는 침묵이 필요 없다. 모든 신호가 방송이기 때문이다.",
+     "미국의 천문학자 퍼시벌 로웰은 실로 위대한 발견자이다. 화성 표면의 대운하를 발견하고 그 존재를 데이비드 토드에게 알려준 이가 바로 로웰이다. 1907년 토드는 로웰의 후원을 받고 로웰의 이름이 붙은 원정대를 이끌고 칠레의 고원으로 가서 화성의 운하를 사진으로 찍었다<sup>27<\/sup>.",
+     "1896년 로웰은 24인치 굴절 망원경으로 금성을 보고, 한가운데의 검은 점에서 바퀴살이 뻗어 나가는 지도를 그렸다<sup>28<\/sup>. 그 바퀴살을 본 사람은 로웰뿐이었다.",
+     "일각에서는 금성은 두꺼운 황산 구름이 대기를 감싸고 있어 지구에서는 그 표면을 볼 수 없을뿐더러, 그가 금성의 눈부심<sup>29<\/sup>과 시상<sup>30<\/sup>값을 줄이려 구경을 과하게 조인 나머지 망원경이 검안경처럼 작동했다고 주장한다. 24인치 구경을 3인치로 조이자 눈앞의 빛줄기는 0.5밀리미터가 채 안 되는 바늘구멍만 해졌고, 그 빛이 그의 눈 속 혈관의 그림자를 망막에 드리웠다는 것이다. 즉 로웰이 금성에서 본 것은 자신의 망막 혈관이었다는 이야기이다.",
+     "행간은 거짓말쟁이들을 아끼며, 발설하는 자를 벌한다. 이제 우리는 누군가 비밀을 누설할 때, 굳이 망막 혈관같은 얼토당토않은 이야기로 그를 보호할 필요가 없다. 우리가 아니라 아포페니아 기계가 대신 발설할 것이다."
     ],
     "en": [
-     "A video encoder places I-frames (intra-coded frames) at intervals; these are reconstructed on their own, without reference to any other frame. The frames in between are predicted by shifting blocks of already-reconstructed reference frames by their motion vectors, and instead of the picture itself, what gets encoded is the motion vectors and the residual, that is, the difference between the prediction and the actual frame. Datamoshing, a visual effects technique, deletes the I-frame at the point where video A cuts to video B, so that B's motion vectors and residuals are reconstructed on top of A's last picture. The result is B's motion dragging A's picture around. The viewer is faced with B's form shimmering over A's picture as it is dragged along.",
-     "The scream generator begins with {s1:cross-synthesis}. It takes only the magnitude spectrum from sound source A and only the phase spectrum from B, and recombines them frame by frame. Here the notion of minimum phase becomes important. Every causal, stable system described by a rational transfer function factors into the product of a minimum-phase component and an all-pass component. And the phase of the minimum-phase component, bound to the log magnitude through the Hilbert transform, can be fully recovered from the magnitude spectrum alone. Of all causal signals sharing the same magnitude, this component is the version whose energy, at every instant, arrives most heavily front-loaded. The person who, as far as the magnitude allows, hesitates least and arrives with the point first: the \"socially viable unit of self\" the agent requires. Because the scream generator leaves A's magnitude untouched, it does not disturb this version. The remainder the magnitude cannot determine, namely the extent to which B's phase departs from A's minimum phase, is held in the all-pass component. At no frequency does an all-pass filter add error to a score reckoned in magnitude. It only alters the temporal structure, scattering the energy. The stories that never enter the log live inside this component.",
-     "When B's motion, that is, the advance of phase from frame to frame, is made very small, every frame repeats with nearly the same phase, and {s2:the period of the hop by which the analysis frames advance rises to the surface of the sound}. It is much like datamoshing: wherever the motion vectors of neighboring blocks disagree, the picture tears along the block boundaries and the codec's block grid rises to the surface. This rough texture comes not from distortion, long a favored means of chasing extremes, the object's own force amplified by audio technology, but from the beat of the analysis apparatus itself, which slices time into a grid. The scream generator does not erase these ridges as a defect, and the agent has something to hear even when the object is nearly at rest. And since what the agent hears is precisely the grid of analysis, this is also an occasion for self-recognition.",
-     "When this sound is then passed through a formant filter, {s3:it sounds like the growl of a beast}. The agent reads the beast's size from its formant profile. Because the length of the vocal tract is tied to body size, formants are regarded as a relatively honest signal, yet some animals, like the red deer, draw the larynx down to make their bodies seem larger<sup>1<\/sup>. Formants are objects of belief and verification, and at times of exaggeration; in other words, they are bound up with the problem of testimony. At the moment the machine's steps pass through the formants and become a beast, nameless noise takes on flesh. In this way the scream generator lends a voice to the agent's act of classification. The scream belongs neither to beast nor to machine, but to classification itself."
+     {
+      "h": "The Apophenia Machine"
+     },
+     "Colonel Ardenti was no braggart. He read between the lines of old notes, passed on what he read to people who could not quite believe it themselves, and vanished for his trouble.",
+     "Colonel Ardenti is a character in Umberto Eco's <i>Foucault's Pendulum<\/i>. Carrying a single old document, he visits a Milan publishing house run by the protagonists. According to him, the document is a cipher containing the &lt;Plan&gt;: a vast and terrible scheme, pursued over centuries by the Knights Templar, to find the navel of the world and gain the power to bend the telluric currents<sup>1<\/sup> to their will. That night he disappears, and soon the police come to the publisher's office asking where he is. According to Eco, the colonel's document is nothing more and nothing less than an order for roses written up by a florist.",
+     "You already know that Eco is an exceptional storyteller. Nobody vanishes over a delivery note.",
+     "The space between the lines is especially fond of liars, and it punishes those who let things slip.",
+     "Humanity's ability to understand and process signals advanced dramatically through two world wars and the Cold War. When the Partial Test Ban Treaty, which prohibited nuclear tests in the atmosphere, in outer space and underwater, came into force in 1963, humanity gained a motive to tell ordinary seismic waves apart quickly from the aftershocks of an enemy's underground nuclear test. This led to the development of the Fast Fourier Transform.",
+     "Likewise, when air raids, with bombers dropping bombs from the sky, emerged during the First World War as a key technology of war, defenses to detect and intercept them became necessary too. Radar and anti-aircraft guns were developed. Then people began to look closely at the errors of radar measurement and the inaccuracy of anti-aircraft fire control. In the United States, Norbert Wiener proposed the Wiener filter.",
+     "The Wiener filter rests on two main premises: stationarity and an infinite past. Stationarity is the property that, even if the signal itself is random, characteristics such as its average intensity or its power distribution across frequencies do not change over time. The infinite past is the assumption that enough information has accumulated from the past that the values at the start of measurement do not drastically change the overall judgment.",
+     "The structure of the Wiener filter, written briefly as a formula, is as follows.",
+     {
+      "f": "X[n] = X[n-1] + k * (Z[n] - X[n-1])<br>new estimate = previous estimate + gain * (measurement - previous estimate)"
+     },
+     "This is the first-order recursive form of the lowpass filter (LPF), which is used in music to shave off high-frequency noise. By adjusting the value of the gain k, one sets the cutoff frequency to suit the range one wants.",
+     "It would be nice if things always behaved as they always had, and if we knew them well. They may not. In 1957, when the Soviet Union launched Sputnik 1, the United States, which had not known the Soviets could send a satellite beyond the Earth, realized that the next thing would be a nuclear missile. And intercepting a missile required not a method that puts into a circuit a fixed gain k obtained through a complex series of integral calculations, but a computation that converges automatically, moment by moment, toward the optimal k. The American Rudolf Kálmán devised the Kalman filter.",
+     "Where the Wiener filter treats a signal as a sum of frequencies each carrying a different power, the Kalman filter treats a signal as a trajectory in a state space made of position and velocity. If the signal is simply some slight randomness or noise added to a comfortable, approximate trajectory that we understand, the assumption that things will behave as they always have is unnecessary.",
+     "Instead of an infinite past, in other words the premise that we have long watched how things behave and know them through and through, the Kalman filter updates its estimate with just one measurement at a time, the one just made. The broad frame, reflecting the error between the previous estimate and the current measurement in the new estimate, is the same; but the Kalman filter differs from the Wiener filter in that it records the estimate and the doubt about that estimate as a pair. Double-entry bookkeeping permits anterograde amnesia<sup>2<\/sup>.",
+     {
+      "h": "Under the Patronage of Saint Luca Pacioli<sup>3<\/sup>: The Bookkeeping of the Classical Kalman Filter"
+     },
+     {
+      "h3": "The World and Measurement"
+     },
+     {
+      "table": {
+       "head": [
+        "",
+        "State",
+        "Measurement"
+       ],
+       "rows": [
+        [
+         "Equation",
+         "Y[n] = Y[n−1] + w[n]",
+         "Z[n] = Y[n] + v[n]"
+        ],
+        [
+         "Meaning",
+         "The world's true value. The filter is assumed unable to know it directly.",
+         "The only external input newly given to the Kalman filter at each step."
+        ],
+        [
+         "Noise",
+         "w: the change in the world that occurs between steps. Process noise.",
+         "v: the inaccuracy of measurement. Measurement noise."
+        ],
+        [
+         "Variance",
+         "Q: the variance of w. A fixed value entered in advance; a prior guess about how much the world changes per step on average.",
+         "R: the variance of v. A fixed value entered in advance; a prior guess about how inaccurate a measurement is per step on average."
+        ]
+       ]
+      }
+     },
+     {
+      "h3": "The Two Values Written in the Ledger"
+     },
+     {
+      "table": {
+       "head": [
+        "",
+        "Estimate: the ledger's debit",
+        "Doubt: the ledger's credit"
+       ],
+       "rows": [
+        [
+         "This step",
+         "X[n]: the posterior estimate reflecting the nth step's measurement.",
+         "P[n]: the posterior doubt reflecting the nth step's measurement. The variance of the error X[n] − Y[n]."
+        ],
+        [
+         "Initial value",
+         "X[0]: the initial estimate. Entered in advance.",
+         "P[0]: the initial doubt. Entered in advance."
+        ],
+        [
+         "Prior value",
+         "X⁻[n]: the prior estimate before the nth step's measurement.",
+         "P⁻[n]: the prior doubt before the nth step's measurement."
+        ]
+       ]
+      }
+     },
+     "The word credit comes from the Latin <i>credere<\/i> (to believe). The credit side, where doubt is written, is the ledger that records the filter's creditworthiness. The estimate placed on the debit side is speculative, in that it is a speculative leap toward the future, and it is a claim or an investment that must someday be recovered.",
+     {
+      "h3": "The Calculation at Each Step"
+     },
+     "Each step consists of estimation, measurement and update.",
+     "① <b>Estimation<\/b>: carry over the values of both sides updated in the previous step (step n−1).",
+     {
+      "f": "X⁻[n] = X[n−1]<br>P⁻[n] = P[n−1] + Q"
+     },
+     {
+      "ul": [
+       "The \"+ Q\" in P⁻[n] reflects in the doubt the change in the world between steps."
+      ]
+     },
+     "Gain:",
+     {
+      "f": "k[n] = P⁻[n] / (P⁻[n] + R)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= (P[n−1] + Q) / (P[n−1] + Q + R)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 1 − R / (P[n−1] + Q + R)"
+     },
+     {
+      "ul": [
+       "It is the weight applied to both sides (estimate and doubt) in the update.",
+       "As the proportion of how far to believe the new measurement, it is the share the prior doubt takes in the whole doubt.",
+       "At every step it is determined by Q, R and P[0] alone, regardless of the measurements."
+      ]
+     },
+     "② <b>Measurement<\/b>: draw Z[n] from the outside world.",
+     "③ <b>Update<\/b>: update this step's estimate by applying the gain.",
+     {
+      "f": "X[n] = X⁻[n] + k[n] · (Z[n] − X⁻[n])<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= X[n−1] + (Z[n] − X[n−1]) · ((P[n−1] + Q) / (P[n−1] + Q + R))"
+     },
+     "P[n] = P⁻[n] · (1 − k[n])      = (P[n−1] + Q) · R / (P[n−1] + Q + R) ```",
+     "Innovation: measurement − prediction (Z[n] − X⁻[n]). That is, the amount by which the measurement departs from the prediction.",
+     {
+      "h3": "The Additive Structure of the Ledger"
+     },
+     "The update equations are written with multiplication and division, but if doubt is replaced by its reciprocal, confidence (1/P), they become additions that add values to the ledger at each step. Since 1 − k[n] = R / (P⁻[n] + R) = P[n] / P⁻[n] and k[n] = P[n] / R, the following always holds whenever R is greater than 0, regardless of the value of Q.",
+     {
+      "f": "k[n]&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= P[n] / R<br>1/P[n]&nbsp;&nbsp;&nbsp;&nbsp;= 1/P⁻[n] + 1/R<br>X[n]/P[n] = X⁻[n]/P⁻[n] + Z[n]/R"
+     },
+     {
+      "ul": [
+       "The estimation step adds Q to the doubt P.",
+       "The update step adds 1/R to the confidence 1/P, and adds Z/R to the confidence-weighted estimate X/P."
+      ]
+     },
+     "That is, the two steps make entries in different ledgers. Solving the third equation for X[n] gives the following.",
+     {
+      "f": "X[n] = (X⁻[n]·(1/P⁻[n]) + Z[n]·(1/R)) / (1/P⁻[n] + 1/R)"
+     },
+     "The updated estimate is the average of the prior estimate and the measurement, each weighted by its confidence. The equivalent form that computes with 1/P and X/P as its ledgers instead of P and X is called the information filter.",
+     {
+      "h3": "A Series of Thought Experiments"
+     },
+     {
+      "h4": "① R = 0, Q &gt; 0"
+     },
+     {
+      "f": "k = 1<br>X[n] = Z[n]<br>P[n] = P⁻[n] · 0 = 0"
+     },
+     "This means complete trust in the new measurement. Since the measurement is exact every time, the result is the same however large Q is. But if Q is 0, k = 0/0 from the second step on and is undefined. That is, measurement = estimate = true value.",
+     {
+      "h4": "② R &gt; 0, Q = 0"
+     },
+     {
+      "f": "Since Q = 0, Y[n] = Y[0], X⁻[n] = X[n−1], P⁻[n] = P[n−1]"
+     },
+     "Summing the two equations of the additive structure from 1 to n: 1/P[n]    = 1/P[0] + n/R X[n]/P[n] = X[0]/P[0] + Σ(i=1→n)Z[i]/R",
+     "Setting m = R/P[0]: P[n] = R/(m + n)                                   (n→∞ ≈ R/n → 0) k[n] = P[n]/R = 1/(m + n)                          (n→∞ ≈ 1/n → 0) X[n] = (m·X[0] + Σ(i=1→n)Z[i]) / (m + n)      = (m·X[0] + n·Y[0] + V[n]) / (m + n)          (V[n] = Σ(i=1→n)v[i])      → Y[0]                                        (n→∞, V[n]/n → 0) ```",
+     "Since the world is assumed not to change, confidence grows without end as measurements accumulate, and the weight k[n] of a single new measurement shrinks toward 0 in inverse proportion to the number of steps.",
+     "The initial estimate X[0] carries the weight of m = R/P[0] measurements. X[n] becomes the average of this X[0] and n measurements and converges to the true value Y[0]. But if the real world changes even a little, a filter with k → 0 cannot follow the change. The ledger's doubt P goes to 0 while the actual error grows (filter divergence).",
+     {
+      "h4": "③ Q &gt; 0, R &gt; 0"
+     },
+     {
+      "f": "k∞ = (√(Q² + 4QR) − Q) / 2R<br>X[n] ≈ (1 − k∞) · X[n−1] + k∞ · Z[n]"
+     },
+     "A one-pole lowpass filter (1-pole LPF). If Q and R do not change, the Kalman filter converges to a time-invariant filter whose gain k is constant, that is, to the same form as the Wiener filter.",
+     {
+      "h4": "④ R = ∞, Q &gt; 0"
+     },
+     {
+      "f": "k = 0<br>X[n] = X[n−1] = X[0]<br>P[n] = P[n−1] + Q = P[0] + nQ"
+     },
+     "Because the measurement is infinitely inaccurate, it has no effect on the prediction, and only the prior guess about how much the world changes per step (the variance Q) accumulates in the doubt.",
+     {
+      "h": "Like Antennas to Heaven…"
+     },
+     "Kalman's ledger let us follow the world without the infinite past Wiener had hoped for. But review the ledger again and serious gaps remain.",
+     "① <b>Straight-line depreciation<sup>4<\/sup><\/b>: Nowhere in the equations that give the doubt P and the gain k does the measurement Z appear. The doubt is determined only by the Q, R and P[0] entered at the start and by n (which step we are at). When the filter will become how confident can be computed in advance, regardless of what the filter hears. However far a measurement departs from expectation, the doubt does not grow because of it. For the classical Kalman filter, innovation is only material for correcting the estimate, not a result that makes it revise its own mechanism as a whole. This filter's confidence is decided not by experience but by operating time alone.",
+     "② <b>Historical cost principle<sup>5<\/sup><\/b>: Q and R are prior guesses about how much the world changes and how inaccurate measurement is. The classical Kalman filter fixes these guesses in advance and never corrects them to the end. When wrong guesses pile up, the accounts stop balancing. In fact, the Kalman filters of the 1960s would ignore measurements while their doubt shrank to near 0 and drift away from reality (thought experiment ②). For them there is no way out of the state of reporting themselves certain while going wrong, that is, out of dogmatism. Engineers could escape it only by entering in the ledger noise that does not exist in the world, that is, through window dressing of doubt.",
+     "③ <b>Residual value<sup>6<\/sup><\/b>: The old Kalman becomes Wiener. If Q is 0, confidence grows without end and the meaning of a new measurement becomes infinitely small (thought experiment ②). If Q is greater than 0, the gain converges to the fixed value k∞, and the filter then takes the same form as a one-pole lowpass filter with a fixed gain, that is, a Wiener filter (thought experiment ③). It is the inevitable result of a design arranged so that, instead of being given an infinite past in advance, the filter turns itself into a Wiener filter as time passes. On days when the world changes more than the ledger allows, like Sputnik, the old Kalman is hardly different from Wiener.",
+     "④ <b>Sunk cost<\/b>: The classical Kalman filter has correction, but no revolution. All the classical Kalman can do is start from X[0] and correct itself little by little. The filter must advance toward the true value from a wrong starting point, and the confidence piled up in the meantime slows its advance.",
+     "⑤ <b>Self-review<sup>7<\/sup><\/b>: Finally, it judges alone. There is one ledger, and there is no other ledger to check or audit it.",
+     "FM broadcasting consists of a signal in two layers. At the base is the carrier, a fast, even sine wave. Each station has a different carrier frequency, and the music the listener wants to hear rides on the carrier by finely shaking that frequency. When the voice gets louder the carrier shakes widely, and when it gets quieter it shakes narrowly. When the pitch is high the carrier shakes often, and when it is low it shakes now and then. The signal that shakes the carrier, that is, the signal the listener wants to hear, is called the modulator. When the dial sets the carrier frequency, the circuit inside the radio unravels the modulator and the modulation index (the strength of the modulation); this is called demodulation.",
+     {
+      "h": "…Lift Your Fat Ledgers"
+     },
+     "The apophenia machine is an FM radio that keeps double-entry books. The apophenia machine can find the message contained in any signal caught in the air. Following the errors that arise in the course of demodulation, the apophenia machine records, at every moment, the estimate and the doubt for the two elements of an FM broadcast, that is, a total of four terms: [modulator, modulation index] × [estimate, doubt].",
+     "The classical Kalman's ledger was a single volume written in double entry. The apophenia machine's ledger is two volumes, and they fill the classical Kalman's gaps with several different accounts. That is, the machine prepares, ledger by ledger, what to measure and how to update the change in the world Q and the measurement error R.",
+     {
+      "img": "hangsi_fig/flow_en.webp",
+      "duo": true,
+      "alt": "Apophenia computation flow"
+     },
+     {
+      "h3": "The Dial"
+     },
+     "The listener turns the dial to choose the carrier frequency of the station they want, and the machine takes the frequency the listener set as the reference for interpreting the signal. First, it places a bandpass filter<sup>8<\/sup> on the frequency the dial chose. The width of the filter can be adjusted by the user. It measures the time between the events at which the output of the passed signal crosses 0 in the direction from negative to positive (positive zero-crossings). The reciprocal of this time is the measured frequency of the signal, and its deviation from the reference carrier frequency becomes the information for reconstructing the modulator.",
+     "The values the machine seeks, frequency and phase, are tied to time, or more precisely to speed. But the machine corrects its ledger once per carrier cycle, so the very frequency with which it corrects the ledger changes with the values the machine measures. To put short cycles and long cycles on the same scale, the machine matches two things. It divides the energy gathered in one cycle by the length of that cycle to turn it into an intensity per sample, and it makes its average advance by the length of that cycle as well. Comparing the intensity so obtained with its average taken at the same speed gives the relative loudness of that cycle. Because the reference is not absolute loudness but the recent average, sounds that grow louder or softer more slowly than the modulation cycle hardly show in the relative loudness.",
+     {
+      "h3": "The Modulator Ledger"
+     },
+     "The modulator ledger records two things together: the harmonic ratio<sup>9<\/sup> of the modulator and its phase. Because the two are bound in one ledger, doubting the speed means doubting the position just as much. If you do not know how fast it goes, you do not know which stage it is at now either. Facing this doubt, the ledger chooses three ways to balance its two sides.",
+     "The first is <i>counting<\/i> (zero-crossing measurement). It is the same mechanism we saw in the [Dial] paragraph, but here its object is the frequency deviation. It is rough, but it can be carried out without presupposing any waveform in advance.",
+     "The second is <i>listening<\/i> (deviation measurement). After predicting the frequency deviation on the basis of the waveform the machine has estimated, it measures how far the actual deviation departs from the prediction and corrects the frequency and phase of the modulator. The error of listening (R) is determined by coherence, that is, by how much of the measured innovation the waveform the machine currently believes explains. The better the shape fits, the more the machine believes in listening. But this measurement is reflected in the ledger only after enough of the average used to measure coherence has accumulated, so before that, the ledger is written with the other two measurements alone.",
+     "The third is <i>decision<\/i> (integer-phase pseudo-measurement). It enters in the ledger, as if it were an actually measured value, the assumption that whenever the carrier returns to its zero point the modulator also returns to 0. This is not evidence from the world but the machine's assertion, and the doubt left by listening works as the very reason to trust the assertion. When the measurement is clear the assertion has no room to intervene; when it is blurry (when R is high), the machine assumes to that extent that the modulator stands in a simple ratio to the carrier. How far to follow the assertion instead of listening, depending on the value of R, is something the user can set.",
+     "<i>The audit of change<\/i>. The machine corrects by itself how much the world changes within one carrier cycle (Q), on the basis of the innovations of listening (the deviation measurement). From P and R it computes in advance how large the next innovation will be; if the actual innovation is larger than that expectation, it means the world is changing faster than the share set aside for it as Q, so it increases Q, and in the opposite case it decreases it. The innovations of the zero-crossing measurement and of the integer-phase pseudo-measurement are not used in this audit. In this way P no longer shrinks only according to a timetable, and Q is no longer bound to its first guess. Here the classical Kalman's straight-line depreciation and historical cost principle are overcome together.",
+     "*Suspense receipts*<sup>10<\/sup>. The audit of change happens slowly over several cycles. What if the world changes suddenly in the meantime? If the ledger did not respond at once, the error with the world would keep being corrected sluggishly, or the doubt (P) might even fail to be assessed at the proper level and produce wrong predictions. In such a situation, the moment a single innovation greatly exceeds its expected size, the machine immediately adds the overflow to P on the credit side. When the nature of the innovation is unknown, it first books it as a suspense receipt, so to speak. If the innovations stay large, the audit of change raises Q and transfers the suspense receipt to its proper account. If it was a one-time event, the briefly enlarged P soon shrinks again with the measurements that follow. This is the machine's response to sunk cost, in which piled-up confidence holds back correction.",
+     "<i>The octave check.<\/i> If the second harmonic is stronger than the fundamental frequency, the machine ends up counting the modulator's frequency twice as fast. The reverse can also happen. As a precaution, the machine also carries out listening on the basis of half the frequency it currently believes. If the signal heard in the latter is no less clear than in the former, it was counting the beat too fast; conversely, if the odd harmonics were empty and only the even harmonics were heard, it was counting too slowly. If the doubt continues for a while, the machine rewrites the modulator frequency as half or double and renumbers all the harmonics. It is the revolution that takes place in the modulator ledger.",
+     {
+      "h3": "The Modulation Index Ledger"
+     },
+     "<i>First belief.<\/i> This ledger writes, in the first line of the debit side, the place of first belief and the only place where prior knowledge can enter, a pseudo-sawtooth wave synthesized from sixteen harmonics. The first line of the credit side is full of doubt, so the first measurements immediately overwrite the first belief. If only noise is heard, the sawtooth is pushed out by the evidence and disappears, and the harmonics tremble around 0 by the size of the doubt written on the credit side.",
+     "<i>Absence as evidence.<\/i> For each of the sixteen harmonics, the modulation index ledger writes that harmonic's amplitude and phase on the debit side and the doubt on the credit side. The error of measurement (R) is updated not by whether the harmonic is heard, but by how large the noise is that the waveform the machine believes cannot explain. So when a harmonic is not heard, the machine writes not \"R is large\" for that harmonic but \"the amplitude is 0.\"",
+     {
+      "h3": "How to Stay Creditworthy"
+     },
+     "<i>The tempo of belief.<\/i> The old Kalman becomes Wiener because Q and R are fixed and the gain k converges to a single value. Every average in the apophenia machine is kept only for one cycle of the modulator the machine believes in. How the machine believes the world is, in effect, what sets the speed at which it updates its beliefs. And the Q of both ledgers rises and falls ceaselessly with the audit and the innovations. The gain cannot stop at one value. If the user lowers the parameter that audits change all the way to 0, Q becomes a fixed guess again, and innovation cannot make the doubt grow.",
+     "<i>Accounting policies*<sup>11<\/sup>. The two ledgers check one another. The modulation index ledger sets the waveform the modulator ledger takes as the reference for listening, and the modulator ledger tells the modulation index ledger the phase at which to measure the harmonics, that is, where in the modulation cycle it is now. Counting, listening and decision compete over the same signal to see which is more trustworthy. And when the two ledgers are taken as one set, the machine holds two sets listening separately to the same noise. The user can apply a different accounting policy to each set and obtain different interpretations. Below we will see how the two interpretations are written over each other on a single sheet. If the classical Kalman trusted the world, the apophenia machine doubts the world, doubts measurement, doubts itself, and reconciles different ledgers against one another. *The thicker the debit, the more the credit becomes science.<\/i>",
+     {
+      "h": "Accounting Policy as the Backbone of a Scientific Theory of Personality"
+     },
+     "The classical Kalman has to receive three numbers before it listens: the first doubt P[0], the change in the world Q, and the measurement error R. The apophenia machine does not need to. It audits Q against innovation and rewrites R against coherence and loudness. But how often to audit, how far to correct, and what to believe and how much must still be decided by someone.",
+     "An accounting standard does not decide every last detail of how to keep the books. Whether to cost inventory on a first-in, first-out basis or by the average, and whether to leave a building's value at its purchase price at acquisition or to revalue it periodically, is for the company to decide. Taken together, these decisions by which a company fills in the blanks left by the standard are called its accounting policies. The apophenia machine's accounting policies have fourteen parameters.",
+     {
+      "h3": "A Scientific Theory of Personality"
+     },
+     "The apophenia machine's accounting policy is, in effect, the ledger's personality. This \"personality\" can be measured by reading how the debit and credit sides move when the machine hears the same noise. Forget the MBTI! For the first time, the theory of personality becomes a science. It is reproducible and falsifiable, and above all it is written in numbers. And just like F = ma<sup>12<\/sup> or k·ΔlnΩ ≥ 0<sup>13<\/sup>, the ledger's theory of personality has its fundamental principle too.",
+     {
+      "img": "hangsi_fig/policy_en.webp",
+      "duo": true,
+      "alt": "The accounting policies of the apophenia machine"
+     },
+     {
+      "h3": "Lex I : Meaning Is the Exchange Rate Between Pattern and Error"
+     },
+     "In information theory, meaning is \"a way to write down what is heard more briefly.\" Its length is counted in the number of questions that can be answered yes or no (bits). The meaning a sound x provides consists of two terms.",
+     {
+      "f": "meaning = L(P) + L(x | P) ≤ L₀"
+     },
+     "L(P) is the length of the pattern P, that is, of the definition \"it is this kind of broadcast,\" and L(x | P) is the length of writing down the error left unexplained by the pattern. In the machine's ledger, the estimates written on the debit side, that is, the modulator (its frequency and waveform) and the modulation index of each harmonic, are the pattern, and the innovation that arises at every step is the error.",
+     "L₀ on the right-hand side of the inequality is the length of writing down x when there is no pattern, that is, when x is regarded as \"this signal is random.\" Thanks to its resolute stand against this lazy assumption, the apophenia machine's ledger always satisfies the inequality above, and so the problem of meaning is neatly replaced by the problem of the exchange rate.",
+     {
+      "h3": "Pass-through Rate<sup>14<\/sup> and the Policy Rate"
+     },
+     "Each time an innovation occurs, the machine splits it in two. One share is carried over to the estimate on the debit side and corrects the estimate, and the pattern grows that much more complex. The rest remains as errors. The gain k is the ratio that splits the two; call it the pass-through rate. Of the shock that is the innovation, k is passed through to the estimate and the rest is absorbed as error. If the pass-through rate is 1, the machine takes down what it hears just as it is; if it is 0, the estimate does not move whatever it hears.",
+     "The pass-through rate is set by the ratio of the measurement inaccuracy R to the world's change Q. Q is the amount \"by which the world may be allowed to change\" between steps, that is, the limit on the pattern length that can be newly purchased at each step, and R is the remainder set aside as the measurement's fault. Call Q/R the ledger's policy rate. Instead of assuming the world is random, the machine relentlessly tracks the movements of the rate within the broadcast.",
+     {
+      "h3": "Temperament and Character"
+     },
+     "The fourteen parameters divide into two layers. The two attached to the antenna and the five whose parameter names end in b are fixed before any measurement comes in. We call these temperament. The six whose names end in u or an update Q and R on the basis of the measurements that come in, and qdpt sets how often that update happens. We call these characters. For every parameter, the higher the value, the more readily the ledger carries over what it hears.",
+     "<b>wq<\/b> is the width of the bandpass filter placed on the dial. Narrow it and only the components right beside the dial remain; widen it and components far away come in as well. The clock by which the machine counts carrier cycles is the very output of this filter. If the other parameters decide how the same content is to be written, wq is the standard that decides first what is to become content.",
+     "<b>skep<\/b> is the threshold of coherence. At each carrier cycle the machine sets the frequency deviation against the harmonic ratio it believes in, and then measures the share of the deviation's power explained by integer multiples of that ratio, that is, by harmonics. This share is the coherence C, a value between 0 and 1. But even in a world with no pattern at all, if one folds the deviation with the ratio the machine believes in and averages over a stretch of the length the machine has set, some coherence arises on its own. So the machine accepts as evidence that a harmonic exists only coherence whose value exceeds a certain threshold, and skep sets the height of that threshold. The higher it is turned, the lower the threshold, and at the end the threshold can be crossed by noise alone. <i>When the machine asks whether what it has heard is a pattern of the world or an echo of its own way of reckoning, the height of the threshold becomes the degree to which the two are separated.<\/i> Because coherence is used throughout, in the R of both ledgers and in the octave check, the height of the threshold is likewise shared across the whole machine through skep.",
+     "<b>Q<\/b> The Q of the modulator ledger is the range within which the harmonic ratio and the phase are deemed able to change by themselves in one cycle, and the Q of the modulation index ledger is the range within which the shape of the harmonics is deemed able to change. The modulation index ledger enlarges this range according to the size of the whole modulation it currently believes in. It only makes sense to think that the more deeply a broadcast swings, the more its shape too can change. pqb and mqb are the floor values of the Q of the two ledgers. In a ledger where these two are low, the harmonic ratio is eternal and the shape of the harmonics is set hard. In the opposite case, every moment is entered differently.",
+     "pqu and mqu are the strengths of the two mechanisms we saw earlier, the audit of change and the suspense receipt. Respectively, they set how far up and down the audit can take Q from its innate value, and by what multiple the suspense receipt is booked. At 0, Q is tied to its innate value. If the world moves faster than that, the ledger is certain while it lags behind.",
+     "Conversely, if the two parameters are high, innovations frequently overshoot expectation even when nothing is happening, and suspense receipts arise easily. The noise that has passed through the bandpass filter is similar from one cycle to the next, so it sometimes leans to one side for a while. The ledger reads that bias as evidence that the world has changed and comes to rewrite its estimate. The repercussions are greatest in the modulation index ledger: each of the sixteen harmonics has an amplitude and a phase, so there are many values to correct, that is, many bits that can be spent on the pattern. An elaborate pattern fits anywhere.",
+     "qdpt is the speed of the audit shared by the two ledgers, based on the cycle of the modulator the machine believes in. Before a slow broadcast, the audit slows too. The suspense receipt happens on the spot, regardless of this speed. If pqu and mqu are 0, there is nothing to move, so qdpt has nothing to do either.",
+     "The adjustment of Q is a feedback loop. Raising Q enlarges P (the doubt), the ledger comes to trust the measurements more, the innovations shrink, and then the audit lowers Q again. It takes a certain time for the result to come back to the ledger, and the larger and faster the adjustment of Q, the more it repeats overshooting its place and coming back.",
+     "<b>R<\/b> The R of the deviation measurement and of the harmonic measurement starts from the power of the deviation the machine has measured. It takes the view that the larger the swaying it hears, the larger the measurement's error as well.",
+     "prb and mrb are the values that divide the R of the deviation measurement and of the harmonic measurement. The higher they are turned, the smaller R becomes and the more the ledger trusts the measurements.",
+     "pru and mru are the exponents of coherence. They are used to decide to what power the share left unexplained by coherence, (1 − C), is raised before being multiplied into R. At 0, coherence has no effect on R; at 1, R is proportional to (1 − C); and at 2, it is proportional to its square. In other words, the machine trusts the measurement more than the accuracy of the estimate warrants. Then the estimate comes to resemble the measurements faster, and the more it resembles them, the better it fits. Adoption hardens belief, and hardened belief makes the next adoption easier. Confirmation bias is not a defect but efficiency.",
+     "pra sets how far loudness intervenes in the R of the modulator ledger. The machine raises the relative loudness we saw in \"The Dial\" to the power of pra and divides the R of counting (the zero-crossing measurement) and of listening (the deviation measurement) by that value. At 0, the ledger does not listen to loudness. At 1, R is inversely proportional to that cycle's energy. It carries over into accounting, just as it is, the principle that if the noise is constant, then the louder the whole sound, the larger the signal's share, and so the more accurately the frequency can be measured. At 2, it trusts loud sounds even more than that.",
+     "mra sets how far loudness intervenes in the modulation index ledger. At each carrier cycle the machine divides the frequency deviation into components for each harmonic in light of the modulation phase it believes in, and piles those components and the deviation's power up, one on another, to take an average. Coherence and the modulation index of each harmonic all come from this average. At this point the value of each cycle is multiplied by a weight equal to the relative loudness raised to the power of mra. If mra is 0, every cycle carries the same weight, and the higher it is, the more the values of the louder rounds dominate the average. If the weights are uneven, the number of cycles actually in the average has in effect shrunk, so the machine raises its estimate of the noise floor accordingly.",
+     "pgb is the R applied to the integer-phase pseudo-measurement. There is no pgu or pga. There is no reason to correct an assumption that did not come from evidence by coherence or loudness. Instead, the larger the P left by the other measurements, the more heavily this assumption weighs on the ledger.",
+     {
+      "h3": "Narcissus and Echo"
+     },
+     "Put on the horizontal axis the bits purchased to refine the pattern, and on the vertical axis the error that remains, and a single curve appears. If you put work into the pattern the error is bound to shrink anyway, so what matters is how fast it shrinks. Only when buying 1 bit of pattern reduces the error by more than 1 bit does it mean the machine is generating meaning. If the error shrinks by exactly 1 bit each time, the noise has merely been moved from the credit side to the debit side, and the total is unchanged. Shifting a coin from the left hand to the right is not called a trade.",
+     "We may call the two ends of this curve Narcissus and Echo. The personality at the left end buys no pattern. Whatever it hears, the guess it first wrote down stays to the end, and innovation remains only as the measurement's share of error. The personality at the right end, by contrast, carries over every innovation into the pattern without remainder. The error disappears and the ledger explains everything. But that ledger becomes noise of exactly the same complexity as the world.",
+     "Both hear things that have nothing to do with the signal. One hears only what it already knew before listening, and the other hears everything that sounds as meaning. So the description of one side of the user parameters as \"conservative\" must not be taken to mean \"safe.\" A conservative value means not listening, and an open value means nothing more than dictation.",
+     "Meaning lies where the curve's slope becomes −1, that is, where 1 bit of pattern begins to reduce the error by exactly 1 bit, and fortunately there are two intrinsic markers for finding that position.",
+     "The first marker is the color of the error. Randomness, too, has color. Color follows the density of power carried at each frequency. If the same power is carried in the same width whichever band you choose, it is white noise. If the power grows as the frequency rises (E ∝ f), it is blue noise; if the power is inversely proportional to the square of the frequency (E ∝ 1/f²), it is red noise. In pink noise the power is inversely proportional to the frequency (E ∝ 1/f), which means that whichever band you choose, the same power is carried in each octave. The error left behind should have no color, that is, it should be white. If color remains, too little pattern was bought. Second, the last 1 bit of pattern bought should have paid its way. If it did not, the machine entered dictation. Neither marker needs L₀.",
+     {
+      "h": "Superposition"
+     },
+     "To solve the problem of self-review, the apophenia machine makes two ledgers in charge of different accounts check each other. But the two ledgers belong to one consolidated entity. However thoroughly affiliates reconcile<sup>15<\/sup> their intra-group transactions with one another, those transactions are offset and vanish in the consolidated financial statements. An external auditor is still needed. What if we shut Narcissus and Echo up in one interrogation room? If the two extremes audit each other, a firmer objectivity should result. There is already a historical precedent for this strategy.",
+     "After the Sputnik shock, the United States established the Advanced Research Projects Agency (ARPA) in 1958. On September 18, 1972, two programs met on this agency's computer network, the ARPANET. One was ELIZA<sup>16<\/sup>, the first computerized psychotherapist, made by Weizenbaum at MIT in 1966. ELIZA picks a few words out of the other party's remarks and turns them back as questions<sup>17<\/sup>. The other was PARRY<sup>18<\/sup>, made by the Stanford psychiatrist Colby, a program that often broods over horse racing and gambling and over the persistent malice of the crooks out to get it. One might call it the first paranoid android.",
+     "The transcript was published the following year as number 439 in the Request for Comments (RFC) series of internet technical documents. PARRY asks what the other knows about crooks, reveals that it likes horse racing, and draws the line at opening up to strangers. Each time, ELIZA asks back why it is asking about crooks, and why it does not open up to strangers. The conversation ends with PARRY's goodbye, and ELIZA bills it \\$399.29 for the session<sup>19<\/sup>.",
+     "In a ledger whose pass-through rate is 1, each newly arriving remark overwrites the line before it, so ELIZA's ledger explains PARRY's remarks without remainder. What is written is PARRY's remark itself. PARRY has only a debit side. Every remark is an investment in its own story, but there is no credit side to doubt that investment. Put the most self-contained patient in front of the clearest mirror, and meaning arises only when people look into the transcript.",
+     "Some four hundred years earlier, the astronomer Tycho Brahe built Stjerneborg. An observatory whose name means \"star castle,\" it was a structure dug half below ground and covered above by large domes. If the observing instruments shook in the wind, the readings on their scales would be affected directly. Before the telescope appeared, the precision of observation depended entirely on the size and sturdiness of the instruments. His observations, made with instruments and the naked eye, were accurate to within about 2 minutes of arc.",
+     "That precision led Brahe to a single model of the universe. If the Earth went around the Sun, as Copernicus's theory held, then over half a year the Earth would move to the opposite side of the Sun, to a place a full orbital diameter away. Then, by as much as the Earth's position changed, annual parallax, the phenomenon in which the positions of the stars shift slightly in the sky, should be visible. Brahe's observations showed no such phenomenon. The same \"absence\" gave rise to different interpretations. Supporters of heliocentrism said the stars are unimaginably far away, so the parallax is extremely small. Brahe did not accept this. To the naked eye the stars looked like small disks 1–2 minutes of arc in size. If a star were so far away that its parallax was below 1 minute, even an ordinary star would have to be as huge as the Earth's orbit. Instead of distant, gigantic stars, he chose a motionless Earth. The planets go around the Sun, but that Sun goes around an Earth fixed at the center of the universe. Geometrically, Brahe's compromise is no different from Copernicus's model. Only the reference point differs, the Earth or the Sun; in which direction of the sky a planet appears is calculated identically. From Brahe's observations alone, whether the center of the universe was the Earth or the Sun could not be decided, and this remained in the realm of interpretation.",
+     "Johannes Kepler had been a Copernican since his student days. In his first book, <i>Mysterium Cosmographicum<\/i> (The Cosmographic Mystery, 1596), he explained why there are six planets and why the gaps between their orbits are as wide as they are, through a model that fitted the five regular polyhedra in turn between the spheres of the six planets orbiting the Sun. If the Earth were not counted as a planet, the number six would not hold. The pattern stood ahead of the evidence. There were places where the polyhedra and the orbits disagreed, but Kepler doubted not the model but the figures Copernicus had used. More precise observations were needed, and the only one who could provide them was Brahe.",
+     "In 1600, Brahe summoned Kepler. The two needed each other, but their aims were opposite. Brahe wanted to prove his own model with Kepler's calculations, and Kepler wanted to prove heliocentrism and his own polyhedral model with Brahe's observations. The two quarreled all that year, and Brahe did not readily give up his observations of Mars. In October of the following year, Brahe died eleven days after taking to his sickbed. According to the record Kepler left, Brahe repeatedly asked that he not be made to seem to have lived in vain, and that his model, not Copernicus's, be followed. As soon as Brahe left this world, Kepler got hold of the observational records. He did not inherit the model.",
+     "Faced with a question the observations would not settle, Kepler asked about causes. If a force coming from the Sun moves the planets, then the center has to be the Sun. But the circular orbit was a premise that, until then, no one had doubted, Brahe and Kepler included. Kepler reconstructed the orbit of Mars from Brahe's records. The moment when Mars stands exactly opposite the Sun, with the Earth between them, is called opposition. His first hypothesis, relying on a circular orbit, fit all twelve of the observations made at opposition within Brahe's precision, an error range of 2 minutes. But when he tried to account as well for observations made away from opposition, at some places it was off by 8 minutes. Ptolemy's tolerance exceeded 10 minutes, so by that standard it was an error that could be ignored. In the <i>Mysterium Cosmographicum<\/i>, Kepler had been able to blame the mismatch between model and phenomena on the observations, but this time he could not. In observations reliable to 2 minutes, 8 minutes is an error that cannot be ignored. Nor could he accept it as the price of a model that clung to the circular orbit. A suspense receipt arises.",
+     "Instead of the reliability of the observations, Kepler discarded the hypothesis of the circular orbit. After several years of building models with egg-shaped orbits and discarding them again and again, he put forward the model of the elliptical orbit, and it renewed the astronomy of his day completely (*Astronomia Nova*<sup>20<\/sup> (1609)). Annual parallax would be measured only in 1838. It was hundreds of times smaller than Brahe's precision.",
+     "The composition is the same as in 1972. The side that does not change supplies the frame. ELIZA's questioning-back set the frame of the conversation, and PARRY's delusion filled in the content. In 1600 too, Brahe's observations set where Mars was to be placed, and Kepler's imagination filled in the model within it. The wiring differs from the ARPANET. ELIZA and PARRY answered each other; Brahe and Kepler quarreled over the sky. The apophenia machine is an FM radio that listens to outside signals.",
+     "When parchment was precious, people scraped the writing off a finished book and wrote new text over it. The apophenia machine, too, writes two ledgers over each other on a single sheet. The Fast Fourier Transform that appeared earlier cuts a sound into short pieces (frames) and splits each piece into a real part and an imaginary part; computing these again yields the amplitude and phase of the sine wave at each frequency. To restore the sound, each piece is multiplied by a smooth hill-shaped window and the pieces are overlapped and added at a fixed interval, like laying roof tiles. The amplitude of the apophenia machine's final output follows Echo's ledger, and its phase follows Narcissus's ledger.",
+     "From this combination arises auditory datamoshing. Just as, when the reference picture (keyframe) is deleted from a compressed video, the motion information of one scene drags the pixels of another scene around and the picture melts and smears, so the amplitude runs wild over the frame of a phase stubbornly standing still. What is heard then is a third shape that is neither side's interpretation: a lattice of interlocking windows. The seams between windows, which would not be heard if the phase flowed smoothly from frame to frame, are laid bare.",
+     "When conflicting accounts turn up in a reconciliation, the accountant asks which ledger is wrong. Instead of asking, the apophenia machine chooses to listen to the discrepancy itself. Here the meaning of the world is rescued from randomness through the reconciliation of different accounting policies.",
+     "<b>A blank slate.<\/b> The bandpass filter listens with a width proportional to the dial frequency. So before pink noise, wherever the dial is placed, the loudness of what the filter hears is the same. The position of the dial tells the machine nothing. So pink noise becomes a blank slate on which the machine's temperament itself can be measured.",
+     {
+      "h3": "Negative Control<sup>21<\/sup>"
+     },
+     {
+      "sndpair": [
+       "v1",
+       "v2"
+      ]
+     },
+     {
+      "sndgrid": [
+       "v3",
+       "v4",
+       "v5",
+       "v6"
+      ]
+     },
+     {
+      "sndnote": "Dial: 12 kHz"
+     },
+     "White noise has no pattern at all to buy. Before pink noise, the position of the dial tells the machine nothing, but there is a little pattern worth buying mixed in: a correlation that deepens as the frequency falls. Whatever the machine hears here comes entirely from the machine.",
+     "Narcissus begins doubting the moment it receives the test sheet. Since the carrier is tied to the dial, all that can move is the pitch of the modulation and the shape of the harmonics. If you arrange in order of size the fractions whose denominators do not exceed a certain bound, the ratio of two neighboring fractions is always a ratio of two neighboring integers. So the intervals take simple values such as 4:5 and 5:6. In Narcissus's modulator ledger, the integer-phase pseudo-measurement is trusted most, and for the reason above the harmonic ratio is nearly always a simple ratio and so stays stable. As a result, the pitch of the modulation stays long on one fraction and from time to time passes over to a neighboring fraction.",
+     "The first to hear these heavenly harmonies was Kepler. In *Harmonices Mundi*<sup>22<\/sup> he found the ratio between the speeds of each planet at its fastest and at its slowest, as seen from the Sun. Saturn was a major third (5/4), Jupiter a minor third (6/5), Mars a perfect fifth (3/2). The Earth was 16/15, rising and falling by just a semitone. While calculating these harmonies, Kepler arrived at his third law, that the square of a planet's orbital period is proportional to the cube of the size of its orbit. Apophenia is the fuel of science. An ear raised toward harmony will hear laws as well.",
+     "Echo listens the other way. Its threshold for accepting a pattern is lower than the noise floor, so it hears harmonies in the noise. The modulation index ledger quickly erases the sawtooth it first imagined, and the harmonics tremble around 0 by the thickness of the credit side. Since its integer-phase pseudo-measurement is the weakest, the harmonic ratio does not stay long on any fraction, and the pitch slides without rest.",
+     "Write the two interpretations over each other on a single sheet in the manner of the previous chapter, and a lattice emerges. Change the size of the pieces and the number of overlaps, and the lattice moves up and down from a slow beat to a sharp pitch as it enters the audible range.",
+     {
+      "sndgrid": [
+       "v7",
+       "v8",
+       "v9",
+       "v10",
+       "v11",
+       "v12"
+      ]
+     },
+     {
+      "sndnote": "[Audio 7–12] Superposition of the two machines' interpretations of white noise. FFT sizes 512, 2048 and 8192; overlap factors 1 and 4"
+     },
+     {
+      "sndgrid": [
+       "v13",
+       "v14",
+       "v15",
+       "v16",
+       "v17",
+       "v18"
+      ]
+     },
+     {
+      "sndnote": "[Audio 13–18] Superposition of the two machines' interpretations of pink noise. FFT sizes 512, 2048 and 8192; overlap factors 1 and 4"
+     },
+     {
+      "h3": "Positive Control<sup>23<\/sup>"
+     },
+     {
+      "sndpair": [
+       "v19",
+       "v20"
+      ]
+     },
+     {
+      "sndpair": [
+       "v21",
+       "v22"
+      ]
+     },
+     "Knowing how not to be fooled by the surface, the art of attentive listening that hears what lies beneath, is precisely why we need the apophenia machine. If we play it a signal whose answer we already know and receive the machine's answers, we should be able to grade the machine's real ability. The carrier frequency is given by the dial. Then the two things the machine has written in its ledger, the harmonic ratio and the modulation index of each harmonic, can be held up against the answer sheet and graded.",
+     "The machine listens on the carrier the dial points to. It finds a shape that repeats in the broadcast's modulator, pulls the harmonic ratio toward a simple fraction, and writes the harmonics of that shape one by one in the modulation index ledger. If the sound has a second harmonic stronger than the fundamental, it counts the harmonic ratio double, then corrects it by listening at half speed with the octave check. Before a sound that has an answer, the two interpretations draw closer to each other, and the lattice of the superposed sound fades too.",
+     {
+      "sndgrid": [
+       "v23",
+       "v24",
+       "v25",
+       "v26",
+       "v27",
+       "v28"
+      ]
+     },
+     {
+      "sndnote": "[Audio 23–28] Superposition of the two machines' interpretations of the FM signal. FFT sizes 512, 2048 and 8192; overlap factors 1 and 4"
+     },
+     {
+      "h": "Spokes on Venus"
+     },
+     "In August 1924, Mars came close to the Earth. The American astronomer David Todd wanted to take the opportunity to listen to the radio waves Mars might send. The problem was that the Earth was too noisy. Todd asked radio stations across the United States to stop transmitting for five minutes on the hour, every hour<sup>24<\/sup>. To welcome an unfamiliar signal, all the familiar signals had to be silenced.",
+     "The American inventor Charles Francis Jenkins, with a \"radio camera\" he had made himself, turned the radio waves that came in while Mars was in the sky into traces of light and engraved them on a roll of photographic paper. On one side of the paper, dots and dashes ran on at length; on the other side, a pattern resembling a human face repeated about every half hour. Jenkins thought the pattern was very probably a heterodyne<sup>25<\/sup>, and Todd saw some message in it. Todd handed a section of the roll to William Friedman, head of cryptography at the U.S. Army Signal Corps, for decoding, but it could never be decoded. The Friedmans later wrote a book<sup>26<\/sup> refuting the theory that Bacon had hidden ciphers in Shakespeare's plays.",
+     "The apophenia machine needs no silence. Every signal is a broadcast.",
+     "The American astronomer Percival Lowell is a great discoverer indeed. It was Lowell who discovered the great canals on the surface of Mars and told David Todd of their existence. In 1907, with Lowell's sponsorship, Todd led an expedition bearing Lowell's name to the highlands of Chile and photographed the canals of Mars<sup>27<\/sup>.",
+     "In 1896, Lowell looked at Venus through a 24-inch refracting telescope and drew a map of spokes radiating from a dark spot in the middle<sup>28<\/sup>. Lowell was the only one who saw those spokes.",
+     "Some claim that Venus is wrapped in a thick atmosphere of sulfuric acid clouds, so that its surface cannot be seen from the Earth at all, and moreover that he stopped down the aperture so far, in order to reduce Venus's glare<sup>29<\/sup> and seeing<sup>30<\/sup>, that the telescope worked like an ophthalmoscope. When the 24-inch aperture was stopped down to 3 inches, the beam of light before his eye became a pinhole less than 0.5 millimeters across, and that light cast the shadows of the blood vessels in his eye onto his retina. That is, what Lowell saw on Venus was his own retinal blood vessels.",
+     "The space between the lines is fond of liars, and it punishes those who let things slip. Now, when someone lets a secret slip, we no longer need to protect them with a far-fetched story like retinal blood vessels. Not we, but the apophenia machine, will let it slip in our place."
     ]
    },
    "foot": {
     "ko": [
-     "<sup>1<\/sup> Fitch, W. T., &amp; Reby, D. (2001). The descended larynx is not uniquely human. Proceedings of the Royal Society of London. Series B: Biological Sciences, 268(1477), 1669–1675. <a href=\"https://doi.org/10.1098/rspb.2001.1704\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.1098/rspb.2001.1704<\/a>",
-     "ⓒ박항시, 2026. 9. 27."
+     "<sup>1<\/sup> Telluric currents. 지구 자기장의 특정한 흐름으로, 사람의 경락에 침을 놓듯 지자기류가 맺히는 곳의 위치를 찾아 통제할 수 있다면 지구 전체의 자연환경을 통제하는 것이 가능하다.",
+     "<sup>2<\/sup> Anterograde amnesia. 새로운 정보를 장기 기억으로 형성하지 못하는 증상. 단기 기억과 발병 전 기억은 대체로 보존된다. 발병 이전에 형성된 기억을 잃는 역행성 기억상실이나, 정보를 작업에 필요한 짧은 기간 동안 유지하는 능력 자체가 손상되는 단기 기억 장애와 구분된다.",
+     "<sup>3<\/sup> Luca Pacioli(1447-1517). 르네상스기 이탈리아의 프란치스코회 수도사이자 수학자로, 서구 최초로 복식부기를 개발했다고 알려져있다.",
+     "<sup>4<\/sup> 매년 정해진 액수만큼 자산의 가치를 비용으로 처리하여 차감하는 상각 방식.",
+     "<sup>5<\/sup> 취득원가(취득할 당시 지출한 금액)을 기준으로 자산의 장부가액을 측정하고 기록하는 회계 원칙. 물가 변동과 시세 변화로 인해 현재 시점의 실질 가치(공정가치)와 괴리가 발생할 수 있다.",
+     "<sup>6<\/sup> 정액상각법에서는 자산 취득 시 잔존가치를 미리 산정 후 내용연수에 맞춰 균등가로 상각한다.",
+     "<sup>7<\/sup> 감사자가 감사 대상이 되는 재무제표의 작성 내지 자문 등을 제공한 경우를 뜻한다.",
+     "<sup>8<\/sup> BF(bandpass filter). 기준 주파수 주위의 신호만 걸러내는 필터이다.",
+     "<sup>9<\/sup> harmonic ratio. (변조신호 주파수 ÷ 반송파 주파수)",
+     "<sup>10<\/sup> 假受金. 실제 현금이 유입되었지만 거래 내용이 불분명하거나 계정과목 내지 금액이 확정되지 않았을 때 회계 상에서 일시적으로 채무로 처리하는 계정.",
+     "<sup>11<\/sup> 거래를 재무제표에 인지, 측정 및 표시하는 원칙 및 방법.",
+     "<sup>12<\/sup> 고전 역학의 제2법칙. 물체의 가속도는 작용하는 힘에 비례하고 물체의 질량에 반비례한다.",
+     "<sup>13<\/sup> 열역학 제2법칙. 고립계의 엔트로피는 감소하지 않는다.",
+     "<sup>14<\/sup> 환율 변동의 충격이 수입 물가에 얼마나 이전되는지를 나타내는 지표. 환율이 10% 오를 때 수입 물가가 3% 오르면 전가율은 0.3이다. 전가되지 않은 나머지는 수출입 기업의 이윤 변동이 흡수한다.",
+     "<sup>15<\/sup> 서로 다른 장부의 금액과 거래 기록이 서로 일치하는지 대조하고, 차이가 날 경우 원인을 찾아 장부에 반영하는 검증 작업.",
+     "<sup>16<\/sup> Weizenbaum, J. (1966). ELIZA—A computer program for the study of natural language communication between man and machine. <i>Communications of the ACM, 9<\/i>(1), 36–45. <a href=\"https://doi.org/10.1145/365153.365168\" target=\"_blank\" rel=\"noopener\">doi.org/10.1145/365153.365168<\/a>",
+     "<sup>17<\/sup> 1972년 대화의 DOCTOR는 볼트·베라넥·뉴먼(Bolt Beranek and Newman, BBN)의 버니 코셀(Bernie Cosell)이 이 논문을 보고 Lisp로 다시 짠 판본의 계열이다. ELIZAGEN. (2026, April). <i>PARRY parries again<\/i>. <a href=\"https://sites.google.com/view/elizagen-org/blog/parry-parries-again\" target=\"_blank\" rel=\"noopener\">sites.google.com/view/elizagen-org/blog/parry-parries-again<\/a>",
+     "<sup>18<\/sup> Colby, K. M., Weber, S., &amp; Hilf, F. D. (1971). Artificial paranoia. <i>Artificial Intelligence, 2<\/i>(1), 1–25. <a href=\"https://doi.org/10.1016/0004-3702%2871%2990002-6\" target=\"_blank\" rel=\"noopener\">doi.org/10.1016/0004-3702(71)90002-6<\/a>",
+     "<sup>19<\/sup> Cerf, V. (1973, January 21). PARRY encounters the DOCTOR (RFC 439). Network Working Group. <a href=\"https://doi.org/10.17487/RFC0439\" target=\"_blank\" rel=\"noopener\">doi.org/10.17487/RFC0439<\/a>   <br>PARRY는 스탠퍼드 인공지능연구소(Stanford Artificial Intelligence Laboratory, SAIL)에서, DOCTOR는 BBN의 TENEX 시스템에서 실행되었고, 둘 다 캘리포니아 대학교 로스앤젤레스(UCLA)에서 접속했다.",
+     "<sup>20<\/sup> 정확한 원제는 [새로운 근거 기반 천문학, 즉 천체의 물리학. 고귀한 티코 브라헤의 관측에서 출발해 화성의 운동에 대한 주해로 전함Astronomia nova ΑΙΤΙΟΛΟΓΗΤΟΣ, seu physica coelestis, tradita commentariis de motibus stellae Martis, ex observationibus G. V. Tychonis Brahe]이다.",
+     "<sup>21<\/sup> negative control. 결과가 나오면 안되는 조건. 원인이 없는 시료를 넣었는데도 결과가 나온다면 이는 실험 장치나 절차가 만든 것이다.",
+     "<sup>22<\/sup> Kepler, J. (1619). Harmonices mundi libri V. Johann Planck, 제5권 제4·6장. 영역: Kepler, J. (1997). The harmony of the world (E. J. Aiton, A. M. Duncan, &amp; J. V. Field, Trans.). American Philosophical Society. https://doi.org/10.70249/9798893982398",
+     "<sup>23<\/sup> positive control. 결과가 반드시 나와야 하는 조건. 확실한 정답이 있는 시료를 넣었을 때 결과가 나오지 않는다면 장치가 측정에 실패하고 있다는 뜻이다.",
+     "<sup>24<\/sup> The New York Times. (1924, August 23). Radio hears things as Mars nears us; Code expert ready for message. White, T. H. (n.d.). Extraterrestrial DX circa 1924: \"Will we talk to Mars in August?\" Early Radio History. https://earlyradiohistory.us/mars.htm.",
+     "<sup>25<\/sup> 서로 다른 주파수의 두 파동이 섞여 발생한 합과 차의 주파수 성분.",
+     "<sup>26<\/sup> Friedman, W. F., &amp; Friedman, E. S. (1957). The Shakespearean ciphers examined. Cambridge University Press.",
+     "<sup>27<\/sup> Lowell Observatory Archives. (n.d.). Earl Carl Slipher [Online exhibit]. https://collectionslowellobservatory.omeka.net/exhibits/show/slipherbrothers/homepage-e-c-",
+     "<sup>28<\/sup> Lowell, P. (1896). Detection of Venus' rotation period and of the fundamental physical features of the planet's surface. Popular Astronomy, 4. Lowell, P. (1897). Determination of the rotation period and surface character of the planet Venus. Monthly Notices of the Royal Astronomical Society, 57(3), 148–149.",
+     "<sup>29<\/sup> glare. 관측 대상이 너무 밝은 경우 구경이 큰 망원경으로 볼 때 세부 지형이 뭉개지는 현상.",
+     "<sup>30<\/sup> 視像, seeing. 지구 대기의 불안정 때문에 천체의 상이 흐릿하게 보이는 정도."
     ],
     "en": [
-     "<sup>1<\/sup> Fitch, W. T., &amp; Reby, D. (2001). The descended larynx is not uniquely human. Proceedings of the Royal Society of London. Series B: Biological Sciences, 268(1477), 1669–1675. <a href=\"https://doi.org/10.1098/rspb.2001.1704\" target=\"_blank\" rel=\"noopener\">https://doi.org/10.1098/rspb.2001.1704<\/a>",
-     "ⓒVKHNC, 2026. 9. 27"
+     "<sup>1<\/sup> Specific flows of the Earth's magnetism. It is said that if one finds the places where the telluric currents converge, like inserting needles into the meridians of the human body, one can control the natural environment of the whole Earth.",
+     "<sup>2<\/sup> A condition in which new information cannot be formed into long-term memory. Short-term memory and memories from before onset are largely preserved. It is distinguished from retrograde amnesia, which loses memories formed before onset, and from short-term memory impairment, in which the ability to hold information briefly for working use is itself damaged.",
+     "<sup>3<\/sup> Luca Pacioli (1447–1517). A Franciscan friar and mathematician of Renaissance Italy, known as the first in the West to set out double-entry bookkeeping.",
+     "<sup>4<\/sup> A depreciation method that expenses the value of an asset with a fixed face amount each year.",
+     "<sup>5<\/sup> An accounting principle that measures and records the carrying amount of an asset on the basis of its historical cost (the amount paid when it was acquired). Because of inflation and market changes, a gap can open between it and the asset's actual value at present (fair value).",
+     "<sup>6<\/sup> Under the straight-line method, the residual value is estimated in advance when the asset is acquired, and the asset is then depreciated in equal amounts over its useful life.",
+     "<sup>7<\/sup> The case in which an auditor has prepared, or advised on, the financial statements that are the subject of the audit.",
+     "<sup>8<\/sup> A filter that passes only the signal around a reference frequency.",
+     "<sup>9<\/sup> modulator frequency ÷ carrier frequency",
+     "<sup>10<\/sup> An account used in accounting to record an amount temporarily as a liability when cash has actually come in but the nature of the transaction is unclear, or the account title or amount has not been settled.",
+     "<sup>11<\/sup> The principles and methods for recognizing, measuring and presenting transactions in the financial statements.",
+     "<sup>12<\/sup> Newton's second law of classical mechanics. The acceleration of an object is proportional to the force acting on it and inversely proportional to its mass.",
+     "<sup>13<\/sup> The second law of thermodynamics. The entropy of an isolated system does not decrease.",
+     "<sup>14<\/sup> An indicator of how much of the shock of an exchange rate change is passed through to import prices. If import prices rise 3% when the exchange rate rises 10%, the pass-through rate is 0.3. The remainder not passed through is absorbed by changes in importers' and exporters' profits.",
+     "<sup>15<\/sup> The verification work of comparing whether the amounts and transaction records of different ledgers agree with one another, and, where they differ, finding the cause and reflecting it in the ledger.",
+     "<sup>16<\/sup> Weizenbaum, J. (1966). ELIZA—A computer program for the study of natural language communication between man and machine. <i>Communications of the ACM, 9<\/i>(1), 36–45. https://doi.org/10.1145/365153.365168",
+     "<sup>17<\/sup> The DOCTOR in the 1972 conversation belongs to the line of a version rewritten in Lisp by Bernie Cosell of Bolt Beranek and Newman (BBN) after reading this paper. ELIZAGEN. (2026, April). <i>PARRY parries again<\/i>. https://sites.google.com/view/elizagen-org/blog/parry-parries-again",
+     "<sup>18<\/sup> Colby, K. M., Weber, S., &amp; Hilf, F. D. (1971). Artificial paranoia. <i>Artificial Intelligence, 2<\/i>(1), 1–25. https://doi.org/10.1016/0004-3702(71)90002-6",
+     "<sup>19<\/sup> Cerf, V. (1973, January 21). PARRY encounters the DOCTOR (RFC 439). Network Working Group. https://doi.org/10.17487/RFC0439 PARRY ran at the Stanford Artificial Intelligence Laboratory (SAIL) and the DOCTOR on BBN's TENEX system, and both were accessed from the University of California, Los Angeles (UCLA).",
+     "<sup>20<\/sup> The exact original title is <i>Astronomia nova ΑΙΤΙΟΛΟΓΗΤΟΣ, seu physica coelestis, tradita commentariis de motibus stellae Martis, ex observationibus G. V. Tychonis Brahe<\/i> [A new astronomy based on causes, or celestial physics, set out in commentaries on the motions of Mars, starting from the observations of the noble Tycho Brahe].",
+     "<sup>21<\/sup> A condition under which a result must not appear. If a result appears even though a sample with no cause was put in, it was made by the experimental apparatus or procedure.",
+     "<sup>22<\/sup> Kepler, J. (1619). <i>Harmonices mundi libri V<\/i>. Johann Planck, Book 5, chapters 4 and 6. English translation: Kepler, J. (1997). <i>The harmony of the world<\/i> (E. J. Aiton, A. M. Duncan, &amp; J. V. Field, Trans.). American Philosophical Society. https://doi.org/10.70249/9798893982398",
+     "<sup>23<\/sup> A condition under which a result must appear. If no result appears when a sample with a definite answer is put in, it means the apparatus is failing to measure.",
+     "<sup>24<\/sup> The New York Times. (1924, August 23). Radio hears things as Mars nears us; Code expert ready for message. White, T. H. (n.d.). Extraterrestrial DX circa 1924: \"Will we talk to Mars in August?\" Early Radio History. https://earlyradiohistory.us/mars.htm.",
+     "<sup>25<\/sup> The sum and difference frequency components produced when two waves of different frequencies mix.",
+     "<sup>26<\/sup> Friedman, W. F., &amp; Friedman, E. S. (1957). The Shakespearean ciphers examined. Cambridge University Press.",
+     "<sup>27<\/sup> Lowell Observatory Archives. (n.d.). Earl Carl Slipher [Online exhibit]. https://collectionslowellobservatory.omeka.net/exhibits/show/slipherbrothers/homepage-e-c-",
+     "<sup>28<\/sup> Lowell, P. (1896). Detection of Venus' rotation period and of the fundamental physical features of the planet's surface. Popular Astronomy, 4. Lowell, P. (1897). Determination of the rotation period and surface character of the planet Venus. Monthly Notices of the Royal Astronomical Society, 57(3), 148–149.",
+     "<sup>29<\/sup> The phenomenon in which, when the object observed is too bright, its fine details blur when viewed through a telescope with a large aperture.",
+     "<sup>30<\/sup> The degree to which the image of a celestial body looks blurred because of the instability of the Earth's atmosphere."
     ]
    },
    "role": {
@@ -142,7 +945,8 @@ window.DATA = {
    "role": {
     "ko": "그래픽 스코어, 보이스",
     "en": "Graphic score and voice"
-   }
+   },
+   "unlisted": true
   },
   {
    "id": "anikin",
@@ -898,8 +1702,8 @@ window.DATA = {
     ]
    },
    "sndNote": {
-    "ko": "소리는 글에 적힌 조건대로 합성한 것입니다. 포먼트의 주파수와 관이 열리는 순서, 훑는 범위와 길이만 글에서 가져왔습니다. 녹음이 아닙니다.",
-    "en": "The sounds are synthesized from the conditions the text describes. Only the formant frequencies, the order in which the tubes open, and the range and length of each sweep come from the text. They are not recordings."
+    "ko": "소리는 글에 적힌 조건대로 합성한 것입니다. 포먼트의 주파수와 관이 열리는 순서, 훑는 범위와 길이만 글에서 가져왔습니다. 녹음이 아닙니다. <i>오디오 시뮬레이션은 최보련이 제작하였습니다.<\/i>",
+    "en": "The sounds are synthesized from the conditions the text describes. Only the formant frequencies, the order in which the tubes open, and the range and length of each sweep come from the text. They are not recordings. <i>Audio simulations by Choi Boryeon.<\/i>"
    },
    "role": {
     "ko": "글, 소리",
@@ -917,8 +1721,8 @@ window.DATA = {
     "en": "Boryeon Choi"
    },
    "title": {
-    "ko": "거터럴 연구: 크고 낮은 소리에 대한 위조 압력, 그리고 남성적 열망에 관하여",
-    "en": "Guttural Studies: On the Pressure to Counterfeit Big, Low Sounds, and on Masculine Desire"
+    "ko": "거터럴 연구: 크고 낮은 소리에 대한 위조 압력에 관하여",
+    "en": "Guttural Studies: On the Pressure to Counterfeit Big, Low Sounds"
    },
    "bio": {
     "ko": "서울을 기반으로 활동하는 작가, 독립 연구자.",
@@ -926,13 +1730,18 @@ window.DATA = {
    },
    "body": {
     "ko": [
-     "깊고 낮은 grrrr… 소리가 들려올 때, 우리는 어떤 큰 존재가 있다고 생각한다. 반대로 높고 재잘거리거나 낑낑대는 소리를 들을 때, 작고 귀여운 존재가 있을 것이라고 여긴다. 우리를 똑바로 쳐다보면서 길게 하울하는 큰 포유류의 울음소리는 두려움과 경외감을 동시에 자아낸다. 가장 원초적인 생존 경합 속에서 크고 거대한 존재를 향한 열망, 그것이 되고 싶은 욕망은 원시 시대부터 자본주의에 이르기까지 유지되어 왔다. 태초에 천둥과 화산처럼 신의 것으로 여겨지던 거대한 소리는 사회적 금지에서 면제된 압도적인 '신성한 소음(Sacred Noise)'의 지위를 누렸다.<sup>1<\/sup> 그 지위는 교회의 종으로, 산업의 기계음으로, 나아가 증폭된 대중음악으로 옮겨갔다. 힘을 가진 자는 큰 소리를 낼 수 있는 자였으며, 이 관계가 스스로를 되먹이는 가운데 큰 소리를 낼 수 있는 자가 곧 힘을 가진 자라는 연합이 성립한다.",
-     "그런데 몸의 크기는 때로 시각보다 청각적으로 먼저 지각된다. 2차 세계대전 당시 미군의 '유령 부대(Ghost Army)'는 전차와 병력의 소리를 녹음해 틀어, 존재하지 않는 병력을 과시했다.<sup>2<\/sup> 어둠 속이나 수풀 너머, 먼 거리에는 잘못된 믿음을 교정할 기회가 주어지지 않는다. 그리고 우리는 많은 잘못된 믿음을 교정하지 못한 채로 살아가지만, 겁쟁이같은 마음과 보수적인 결정은 생존에 해가 되기는 커녕 오히려 살아남는데 도움이 된다. 우리는 살기 위해 귀를 기울인다. 그렇다면 실제로 몸을 키우는 것보다 단지 크게 들리는 것이 더 값싸고 유효한 전략일 수 있을 것이다. 이 글은 소리를 통한 체구 투사와 체구 과장(size exaggeration)을 다룬다. 그리고 그와 관련된 지각적 연합과 코드가 인간 문화에만 있는 것이 아니라 다른 동물들의 몸과 행동에도 새겨져 있다는 점, 그리고 그 과장의 주체가 대개 수컷이라는 점에서 출발하여, 남성성과 속임수(cheating) 사이의 관계를 생각해보고자 한다.",
+     {
+      "q": [
+       "“대체 어떤 오해와 속임수의 체계를 가동해야, 어떤 형태의—익살맞을 정도로 정신나간—해석을 동원해야, 현실에 이토록 끊임없이 모순되는 이 허상을 유지할 수 있단 말인가? 그런데 바로 이 모든 것이 가능하다.”<sup>1<\/sup>"
+      ]
+     },
+     "깊고 낮은 grrrr… 소리가 들려올 때, 우리는 어떤 큰 존재가 있다고 생각한다. 반대로 높고 재잘거리거나 낑낑대는 소리를 들을 때, 작고 귀여운 존재가 있을 것이라고 여긴다. 우리를 똑바로 쳐다보면서 길게 하울하는 큰 포유류의 울음소리는 두려움과 경외감을 동시에 자아낸다. 가장 원초적인 생존 경합 속에서 크고 거대한 존재를 향한 열망, 그것이 되고 싶은 욕망은 원시 시대부터 자본주의에 이르기까지 유지되어 왔다. 태초에 천둥과 화산처럼 신의 것으로 여겨지던 거대한 소리는 사회적 금지에서 면제된 압도적인 '신성한 소음(Sacred Noise)'의 지위를 누렸다.<sup>2<\/sup> 그 지위는 교회의 종으로, 산업의 기계음으로, 나아가 증폭된 대중음악으로 옮겨갔다. 힘을 가진 자는 큰 소리를 낼 수 있는 자였으며, 이 관계가 스스로를 되먹이는 가운데 큰 소리를 낼 수 있는 자가 곧 힘을 가진 자라는 연합이 성립한다.",
+     "그런데 몸의 크기는 때로 시각보다 청각적으로 먼저 지각된다. 2차 세계대전 당시 미군의 '유령 부대(Ghost Army)'는 전차와 병력의 소리를 녹음해 틀어, 존재하지 않는 병력을 과시했다.<sup>3<\/sup> 어둠 속이나 수풀 너머, 먼 거리에는 잘못된 믿음을 교정할 기회가 주어지지 않는다. 그리고 우리는 많은 잘못된 믿음을 교정하지 못한 채로 살아가지만, 겁쟁이같은 마음과 보수적인 결정은 생존에 해가 되기는커녕 오히려 살아남는데 도움이 된다. 우리는 살기 위해 귀를 기울인다. 그렇다면 실제로 몸을 키우는 것보다 단지 크게 들리는 것이 더 값싸고 유효한 전략일 수 있을 것이다. 이 글은 소리를 통한 체구 투사와 체구 과장(size exaggeration)을 다룬다. 그리고 그와 관련된 지각적 연합과 코드가 인간 문화에만 있는 것이 아니라 다른 동물들의 몸과 행동에도 새겨져 있다는 점, 그리고 그 과장의 주체가 대개 수컷이라는 점에서 출발하여, 남성성과 속임수(cheating) 사이의 관계를 생각해보고자 한다.",
      {
       "h": "거터럴"
      },
-     "크고 거대하게 보이고 싶은 열망, 그리고 블랙 메탈의 거터럴(guttural) 발성 사이의 관계는 어떨까. 체제에 대한 안티테제나 신성모독, 공격성과 반사회성의 외피를 두르고 내질러지는 거터럴 보컬에는 ‘큰 존재’가 되고 싶어 하는 열망이 있는 것만 같다. 그라인드 코어 장르에 특유한 거터럴 발성은 목구멍을 될 수 있는대로 넓히고 목젖을 있는대로 끌어내린 채로 내부에서 공기를 끌어올려 하수구에서 물이 끓는 듯한 느낌을 주는 발성법이다. 성장이 끝난 몸통을 갑자기 키울 수는 없지만, 성도를 통해 잠시 큰 존재의 것을 모사하는 것이다.",
-     "과장을 겨냥한 음향적 모사는 듣는 쪽에 실제로 성공한 속임수로 작동하는데, 이는 인간과 비인간을 비롯한 생물 종 전반에게 음향적 상대성장(acoustic allometry)에 대한 지각적 연합이 작동하기 때문이다. 상대성장은 생물의 특정 형질이나 신체 기관의 크기가 몸 크기에 따라 일정한 비례로 변하는 관계를 의미한다. 발성 관점에서, 발성이 낮아질수록 체구가 커지고, 높아질수록 체구가 작아지는 것과 같이 체구와 주파수/포먼트 사이의 역상관관계가 존재한다. 몸이 커지면 성도도 길어지고, 성도 공명 길이가 길어진다는 것은 더 낮은 소리를 내는 특질로 이어진다. 이때문에 악을 쓰며 높은 소리로 우는 아기의 목소리의 재생 속도를 1/10로 낮추면, 우리는 커다란 짐승의 비명 또는 울부짖는 아저씨의 포효를 들을 수 있게 된다. 주파수의 축적을 바꾸는 것은 아이의 청년기를 빼앗아 순식간에 늙은이로 만든다.<sup>3<\/sup>",
+     "크고 거대하게 보이고 싶은 열망, 그리고 블랙 메탈과 그라인드 코어의 거터럴(guttural) 발성 사이의 관계는 어떨까. 체제에 대한 안티테제나 신성모독, 공격성과 반사회성의 외피를 두르고 내질러지는 거터럴 보컬에는 ‘큰 존재’가 되고 싶어 하는 열망이 있는 것만 같다. 그라인드 코어 장르에 특유한 거터럴 발성은 목구멍을 될 수 있는대로 넓히고 목젖을 있는대로 끌어내린 채로 내부에서 공기를 끌어올려 하수구에서 물이 끓는 듯한 느낌을 주는 발성법이다. 성장이 끝난 몸통을 갑자기 키울 수는 없지만, 성도를 통해 잠시 큰 존재의 것을 모사하는 것이다.",
+     "과장을 겨냥한 음향적 모사는 듣는 쪽에 실제로 성공한 속임수로 작동하는데, 이는 인간과 비인간을 비롯한 생물 종 전반에게 음향적 상대성장(acoustic allometry)에 대한 지각적 연합이 작동하기 때문이다. 상대성장은 생물의 특정 형질이나 신체 기관의 크기가 몸 크기에 따라 일정한 비례로 변하는 관계를 의미한다. 발성 관점에서, 발성이 낮아질수록 체구가 커지고, 높아질수록 체구가 작아지는 것과 같이 체구와 주파수/포먼트 사이의 역상관관계가 존재한다. 몸이 커지면 성도도 길어지고, 성도 공명 길이가 길어진다는 것은 더 낮은 소리를 내는 특질로 이어진다. 이 때문에 악을 쓰며 높은 소리로 우는 아기의 목소리의 재생 속도를 1/10로 낮추면, 우리는 커다란 짐승의 비명 또는 울부짖는 아저씨의 포효를 들을 수 있게 된다. 주파수의 척도를 바꾸는 것은 아이의 청년기를 빼앗아 순식간에 늙은이로 만든다.",
      {
       "sndpair": [
        "b1a",
@@ -940,82 +1749,111 @@ window.DATA = {
       ]
      },
      "이러한 속임수가 성공적으로 작동한다면, 속인 개체는 정직한 개체보다 이점을 얻는다. 따라서 일군의 동물들은 이 속임수 자체를 진화 과정으로 내재화하고, 이윽고 해부학적 적응을 통해 생리적 한계를 극복하기도 한다. 메이팅 콜을 하는 {k1:코알라의 꺼떡거리는 거친 호흡(bellow)}, {k2:붉은사슴 수컷의 울부짖음(roar)}, {k3:단봉 낙타의 거글링}, {k4:악어의 닫힌 입 발성}. 이들의 소리는 인간이 듣기에 아름답기보다 공포스럽고 징그럽게 느껴지는 발성이며, 그런 측면에서 음악적으로 거터럴 발성이 가 닿고자 하는 어떤 벤치마크를 제공하기도 한다. 그러나 인간이 듣기에 두렵고 불쾌하다는 특징보다도, 이러한 발성을 하는 수컷 생물 종들이 자신의 체구를 넘어서는, 혹은 그와 무관한 목소리를 갖기 위해 취하는 전략이 소리 자체보다도 오히려 더 기이하다고 말하고 싶다. 예를 들어, {k5:고함 원숭이(howler monkey)}는 종에 따라 설골(혀와 후두를 받치는 뼈)이 클수록 고환이 작아지는 경향을 보인다. 정자 경쟁에서 불리하다는 것이다. 연구자들은 이를 소리와 정자 사이의 트레이드 오프가 일어나는 진화적 상충 관계로 해석하기도 한다.<sup>4<\/sup> 고환이냐 고함이냐(balls or bawls), 그것이 문제인 것이다.",
+     "도대체 어떤 유인책이 고환을 쪼그라들게 만들고 포식자에게 발각될 위험을 감수하면서까지, 크고 거친 소리에 헌신하도록 만드는 것일까? 생물음향학에서 부정직한 신호(dishonest signaling)로도 알려진 이러한 과장적 발성은 다양한 동기에 의해 유발될 수 있지만, 가장 큰 것은 번식상의 이점이다. 일반적으로 암컷은 큰 소리, 깊은 울음을 우는 수컷을 더 좋아한다고 한다. 뿐만 아니라 경쟁 수컷 역시 소리로 상대의 체구를 가늠하고, 싸울지 물러날지를 정한다.",
+     "모종의 이유로 자신의 체구와 기대되는 소리와는 다른 종류의 소리를 내는 포유류 개체군들의 동기와 적응 방식을 이해하는 두 가지 방식이 있다. 한 가지는 해당 종이 해부학적/형태적으로 그러한 상대성장 속임(allometry cheating)에 적응하는 경우이고, 다른 경우는 새로운 소리를 학습할 수 있는 종(발성 학습자, vocal learner)인 경우이다.<sup>5<\/sup> 다른 경우도 있다. 인도에 서식하는 종인 나무귀뚜라미(Oecanthus henryi)의 경우, 적응과 학습이 둘 다 적용되지 않는 케이스라고 할 수 있다. 이 종의 경우 잎 한가운데를 갉아 구멍을 내고, 그 구멍에 머리와 앞다리를 끼운 채 날개를 잎 표면과 평행하게 두고 날개를 비빈다. 이 과정에서 나뭇잎은 일종의 확성기처럼 작동하며, 그 결과 실제로 자신의 체구가 낼 수 있는 소리보다 훨씬 큰 소리를 낼 수 있게 된다. 이 종의 귀뚜라미 암컷의 경우 대체적으로 더 큰 소리로 우는 귀뚜라미를 선호한다고 하며, 실제로 크게 우는 개체와 나뭇잎을 갉아 자신의 목소리를 확성하는 수컷 개체의 울음 소리를 구분하지 못한다고 알려져있다.<sup>6<\/sup>",
+     "위 사례는 다소 극단적이지만, 실제로 여러 척추동물 계통의 수컷들 또한 크기 위조의 압력을 받는다. 이들은 체구와 무관하게 성도를 독립적으로 진화시켜 길게 만듦으로써 발성음의 모든 포먼트를 일률적으로 낮추는 것 만큼이나, 개별 포먼트만을 변화시키는 더 작은 조음 운동을 통해 더 ‘낮은 비용으로’ 동일한 크기 과장 효과를 노리는 것으로 알려져있다. 예를 들어 전체 음성에서 포먼트 하나나 둘만 낮추어도 큰 몸집의 인상이 전달되었으며, 제2와 제3 포먼트를 동시에 낮추면 전체 포먼트를 재척도화한 것과 유사한 수준의 크기 과장이 발생했다.<sup>7<\/sup>",
      {
       "h": "음색 본질주의"
      },
-     "도대체 어떤 유인책이 고환을 쪼그라들게 만들고 포식자에게 발각될 위험을 감수하면서까지, 크고 거친 소리에 헌신하도록 만드는 것일까? 생물음향학에서 부정직한 신호(dishonest signaling)로도 알려진 이러한 과장적 발성은 다양한 동기에 의해 유발될 수 있지만, 가장 큰 것은 번식상의 이점이다. 일반적으로 암컷은 큰 소리, 깊은 울음을 우는 수컷을 더 좋아한다고 한다. 뿐만 아니라 경쟁 수컷 역시 소리로 상대의 체구를 가늠하고, 싸울지 물러날지를 정한다.",
-     "모종의 이유로 자신의 체구와 기대되는 소리와는 다른 종류의 소리를 내는 포유류 개체군들이 동기와 적응 방식을 이해하는 두 가지 방식이 있다. 한 가지는 해당 종이 해부학적/형태적으로 그러한 상대성장 속임(allometry cheating)에 적응하는 경우이고, 다른 경우는 새로운 소리를 학습할 수 있는 종(발성 학습자, Vocal learining p)인 경우이다.<sup>5<\/sup> 다른 경우도 있다. 인도에 서식하는 종인 나무귀뚜라미(Oecanthus henryi)의 경우, 적응과 학습이 둘 다 적용되지 않는 케이스라고 할 수 있다. 이 종의 경우 잎 한가운데를 갉아 구멍을 내고, 그 구멍에 머리와 앞다리를 끼운 채 날개를 잎 표면과 평행하게 두고 날개를 비빈다. 이 과정에서 나뭇잎은 일종의 확성기처럼 작동하며, 그 결과 실제로 자신의 체구가 낼 수 있는 소리보다 훨씬 큰 소리를 낼 수 있게 된다. 이 종의 귀뚜라미 암컷의 경우 대체적으로 더 큰 소리로 우는 귀뚜라미를 선호한다고 하며, 실제로 크게 우는 개체와 나뭇잎을 갉아 자신의 목소리를 확성하는 수컷 개체의 울음 소리를 구분하지 못한다고 알려져있다.<sup>6<\/sup>",
-     "위 사례는 다소 극단적이지만, 실제로 여러 척추동물 계통의 수컷들 또한 크기 위조의 압력을 받는다. 이들은 체구와 무관하게 진화한 성도를 독립적으로 진화시켜 길게 만듬으로써 발성음의 모든 포먼트를 일률적으로 낮추는 것 만큼이나, 개별 포먼트만을 변화시키는 더 작은 조음 운동을 통해 더 ‘낮은 비용으로’ 동일한 크기 과장 효과를 노리는 것으로 알려져있다. 예를 들어 전체 음성에서 포먼트 하나나 둘만 낮추어도 큰 몸집의 인상이 전달되었으며, 제2와 제3 포먼트를 동시에 낮추면 전체 포먼트를 재척도화한 것과 유사한 수준의 크기 과장이 발생했다.<sup>7<\/sup>",
-     "과장이 이토록 흔하다면 한 가지 의문이 남는다. 왜 듣는 쪽은 계속 속아주는가? 속임수는 속는 쪽의 믿음에 기생하는데, 이것은 왜 유지되고 있는가? 일반적으로 하나의 목소리에서 중심이 되는 주파수 대역 f0, 즉 성대가 진동하는 속도를 판별하면, 해당 동물의 성대 길이를 알 수 있고, 결과적으로 그 동물의 크기를 추정할 수 있다-적어도 어느정도는 사실이다. 예컨대 그러한 상대성장적 관계는 종과 종 사이, 또는 성체와 새끼 사이처럼 개체차가 클때는 어느정도 해당된다. 그러나 실제로는 f0와 체구 사이의 명시적 관계는 물리적 근거보다는 지각적 연합(‘커다란 저 동물은 필히 낮게 울 것이다’ 혹은,‘낮게우는 어둠 너머 저 존재는 분명 클 것이다’)에 따르는 경우가 많다. 이 지각적 연합은 문화권을 넘어 강력학 작동하고 있어서, 일군의 피험자들에게 어떤 소리를 크거나 작게 조작하도록 요청할 때 이들은 낮은 F0를와 성도 길이를 기대한다.<sup>8<\/sup>",
-     "낮은 음성과 남성성/공격성을 연결짓는 초드화는 일종의 음색 본질주의(timber essentialism)로써 우리의 문화를 강하게 지배하고 있다. 이러한 음색 본질주의를 구현한 하나의 사례가 영화 〈쥬라기 파크〉에서 공룡 음향을 합성한 방식이다. 1993년 제작된 이 영화에서 울려 퍼지는 티라노사우루스의 포효는 공룡과 계통적으로 가까운 조류나 파충류의 소리만으로 만들어진 것이 아니라, 새끼 코끼리와 호랑이 같은 포유류의 소리를 악어 소리와 섞고 피치 조정을 가하여 합성한 소리이다. 고생물학자 줄리아 클락(Julia Clarke)과 같은 인물들은 이러한 합성 방식이 과학적으로 엄밀하지 않음을 지적하며, 실제로 공룡이 내었을 소리는 우리가 생각하는 것과는 완전히 달랐을 것이라고 말한다. 그러나 발성 기관은 대부분 근육, 연골 같은 연조직이라 화석으로 잘 남지 않는다는 문제점을 갖고 있다. 따라서 공룡 음성을 합성하는 보다 적합한 방식은 현생 친척 동물의 발성, 예컨대 일부 조류나 악어가 소리를 내는 방식을 통해 공룡 발성을 역추적하는 방식이다.",
-     "결론적으로, 연합은 실질적 층위에서는 오히려 정확히 대응하지 않는 경우가 많으며, 이것이 어떤 동물들이 겉보기의 체구로부터 기대되지 않는 희한하고 이상한 발성을 하는 이유가 된다. 실제로 후두는 몸의 나머지 부분과 독립적으로 자라기 때문에, 예컨대 인간에게서 f0는 같은 성별 안의 체구 차이를 거의 설명하지 못한단는 점에서 이러한 불일치는 이미 생리적인 차원에서 기인하는 것이기도 하다.",
+     "과장이 이토록 흔하다면 한 가지 의문이 남는다. 왜 듣는 쪽은 계속 속아주는가? 속임수는 속는 쪽의 믿음에 기생하는데, 이것은 왜 유지되고 있는가? 일반적으로 하나의 목소리에서 중심이 되는 주파수 대역 f0, 즉 성대가 진동하는 속도를 판별하면, 해당 동물의 성대 길이를 알 수 있고, 결과적으로 그 동물의 크기를 추정할 수 있다-적어도 어느정도는 사실이다. 예컨대 그러한 상대성장적 관계는 종과 종 사이, 또는 성체와 새끼 사이처럼 개체차가 클때는 어느정도 해당된다. 그러나 실제로는 f0와 체구 사이의 명시적 관계는 물리적 근거보다는 지각적 연합(‘커다란 저 동물은 필히 낮게 울 것이다’ 혹은,‘낮게우는 어둠 너머 저 존재는 분명 클 것이다’)에 따르는 경우가 많다. 이 지각적 연합은 문화권을 넘어 강력하게 작동하고 있어서, 피험자들에게 자신의 목소리를 더 크거나 작은 몸의 것처럼 들리도록 조작해 보라고 요청하면 이들은 그에 맞추어 f0와 포먼트를 낮추거나 높인다.<sup>8<\/sup>",
+     "결론적으로, 연합은 실질적 층위에서는 오히려 정확히 대응하지 않는 경우가 많으며, 이것이 어떤 동물들이 겉보기의 체구로부터 기대되지 않는 희한하고 이상한 발성을 하는 이유가 된다. 실제로 후두는 몸의 나머지 부분과 독립적으로 자라기 때문에, 예컨대 인간에게서 f0는 같은 성별 안의 체구 차이를 거의 설명하지 못한다는 점에서 이러한 불일치는 이미 생리적인 차원에서 기인하는 것이기도 하다.",
+     "낮은 음성과 남성성/공격성을 연결짓는 코드화는 일종의 음색 본질주의(timbre essentialism)로써 우리의 문화를 강하게 지배하고 있다. 이러한 음색 본질주의를 구현한 하나의 사례가 영화 &lt;쥬라기 파크&gt;에서 공룡 음향을 합성한 방식이다. 1993년 제작된 이 영화에서 울려 퍼지는 티라노사우루스의 포효는 공룡과 계통적으로 가까운 조류나 파충류의 소리만으로 만들어진 것이 아니라, 새끼 코끼리와 호랑이 같은 포유류의 소리를 악어 소리와 섞고 피치 조정을 가하여 합성한 소리이다.",
+     "고생물학자 줄리아 클락(Julia Clarke)과 같은 인물들은 이러한 합성 방식이 과학적으로 엄밀하지 않음을 지적하며, 실제로 공룡이 내었을 소리는 우리가 생각하는 것과는 완전히 달랐을 것이라고 말한다.",
+     "그러나 발성 기관은 대부분 근육, 연골 같은 연조직이라 화석으로 잘 남지 않는다는 문제점을 갖고 있다. 따라서 공룡 음성을 합성하는 보다 적합한 방식은 현생 친척 동물의 발성, 예컨대 일부 조류나 악어가 소리를 내는 방식을 통해 공룡 발성을 역추적하는 방식이다.",
+     "그녀는 2016년 논문에서 이후 그녀가 오랫동안 반복해서 주장하게 될, ‘당신들이 영화 &lt;쥬라기 파크&gt;에서 익히 들어 아는 그 소리는 진짜 공룡 소리가 아니다’라는 증거를 제시했다.<sup>9<\/sup> 연구진은 조류 208종을 통계 분석해, 닫힌 입 발성(closed-mouth vocalization, 폐구 발성)이 아케오사우르(조류, 악어, 공룡 포함군)에서 최소 16회 진화했다는 걸 밝혀냈다. 특히 부리를 닫은 채 식도 주머니로 공기를 밀어넣어 목 부위 피부를 통해 소리를 낸다는 메커니즘이 핵심이었는데, 비둘기의 쿠잉, 타조의 붐 콜같은 것들이 오늘날까지 남아있는 폐구 발성의 예시이다. 결국 주장의 핵심은 대중문화에서 알려진 것과 달리 사자처럼 포효하지 않으며, 입이 닫힌 상태로 저주파 공명을 내보내기 때문에 실제로라면 우리는 공룡의 소리를 듣기보다 느낄 것이라는 점이었다. 즉 우리가 큰 포식자의 소리로 알고 있는 것은 실제로 큰 몸이 냈을 소리가 아니라, 큰 몸이라면 내야 한다고 우리가 믿는 소리이다.",
      {
-      "h": "비선형 발성 현상, NLP"
+      "h": "비선형 발성 현상"
      },
-     "결국, 큰 체구를 가장하는 동물 발성의 음향적 특질에 관한 우리의 문화적 기대 및 코드화를 살펴보기 위해서는, 단순히 낮은 f0를 판별하거나 만들어내는 일에 더해 ‘크고 낮은 소리’라고 여겨지는 소리를 구성하는 여타의 다른 조건들, 즉 ‘지각된 음고(perceived pitch)’ 차원의 문제를 고려할 필요가 생겨난다. 안드레이 아니킨을 비롯한 음향생물학자가 발성의 비선형 현상(Non-linear phenomena, NLP) 현상으로 명명한 분류는 기존 연구가 f0와 포먼트에 집중했던 것과 달리, 비선형 발성 현상(NLP)이 지각되는 음고를 낮추고 그 결과 겉보기 체구를 과장한다는 가설을 검증했하였다. 발성의 nlp적 특성은 주파수 점프, 서브하모닉, 사이드밴드, 카오스와 같은 특질을 중심으로 연구한다. 이것은 어떻게 동일한 중심 주파수의 소리를 지각적으로 더 체구가 큰 동물로부터 나오는 것 처럼 들리게 하는가에 관한 연구로도 이어진다.",
-     "다만 NLP가 언제나 낮은 f0를 수반하거나, 체구 과장만을 위해 쓰이는 것은 아니다. f0가 낮다고 해서 꼭 nlp가 높아지는 것은 아니지만, 그 역은 성립한다. 새끼 강아지가 애처롭게 낑낑대는 소리에는 많은 nlp적 음향 특질이 들어있다. 그러나 아니킨의 실험에 따르면, 합성한 낑낑거림에 NLP를 더하면 청자들은 무엇보다 그 강아지가 더 큰 고통을 겪고 있다고 지각했고, 동시에 더 크고 지배적인 강아지라고도 지각했다.<sup>9<\/sup> 즉 거친 특질을 지닌 발성은 해당 동물의 체구를 과장할 수도, 해당 생물의 고통을 알려주는 척도일 수도 있다. (고통을 받고 있는 강아지가 스스로의 크기를 과장할 동인은 없으므로, 두 효과가 언제나 같은 동기에서 나오는 것은 아니다.)",
-     "재미있는 것은 번식기 혹은 경쟁 상태의 수컷 포유류 자신들이 스스로 일종의 음색 본질주의를 고안하고, 그것에 맞추어 체구를 과장적으로 투사하는 발성 전략을 갖고있다는 점이다. 코알라가 연구개의 주름을 이용하여 자신의 체중이 낼 수 있는 소리보다 20배 큰 소리를 내는 그런트(grunt)나 벨로우(bellow), 그리고 단봉낙타 수컷이 다른 수컷을 위협하기 위해 입 내부안에 둘라(dulla)라고 불리우는 기관을 밖으로 빼내어 꿀꺽거리니면서 저음을 내는 거글링(gurgling)은 이른바 ‘남성적 저음’을 위한 장치들이면서, 동시에 후두 바깥의 별도 공간에서 부속적으로 존재하는 기관을 이용하여 내는 소리들이기도 하다.",
+     "결국, 큰 체구를 가장하는 동물 발성의 음향적 특질에 관한 우리의 문화적 기대 및 코드화를 살펴보기 위해서는, 단순히 낮은 f0를 판별하거나 만들어내는 일에 더해 ‘크고 낮은 소리’라고 여겨지는 소리를 구성하는 여타의 다른 조건들, 즉 ‘지각된 음고(perceived pitch)’ 차원의 문제를 고려할 필요가 생겨난다. 안드레이 아니킨을 비롯한 음향생물학자가 발성의 비선형 현상(Non-linear phenomena, NLP) 현상으로 명명한 분류는 기존 연구가 f0와 포먼트에 집중했던 것과 달리, 비선형 발성 현상(NLP)이 지각되는 음고를 낮추고 그 결과 겉보기 체구를 과장한다는 가설을 검증하였다. 발성의 nlp적 특성은 주파수 점프, 서브하모닉, 사이드밴드, 카오스와 같은 특질을 중심으로 연구한다. 이것은 어떻게 동일한 중심 주파수의 소리를 지각적으로 더 체구가 큰 동물로부터 나오는 것 처럼 들리게 하는가에 관한 연구로도 이어진다.",
+     "다만 NLP가 언제나 낮은 f0를 수반하거나, 체구 과장만을 위해 쓰이는 것은 아니다. 새끼 강아지가 애처롭게 낑낑대는 소리에는 많은 nlp적 음향 특질이 들어있다. 그러나 아니킨의 실험에 따르면, 합성한 낑낑거림에 NLP를 더하면 청자들은 무엇보다 그 강아지가 더 큰 고통을 겪고 있다고 지각했고, 동시에 더 크고 지배적인 강아지라고도 지각했다.<sup>10<\/sup> 즉 거친 특질을 지닌 발성은 해당 동물의 체구를 과장한 결과일 수도, 해당 생물의 고통을 알려주는 척도일 수도 있다. (고통을 받고 있는 강아지가 스스로의 크기를 과장할 동인은 없으므로, 두 효과가 언제나 같은 동기에서 나오는 것은 아니다.)",
+     "재미있는 것은 번식기 혹은 경쟁 상태의 수컷 포유류 자신들이 스스로 일종의 음색 본질주의를 고안하고, 그것에 맞추어 체구를 과장적으로 투사하는 발성 전략을 갖고있다는 점이다. 코알라가 연구개의 주름을 이용하여 자신의 체중에서 기대되는 것보다 20배 낮은 소리를 내는 그런트(grunt)나 벨로우(bellow), 그리고 단봉낙타 수컷이 다른 수컷을 위협하기 위해 입 내부안에 둘라(dulla)라고 불리는 기관을 밖으로 빼내어 꿀꺽거리면서 저음을 내는 거글링(gurgling)은 이른바 ‘남성적 저음’을 위한 장치들인데, 이것은 후두 바깥의 별도 공간에서 부속적으로 존재하는 기관을 이용하여 내는 소리들이기도 하다. 즉 이들 생물 종에게 있어서, 자신의 체구를 실제보다 크게 보이게 하기 위한 음향적 장치는 별도의 진화를 필요로 했던 것이다.",
+     {
+      "h": "결론"
+     },
+     "코알라와 단봉낙타가 별도의 기관을 진화시켜 얻은 것을, 거터럴 보컬은 발성 기법으로 얻는다. 거터럴 역시 낮은 f0만으로 이루어지지 않으며, 거친 특질을 통해 지각되는 음고를 낮추는 발성으로 볼 수 있다. 여기서 주목할 것은 지각되는 음고가 소리 자체의 속성이 아니라 청자에게서 성립하는 값이라는 점이다. 같은 중심 주파수의 소리가 더 큰 몸의 소리로 들린다면, 그 크기는 발성자의 몸이 아니라 청자의 지각에서 만들어진다. 강아지의 낑낑거림에서 청자들이 고통과 체구를 함께 들은 것도 같은 사정을 보여 준다. 따라서 질문은 소리를 내는 쪽에서 듣는 쪽으로 옮겨 간다.",
+     "듣는 몸은 목소리를 내는 몸을 보고 있을 때, 그 체구가 소리만큼 크지 않다는 것을 알 수 있다. 그럼에도 청자는 그 소리를 큰 것으로 듣는다. 다시 말해 이 믿음은 근거에서 나오지 않는다. 오히려 낮고 거친 소리가 귀에 들어왔다는 조건이, 그것을 믿을지 말지를 가르는 청자의 인식적 판단에 앞서 작동한다. 나는 이러한 종류의 믿음을 강박적 신용(compulsive trust)<sup>11<\/sup>이라고 부른 적이 있다. 서두에 인용한 렘의 글에서 백치인 아이의 부모는 서로 공모하지 않고도 아이의 행동을 해석하는 체계를 만들어 낸다. 크고 낮은 소리의 청자들 또한 같은 방식으로 그러한 해석 체계를 유지한다. 따라서 속임수의 체계를 가동하는 쪽은 소리를 내는 쪽이 아니라 듣는 쪽이다.",
+     "그러한 관점에서, 압력은 두 가지 방향에서 발생한다고 볼 수 있다. 체구를 과장하고자 하는 압력, 그리고 들린 소리를 믿어야 한다는 압력. 위조 압력은 청자의 강박적 신용이 발성자에게 부과하는 비용이라고 볼 수도 있을 것이다. 청자는 속는 쪽이 아니라, 백치의 행동을 언제나 해석 가능한 것으로 만드는 해석체계의 수행자이다. 믿을 이유가 없다는 것을 알면서도 그 소리에 신용을 주고, 그 신용이 다시 과장을 요구하는 되먹임이 발생한다.",
+     "이러한 되먹임은 비단 목소리에만 한정되지 않고, 우리가 남성성과 결부해 온 여러 자질에도 해당할 것이다. 다만 이 연합을 사회적으로 구성된 것이라고만 말하기는 어렵다. 그것은 코알라의 연구개와 고함원숭이의 설골에 해부학적으로 새겨져 있기 때문이다. 그렇다고 원래부터 그러한 것이라고 말할 수도 없다. 그러한 몸들 자체가 듣는 쪽의 믿음에 맞추어 공진화적 관계로 형성된 것이기 때문이다. 그 기원이 어디에 있든 간에, 우리가 어떠한 목소리를 들을 때 즉각적으로 그 소리를 믿게 되는 순간에 주목해본다면, 우리는 힘에 대한 믿음을 형성하는 방법을 역공학할 수 있게될지도 모른다.",
      {
       "h": "주석"
      },
      {
       "ol": [
+       "스타니스와프 렘, 「잔 카를로 스팔란차니, 『백치』」, 『절대 진공 &amp; 상상된 위대함』, 정보라 옮김, 현대문학, 2025.",
        "R. Murray Schafer, <i>The Soundscape: Our Sonic Environment and the Tuning of the World<\/i>, Destiny Books, 1994.",
        "Steve Goodman, <i>Sonic Warfare: Sound, Affect, and the Ecology of Fear<\/i>, MIT Press, 2010.",
-       "최보련, 〈Old man’s Joke〉(2025). 이 작업에서 라디오는 한 늙은이로 그려진다. 그 늙은이가 즐겨 하는 유일한 농담은 내일이 오늘과 같으리라는 주장이고, 근거 없는 그 말은 우리를 현재 속에 잠가 둔다. <a href=\"https://www.boryeon.site/work/oldmansjoke\" target=\"_blank\" rel=\"noopener\">boryeon.site/work/oldmansjoke<\/a>",
-       "Jacob C. Dunn 외, “Evolutionary Trade-off between Vocal Tract and Testes Dimensions in Howler Monkeys”, <i>Current Biology<\/i> 25(21), 2015.",
-       "“Vocal tract allometry in a mammalian vocal learner” (2021). <a href=\"https://www.biorxiv.org/content/10.1101/2021.10.29.466455v3.full\" target=\"_blank\" rel=\"noopener\">biorxiv.org<\/a>",
-       "Radiolab (2022), “Frailmales”. <a href=\"https://radiolab.org/podcast/frailmales\" target=\"_blank\" rel=\"noopener\">radiolab.org<\/a>",
-       "“Vocal size exaggeration may have contributed to the origins of vocalic complexity” (2020). <a href=\"https://scite.ai/reports/vocal-size-exaggeration-may-have-RVyJye0D\" target=\"_blank\" rel=\"noopener\">scite.ai<\/a>",
-       "“Volitional exaggeration of body size through fundamental and formant frequency modulation in humans” (2016).",
-       "Massenet, Anikin, Pisanski, Reynaud, Mathevon &amp; Reby, “Nonlinear vocal phenomena affect human perceptions of distress, size and dominance in puppy whines”, <i>Proc. R. Soc. B<\/i> 289: 20220429."
+       "Jacob C. Dunn 외, “Evolutionary Trade-off between Vocal Tract and Testes Dimensions in Howler Monkeys”, Current Biology 25(21), 2015.",
+       "Vocal tract allometry in a mammalian vocal learner(2021) https://www.biorxiv.org/content/10.1101/2021.10.29.466455v3.full",
+       "radiolab(2022), Frailmales <a href=\"https://radiolab.org/podcast/frailmales\" target=\"_blank\" rel=\"noopener\">radiolab.org/podcast/frailmales<\/a>",
+       "Vocal size exaggeration may have contributed to the origins of vocalic complexity(2020) <a href=\"https://scite.ai/reports/vocal-size-exaggeration-may-have-RVyJye0D\" target=\"_blank\" rel=\"noopener\">scite.ai/reports/vocal-size-exaggeration-may-have-RVyJye0D<\/a>",
+       "Volitional exaggeration of body size through fundamental and formant frequency modulation in humans(2016)",
+       "Riede, T., Eliason, C. M., Miller, E. H., Goller, F., &amp; Clarke, J. A. (2016). Coos, booms, and hoots: The evolution of closed-mouth vocal behavior in birds. <i>Evolution<\/i>, 70(8), 1734–1746.",
+       "Massenet, Anikin, Pisanski, Reynaud, Mathevon &amp; Reby. “Nonlinear vocal phenomena affect human perceptions of distress, size and dominance in puppy whines.” Proc. R. Soc. B 289: 20220429.",
+       "최보련, 「강박 신용 공사 선언」, 2025. <a href=\"https://www.boryeon.site/writing/ccc-manifesto\" target=\"_blank\" rel=\"noopener\">boryeon.site/writing/ccc-manifesto<\/a>"
       ]
      }
     ],
     "en": [
-     "When a grrrr… reaches us, we assume that some large being is there. Conversely, when we hear a high chattering or whimpering sound, we take it that something small and cute is there. The cry of a large mammal that looks straight at us and lets out a long howl arouses fear and awe at once. Amid the most primal forms of competition for survival, the longing for a big, enormous being, and the desire to become one, have persisted from prehistoric times through to capitalism. According to R. Murray Schafer, the colossal sounds once held to belong to the gods, such as thunder and volcanoes, enjoyed the status of an overwhelming “Sacred Noise” exempt from social proscription.<sup>1<\/sup> That status passed to the church bell, to the machine noise of industry, and on to amplified popular music. Those who held power were those who could make loud sounds, and as this relation fed back on itself, an association took hold: whoever can make a loud sound is the one who holds power.",
-     "But let us note that the size of a body is sometimes perceived by ear before it is perceived by eye. During the Second World War, the US Army’s “Ghost Army” played back recordings of tanks and troops to show off forces that did not exist.<sup>2<\/sup> The size of a body is sometimes heard before it is seen. In the dark, beyond the undergrowth, or at a distance, this is all the more true. If so, sounding big may be a cheaper and more effective strategy than actually growing a bigger body. This essay deals with the projection of body size through sound and with size exaggeration. Starting from the point that the perceptual associations and codes involved are found not only in human culture but are also inscribed in the bodies and behaviour of other animals, and from the point that those doing the exaggerating are mostly males, it sets out to think about the relation between masculinity and cheating.",
+     {
+      "q": [
+       "“By what system of misunderstandings and deceptions, by what forms of interpretation—comically deranged as they may be—can this illusion, so incessantly contradicted by reality, be sustained? And yet all of this is possible.”<sup>1<\/sup>"
+      ]
+     },
+     "When a grrrr… reaches us, we assume that some large being is there. Conversely, when we hear a high chattering or whimpering sound, we take it that something small and cute is there. The cry of a large mammal that looks straight at us and lets out a long howl arouses fear and awe at once. Amid the most primal forms of competition for survival, the longing for a big, enormous being, and the desire to become one, have persisted from prehistoric times through to capitalism. The colossal sounds once held to belong to the gods, such as thunder and volcanoes, enjoyed the status of an overwhelming \"Sacred Noise\" exempt from social proscription.<sup>2<\/sup> That status passed to the church bell, to the machine noise of industry, and on to amplified popular music. Those who held power were those who could make loud sounds, and as this relation fed back on itself, an association took hold: whoever can make a loud sound is the one who holds power.",
+     "But the size of a body is sometimes perceived by ear before it is perceived by eye. During the Second World War, the US Army's \"Ghost Army\" played back recordings of tanks and troops to show off forces that did not exist.<sup>3<\/sup> In the dark, beyond the undergrowth, or at a distance, there is no chance to correct a false belief. We live on without correcting many of our false beliefs, yet a cowardly heart and conservative decisions, far from harming our survival, actually help us stay alive. We listen in order to live. If so, sounding big may be a cheaper and more effective strategy than actually growing a bigger body. This essay deals with the projection of body size through sound and with size exaggeration. Starting from the point that the perceptual associations and codes involved are found not only in human culture but are also inscribed in the bodies and behaviour of other animals, and from the point that those doing the exaggerating are mostly males, it sets out to think about the relation between masculinity and cheating.",
      {
       "h": "Guttural"
      },
-     "What, then, is the relation between the longing to appear big and enormous and the guttural vocals of black metal? In guttural vocals, bellowed out under a cloak of antithesis to the system, blasphemy, aggression and antisociality, there seems to lie a longing to become a “big being.” The guttural technique characteristic of grindcore is a way of vocalising in which the throat is opened as wide as it will go and the larynx is pulled down as far as it will go, while air is drawn up from inside, giving the impression of water boiling in a drain. A torso that has finished growing cannot suddenly be made bigger, but the vocal tract can, for a moment, imitate that of a big being.",
-     "Acoustic imitation aimed at exaggeration works on the listener as a deception that actually succeeds, because a perceptual association with acoustic allometry is at work across living species, human and nonhuman alike. Allometry refers to the relation by which the size of a particular trait or organ changes in a regular proportion with body size. In vocal terms, there is an inverse correlation between body size and frequency/formants: the larger the body, the lower the voice, and the smaller the body, the higher. As a body grows, its vocal tract lengthens, and a longer vocal tract resonates at lower frequencies, which gives a lower sound. This is why, if we slow the playback of a baby screaming at a high pitch to one tenth of its speed, we hear the shriek or roar of a huge beast. Changing the scale of frequency has the effect of actually changing the size of the body.<sup>3<\/sup>",
+     "What, then, is the relation between the longing to appear big and enormous and the guttural vocals of black metal and grindcore? In guttural vocals, bellowed out under a cloak of antithesis to the system, blasphemy, aggression and antisociality, there seems to lie a longing to become a \"big being.\" The guttural technique characteristic of grindcore is a way of vocalising in which the throat is opened as wide as it will go and the larynx is pulled down as far as it will go, while air is drawn up from inside, giving the impression of water boiling in a drain. A torso that has finished growing cannot suddenly be made bigger, but the vocal tract can, for a moment, imitate that of a big being.",
+     "Acoustic imitation aimed at exaggeration works on the listener as a deception that actually succeeds, because a perceptual association with acoustic allometry is at work across living species, human and nonhuman alike. Allometry refers to the relation by which the size of a particular trait or organ changes in a regular proportion with body size. In vocal terms, there is an inverse correlation between body size and frequency/formants: the larger the body, the lower the voice, and the smaller the body, the higher. As a body grows, its vocal tract lengthens, and a longer vocal tract resonates at lower frequencies, which gives a lower sound. This is why, if we slow the playback of a baby screaming at a high pitch to one tenth of its speed, we hear the shriek or roar of a huge beast. Changing the scale of frequency robs a child of its youth and turns it, in an instant, into an old man.",
      {
       "sndpair": [
        "b1a",
        "b1b"
       ]
      },
-     "If such a deception works, the deceiver gains an advantage over honest individuals. Some groups of animals therefore internalise the deception itself through evolution, and eventually overcome their physiological limits through anatomical adaptation. {k1:The jerking, rasping breath of a koala’s mating call (bellow)}, {k2:the roar of the red deer stag}, {k3:the gurgling of the dromedary}, {k4:the closed-mouth vocalisation of the crocodile}. To human ears these sounds are frightening and repulsive rather than beautiful, and in that respect they offer a kind of benchmark that guttural vocals reach for musically. Yet more than the fact that they sound frightening and unpleasant to humans, I want to say that the strategies these males adopt in order to have a voice that exceeds their body size, or has nothing to do with it, are stranger than the sounds themselves. For example, across {k5:howler monkey} species, the larger the hyoid (the bone that supports the tongue and larynx), the smaller the testes tend to be. That is, they are at a disadvantage in sperm competition. Researchers interpret this as an evolutionary trade-off between sound and sperm.<sup>4<\/sup> Balls or bawls, that is the question.",
+     "If such a deception works, the deceiver gains an advantage over honest individuals. Some groups of animals therefore internalise the deception itself through evolution, and eventually overcome their physiological limits through anatomical adaptation. {k1:The jerking, rasping breath of a koala's mating call (bellow)}, {k2:the roar of the red deer stag}, {k3:the gurgling of the dromedary}, {k4:the closed-mouth vocalisation of the crocodile}. To human ears these sounds are frightening and repulsive rather than beautiful, and in that respect they offer a kind of benchmark that guttural vocals reach for musically. Yet more than the fact that they sound frightening and unpleasant to humans, I want to say that the strategies these males adopt in order to have a voice that exceeds their body size, or has nothing to do with it, are stranger than the sounds themselves. For example, across {k5:howler monkey} species, the larger the hyoid (the bone that supports the tongue and larynx), the smaller the testes tend to be. That is, they are at a disadvantage in sperm competition. Researchers interpret this as an evolutionary trade-off between sound and sperm.<sup>4<\/sup> Balls or bawls, that is the question.",
+     "What incentive on earth could shrink the testes and make these animals devote themselves to loud, rough sound, even at the risk of being detected by predators? Such exaggerated vocalisation, also known in bioacoustics as dishonest signaling, can be driven by various motives, but the greatest is reproductive advantage. In general, females are said to prefer males with loud voices and deep calls. Rival males, too, gauge an opponent's body size by sound and decide whether to fight or back down.",
+     "There are two ways of understanding the motives and modes of adaptation of mammal populations that, for one reason or another, produce sounds other than those expected of their body size. One is where the species adapts anatomically or morphologically to such allometry cheating; the other is where the species is able to learn new sounds (a vocal learner).<sup>5<\/sup> There are other cases as well. The tree cricket <i>Oecanthus henryi<\/i>, a species found in India, is a case to which neither adaptation nor learning applies. It gnaws a hole in the middle of a leaf, fits its head and forelegs into the hole, and rubs its wings together while holding them parallel to the leaf surface. The leaf then works as a kind of megaphone, and as a result the cricket can produce a far louder sound than its body could actually make. Females of this species are said to generally prefer louder-calling males, and are reported to be unable to tell a male that calls loudly from one that amplifies its voice by gnawing a leaf.<sup>6<\/sup>",
+     "This case is rather extreme, but males across several vertebrate lineages are in fact also under pressure to counterfeit size. They are known to do so not only by evolving a longer vocal tract independently of body size, which lowers all the formants of a call uniformly, but also by aiming at the same size-exaggerating effect \"at a lower cost\" through smaller articulatory movements that change only individual formants. For instance, lowering just one or two formants in a call was enough to convey the impression of a large body, and lowering the second and third formants together produced size exaggeration on a level similar to rescaling all the formants.<sup>7<\/sup>",
      {
       "h": "Timbre Essentialism"
      },
-     "What incentive on earth could shrink the testes and make these animals devote themselves to loud, rough sound, even at the risk of being detected by predators? Such exaggerated vocalisation, also known in bioacoustics as dishonest signaling, can be driven by various motives, but the greatest is reproductive advantage. In general, females are said to prefer males with loud voices and deep calls. Rival males, too, gauge an opponent’s body size by sound and decide whether to fight or back down.",
-     "There are two ways of understanding the motives and modes of adaptation of mammal populations that, for one reason or another, produce sounds other than those expected of their body size. One is where the species adapts anatomically or morphologically to such allometry cheating; the other is where the species is able to learn new sounds (a vocal learner).<sup>5<\/sup> There are other cases as well. The tree cricket <i>Oecanthus henryi<\/i>, a species found in India, is a case to which neither adaptation nor learning applies. It gnaws a hole in the middle of a leaf, fits its head and forelegs into the hole, and rubs its wings together while holding them parallel to the leaf surface. The leaf then works as a kind of megaphone, and as a result the cricket can produce a far louder sound than its body could actually make. Females of this species are said to generally prefer louder-calling males, and are reported to be unable to tell a male that calls loudly from one that amplifies its voice by gnawing a leaf.<sup>6<\/sup>",
-     "This case is rather extreme, but males across several vertebrate lineages are in fact also under pressure to counterfeit size. They are known to do so not only by evolving a longer vocal tract independently of body size, which lowers all the formants of a call uniformly, but also by aiming at the same size-exaggerating effect “at a lower cost” through smaller articulatory movements that change only individual formants. For instance, lowering just one or two formants in a call was enough to convey the impression of a large body, and lowering the second and third formants together produced size exaggeration on a level similar to rescaling all the formants.<sup>7<\/sup>",
-     "If exaggeration is this common, one question remains. Why do listeners go on being fooled? Deception is parasitic on the belief of the deceived, so why is that belief maintained? In general, if we identify the fundamental frequency (f0) of a voice, that is, the rate at which the vocal folds vibrate, we can know the length of the animal’s vocal folds and consequently estimate its size. This is true, at least to some extent. Such an allometric relation holds to a degree where the differences are large, as between species or between adults and young. In practice, however, the explicit relation between f0 and body size often rests less on physical grounds than on perceptual association (“that huge animal must surely call low,” or “that being calling low beyond the dark must surely be big”). This perceptual association operates powerfully across cultures: when participants are asked to make their voice sound larger or smaller, they lower or raise their f0 and formants accordingly.<sup>8<\/sup>",
-     "The coding that ties a low voice to masculinity and aggression dominates our culture as a kind of timbre essentialism. One case that embodies it is the way dinosaur sounds were synthesised for the film <i>Jurassic Park<\/i>. The roar of the Tyrannosaurus that rings out in this 1993 film was not made solely from the sounds of birds or reptiles, the dinosaurs’ close phylogenetic relatives; it was synthesised by mixing the sounds of mammals such as a baby elephant and a tiger with alligator sounds and adjusting the pitch. Figures such as the palaeontologist Julia Clarke point out that this method is not scientifically rigorous, and say that the sounds dinosaurs really made would have been completely different from what we imagine. The problem, however, is that vocal organs are mostly soft tissue such as muscle and cartilage and rarely survive as fossils. A more fitting way to synthesise dinosaur voices is therefore to trace dinosaur vocalisation back through that of living relatives, for example the ways some birds or crocodilians produce sound.",
+     "If exaggeration is this common, one question remains. Why do listeners go on being fooled? Deception is parasitic on the belief of the deceived, so why is that belief maintained? In general, if we identify the fundamental frequency (f0) of a voice, that is, the rate at which the vocal folds vibrate, we can know the length of the animal's vocal folds and consequently estimate its size. This is true, at least to some extent. Such an allometric relation holds to a degree where the differences are large, as between species or between adults and young. In practice, however, the explicit relation between f0 and body size often rests less on physical grounds than on perceptual association (\"that huge animal must surely call low,\" or \"that being calling low beyond the dark must surely be big\"). This perceptual association operates powerfully across cultures: when participants are asked to make their voice sound larger or smaller, they lower or raise their f0 and formants accordingly.<sup>8<\/sup>",
      "In conclusion, the association often fails to correspond exactly at the level of fact, and this is why some animals produce odd, peculiar vocalisations that one would not expect from their apparent size. Indeed, since the larynx grows independently of the rest of the body, so that in humans, for example, f0 explains almost none of the variation in body size within a sex, this mismatch already originates at the physiological level.",
+     "The coding that ties a low voice to masculinity and aggression dominates our culture as a kind of timbre essentialism. One case that embodies it is the way dinosaur sounds were synthesised for the film <i>Jurassic Park<\/i>. The roar of the Tyrannosaurus that rings out in this 1993 film was not made solely from the sounds of birds or reptiles, the dinosaurs' close phylogenetic relatives; it was synthesised by mixing the sounds of mammals such as a baby elephant and a tiger with alligator sounds and adjusting the pitch.",
+     "Figures such as the palaeontologist Julia Clarke point out that this method is not scientifically rigorous, and say that the sounds dinosaurs really made would have been completely different from what we imagine.",
+     "The problem, however, is that vocal organs are mostly soft tissue such as muscle and cartilage and rarely survive as fossils. A more fitting way to synthesise dinosaur voices is therefore to trace dinosaur vocalisation back through that of living relatives, for example the ways some birds or crocodilians produce sound.",
+     "In a 2016 paper she presented evidence for what she would go on to argue again and again for years: \"the sound you know so well from <i>Jurassic Park<\/i> is not the sound of a real dinosaur.\"<sup>9<\/sup> Through a statistical analysis of 208 bird species, the researchers showed that closed-mouth vocalisation evolved at least sixteen times among the archosaurs (the group that includes birds, crocodilians and dinosaurs). The key was the mechanism of pushing air into an oesophageal pouch with the beak closed and sounding it through the skin of the neck; the cooing of pigeons and the booming call of the ostrich are examples of closed-mouth vocalisation that survive today. The core of the argument, then, was that, contrary to what popular culture has made known, dinosaurs did not roar like lions, and since they sent out low-frequency resonance with their mouths closed, in reality we would have felt their sounds rather than heard them. In other words, what we know as the sound of a large predator is not the sound a large body would actually have made, but the sound we believe a large body ought to make.",
      {
       "h": "Nonlinear Vocal Phenomena (NLP)"
      },
-     "In the end, to examine our cultural expectations and codings of the acoustic qualities of animal vocalisations that feign a large body, it becomes necessary, beyond simply identifying or producing a low f0, to consider the other conditions that make up what is taken to be a “big, low sound,” that is, the question of perceived pitch. Whereas earlier research concentrated on f0 and formants, bioacousticians including Andrey Anikin have tested the hypothesis that nonlinear phenomena (NLP) in vocalisation lower perceived pitch and thereby exaggerate apparent body size. Research on NLP centres on features such as frequency jumps, subharmonics, sidebands and chaos. It also leads on to the study of how a sound with the same fundamental frequency can be made to sound, perceptually, as if it came from a larger animal.",
-     "NLP, however, does not always accompany a low f0, nor is it used only to exaggerate size. A low f0 does not necessarily mean more NLP, although the converse holds. The pitiful whining of a puppy contains many NLP features. According to an experiment by Anikin and colleagues, however, when NLP was added to synthesised whines, listeners perceived above all that the puppy was in greater distress, and at the same time perceived it as a larger and more dominant puppy.<sup>9<\/sup> In other words, a vocalisation with rough qualities may exaggerate the animal’s body size, or may be a measure of its pain. (Since a puppy in pain has no incentive to exaggerate its own size, the two effects do not always spring from the same motive.)",
-     "What is interesting is that male mammals in the breeding season or in competition themselves devise a kind of timbre essentialism, and have vocal strategies that project an exaggerated body size in line with it. The grunts and bellows that the koala produces with a separate set of vocal folds in its soft palate, about twenty times lower than expected for its body weight, and the gurgling of the male dromedary, which pushes an organ inside its mouth called the dulla out of its mouth and makes a low gulping sound to threaten other males, are devices for the so-called “masculine bass,” and at the same time sounds made with accessory organs that sit in a separate space outside the larynx.",
+     "In the end, to examine our cultural expectations and codings of the acoustic qualities of animal vocalisations that feign a large body, it becomes necessary, beyond simply identifying or producing a low f0, to consider the other conditions that make up what is taken to be a \"big, low sound,\" that is, the question of perceived pitch. Whereas earlier research concentrated on f0 and formants, bioacousticians including Andrey Anikin have tested the hypothesis that nonlinear phenomena (NLP) in vocalisation lower perceived pitch and thereby exaggerate apparent body size. Research on NLP centres on features such as frequency jumps, subharmonics, sidebands and chaos. It also leads on to the study of how a sound with the same fundamental frequency can be made to sound, perceptually, as if it came from a larger animal.",
+     "NLP, however, does not always accompany a low f0, nor is it used only to exaggerate size. The pitiful whining of a puppy contains many NLP features. According to an experiment by Anikin and colleagues, however, when NLP was added to synthesised whines, listeners perceived above all that the puppy was in greater distress, and at the same time perceived it as a larger and more dominant puppy.<sup>10<\/sup> In other words, a vocalisation with rough qualities may exaggerate the animal's body size, or may be a measure of its pain. (Since a puppy in pain has no incentive to exaggerate its own size, the two effects do not always spring from the same motive.)",
+     "What is interesting is that male mammals in the breeding season or in competition themselves devise a kind of timbre essentialism, and have vocal strategies that project an exaggerated body size in line with it. The grunts and bellows that the koala produces with a separate set of vocal folds in its soft palate, about twenty times lower than expected for its body weight, and the gurgling of the male dromedary, which pushes an organ inside its mouth called the dulla out of its mouth and makes a low gulping sound to threaten other males, are devices for the so-called \"masculine bass,\" and at the same time sounds made with accessory organs that sit in a separate space outside the larynx. In other words, for these species, an acoustic device to make the body seem larger than it is required an evolution of its own.",
+     {
+      "h": "Conclusion"
+     },
+     "What the koala and the dromedary gained by evolving separate organs, guttural vocals gain through vocal technique. Guttural, too, does not consist of a low f0 alone; it can be seen as a way of vocalising that lowers perceived pitch through rough qualities. What deserves attention here is that perceived pitch is not a property of the sound itself but a value established in the listener. If a sound with the same fundamental frequency is heard as the sound of a larger body, that size is made not in the body of the vocaliser but in the perception of the listener. That listeners heard both pain and size in the puppy's whine shows the same thing. The question therefore moves from the side that makes the sound to the side that hears it.",
+     "When the listening body can see the body producing the voice, it can tell that this body is not as big as its sound. Even so, the listener hears the sound as big. In other words, this belief does not come from grounds. Rather, the mere condition that a low, rough sound has reached the ear operates ahead of the listener's epistemic judgement about whether to believe it. I have elsewhere called this kind of belief compulsive trust.<sup>11<\/sup> In the text by Lem quoted at the beginning, the parents of an idiot child build, without colluding with each other, a system for interpreting the child's behaviour. The listeners of big, low sounds maintain such a system of interpretation in the same way. It is therefore not the one who makes the sound but the one who listens that sets the system of deception in motion.",
+     "From this point of view, the pressure can be seen to arise from two directions: the pressure to exaggerate one's body size, and the pressure to believe the sound one has heard. The pressure to counterfeit might also be seen as a cost that the listener's compulsive trust imposes on the vocaliser. The listener is not the one deceived but the performer of a system of interpretation that makes the idiot's behaviour always interpretable. Knowing there is no reason to believe, the listener still extends credit to the sound, and that credit in turn demands exaggeration: a feedback loop arises.",
+     "This feedback is not confined to the voice; it likely applies to many of the qualities we have tied to masculinity. Yet it is hard to say that this association is merely socially constructed, for it is anatomically inscribed in the koala's soft palate and the howler monkey's hyoid. Nor can we say that it has simply always been so, since those very bodies were formed in a coevolutionary relation, shaped to fit the beliefs of those who listen. Wherever its origin lies, if we attend to the moment when, hearing a certain voice, we instantly come to believe it, we may be able to reverse-engineer how belief in power is formed.",
      {
       "h": "Notes"
      },
      {
       "ol": [
+       "Stanisław Lem, “Gian Carlo Spallanzani, <i>Idiota<\/i>,” in <i>A Perfect Vacuum<\/i> (1971). Translated here from the Korean edition (trans. Bora Chung, Hyundae Munhak, 2025).",
        "R. Murray Schafer, <i>The Soundscape: Our Sonic Environment and the Tuning of the World<\/i>, Destiny Books, 1994.",
        "Steve Goodman, <i>Sonic Warfare: Sound, Affect, and the Ecology of Fear<\/i>, MIT Press, 2010.",
-       "Boryeon Choi, <i>Old man’s Joke<\/i> (2025). In this work the radio appears as an old man. The only joke he enjoys telling is his claim that tomorrow will be the same as today, a completely baseless remark that has the effect of locking us within the present. <a href=\"https://www.boryeon.site/work/oldmansjoke\" target=\"_blank\" rel=\"noopener\">boryeon.site/work/oldmansjoke<\/a>",
-       "Jacob C. Dunn et al., “Evolutionary Trade-off between Vocal Tract and Testes Dimensions in Howler Monkeys,” <i>Current Biology<\/i> 25(21), 2015.",
-       "“Vocal tract allometry in a mammalian vocal learner” (2021). <a href=\"https://www.biorxiv.org/content/10.1101/2021.10.29.466455v3.full\" target=\"_blank\" rel=\"noopener\">biorxiv.org<\/a>",
-       "Radiolab (2022), “Frailmales.” <a href=\"https://radiolab.org/podcast/frailmales\" target=\"_blank\" rel=\"noopener\">radiolab.org<\/a>",
-       "“Vocal size exaggeration may have contributed to the origins of vocalic complexity” (2020). <a href=\"https://scite.ai/reports/vocal-size-exaggeration-may-have-RVyJye0D\" target=\"_blank\" rel=\"noopener\">scite.ai<\/a>",
-       "“Volitional exaggeration of body size through fundamental and formant frequency modulation in humans” (2016).",
-       "Massenet, Anikin, Pisanski, Reynaud, Mathevon &amp; Reby, “Nonlinear vocal phenomena affect human perceptions of distress, size and dominance in puppy whines,” <i>Proc. R. Soc. B<\/i> 289: 20220429."
+       "Jacob C. Dunn et al., \"Evolutionary Trade-off between Vocal Tract and Testes Dimensions in Howler Monkeys,\" <i>Current Biology<\/i> 25(21), 2015.",
+       "\"Vocal tract allometry in a mammalian vocal learner\" (2021). <a href=\"https://www.biorxiv.org/content/10.1101/2021.10.29.466455v3.full\" target=\"_blank\" rel=\"noopener\">www.biorxiv.org/content/10.1101/2021.10.29.466455v3.full<\/a>",
+       "Radiolab (2022), \"Frailmales.\" <a href=\"https://radiolab.org/podcast/frailmales\" target=\"_blank\" rel=\"noopener\">radiolab.org/podcast/frailmales<\/a>",
+       "\"Vocal size exaggeration may have contributed to the origins of vocalic complexity\" (2020). <a href=\"https://scite.ai/reports/vocal-size-exaggeration-may-have-RVyJye0D\" target=\"_blank\" rel=\"noopener\">scite.ai/reports/vocal-size-exaggeration-may-have-RVyJye0D<\/a>",
+       "\"Volitional exaggeration of body size through fundamental and formant frequency modulation in humans\" (2016).",
+       "Riede, T., Eliason, C. M., Miller, E. H., Goller, F., &amp; Clarke, J. A. (2016). Coos, booms, and hoots: The evolution of closed-mouth vocal behavior in birds. <i>Evolution<\/i>, 70(8), 1734–1746.",
+       "Massenet, Anikin, Pisanski, Reynaud, Mathevon &amp; Reby, \"Nonlinear vocal phenomena affect human perceptions of distress, size and dominance in puppy whines,\" <i>Proc. R. Soc. B<\/i> 289: 20220429.",
+       "Boryeon Choi, “ccc manifesto,” 2025. <a href=\"https://www.boryeon.site/writing/ccc-manifesto\" target=\"_blank\" rel=\"noopener\">boryeon.site/writing/ccc-manifesto<\/a>"
       ]
      }
     ]
@@ -1070,7 +1908,148 @@ window.DATA = {
      {
       "h3": "음향"
      },
-     "음파는 우리 귀가 받아들이고 뇌가 처리하는 물리 현상이다. 그러나 음파는 그것이 지나가는 매질 안의 압력파일 뿐이다. 이 압력은 신체의 나머지 부분으로도 지각되며, 그 지각의 세기는 파동의 진폭에 따라 달라진다. 이 현상은 ‘선율, 화성, 리듬’이라는 작곡의 관례를 따르든 따르지 않든 모든 형태의 음악에 적용되지만, 앰비언트, 드론, 노이즈 같은 장르에서 음악 전체의 효과와 느낌에 특히 중요하다."
+     "음파는 우리 귀가 받아들이고 뇌가 처리하는 물리 현상이다. 그러나 음파는 그것이 지나가는 매질 안의 압력파일 뿐이다. 이 압력은 신체의 나머지 부분으로도 지각되며, 그 지각의 세기는 파동의 진폭에 따라 달라진다. 이 현상은 ‘선율, 화성, 리듬’이라는 작곡의 관례를 따르든 따르지 않든 모든 형태의 음악에 적용되지만, 앰비언트, 드론, 노이즈 같은 장르에서 음악 전체의 효과와 느낌에 특히 중요하다.",
+     {
+      "h": "음색, 질감, 그리고 그것들이 움직임을 만드는 방식"
+     },
+     {
+      "h3": "질감과 음색"
+     },
+     "음악의 맥락에서 ‘질감’은 여기서 다룰 두 개념 가운데 어느 쪽을 가리킬 수도 있다. 한 작품의 전체적인 소리 층위를 가리킬 수도 있고, 악기 소리처럼 어떤 소리에 뚜렷한 성질을 부여하는 ‘음색’을 가리킬 수도 있다. 로버트 에릭슨은 『음악의 소리 구조(Sound Structure in Music)』(1)에서 음색이 다섯 가지 음향 변수로 결정된다고 설명한다.",
+     {
+      "num": [
+       "음적인 성격과 잡음 같은 성격 사이의 범위. 소리가 순음에 얼마나 가까운지, 그리고 그것이 만들어 내는 배음이 어떤 범위로 얼마나 퍼져 있는지.",
+       "스펙트럼 포락선. 일정한 주파수 범위에 걸쳐 주파수에 따른 음량(dB)을 그린 것.",
+       "상승, 지속, 감쇠로 본 시간 포락선. 소리가 서서히 오는지 날카롭게 오는지, 길게 이어지는지 짧게 끝나는지.",
+       "스펙트럼 포락선과 기본 주파수 양쪽의 변화.",
+       "전조(prefix). 뒤이어 지속되는 진동과는 사뭇 다른, 소리의 첫머리."
+      ]
+     },
+     "존 그레이는 『음악적 음색의 탐구(An Exploration of Musical Timbre)』(2)에서 음색이 복잡한 현상이며, 음색을 분석할 때마다 드러나는 물리 변수의 방대한 복잡성이라는 문제는 아직 풀리지 않았다고 지적한다.",
+     "앞서 말했듯 질감은 한 작품의 전체적인 소리 층위를 가리키기도 한다. 음악에서는 고대까지 거슬러 올라가는 폭넓은 기법을 통해 서로 다른 질감을 만들어 왔다. 다양한 음색의 음원과 악기로 만든 사운드스케이프는 저마다 고유한 질감을 만들어 낼 수 있다.",
+     {
+      "h3": "질감과 움직임"
+     },
+     "질감이 음악에서 움직임을 만들어 내는 데 어떻게 효과적으로 쓰일 수 있는지 예를 하나 들어 보자. 아래는 내추럴 스노 빌딩스(Natural Snow Buildings)의 <a href=\"https://www.youtube.com/watch?v=He-SVTxCOMU\" target=\"_blank\" rel=\"noopener\">「The Fall of Shadow Kingdom」<\/a>에 대한 짧은 분석이다.",
+     "곡은 일그러진 라디오 방송·안내 방송 샘플로 시작한다. 이 샘플은 가벼운 효과와 변조(딜레이, 리버브, 코러스, 트레몰로 중 하나일 것이다)를 건 지속음 신시사이저나 활로 켠 기타 위에 겹쳐 있다. 점차 기타의 울부짖는 소리가 한 겹씩 더해지고, 마침내 여러 층이 커지면서 곡의 3분 20초 무렵이면 따뜻한 노이즈의 저음이 사운드스케이프 전체를 감싼다.",
+     "각 층은 이 공간을 음들로 무성하게 채우거나, 음고나 변조를 천천히 옮겨 곡의 색조를 바꾸는 역할을 한다. 곡은 서서히 변해 가지만, 신비로운 어쿠스틱 포크 선율이 기타와 관악기로 연주되는 끝부분에 이르기 전까지는 어떤 뚜렷한 방향도 가리키지 않는다. 이것은 전통적인 선율, 화성, 리듬을 갖춘 곡을 들을 때와 같은 지각 효과를 내면서도, 거의 전적으로 질감에 의해 움직이는 추상적인 소리 풍경이다.",
+     "이 곡의 스펙트럼 분석에는 <a href=\"https://theaudiostuff.com/tools/audio-spectrogram/\" target=\"_blank\" rel=\"noopener\">The Audio Stuff<\/a>의 온라인 오디오 스펙트로그램 도구를 썼다.",
+     "세로축은 주파수, 가로축은 시간, 색은 음량을 나타낸다.",
+     "오디오 파일 전체의 스펙트로그램은 다음과 같다.",
+     {
+      "img": "rohit_fig/spectrogram.webp",
+      "legend": "rohit_fig/legend.webp",
+      "alt": "「The Fall of Shadow Kingdom」의 스펙트로그램. 약 24분 동안 0~24 kHz",
+      "cap": "「The Fall of Shadow Kingdom」 전체 스펙트로그램. 색 범례: −120 dB에서 0 dBFS까지."
+     },
+     "17 kHz 부근에서 뚝 잘리는 것은 MP3 인코딩과 압축 때문이므로 이 예에서는 무시한다. 다만 4분 무렵이 되면 높은 주파수들이 커지는 것을 볼 수 있는데, 이때 고르지 않은 노이즈가 곡의 일부로 자리 잡는다. 스펙트럼에는 여러 소리와 악기가 부딪치며 전체 음량을 키우는 구간도 보인다. 스펙트럼 군데군데 나타나는 밝은 세로줄이 그것이다.",
+     "이 곡은 빽빽하지만 스펙트럼에는 불연속이 여럿 있어서, 어떤 주파수들은 예측할 수 있게 또는 예측할 수 없게 나타났다 사라진다. 이 불연속들이 곡의 질감과 움직임의 느낌에 이바지한다.",
+     "이를 질감의 움직임이 거의 또는 전혀 없는 것, 예컨대 1 kHz 사인파와 비교해 보자.",
+     {
+      "img": "rohit_fig/sine.webp",
+      "alt": "1 kHz 사인파의 스펙트럼. 변하지 않는 선 하나",
+      "cap": "1 kHz 사인파."
+     },
+     "또는 핑크 노이즈와도.",
+     {
+      "img": "rohit_fig/pink.webp",
+      "alt": "핑크 노이즈의 스펙트럼. 저음에서 고음으로 갈수록 음량이 고르게 줄어든다",
+      "cap": "핑크 노이즈."
+     },
+     "위의 두 스펙트럼에는 <a href=\"https://hzgenerator.com/spectrum-analyzer\" target=\"_blank\" rel=\"noopener\">Hz Generator의 스펙트럼 분석기<\/a>를 썼다.",
+     "핑크 노이즈의 경우 질감은 지각할 수 있지만, 음량의 분포가 시간에 따라 거의 변하지 않으므로 움직임은 없다. 전력 스펙트럼 밀도는 언제나 소리의 주파수에 반비례한다. 다시 말해 핑크 노이즈에서 5 kHz 신호는 시간이 지나도 100 Hz 신호만큼 강해지는 일이 없다.",
+     {
+      "h": "음향과 인간의 몸"
+     },
+     "지금까지 여러 연구(3)(4)(5)가 음악의 심리적·생리적 효과, 그리고 템포와 분위기가 에너지 수준과 기분에 미치는 영향을 밝혀 왔다.",
+     "그러나 이 연구들은 주로 선율 구성과 템포를 흔한 속성으로 갖는 전통적인 형태의 음악에 집중한다.",
+     "「음악과 소음: 같은가 다른가? 우리 몸이 말해 주는 것(Music and Noise: Same or Different? What Our Body Tells Us)」(6)은 음악과 소음을 “우리 몸과 감각에 와 닿는, 진동하며 전달 가능한 에너지”로 설명하고, 두 수준의 기술을 구분한다. “소리의 물리적·음향적 기술과 청자의 주관적·심리적 반응”이다. 음악과 소음 같은 음향 현상은 촉각에 영향을 미치고(7), 신체의 균형 감각을 맡는 전정계에도 영향을 미친다(8).",
+     "이는 큰 음량의 저주파에서 특히 그렇다. 저주파는 벽 같은 물리적 장애물에 잘 약해지지 않으며, 차량, 산업 기계, 폭발 같은 여러 인공 음원에서 흔히 나온다(9).",
+     {
+      "h3": "소음, 음량, 음악 취향"
+     },
+     "크고 낮은 주파수의 소리에 대한 흔한 생리적·심리적 반응은 짜증이나 불쾌감이다. 그러나 이는 개인마다 다른 여러 요인에 달려 있다.",
+     "소음과 질감을 주된 요소로 삼는 크거나 관습에서 벗어난 음악을 즐기는 것은 기본값이 아니다. 그런 음악이 즐겁게 지각되기까지 개인은 몇 단계의 적응과 사회화를 거친다.",
+     "큰 음악에 대한 조건화·적응·문화화(Conditioning, Adaptation and Acculturation to Loud Music, CAALM) 모델(10)에 따르면, 인터뷰에 응한 참여자들은 크고 관습에서 벗어난 음악을 즐기는 이유로 다음을 꼽았다.",
+     {
+      "num": [
+       "원치 않는 소리를 가림",
+       "취향이 비슷한 사람들과의 교류를 가능하게 함",
+       "불쾌한 생각을 가림",
+       "음파가 주는 신체적·촉각적 감각으로 인한 각성",
+       "개인의 정체성을 강조함"
+      ]
+     },
+     "이런 음악 양식에 계속 노출되고, 여기에 위 요인들이 만들어 내는 긍정적인 생리 반응이 더해지면, 개인의 지각은 시간이 지나며 짜증에서 즐거움으로 옮겨 간다.",
+     {
+      "h3": "썬 O))) 공연의 일화들"
+     },
+     "「음악과 소음: 같은가 다른가?」는 “초저주파와 저주파 소리를 감지하는 과정에 전정계와 촉각계가 관여하는 역할을 다감각적 음악 경험의 일부로 다루어야 한다”고 지적한다. 이 주관적 경험에 대한 메타분석은 찾을 수 없었으므로, 밴드 썬 O)))(Sunn O))))의 라이브 공연에 대한 일화를 인터넷 게시판에서 모았다.",
+     {
+      "q": [
+       "“라이브로 보고 나서야, 그들이 하는 것의 얼마나 많은 부분이 소리가 몸을 뚫고 진동할 때의 느낌에 관한 것인지 깨달았어요.",
+       "그들은 스튜디오보다 훨씬 더 라이브의 경험이에요. 제가 본 어떤 것과도 달랐어요.”"
+      ],
+      "src": "<a href=\"https://www.reddit.com/r/doommetal/comments/zg0csg/deleted_by_user/\" target=\"_blank\" rel=\"noopener\">Reddit, r/DoomMetal<\/a>"
+     },
+     {
+      "q": [
+       "“앰프가 내 내장을 탈구시키고 박살 냈다”"
+      ],
+      "src": "<a href=\"https://www.reddit.com/r/doommetal/comments/znwjn3/whats_your_sunn_o_live_experience_was_like_any/\" target=\"_blank\" rel=\"noopener\">Reddit, r/DoomMetal<\/a>"
+     },
+     {
+      "q": [
+       "“몸이 두들겨 맞고 주물러진다. 공기의 압력 때문에 그 무거움이 몸 안으로 파고든다. 무엇이 기억나느냐고? 인형이 되어 시공간을 떠다니던 것이 기억난다. 지각판 사이에 짓눌리고도 어떻게든 살아남은 것이 기억난다.”"
+      ],
+      "src": "Reddit, r/DoomMetal"
+     },
+     {
+      "q": [
+       "“말 그대로 숨 막혔어요. 소리 때문에 진짜로 숨쉬기가 힘들었다는 뜻이에요 ㅋㅋ. 어떤 주파수들이 두개골을 울리고 시야를 흐리게 하는 게 느껴지는 순간들이 있었고, 불협화음 화음들이 위상이 맞았다 어긋났다 할 때마다 파형 하나하나가 말 그대로 다 느껴져서 너무나 불편했어요.”"
+      ],
+      "src": "<a href=\"https://www.reddit.com/r/doommetal/comments/znwjn3/comment/j0kyewt/\" target=\"_blank\" rel=\"noopener\">Reddit, r/DoomMetal<\/a>"
+     },
+     {
+      "q": [
+       "“이건 몸으로 겪는 거예요. 소리를 듣기만 하는 게 아니라 느끼는 거고, 옷까지 떨려요. 온몸을 감싸는 몰입적인 라이브 경험이에요. 꼭 겪어 봐야 해요.”"
+      ],
+      "src": "<a href=\"https://www.facebook.com/groups/sunnohordesworldwide/posts/2330731520757919/\" target=\"_blank\" rel=\"noopener\">Facebook, Sunn O))) Hordes Worldwide Group<\/a>"
+     },
+     {
+      "q": [
+       "“기타 음악이라기보다는 파동끼리 부딪치게 하는 실험이었다. 한 사람이 다른 기타와 살짝 어긋나게 현을 밀어 올리자 건물 전체가 흔들렸다.”"
+      ],
+      "src": "<a href=\"https://www.modwiggler.com/forum/viewtopic.php?t=279788\" target=\"_blank\" rel=\"noopener\">Mod Wiggler Forum<\/a>"
+     },
+     {
+      "q": [
+       "“어느 순간에는 뿜어져 나온 진동과 거대한 소리의 반사로 장소 전체가 흔들리는 것 같았다. 진동을 빨아들이는 것은 콘크리트만이 아니라 우리 존재 자체였다.",
+       "이 전례 없는 소리 경험에 한동안 노출되자, 진동이 나를 온통 장악하는 것이 느껴졌다. 파동이 성대와 가슴을 뚫고 들어오는 것이 느껴질 정도였고, 더는 내 심장 박동을 느낄 수 없었다.”"
+      ],
+      "src": "<a href=\"https://unsafebutsound.com/sunn-o/\" target=\"_blank\" rel=\"noopener\">Unsafe But Sound<\/a>"
+     },
+     {
+      "h": "요약"
+     },
+     "음악은 흔히 선율, 리듬, 화성의 조합으로 설명되어 왔고, 전통적으로 적어도 이 가운데 두 요소가 한 곡을 빚는 데 큰 역할을 한다. 그러나 음악은 청각만이 아니라 촉각과 전정 감각을 포함한 여러 감각이 관여하는 다감각적 경험이라는 주장이 있다. 드론, 노이즈, 앰비언트 같은 관습에서 벗어난 음악 형식은 선율, 화성, 리듬의 전형적인 쓰임에서 벗어나며, 그 음악 경험은 대신 질감, 움직임, 음향으로 빚어진다. 이런 양식에 대한 스펙트럼 분석은 질감과 그 변화가 어떻게 움직임의 감각을 만들어 내는지 보여 줄 수 있으며, 소리의 신체적 경험은 촉각과 균형 감각을 일깨움으로써 우리의 지각을 빚을 수 있다.",
+     {
+      "h": "참고문헌"
+     },
+     {
+      "ol": [
+       "Erickson, Robert (1975). <a href=\"https://books.google.com/books?id=t3j6_ShXeWYC\" target=\"_blank\" rel=\"noopener\"><i>Sound Structure In Music<\/i><\/a>. University of California Press.",
+       "Grey, John (1975). <a href=\"https://ccrma.stanford.edu/files/papers/stanm2.pdf\" target=\"_blank\" rel=\"noopener\"><i>An Exploration of Musical Timbre<\/i><\/a>. Stanford.",
+       "Ni, Xiaoxi (2024). <a href=\"https://www.researchgate.net/publication/382426215_The_Impact_of_Music_on_Human%27s_Body_and_Its_Response\" target=\"_blank\" rel=\"noopener\">The Impact of Music on Human’s Body and Its Response<\/a>. <i>Communications in Humanities Research<\/i>, 27, 241–245. 10.54254/2753-7064/27/20232097.",
+       "Liu Y, Liu G, Wei D, Li Q, Yuan G, Wu S, Wang G and Zhao X (2018). <a href=\"https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.02118/full\" target=\"_blank\" rel=\"noopener\">Effects of Musical Tempo on Musicians’ and Non-musicians’ Emotional Experience When Listening to Music<\/a>. <i>Front. Psychol.<\/i> 9:2118. doi: 10.3389/fpsyg.2018.02118",
+       "Clark, Imogen &amp; Tamplin, Jeanette (2016). <a href=\"https://www.researchgate.net/publication/304711031_How_Music_Can_Influence_the_Body_Perspectives_From_Current_Research\" target=\"_blank\" rel=\"noopener\">How Music Can Influence the Body: Perspectives From Current Research<\/a>. <i>Voices: A World Forum for Music Therapy<\/i>, 16. 10.15845/voices.v16i2.871.",
+       "Reybrouck M, Podlipniak P, Welch D. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC6603256/\" target=\"_blank\" rel=\"noopener\">Music and Noise: Same or Different? What Our Body Tells Us<\/a>. <i>Front Psychol.<\/i> 2019 Jun 25;10:1153. doi: 10.3389/fpsyg.2019.01153. PMID: 31293465; PMCID: PMC6603256.",
+       "Huang J, Gamble D, Sarnlertsophon K, Wang X, Hsiao S. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC3485368/\" target=\"_blank\" rel=\"noopener\">Feeling music: integration of auditory and tactile inputs in musical meter perception<\/a>. <i>PLoS One<\/i>. 2012;7(10):e48496. doi: 10.1371/journal.pone.0048496. PMID: 23119038; PMCID: PMC3485368.",
+       "Neil Todd. <a href=\"https://pubs.aip.org/asa/jasa/article-abstract/110/1/380/552454/Evidence-for-a-behavioral-significance-of-saccular\" target=\"_blank\" rel=\"noopener\">Evidence for a behavioral significance of saccular acoustic sensitivity in humans<\/a>. <i>J. Acoust. Soc. Am.<\/i> 1 July 2001; 110 (1): 380–390.",
+       "Birgitta Berglund, Peter Hassmén, R. F. Soames Job. <a href=\"https://doi.org/10.1121/1.414863\" target=\"_blank\" rel=\"noopener\">Sources and effects of low‐frequency noise<\/a>. <i>J. Acoust. Soc. Am.<\/i> 1 May 1996; 99 (5): 2985–3002.",
+       "Welch D, Fremaux G. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC5580611/\" target=\"_blank\" rel=\"noopener\">Why Do People Like Loud Sound? A Qualitative Study<\/a>. <i>Int J Environ Res Public Health<\/i>. 2017 Aug 11;14(8):908. doi: 10.3390/ijerph14080908. PMID: 28800097; PMCID: PMC5580611."
+      ]
+     }
     ],
     "en": [
      "European music theory, dating back to the 18th century, has often broken down music into three basic components - melody, harmony and rhythm. It is possible to isolate these components in the vast majority of musical works across time and locations. However, several works exist outside this framework, and are recognised as music, inducing the same emotional and physical response from humans despite lacking one or more - sometimes all - of these components.",
@@ -1098,7 +2077,148 @@ window.DATA = {
      {
       "h3": "Acoustics"
      },
-     "Sound waves are physical phenomena that our ears pick up and our brains process. However, sound waves are just pressure waves in the medium that they are travelling through. This pressure is also perceived by the rest of the human body, and the strength of this perception varies based on the amplitude of the waves. This phenomenon applies to all forms of music, regardless of whether or not it follows the “melody, harmony and rhythm” convention of composition, but it is especially important in the overall effect and feeling of music genres such as ambient, drone and noise."
+     "Sound waves are physical phenomena that our ears pick up and our brains process. However, sound waves are just pressure waves in the medium that they are travelling through. This pressure is also perceived by the rest of the human body, and the strength of this perception varies based on the amplitude of the waves. This phenomenon applies to all forms of music, regardless of whether or not it follows the “melody, harmony and rhythm” convention of composition, but it is especially important in the overall effect and feeling of music genres such as ambient, drone and noise.",
+     {
+      "h": "Timbre, Texture and How They Create Movement"
+     },
+     {
+      "h3": "Texture and Timbre"
+     },
+     "In musical contexts, “texture” may refer to either of the two concepts that would be covered here. It may refer to the overall sonic layering of a composition, or it may refer to the “timbre” of a sound, such as the sound of a musical instrument, which gives it a distinct quality. Robert Erickson’s <i>Sound Structure of Music<\/i> (1), describes timbre as being determined by five acoustic parameters:",
+     {
+      "num": [
+       "The range between tonal and noiselike character - how close the sound resembles a pure tone and what is the range and spread of overtones it produces.",
+       "The spectral envelope - the plot of frequency vs loudness (in dB) over a range of frequencies.",
+       "The time envelope in terms of rise, duration and decay - whether the sounds are gradual, sharp, sustained or short.",
+       "The changes in both of spectral envelope and fundamental frequency",
+       "The prefix, an onset of sound quite dissimilar to the ensuing lasting vibration."
+      ]
+     },
+     "In <i>An Exploration of Musical Timbre<\/i> (2), John Grey notes that timbre is a complex phenomenon, and the problem of vast complexity of physical parameters given by any analysis on timbre, is yet to be solved.",
+     "Texture, as mentioned earlier, can also refer to the overall sonic layering of a composition. Different textures in music have been achieved through a wide array of techniques dating all the way back to antiquity. A soundscape created with sources and instruments of varied timbres can create its own unique textures.",
+     {
+      "h3": "Texture and Movement"
+     },
+     "Let us look at an example of how texture can effectively be used in music to create movement. The following is a brief analysis of <a href=\"https://www.youtube.com/watch?v=He-SVTxCOMU\" target=\"_blank\" rel=\"noopener\"><i>The Fall of Shadow Kingdom<\/i><\/a> by Natural Snow Buildings.",
+     "The piece begins with distorted radio broadcast/announcement samples layered on top of a sustained synth or bowed guitar with mild effects and modulation (possibly a delay, reverb, chorus or tremolo). Gradually, more layers of guitar wails are added on top, before eventually multiple layers get louder and an undertone of warm noise has enveloped the soundscape by around the 3 minute 20 second point of the piece.",
+     "Each layer either performs the role of flourishing this space with notes, or shifting the tone of the track by slowly shifting its pitch or modulation. The song gradually evolves, but does not point itself in any obvious direction until the end, where a mysterious acoustic folk melody is played on guitars and horns. It is an abstract landscape of sounds that has the same perceptual effects of listening to a musical piece with traditional melody, harmony and rhythm, but is driven almost entirely by textures.",
+     "A spectral analysis of the track was performed using an online audio spectrogram tool by <a href=\"https://theaudiostuff.com/tools/audio-spectrogram/\" target=\"_blank\" rel=\"noopener\">The Audio Stuff<\/a>.",
+     "The vertical axis represents the Frequency, the horizontal axis represents Time, and the colour coding represents the loudness.",
+     "A full spectrogram of the audio file looks like this:",
+     {
+      "img": "rohit_fig/spectrogram.webp",
+      "legend": "rohit_fig/legend.webp",
+      "alt": "Spectrogram of The Fall of Shadow Kingdom, 0 to 24 kHz over about 24 minutes",
+      "cap": "Full spectrogram of <i>The Fall of Shadow Kingdom<\/i>. Colour coding legend: −120 dB to 0 dBFS."
+     },
+     "The hard cut-off around 17 KHz is a consequence of MP3 encoding and compression, and will be ignored for this example. However, notice that the higher frequencies get louder by the 4 minute mark, where non-uniform noise has established itself as a part of the track. The spectrum also shows sections where multiple sounds and instruments clash and amplify the overall volume. This is seen in occasional bright vertical lines in the spectrum.",
+     "Despite the density of this piece, there are several discontinuities in the spectrum, with some frequencies fading in and out in predictable and unpredictable manners. These discontinuities contribute to the feeling of texture and movement in the piece.",
+     "Let us compare this with something that has very little to no textural movement, such as a 1KHz sine wave.",
+     {
+      "img": "rohit_fig/sine.webp",
+      "alt": "Spectrum of a 1 kHz sine wave: a single steady line",
+      "cap": "1 kHz sine wave."
+     },
+     "Or pink noise:",
+     {
+      "img": "rohit_fig/pink.webp",
+      "alt": "Spectrum of pink noise: loudness falling evenly from low to high frequencies",
+      "cap": "Pink noise."
+     },
+     "<a href=\"https://hzgenerator.com/spectrum-analyzer\" target=\"_blank\" rel=\"noopener\">Hz Generator’s spectrum analyzer<\/a> was used for the two spectra above.",
+     "In case of pink noise, one can perceive its texture, but there is no movement because the distribution of loudness does not change much across time. The power spectral density is always inversely proportional to the frequency of the sound. That is to say that a 5 KHz signal will never be as powerful as a 100 Hz signal across time in pink noise.",
+     {
+      "h": "Acoustics and the Human Body"
+     },
+     "Several studies in the past (3) (4) (5) have determined the psychological and physiological effects of music, and the impact of tempo and atmosphere on energy levels and mood.",
+     "However, these studies focus mainly on traditional forms of music where melodic composition and tempo are common attributes.",
+     "<i>Music and Noise: Same or Different? What Our Body Tells Us<\/i> (6), describes music and noise as “vibrational and transferable energy, which impinges upon our body and our senses” and defines two levels of description: “the physical-acoustic description of the sound and the subjective-psychological reactions by the listeners”. Acoustic phenomena such as music and noise affect the sensation of touch (7) as well as affect the vestibular system, which affects the sense of physical balance (8).",
+     "This is especially true for lower end frequencies at loud volumes, which are not attenuated by physical obstacles such as walls, and are commonly emitted by several artificial sources such as vehicles, industrial machinery and explosions (9).",
+     {
+      "h3": "Noise, Loudness and Music Taste"
+     },
+     "The common physiological and psychological response to loud, low frequency sounds is annoyance or discomfort. This, however, depends on several factors that vary with the individual.",
+     "Enjoyment of loud or unconventional music that uses noises and textures as their main component is not the default, and an individual goes through several phases of acclimatization and socialization before such music is perceived as enjoyable.",
+     "According to the Conditioning, Adaptation and Acculturation to Loud Music (CAALM) Model (10), participants that were interviewed cited the following reasons for their enjoyment of loud and unconventional music:",
+     {
+      "num": [
+       "Masking unwanted sounds",
+       "Enabling socialization with like-minded people",
+       "Masking unpleasant thoughts",
+       "Arousal in terms of physical and tactile sensation from sound waves",
+       "Emphasizing personal identity"
+      ]
+     },
+     "Continuous exposure to these musical styles, paired with a positive physiological response created by the above factors causes an individual’s perception to shift from annoyance to enjoyment over time.",
+     {
+      "h3": "Anecdotes From Sunn O))) Concerts"
+     },
+     "<i>Music and Noise: Same or Different? What Our Body Tells Us<\/i> notes that “the role of the vestibular and tactile systems being involved in the process of infrasound and lower-frequency sound detection should be treated as a part of multimodal music experience”. Since no meta-analysis of this subjective experience could be found, a compilation of anecdotes was gathered from internet forums for live performances of the band Sunn O))).",
+     {
+      "q": [
+       "“Seeing them live made me realise how much of what they do is about how the sound feels as it vibrates through your body.",
+       "They’re very much a live experience more than a studio one. Unlike anything else I’ve seen.”"
+      ],
+      "src": "<a href=\"https://www.reddit.com/r/doommetal/comments/zg0csg/deleted_by_user/\" target=\"_blank\" rel=\"noopener\">Reddit, r/DoomMetal<\/a>"
+     },
+     {
+      "q": [
+       "“Amps dislocated and destroyed my internal organs”"
+      ],
+      "src": "<a href=\"https://www.reddit.com/r/doommetal/comments/znwjn3/whats_your_sunn_o_live_experience_was_like_any/\" target=\"_blank\" rel=\"noopener\">Reddit, r/DoomMetal<\/a>"
+     },
+     {
+      "q": [
+       "“The body is bludgeoned and massaged. Air pressure makes it so that the heaviness works its way inside you. What do I remember? I remember floating through spacetime as a doll. I remember being crushed between tectonic plates and somehow surviving.”"
+      ],
+      "src": "Reddit, r/DoomMetal"
+     },
+     {
+      "q": [
+       "“It was literally breathtaking, as In the sound was literally making it hard for me to breathe lol. There were points were I could feel certain frequencies resonating my skull and blurring my vision, dissonant chords that made me absolutely uncomfortable cause I could literally feel every single waveform as it went in and out of phase”."
+      ],
+      "src": "<a href=\"https://www.reddit.com/r/doommetal/comments/znwjn3/comment/j0kyewt/\" target=\"_blank\" rel=\"noopener\">Reddit, r/DoomMetal<\/a>"
+     },
+     {
+      "q": [
+       "“It’s physical you are not just hearing the sound you are feeling, your clothes even vibrate. It’s an immersive all encompassing live experience - essential.”"
+      ],
+      "src": "<a href=\"https://www.facebook.com/groups/sunnohordesworldwide/posts/2330731520757919/\" target=\"_blank\" rel=\"noopener\">Facebook, Sunn O))) Hordes Worldwide Group<\/a>"
+     },
+     {
+      "q": [
+       "“It wasn’t so much guitar music as an experiment in waves clashing, the whole building was shaking when one of them bent a string slightly dissonant from the other guitar.”"
+      ],
+      "src": "<a href=\"https://www.modwiggler.com/forum/viewtopic.php?t=279788\" target=\"_blank\" rel=\"noopener\">Mod Wiggler Forum<\/a>"
+     },
+     {
+      "q": [
+       "“At one point it felt like the whole place was shaking with vibration emitted, massive sound reflection. It was not only the concrete that was absorbing the vibrations but our very own being.",
+       "After a while of being exposed to this unprecedented sound experience, I could feel the vibration taking over all of me, to the extent that I could feel the waves penetrating my vocal cords and my chest where I could not feel my heartbeat any longer.”"
+      ],
+      "src": "<a href=\"https://unsafebutsound.com/sunn-o/\" target=\"_blank\" rel=\"noopener\">Unsafe But Sound<\/a>"
+     },
+     {
+      "h": "Summary"
+     },
+     "Music has often been described as a combination of melody, rhythm and harmony, and traditionally, at least two of these components play a major role in shaping a music piece. However, music is argued to be a multi-modal experience that involves more senses than just hearing, including tactile and vestibular sensations. Unconventional musical forms such as drone, noise and ambient break away from the typical use of melody, harmony and rhythm, and the musical experience is instead shaped by textures, movement and acoustics. Spectral analyses of these styles can give insights into how this texture and variations in it can create a sense of movement, and the physical experience of sound can shape our perception by triggering sensations of touch and balance.",
+     {
+      "h": "References"
+     },
+     {
+      "ol": [
+       "Erickson, Robert (1975). <a href=\"https://books.google.com/books?id=t3j6_ShXeWYC\" target=\"_blank\" rel=\"noopener\"><i>Sound Structure In Music<\/i><\/a>. University of California Press.",
+       "Grey, John (1975). <a href=\"https://ccrma.stanford.edu/files/papers/stanm2.pdf\" target=\"_blank\" rel=\"noopener\"><i>An Exploration of Musical Timbre<\/i><\/a>. Stanford.",
+       "Ni, Xiaoxi (2024). <a href=\"https://www.researchgate.net/publication/382426215_The_Impact_of_Music_on_Human%27s_Body_and_Its_Response\" target=\"_blank\" rel=\"noopener\">The Impact of Music on Human’s Body and Its Response<\/a>. <i>Communications in Humanities Research<\/i>, 27, 241–245. 10.54254/2753-7064/27/20232097.",
+       "Liu Y, Liu G, Wei D, Li Q, Yuan G, Wu S, Wang G and Zhao X (2018). <a href=\"https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2018.02118/full\" target=\"_blank\" rel=\"noopener\">Effects of Musical Tempo on Musicians’ and Non-musicians’ Emotional Experience When Listening to Music<\/a>. <i>Front. Psychol.<\/i> 9:2118. doi: 10.3389/fpsyg.2018.02118",
+       "Clark, Imogen &amp; Tamplin, Jeanette (2016). <a href=\"https://www.researchgate.net/publication/304711031_How_Music_Can_Influence_the_Body_Perspectives_From_Current_Research\" target=\"_blank\" rel=\"noopener\">How Music Can Influence the Body: Perspectives From Current Research<\/a>. <i>Voices: A World Forum for Music Therapy<\/i>, 16. 10.15845/voices.v16i2.871.",
+       "Reybrouck M, Podlipniak P, Welch D. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC6603256/\" target=\"_blank\" rel=\"noopener\">Music and Noise: Same or Different? What Our Body Tells Us<\/a>. <i>Front Psychol.<\/i> 2019 Jun 25;10:1153. doi: 10.3389/fpsyg.2019.01153. PMID: 31293465; PMCID: PMC6603256.",
+       "Huang J, Gamble D, Sarnlertsophon K, Wang X, Hsiao S. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC3485368/\" target=\"_blank\" rel=\"noopener\">Feeling music: integration of auditory and tactile inputs in musical meter perception<\/a>. <i>PLoS One<\/i>. 2012;7(10):e48496. doi: 10.1371/journal.pone.0048496. PMID: 23119038; PMCID: PMC3485368.",
+       "Neil Todd. <a href=\"https://pubs.aip.org/asa/jasa/article-abstract/110/1/380/552454/Evidence-for-a-behavioral-significance-of-saccular\" target=\"_blank\" rel=\"noopener\">Evidence for a behavioral significance of saccular acoustic sensitivity in humans<\/a>. <i>J. Acoust. Soc. Am.<\/i> 1 July 2001; 110 (1): 380–390.",
+       "Birgitta Berglund, Peter Hassmén, R. F. Soames Job. <a href=\"https://doi.org/10.1121/1.414863\" target=\"_blank\" rel=\"noopener\">Sources and effects of low‐frequency noise<\/a>. <i>J. Acoust. Soc. Am.<\/i> 1 May 1996; 99 (5): 2985–3002.",
+       "Welch D, Fremaux G. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC5580611/\" target=\"_blank\" rel=\"noopener\">Why Do People Like Loud Sound? A Qualitative Study<\/a>. <i>Int J Environ Res Public Health<\/i>. 2017 Aug 11;14(8):908. doi: 10.3390/ijerph14080908. PMID: 28800097; PMCID: PMC5580611."
+      ]
+     }
     ]
    },
    "role": {
