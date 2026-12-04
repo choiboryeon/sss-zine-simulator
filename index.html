@@ -135,7 +135,7 @@ h1,h2,h3,p{margin:0}
 .gd .sf{position:absolute;inset:5mm;border:.2mm dotted #c0392b;opacity:.45}
 .gd .tag{position:absolute;bottom:2mm;left:50%;transform:translateX(-50%);font:7pt/1.3 var(--mono);color:var(--guide);background:rgba(255,255,255,.8);padding:0 1.5mm;white-space:nowrap}
 .full{position:absolute;inset:0}
-.full.art{overflow:hidden;background:#fff}
+.full.art{overflow:hidden}
 .full.art img{position:absolute;max-width:none}
 .ph{position:absolute;inset:12mm;border:.35mm dashed #8a8178;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2mm;text-align:center;font:8.5pt/1.5 "Gowun Batang",serif;color:#6c645b;
   background:repeating-linear-gradient(135deg,transparent 0 3mm,rgba(0,0,0,.035) 3mm 3.6mm)}
@@ -419,13 +419,13 @@ function applySize(){
   PW = s[2]||Math.max(60,Math.min(320,+ST.cw||148)); PH = s[3]||Math.max(60,Math.min(420,+ST.ch||210));
   document.documentElement.style.setProperty('--pw',PW+'mm'); document.documentElement.style.setProperty('--ph',PH+'mm');
 }
-const DEF = {notes:'foot',size:'a5',cw:148,ch:210,lang:'en',cover:'self',paper:'m100',cal:0.11,ccal:0.26,fs:9.5,lh:1.72,mt:22,mb:26,mi:16,mo:30,tv:4, bind:'perfect', gut:4,start:'page',
+const DEF = {notes:'foot',size:'a5',cw:148,ch:210,lang:'en',cover:'self',paper:'m100',cal:0.11,ccal:0.26,fs:9.5,lh:1.72,mt:22,mb:26,mi:16,mo:30,tv:5, bind:'perfect', gut:4,start:'page',
   order:['hangsi','ghost2','agnes','anikin','aditya','boryeon','rohit'],
-  on:{hangsi:true,ghost2:true,agnes:true,anikin:true,aditya:true,boryeon:true,rohit:true},
+  on:{hangsi:true,ghost2:true,agnes:false,anikin:true,aditya:true,boryeon:true,rohit:true},
   agnesN:4, artPct:10, artSrc:'works', anikin:'quarter', figs:true, supp:false, toc:true, bios:true, colo:true, guides:false, creep:true, view:'3d', at:0, turn:0, ax:22, ay:-18, zoom:1, focus:'c'};
 let ST = load();
 const KEY='sss-a5-sim-2';
-function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ if(!(s.tv>=2)){ ['fs','lh','mt','mb','mi','mo'].forEach(k=>delete s[k]); s.tv=2; } if(!(s.tv>=3)){ delete s.anikin; delete s.artSrc; s.tv=3; } if(!(s.tv>=4)){ s.bind='perfect'; s.tv=4; } const o={...DEF,...s,on:{...DEF.on,...(s.on||{})}}; o.order=o.order.filter(id=>DEF.order.includes(id)); DEF.order.forEach(id=>{ if(!o.order.includes(id)) o.order.push(id); }); return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); }
+function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ if(!(s.tv>=2)){ ['fs','lh','mt','mb','mi','mo'].forEach(k=>delete s[k]); s.tv=2; } if(!(s.tv>=3)){ delete s.anikin; delete s.artSrc; s.tv=3; } if(!(s.tv>=4)){ s.bind='perfect'; s.tv=4; } if(!(s.tv>=5)){ s.on={...(s.on||{}),agnes:false}; s.tv=5; } const o={...DEF,...s,on:{...DEF.on,...(s.on||{})}}; o.order=o.order.filter(id=>DEF.order.includes(id)); DEF.order.forEach(id=>{ if(!o.order.includes(id)) o.order.push(id); }); return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(ST)); }catch(e){} }
 const P = Object.fromEntries(D.pieces.map(p=>[p.id,p]));
 const L = o => o ? (o[ST.lang] ?? o.ko ?? '') : '';
@@ -875,13 +875,15 @@ function renderSpread(){
 /* 글로 이동: 각 구간의 첫 쪽(빈 쪽, 간지 제외)을 읽는 순서의 위치로 */
 function jumpList(){
   const L=[], seen=new Set();
-  readingList().forEach((x,ri)=>{ const s=x.p.sec; if(seen.has(s)||s==='art'||x.p.kind==='blank') return; seen.add(s);
+  readingList().forEach((x,ri)=>{ const s=x.p.sec;
+    if(x.p.kind==='art' && x.p.work && !seen.has('w:'+x.p.work)){ seen.add('w:'+x.p.work); const w=ARTMAP[x.p.work]; L.push({sec:'art', ri, label:`박지수 간지: ${w?w.title:''}`}); return; }
+    if(seen.has(s)||s==='art'||x.p.kind==='blank') return; seen.add(s);
     L.push({sec:s, ri, label: s==='front'?'표지':s==='back'?'필자 소개, 판권':NAME(s)}); });
   return L;
 }
 const spreadOf = ri => ri===0 ? 0 : Math.floor((ri+1)/2);
 const turnOf = ri => Math.ceil(ri/2);
-function jumpHTML(id){ return `<select id="${id}" aria-label="글로 이동"><option value="">글로 이동</option>${jumpList().map(j=>`<option value="${j.ri}">${esc(j.label)}</option>`).join('')}</select>`; }
+function jumpHTML(id){ return `<select id="${id}" aria-label="글, 간지로 이동"><option value="">글, 간지로 이동</option>${jumpList().map(j=>`<option value="${j.ri}">${esc(j.label)}</option>`).join('')}</select>`; }
 /* 지금 보이는 쪽이 속한 구간을 선택 상자에 표시 */
 function markJump(sel, ri){ if(!sel) return; const L=jumpList(); let v=''; for(const j of L){ if(j.ri<=ri) v=String(j.ri); } sel.value=v; }
 function secName(id){ if(id==='front') return '앞부분'; if(id==='back') return '뒷부분'; return NAME(id); }
@@ -1119,9 +1121,9 @@ function BookModel(opt){
 }
 
 /* ---------- 무선 책자의 단면 모형 ----------
-   낱장 L(0이 앞표지)은 등에서 앞마구리로 뻗는 띠입니다. 닫힌 책에서는 등이 곧게 서 있고, 펼치면
-   등이 펼친 자리를 바닥으로 하는 원호로 휩니다. 낱장은 등의 제자리에서 솟아 자기 묶음 높이로 눕습니다.
-   그래서 가운데 쪽일수록 등 쪽에서 깊이 꺼지고, 그 폭만큼 안쪽이 덜 보입니다. */
+   낱장 L(0이 앞표지)은 등에서 앞마구리로 뻗는 띠입니다. 등은 접착되어 휘지 않는 판이고,
+   낱장은 그 판에서 솟아 자기 쪽으로 휘어 눕습니다. 그래서 펼친 자리 가까이는 깊은 골이 생겨
+   그 폭만큼 안쪽이 보이지 않습니다. */
 function PerfectModel(opt){
   const W=opt.W||148, nL=opt.nL;
   const th = L => (opt.plus && (L===0||L===nL-1)) ? opt.ccal : opt.cal;
@@ -1146,30 +1148,35 @@ function PerfectModel(opt){
       out.push([path[i][0]+(path[i+1][0]-path[i][0])*f, path[i][1]+(path[i+1][1]-path[i][1])*f]); }
     return out;
   }
-  /* 펼친 등: u는 앞표지부터 쌓인 두께. 펼친 자리 s가 원호의 바닥 */
-  function spine(n){
-    if(n<=0||n>=nL) return null;
-    const s=cum[n], k=(Math.PI*0.42)/Math.max(s,T-s,0.5), z0=0.15;
-    return u=>{ const a=k*(u-s); return {x:Math.sin(a)/k, z:z0+(1-Math.cos(a))/k, nx:-Math.sin(a), nz:Math.cos(a)}; };
+  /* 등 덩어리: 접착된 낱장 끝은 휘지 않는 판처럼 함께 움직입니다. 펼친 자리의 비율 f에 따라 기울기가 바뀌어,
+     닫힌 책에서는 곧게 서고(f=0, 1) 가운데를 펼치면 바닥에 납작하게 눕습니다(f=0.5).
+     u는 앞표지부터 쌓인 두께, 판의 바깥면이 B0에서 시작합니다 */
+  const HB=0.4, R0=5, SAG=38;
+  function block(n){
+    const s=cum[Math.max(0,Math.min(nL,n))], f=s/T, a=Math.PI*(f-0.5), ca=Math.cos(a), sa=Math.sin(a);
+    const B0=[-s*ca, sa<0 ? -T*sa : 0];
+    return {a,ca,sa,nx:-sa,nz:ca,at:(u,h)=>[B0[0]+u*ca-sa*h, B0[1]+u*sa+ca*h]};
   }
+  /* 낱장은 판에서 수직으로 솟아, 같은 중심을 도는 원호로 자기 쪽으로 눕고, 다시 완만하게 묶음 높이로 내려앉습니다.
+     같은 중심이라 바깥(등에서 먼) 낱장일수록 반지름이 커서 층이 겹치지 않습니다 */
   function rest(L, n){
-    const S=stacks(n), zL=S.z[L], far=W*3, side=L<n?-1:1, sp=spine(n);
-    if(!sp) return sample([[0,zL],[side*far,zL]], arcs[L]);
-    const r=sp(cum[L]+th(L)/2), P0=[r.x,r.z];
-    const rise=zL-r.z, w=Math.max(0,Math.min(1,rise/2));
-    let dx=(1-w)*side + w*(r.nx+side*0.7), dz=w*r.nz; const dl=Math.hypot(dx,dz)||1; dx/=dl; dz/=dl;
-    const P1=[r.x+side*(2+1.5*Math.abs(rise)), zL], d=Math.hypot(P1[0]-P0[0],P1[1]-P0[1]), h=0.45*d;
-    const C1=[P0[0]+dx*h, P0[1]+dz*h], C2=[P1[0]-side*h, P1[1]];
-    const path=[]; for(let i=0;i<=20;i++){ const t=i/20, u=1-t;
-      path.push([u*u*u*P0[0]+3*u*u*t*C1[0]+3*u*t*t*C2[0]+t*t*t*P1[0], u*u*u*P0[1]+3*u*u*t*C1[1]+3*u*t*t*C2[1]+t*t*t*P1[1]]); }
-    path.push([side*far,zL]);
+    const S=stacks(n), zt=S.z[L], far=W*3, side=L<n?-1:1, B=block(n);
+    const u=cum[L]+th(L)/2, P=B.at(u,HB), path=[P];
+    const C = side>0 ? B.at(T+R0,HB) : B.at(-R0,HB);
+    const beta = side>0 ? Math.PI/2+B.a : Math.PI/2-B.a, rot=-side*beta;
+    if(beta>1e-4){ const dx=P[0]-C[0], dz=P[1]-C[1];
+      for(let i=1;i<=18;i++){ const t=rot*i/18, c=Math.cos(t), sn=Math.sin(t); path.push([C[0]+dx*c-dz*sn, C[1]+dx*sn+dz*c]); } }
+    const E=path[path.length-1];
+    if(Math.abs(E[1]-zt)>0.01){ const Q=[E[0]+side*SAG, zt], h=SAG*0.5;
+      for(let i=1;i<=16;i++){ const t=i/16, v=1-t;
+        path.push([v*v*v*E[0]+3*v*v*t*(E[0]+side*h)+3*v*t*t*(Q[0]-side*h)+t*t*t*Q[0], v*v*v*E[1]+3*v*v*t*E[1]+3*v*t*t*Q[1]+t*t*t*Q[1]]); } }
+    path.push([side*far, path[path.length-1][1]]);
     return sample(path, arcs[L]);
   }
-  /* 표지가 감싸는 책등 면의 점들 */
+  /* 표지가 감싸는 책등 면: 판의 바깥면을 따라 */
   function spinePath(n, K=24){
-    const sp=spine(n), out=[];
-    if(!sp){ const x = n>=nL ? 0.15 : -0.15; for(let i=0;i<=K;i++) out.push([x, n>=nL ? T*i/K : T*(1-i/K)]); return out; }
-    for(let i=0;i<=K;i++){ const r=sp(T*i/K); out.push([r.x-r.nx*0.2, r.z-r.nz*0.2]); }
+    const B=block(n), out=[];
+    for(let i=0;i<=K;i++) out.push(B.at(T*i/K,-0.2));
     return out;
   }
   return {W,nL,nS:nL/2,th,sheetOf,rClosed,arcs,stacks,rest,spinePath,T};
