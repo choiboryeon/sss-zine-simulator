@@ -1,4 +1,4 @@
-<title>SSS 중철 시뮬레이터</title>
+<title>SSS 제본 시뮬레이터</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,6 +101,8 @@ h1,h2,h3,p{margin:0}
 .spr .slot .pg{box-shadow:0 1px 2px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.10)}
 .spr .gutter{position:absolute;top:3mm;bottom:3mm;left:calc(3mm + var(--pw));width:0;border-left:.25mm solid rgba(0,0,0,.25);z-index:2}
 .spr .gutter.solo{display:none}
+/* 무선: 등 쪽 그늘. 접착된 안쪽은 끝까지 펼쳐지지 않습니다 */
+.spr.pf::after{content:"";position:absolute;top:3mm;bottom:3mm;left:calc(3mm + var(--pw) - 9mm);width:18mm;pointer-events:none;z-index:3;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.07) 40%,rgba(0,0,0,.2) 50%,rgba(0,0,0,.07) 60%,rgba(0,0,0,0))}
 .caption{margin-top:12px;text-align:center;font-size:12.5px;color:var(--ink-2)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:8px;font-size:11.5px;color:var(--ink-2)}
 .legend i{display:inline-block;width:14px;height:10px;margin-right:5px;vertical-align:-1px}
@@ -280,7 +282,7 @@ h1,h2,h3,p{margin:0}
 <div class="app" id="app">
   <aside class="side" aria-label="설정">
     <div class="brand">
-      <h1>SSS 중철 시뮬레이터</h1>
+      <h1>SSS 제본 시뮬레이터</h1>
     </div>
 
     <div class="grp">
@@ -290,7 +292,11 @@ h1,h2,h3,p{margin:0}
         <button id="lang-ko" data-lang="ko">한국어</button>
         <button id="lang-both" data-lang="both">한영 합본</button>
       </div>
-      <div class="seg" role="group" aria-label="표지">
+      <div class="seg" role="group" aria-label="제본">
+        <button id="bind-perfect" data-bind="perfect">무선 제본</button>
+        <button id="bind-saddle" data-bind="saddle">중철</button>
+      </div>
+      <div class="seg" role="group" aria-label="표지" id="coverSeg">
         <button id="cov-self" data-cover="self">자체 표지</button>
         <button id="cov-plus" data-cover="plus">별도 표지</button>
       </div>
@@ -331,6 +337,7 @@ h1,h2,h3,p{margin:0}
       </div>
       <label class="fld"><span>글 시작</span>
         <select id="start"><option value="page">다음 쪽</option><option value="recto">오른쪽 쪽</option></select></label>
+      <label class="fld" id="gutF"><span>등 여유 mm (무선, 안쪽 여백에 더함)</span><input id="gut" type="number" min="0" max="15" step="0.5"></label>
     </div>
 
     <div class="grp">
@@ -412,19 +419,21 @@ function applySize(){
   PW = s[2]||Math.max(60,Math.min(320,+ST.cw||148)); PH = s[3]||Math.max(60,Math.min(420,+ST.ch||210));
   document.documentElement.style.setProperty('--pw',PW+'mm'); document.documentElement.style.setProperty('--ph',PH+'mm');
 }
-const DEF = {notes:'foot',size:'a5',cw:148,ch:210,lang:'en',cover:'self',paper:'m100',cal:0.11,ccal:0.26,fs:9.5,lh:1.72,mt:22,mb:26,mi:16,mo:30,tv:3,start:'page',
+const DEF = {notes:'foot',size:'a5',cw:148,ch:210,lang:'en',cover:'self',paper:'m100',cal:0.11,ccal:0.26,fs:9.5,lh:1.72,mt:22,mb:26,mi:16,mo:30,tv:4, bind:'perfect', gut:4,start:'page',
   order:['hangsi','ghost2','agnes','anikin','aditya','boryeon','rohit'],
   on:{hangsi:true,ghost2:true,agnes:true,anikin:true,aditya:true,boryeon:true,rohit:true},
   agnesN:4, artPct:10, artSrc:'works', anikin:'quarter', figs:true, supp:false, toc:true, bios:true, colo:true, guides:false, creep:true, view:'3d', at:0, turn:0, ax:22, ay:-18, zoom:1, focus:'c'};
 let ST = load();
 const KEY='sss-a5-sim-2';
-function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ if(!(s.tv>=2)){ ['fs','lh','mt','mb','mi','mo'].forEach(k=>delete s[k]); s.tv=2; } if(!(s.tv>=3)){ delete s.anikin; delete s.artSrc; s.tv=3; } const o={...DEF,...s,on:{...DEF.on,...(s.on||{})}}; o.order=o.order.filter(id=>DEF.order.includes(id)); DEF.order.forEach(id=>{ if(!o.order.includes(id)) o.order.push(id); }); return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); }
+function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ if(!(s.tv>=2)){ ['fs','lh','mt','mb','mi','mo'].forEach(k=>delete s[k]); s.tv=2; } if(!(s.tv>=3)){ delete s.anikin; delete s.artSrc; s.tv=3; } if(!(s.tv>=4)){ s.bind='perfect'; s.tv=4; } const o={...DEF,...s,on:{...DEF.on,...(s.on||{})}}; o.order=o.order.filter(id=>DEF.order.includes(id)); DEF.order.forEach(id=>{ if(!o.order.includes(id)) o.order.push(id); }); return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(ST)); }catch(e){} }
 const P = Object.fromEntries(D.pieces.map(p=>[p.id,p]));
 const L = o => o ? (o[ST.lang] ?? o.ko ?? '') : '';
 /* 합본일 때 앞뒤 쪽(속표지, 차례, 판권)의 조판 언어 */
 const TL = () => ST.lang==='both' ? 'en' : ST.lang;
 const BOTH = () => ST.lang==='both';
+/* 무선 제본: 낱장을 쌓아 등을 접착. 표지는 늘 별도이고 책등이 생깁니다 */
+const PERF = () => ST.bind==='perfect';
 const NAME = id => id==='art' ? '박지수 간지' : strip(L(P[id].plain));
 
 /* ---------- 원고를 블록으로 ---------- */
@@ -442,7 +451,7 @@ function bodyBlocks(arr, notes){   /* notes: 측면 각주를 모을 객체. 없
     if(b.verse){ b.verse.forEach((v,i)=>out.push({k:'p',html:inl(v),cls:'verse'+(i===0?' start':'')})); after=false; continue; }
     if(b.gap){ out.push({k:'p',html:inl(b.gap),cls:'gap'}); after=false; continue; }
     if(b.dl){ out.push({k:'dl',html:b.dl.map(([t,d])=>`<dt>${t}</dt><dd>${inl(d)}</dd>`).join('')}); continue; }
-    if(b.f){ out.push({k:'pre',html:esc(b.f)}); continue; }
+    if(b.f){ out.push({k:'pre',html:b.f.replace(/<br\s*\/?>/gi,'\n')}); continue; }   /* 원고의 수식은 <br>로 줄을 나누고 &nbsp;로 맞춥니다 */
     if(b.ul){ b.ul.forEach((x,i)=>out.push({k:'ul',html:inl(x),cls:(i===0?'s':'')+(i===b.ul.length-1?' z':'')})); continue; }
     if(b.num){ b.num.forEach((x,i)=>out.push({k:'oe',html:inl(x),start:i+1,cls:(i===0?'s':'')+(i===b.num.length-1?' z':'')})); continue; }
     if(b.ol){ b.ol.forEach((x,i)=>out.push({k:'notes',html:x,start:i+1})); continue; }
@@ -605,9 +614,10 @@ function shrink(node){
 }
 /* 여백. 측면 각주에서는 판형 비율로 정하고, 바깥 여백 안에 주석 단을 둡니다 */
 function marg(){
-  if(ST.notes!=='side') return {mt:ST.mt,mb:ST.mb,mi:ST.mi,mo:ST.mo,nw:0,ng:0,hx:Math.max(4,ST.mo-12)};
+  const gx = PERF() ? (+ST.gut||0) : 0;
+  if(ST.notes!=='side') return {mt:ST.mt,mb:ST.mb,mi:ST.mi+gx,mo:ST.mo,nw:0,ng:0,hx:Math.max(4,ST.mo-12)};
   const r=v=>Math.round(v*2)/2, mi=r(PW*.105), mo=r(PW*.315), nw=r(PW*.20), ng=r(PW*.035);
-  return {mt:r(PH*.105), mb:r(PH*.125), mi, mo, nw, ng, hx:Math.max(3.5, r((mo-ng-nw)/2-1.5))};
+  return {mt:r(PH*.105), mb:r(PH*.125), mi:mi+gx, mo, nw, ng, hx:Math.max(3.5, r((mo-ng-nw)/2-1.5))};
 }
 function applyVars(el){
   const g=marg();
@@ -620,7 +630,7 @@ let BOOK=null;   /* {pages:[...], cover:[...]|null} */
 function paginate(){
   const meas=$('#meas'); applyVars(meas);
   M.className='fr tx '+TL(); M.lang=TL();
-  const pages=[]; const self=ST.cover==='self';
+  const pages=[]; const self=ST.cover==='self' && !PERF();
   const push = pg => pages.push(pg);
   if(self){ push({kind:'cover',sec:'front',label:'표1'}); push({kind:'blank',sec:'front',label:'표2'}); }
   let cur=null, deferred=[];
@@ -697,7 +707,8 @@ function paginate(){
   if(ST.colo) tail.push({kind:'colophon',sec:'back',label:'판권면'});
   if(self){ tail.push({kind:'blank',sec:'back',label:'표3'}); tail.push({kind:'cover4',sec:'back',label:'표4'}); }
   const contentN = pages.length + tail.length;
-  const pad = (4 - contentN%4)%4;
+  const unit = PERF() ? 2 : 4;   /* 무선은 낱장이라 짝수면 됩니다 */
+  const pad = (unit - contentN%unit)%unit;
   for(let i=0;i<pad;i++) pages.push({kind:'blank',sec:'back',label:'빈 쪽 (분량 맞춤)',pad:1});
   pages.push(...tail);
   const cover = self ? null : [{kind:'cover',sec:'front',label:'표1'},{kind:'blank',sec:'front',label:'표2'},{kind:'blank',sec:'back',label:'표3'},{kind:'cover4',sec:'back',label:'표4'}];
@@ -788,7 +799,7 @@ function spreads(){
 }
 function nm(x){ if(!x) return ''; return x.idx==null ? x.p.label : String(x.idx); }
 function spreadEl(pair){
-  const s=document.createElement('div'); s.className='spr';
+  const s=document.createElement('div'); s.className='spr'+(PERF()&&pair[0]&&pair[1]?' pf':'');
   s.innerHTML='<div class="bl"></div>';
   pair.forEach((x,i)=>{ const slot=document.createElement('div'); slot.className='slot'+(x?'':' empty'); if(x) slot.append(pageEl(x.p,x.idx)); s.append(slot); });
   const g=document.createElement('div'); g.className='gutter'+(pair[0]&&pair[1]?'':' solo'); s.append(g);
@@ -798,18 +809,31 @@ function spreadEl(pair){
 
 /* ---------- 계산 ---------- */
 function calc(){
-  const N=BOOK.pages.length, sheets=N/4, plus=!!BOOK.cover;
+  const N=BOOK.pages.length, sheets=N/4, plus=!!BOOK.cover, leaves=N/2;
   const thick = N/2*ST.cal + (plus?2*ST.ccal:0);
+  const spine = N/2*ST.cal + (plus?2*ST.ccal:0);   /* 무선 책등 폭: 본문 덩어리에 표지 두께를 더함 */
   const base = plus ? ST.ccal : 0;
   const shift = i => base + i*ST.cal;        /* 바깥에서 i번째 본문 대지가 앞마구리 쪽으로 밀려 나오는 양 */
-  return {N, sheets, plus, thick, creep: shift(sheets-1), shift, total: N+(plus?4:0)};
+  if(PERF()) return {N, sheets, leaves, plus, thick, spine, creep:0, shift:()=>0, total: N+(plus?4:0)};
+  return {N, sheets, leaves, plus, thick, spine, creep: shift(sheets-1), shift, total: N+(plus?4:0)};
 }
 
 /* ---------- 화면 ---------- */
 const V=$('#view');
 function renderStats(){
   const c=calc(), ko=ST.lang==='ko';
-  const warn = c.total>64 || c.thick>5;
+  const warn = !PERF() && (c.total>64 || c.thick>5);
+  if(PERF()){ const g=marg();
+    $('#stats').innerHTML = `
+   <div class="stat big"><b class="num">${c.N}</b><span>본문 쪽 (+표지 4)</span></div>
+   <div class="stat"><b>${BOOK.contentN}${BOOK.pad?` + ${BOOK.pad}`:''}</b><span>내용${BOOK.pad?' + 빈 쪽':''}</span></div>
+   <div class="stat"><b>${c.leaves}</b><span>낱장 ${PW}x${PH}</span></div>
+   <div class="stat"><b>${c.spine.toFixed(1)} mm</b><span>책등</span></div>
+   <div class="stat"><b>${(2*PW+c.spine).toFixed(1)} x ${PH}</b><span>표지 펼침 mm</span></div>
+   <div class="stat"><b>${BOOK.art}쪽</b><span>간지 ${(BOOK.art/c.total*100).toFixed(0)}%</span></div>`;
+    const a=[]; if(g.mi<18) a.push(`무선 제본은 등 쪽이 다 펼쳐지지 않습니다. 안쪽 여백 18mm 이상을 권합니다 (지금 ${g.mi}mm)`);
+    if(c.spine<3) a.push(`책등이 ${c.spine.toFixed(1)}mm로 얇아 무선 제본이 어려울 수 있습니다`);
+    $('#alerts').innerHTML=a.map(x=>`<p class="alert">${x}</p>`).join(''); return; }
   $('#stats').innerHTML = `
    <div class="stat big"><b class="num">${c.N}</b><span>${c.plus?'본문 쪽 (+표지 4)':'쪽'}</span></div>
    <div class="stat"><b>${BOOK.contentN}${BOOK.pad?` + ${BOOK.pad}`:''}</b><span>내용${BOOK.pad?' + 빈 쪽':''}</span></div>
@@ -922,7 +946,31 @@ function pressEl(pair, shift){
   if(shift) e.insertAdjacentHTML('beforeend',`<span class="shiftlbl" style="left:8mm">${ST.creep?'보정 적용':'보정 필요'} ${shift.toFixed(2)}mm</span>`);
   return e;
 }
+/* 무선: 표지 한 장을 펼친 모습. 바깥면은 표4 | 책등 | 표1, 안쪽면은 표2 | 책등 | 표3 */
+function renderCoverSpread(){
+  const c=calc(), sp=c.spine, B=3, Wt=2*PW+sp, C=BOOK.cover||[];
+  const cv = k => C[k] ? {p:C[k],idx:null} : null;
+  V.innerHTML=`<p class="note-p">무선 제본은 본문 낱장 ${c.leaves}장을 쌓아 등을 접착하고, 표지 한 장으로 감쌉니다. 표지는 책등 ${sp.toFixed(1)}mm를 사이에 둔 한 장으로 인쇄합니다.</p><div class="sheets" id="sh"></div>`;
+  const box=$('#sh'), avail=Math.min(V.clientWidth-32,1200), s=avail/((Wt+2*B+12)*MM);
+  const one=(lbl,L,Rr,spineTxt)=>{
+    const d=document.createElement('section'); d.className='sheet';
+    d.innerHTML=`<h3>${lbl}<small>재단 ${Wt.toFixed(1)} x ${PH} mm</small><small>도련 포함 ${(Wt+2*B).toFixed(1)} x ${PH+2*B} mm</small></h3>`;
+    const sv=document.createElement('div'); sv.className='sv'; sv.style.width=(Wt+2*B+12)*MM*s+'px'; sv.style.height=(PH+2*B+12)*MM*s+'px';
+    const e=document.createElement('div'); e.className='press'; e.style.width=(Wt+2*B+12)+'mm'; e.style.height=(PH+2*B+12)+'mm'; e.style.transform=`scale(${s})`;
+    const x0=6+B, y0=6+B;
+    const put=(x,pg)=>{ const w=document.createElement('div'); w.style.cssText=`position:absolute;left:${x}mm;top:${y0}mm;width:${PW}mm;height:${PH}mm;overflow:hidden`; if(pg) w.append(pageEl(pg.p,pg.idx)); e.append(w); };
+    put(x0,L); put(x0+PW+sp,Rr);
+    e.insertAdjacentHTML('beforeend',`<div style="position:absolute;left:${x0+PW}mm;top:${y0}mm;width:${sp}mm;height:${PH}mm;background:#efeae0;display:flex;align-items:center;justify-content:center;overflow:hidden"><span style="writing-mode:vertical-rl;font:${Math.min(7,Math.max(3,sp*.55))}pt/1 'IM Fell French Canon','Song Myung',serif;color:#141210;white-space:nowrap">${spineTxt}</span></div>`);
+    [x0+PW, x0+PW+sp].forEach(x=>e.insertAdjacentHTML('beforeend',`<div class="fold" style="left:${x}mm;top:${6}mm;bottom:${6}mm"></div>`));
+    e.insertAdjacentHTML('beforeend',`<div style="position:absolute;left:${x0}mm;top:${y0}mm;width:${Wt}mm;height:${PH}mm;outline:.15mm solid #000;pointer-events:none"></div><div style="position:absolute;left:6mm;top:6mm;width:${Wt+2*B}mm;height:${PH+2*B}mm;background:var(--bleed);z-index:-1"></div>`);
+    e.insertAdjacentHTML('beforeend',`<span class="pn" style="left:${x0+2}mm">${esc(nm(L))}</span><span class="pn" style="left:${x0+PW+sp+2}mm">${esc(nm(Rr))}</span><span class="shiftlbl" style="left:${x0+PW-2}mm">책등 ${sp.toFixed(1)}mm</span>`);
+    sv.append(e); d.append(sv); box.append(d);
+  };
+  one('바깥면', cv(3), cv(0), 'SSS  System for Subsonic Skills');
+  one('안쪽면', cv(1), cv(2), '');
+}
 function renderSheets(){
+  if(PERF()) return renderCoverSpread();
   const L=sheetList(), c=calc();
   V.innerHTML=`<div class="sheets" id="sh"></div>`;
   const box=$('#sh'); const avail=Math.min(V.clientWidth-32, 1200);
@@ -941,7 +989,27 @@ function renderSheets(){
   }
 }
 
+/* 무선: 머리에서 본 단면. 낱장은 등에서 접착되고 표지가 책등을 감쌉니다 */
+function renderSpineSection(){
+  const c=calc(), T=BOOK.pages, n=T.length/2;
+  const sp=Math.max(2.2,Math.min(10,320/n)), pad=40, x0=90, leaf=430, tx=x0+leaf, gl=10;
+  const H=n*sp+2*pad+30, top=pad+10;
+  let g='';
+  for(let i=0;i<n;i++){ const y=top+(i+.5)*sp; const col=COLORS[T[2*i].sec]||'var(--ink-2)';
+    g+=`<line x1="${x0}" y1="${y}" x2="${tx}" y2="${y}" stroke="${col}" stroke-width="${Math.max(.8,sp*.45)}"/>`; }
+  const yT=top-3, yB=top+n*sp+3;
+  g+=`<rect x="${x0}" y="${top}" width="${gl}" height="${n*sp}" fill="var(--ink-2)" opacity=".35"/>`;
+  g+=`<path d="M ${tx} ${yT} L ${x0-4} ${yT} L ${x0-4} ${yB} L ${tx} ${yB}" fill="none" stroke="var(--ink)" stroke-width="2.4"/>`;
+  g+=`<text x="${x0-12}" y="${(yT+yB)/2}" font-size="11" text-anchor="end" fill="var(--ink-2)">책등 ${c.spine.toFixed(1)}mm</text>`;
+  g+=`<text x="${x0+gl+6}" y="${yT-8}" font-size="11" fill="var(--ink-2)">접착</text>`;
+  g+=`<line x1="${tx}" y1="${pad-14}" x2="${tx}" y2="${H-pad+14}" stroke="var(--guide)" stroke-dasharray="4 3" stroke-width="1"/>`;
+  g+=`<text x="${tx-6}" y="${pad-18}" font-size="11" text-anchor="end" fill="var(--guide)">재단선</text>`;
+  g+=`<text x="${tx+8}" y="${yT+4}" font-size="11" fill="var(--ink)" font-family="ui-monospace,Menlo,monospace">표1</text><text x="${tx+8}" y="${yB+4}" font-size="11" fill="var(--ink)" font-family="ui-monospace,Menlo,monospace">표4</text>`;
+  const W=tx+80;
+  V.innerHTML=`<p class="note-p">낱장 ${n}장 (본문 ${T.length}쪽)을 쌓아 등을 갈아 접착하고 표지로 감쌉니다. 두께는 보기 쉽게 과장했습니다. 색은 글마다 다릅니다.</p><div class="xsec"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="등 단면">${g}</svg></div>`;
+}
 function renderFold(){
+  if(PERF()) return renderSpineSection();
   const L=sheetList(), c=calc(), n=L.length;
   const sp=Math.max(5,Math.min(14,240/n));       /* 화면에서 대지 사이 간격(과장된 두께) */
   const leaf=420, x0=60, pad=34;
@@ -1030,6 +1098,63 @@ function BookModel(opt){
     return {front:sample(pf,a), back:sample(pb,a)};
   }
   return {W,nS,nL,th,sheetOf,rClosed,half,arcs,stacks,rest};
+}
+
+/* ---------- 무선 책자의 단면 모형 ----------
+   낱장 L(0이 앞표지)은 등에서 앞마구리로 뻗는 띠입니다. 닫힌 책에서는 등이 곧게 서 있고, 펼치면
+   등이 펼친 자리를 바닥으로 하는 원호로 휩니다. 낱장은 등의 제자리에서 솟아 자기 묶음 높이로 눕습니다.
+   그래서 가운데 쪽일수록 등 쪽에서 깊이 꺼지고, 그 폭만큼 안쪽이 덜 보입니다. */
+function PerfectModel(opt){
+  const W=opt.W||148, nL=opt.nL;
+  const th = L => (opt.plus && (L===0||L===nL-1)) ? opt.ccal : opt.cal;
+  const sheetOf = L => L;
+  const cum=[0]; for(let L=0;L<nL;L++) cum.push(cum[L]+th(L)); const T=cum[nL];
+  const arcs=[], rClosed=[];
+  for(let L=0;L<nL;L++){ rClosed[L]=0; const a=[0]; let s=0, l=0.12;
+    while(s<W-1e-9){ l=Math.min(4,l*1.25); if(s+l>=W){ const r=W-s; if(r<0.5&&a.length>1) a[a.length-1]=W; else a.push(W); break; } s+=l; a.push(s); }
+    arcs[L]=a; }
+  function stacks(n, skip){
+    const z=new Float64Array(nL); let acc=0;
+    for(let L=nL-1;L>=n;L--){ if(L===skip) continue; const t=th(L); z[L]=acc+t/2; acc+=t; }
+    const Tr=acc; acc=0;
+    for(let L=0;L<n;L++){ if(L===skip) continue; const t=th(L); z[L]=acc+t/2; acc+=t; }
+    return {z,Tr,Tl:acc};
+  }
+  function sample(path, a){
+    const seg=[]; for(let j=1;j<path.length;j++) seg.push(Math.hypot(path[j][0]-path[j-1][0],path[j][1]-path[j-1][1]));
+    const out=[]; let i=0, acc=0;
+    for(const s of a){ while(i<seg.length-1 && acc+seg[i]<s){ acc+=seg[i]; i++; }
+      const f=seg[i]?Math.min(1,Math.max(0,(s-acc)/seg[i])):0;
+      out.push([path[i][0]+(path[i+1][0]-path[i][0])*f, path[i][1]+(path[i+1][1]-path[i][1])*f]); }
+    return out;
+  }
+  /* 펼친 등: u는 앞표지부터 쌓인 두께. 펼친 자리 s가 원호의 바닥 */
+  function spine(n){
+    if(n<=0||n>=nL) return null;
+    const s=cum[n], k=(Math.PI*0.42)/Math.max(s,T-s,0.5), z0=0.15;
+    return u=>{ const a=k*(u-s); return {x:Math.sin(a)/k, z:z0+(1-Math.cos(a))/k, nx:-Math.sin(a), nz:Math.cos(a)}; };
+  }
+  function rest(L, n){
+    const S=stacks(n), zL=S.z[L], far=W*3, side=L<n?-1:1, sp=spine(n);
+    if(!sp) return sample([[0,zL],[side*far,zL]], arcs[L]);
+    const r=sp(cum[L]+th(L)/2), P0=[r.x,r.z];
+    const rise=zL-r.z, w=Math.max(0,Math.min(1,rise/2));
+    let dx=(1-w)*side + w*(r.nx+side*0.7), dz=w*r.nz; const dl=Math.hypot(dx,dz)||1; dx/=dl; dz/=dl;
+    const P1=[r.x+side*(2+1.5*Math.abs(rise)), zL], d=Math.hypot(P1[0]-P0[0],P1[1]-P0[1]), h=0.45*d;
+    const C1=[P0[0]+dx*h, P0[1]+dz*h], C2=[P1[0]-side*h, P1[1]];
+    const path=[]; for(let i=0;i<=20;i++){ const t=i/20, u=1-t;
+      path.push([u*u*u*P0[0]+3*u*u*t*C1[0]+3*u*t*t*C2[0]+t*t*t*P1[0], u*u*u*P0[1]+3*u*u*t*C1[1]+3*u*t*t*C2[1]+t*t*t*P1[1]]); }
+    path.push([side*far,zL]);
+    return sample(path, arcs[L]);
+  }
+  /* 표지가 감싸는 책등 면의 점들 */
+  function spinePath(n, K=24){
+    const sp=spine(n), out=[];
+    if(!sp){ const x = n>=nL ? 0.15 : -0.15; for(let i=0;i<=K;i++) out.push([x, T*i/K]); return out; }
+    for(let i=0;i<=K;i++){ const r=sp(T*i/K); out.push([r.x-r.nx*0.2, r.z-r.nz*0.2]); }
+    return out;
+  }
+  return {W,nL,nS:nL/2,th,sheetOf,rClosed,arcs,stacks,rest,spinePath,T};
 }
 
 /* 넘기는 반쪽 하나의 탄성 띠. init은 접힌 선(0번)에서 앞마구리까지의 점들 */
@@ -1225,7 +1350,8 @@ function render3D(){
   const shadow=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false}));
   shadow.rotation.x=-Math.PI/2; shadow.position.y=-0.02; scene.add(shadow); dispose.push(shadow.geometry,shadow.material);
 
-  const M=BookModel({W:PW,nS,cal:ST.cal,ccal:ST.ccal,plus:!!BOOK.cover});
+  const PF=PERF();
+  const M = PF ? PerfectModel({W:PW,nL,cal:ST.cal,ccal:ST.ccal,plus:!!BOOK.cover}) : BookModel({W:PW,nS,cal:ST.cal,ccal:ST.ccal,plus:!!BOOK.cover});
   /* 텍스처: 먼저 빈 종이, 그다음 지금 펼친 쪽부터 차례로 그려 넣습니다 */
   const tex=R.map((x,i)=>{ const key=BOOKVER+':'+i; const cached=TEXCACHE.get(key);
     const t=new THREE.CanvasTexture(cached||blankTex(nm(x))); t.anisotropy=renderer.capabilities.getMaxAnisotropy(); t.encoding=THREE.sRGBEncoding||t.encoding; t.userData={i,done:!!cached}; dispose.push(t); return t; });
@@ -1234,7 +1360,7 @@ function render3D(){
   const steelMat=new THREE.MeshLambertMaterial({color:0x6f6b65,emissive:0x1a1a1a}); dispose.push(steelMat);
   /* 대지마다: 바깥면/안쪽면 × 앞쪽 반/뒤쪽 반, 그리고 머리와 꼬리, 앞마구리 면 */
   const sheets=[];
-  for(let k=0;k<nS;k++){
+  for(let k=0;k<(PF?0:nS);k++){
     const m=M.arcs[k].length, Lf=k, Lb=nL-1-k;
     const half=(texIdx, outer, recto, flip)=>{  /* flip: 삼각형 감김을 뒤집어 앞면이 법선 쪽을 보게 합니다 */
       const g=new THREE.BufferGeometry(); const pos=new Float32Array(m*2*3), nor=new Float32Array(m*2*3), uv=new Float32Array(m*2*2), idx=[];
@@ -1252,9 +1378,53 @@ function render3D(){
     const edge=new THREE.Mesh(eg,edgeMat); scene.add(edge); dispose.push(eg);
     sheets.push({k,m,t:M.th(k),faces,eg,epos,front:null,back:null});
   }
+  /* 무선: 낱장마다 앞면(오른쪽에 있을 때 위), 뒷면, 머리와 꼬리, 앞마구리 */
+  const leaves=[];
+  for(let L=0;L<(PF?nL:0);L++){
+    const a=M.arcs[L], m=a.length;
+    const face=(texIdx, outer, recto, flip)=>{
+      const g=new THREE.BufferGeometry(); const pos=new Float32Array(m*2*3), nor=new Float32Array(m*2*3), uv=new Float32Array(m*2*2), idx=[];
+      for(let i=0;i<m;i++){ const ug=Math.min(1,Math.max(0,a[i]/Wp)); const u=recto?ug:1-ug; uv.set([u,1, u,0],i*4); if(i<m-1){ const q=2*i; if(flip) idx.push(q,q+2,q+1, q+1,q+2,q+3); else idx.push(q,q+1,q+2, q+1,q+3,q+2); } }
+      g.setAttribute('position',new THREE.BufferAttribute(pos,3)); g.setAttribute('normal',new THREE.BufferAttribute(nor,3)); g.setAttribute('uv',new THREE.BufferAttribute(uv,2)); g.setIndex(idx);
+      const mat=new THREE.MeshLambertMaterial({map:tex[texIdx],side:THREE.DoubleSide});
+      const mesh=new THREE.Mesh(g,mat); scene.add(mesh); dispose.push(g,mat); return {mesh,g,pos,nor,outer};
+    };
+    const faces={o:face(2*L,true,true,false), i:face(2*L+1,false,false,true)};
+    const ne=m; const eg=new THREE.BufferGeometry(); const epos=new Float32Array((ne*4+8)*3); const eidx=[];
+    for(let i=0;i<ne-1;i++){ for(const base of [0,ne*2]){ const q=base+2*i; eidx.push(q,q+1,q+2, q+1,q+3,q+2); } }
+    const fe=ne*4; eidx.push(fe,fe+1,fe+2, fe+1,fe+3,fe+2, fe+4,fe+5,fe+6, fe+5,fe+7,fe+6);
+    eg.setAttribute('position',new THREE.BufferAttribute(epos,3)); eg.setIndex(eidx);
+    const edge=new THREE.Mesh(eg,edgeMat); scene.add(edge); dispose.push(eg);
+    leaves.push({L,m,t:M.th(L),faces,eg,epos});
+  }
+  /* 무선: 표지가 감싼 책등 면 */
+  let spineMesh=null;
+  if(PF && BOOK.cover){ const K=24; const g=new THREE.BufferGeometry(); const pos=new Float32Array((K+1)*2*3), idx=[];
+    for(let i=0;i<K;i++){ const q=2*i; idx.push(q,q+1,q+2, q+1,q+3,q+2); }
+    g.setAttribute('position',new THREE.BufferAttribute(pos,3)); g.setIndex(idx);
+    const mat=new THREE.MeshLambertMaterial({color:0xd9d2c4,side:THREE.DoubleSide}); dispose.push(g,mat);
+    spineMesh={mesh:new THREE.Mesh(g,mat),g,pos,K}; scene.add(spineMesh.mesh); }
+  function setLeaf(S, arr){
+    const m=S.m, t=S.t;
+    const nrm=i=>{ const a=arr[Math.max(0,i-1)], b=arr[Math.min(m-1,i+1)]; let tx=b[0]-a[0], tz=b[1]-a[1]; const l=Math.hypot(tx,tz)||1; return [tx/l,tz/l]; };
+    for(const F of [S.faces.o,S.faces.i]){ const sgn=F.outer?-1:1;
+      for(let i=0;i<m;i++){ let [tx,tz]=nrm(i); tx=-tx; tz=-tz; const inx=-tz, inz=tx;
+        const X=arr[i][0]+sgn*inx*t/2, Y=arr[i][1]+sgn*inz*t/2;
+        F.pos.set([X,Y,-Hp/2, X,Y,Hp/2],i*6); const nx=sgn*inx, ny=sgn*inz; F.nor.set([nx,ny,0,nx,ny,0],i*6); }
+      F.g.attributes.position.needsUpdate=true; F.g.attributes.normal.needsUpdate=true; F.g.computeBoundingSphere(); }
+    const E=S.epos, O=S.faces.o.pos, I=S.faces.i.pos, ne=m;
+    for(let i=0;i<m;i++){ const q=[O[i*6],O[i*6+1],I[i*6],I[i*6+1]];
+      E.set([q[0],q[1],-Hp/2, q[2],q[3],-Hp/2],i*6); E.set([q[0],q[1],Hp/2, q[2],q[3],Hp/2],(ne*2+2*i)*3); }
+    const fe=ne*4*3, a=[O[0],O[1],I[0],I[1]], b=[O[(m-1)*6],O[(m-1)*6+1],I[(m-1)*6],I[(m-1)*6+1]];
+    E.set([a[0],a[1],-Hp/2, a[0],a[1],Hp/2, a[2],a[3],-Hp/2, a[2],a[3],Hp/2, b[0],b[1],-Hp/2, b[0],b[1],Hp/2, b[2],b[3],-Hp/2, b[2],b[3],Hp/2],fe);
+    S.eg.attributes.position.needsUpdate=true; S.eg.computeVertexNormals(); S.eg.computeBoundingSphere();
+  }
+  function setSpine(n){ if(!spineMesh) return; const P=M.spinePath(n,spineMesh.K);
+    P.forEach((q,i)=>spineMesh.pos.set([q[0],q[1],-Hp/2, q[0],q[1],Hp/2],i*6));
+    spineMesh.g.attributes.position.needsUpdate=true; spineMesh.g.computeVertexNormals(); spineMesh.g.computeBoundingSphere(); }
   /* 철심: 등 바깥의 등줄과 안쪽에 접힌 다리 */
   const stGeo=new THREE.CylinderGeometry(0.32,0.32,12,8); stGeo.rotateX(Math.PI/2); dispose.push(stGeo);
-  const staples=[0,1,2,3].map(()=>{ const s=new THREE.Mesh(stGeo,steelMat); scene.add(s); return s; });
+  const staples=(PF?[]:[0,1,2,3]).map(()=>{ const s=new THREE.Mesh(stGeo,steelMat); scene.add(s); return s; });
   const STY=[-Hp/4, Hp/4];
 
   function setSheet(S, front, back){
@@ -1284,6 +1454,7 @@ function render3D(){
     S.eg.attributes.position.needsUpdate=true; S.eg.computeVertexNormals(); S.eg.computeBoundingSphere();
   }
   function placeStaples(){
+    if(PF) return;
     const O=sheets[0], I=sheets[nS-1];
     const at=(S,out)=>{ let tx=S.back[1][0]-S.front[1][0], tz=S.back[1][1]-S.front[1][1]; const l=Math.hypot(tx,tz)||1; tx/=l; tz/=l; const inx=-tz, inz=tx, d=(S.t/2+0.32)*(out?-1:1);
       return [S.front[0][0]+inx*d, S.front[0][1]+inz*d]; };
@@ -1291,7 +1462,7 @@ function render3D(){
     staples[0].position.set(o[0],o[1],STY[0]); staples[1].position.set(o[0],o[1],STY[1]);
     staples[2].position.set(i[0],i[1],STY[0]); staples[3].position.set(i[0],i[1],STY[1]);
   }
-  function setState(n){ for(const S of sheets){ const r=M.rest(S.k,n); setSheet(S,r.front,r.back); } placeStaples(); }
+  function setState(n){ if(PF){ for(const S of leaves) setLeaf(S,M.rest(S.L,n)); setSpine(n); return; } for(const S of sheets){ const r=M.rest(S.k,n); setSheet(S,r.front,r.back); } placeStaples(); }
 
   /* 카메라 */
   const cv={yaw:ST.yaw??-22, pitch:ST.pitch??40, zoom:ST.zoom3||1, tx:0, ty:0, tz:0, focus:ST.focus3||'c'};
@@ -1313,6 +1484,11 @@ function render3D(){
   /* 넘기기: 한 장씩. 넘어가는 반쪽은 물리, 같은 대지의 다른 반쪽은 두 쉬는 자리 사이를 옮겨 갑니다 */
   function startTurn(dir){
     const n=GL.n, B=n+dir; if(B<0||B>nL) return false;
+    if(PF){ const L=dir>0?n:n-1, A=M.rest(L,n), Bs=M.rest(L,B);
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches){ GL.n=B; setState(B); return true; }
+      for(const S of leaves) if(S.L!==L) setLeaf(S,M.rest(S.L,B)); setSpine(B);
+      const st=M.stacks(B,L);
+      GL.anim={pf:true,dir,B,L,S:leaves[L],strip:Strip(M,L,A,A[0],Bs[0],x=>x>0?st.Tr:st.Tl,dir,{}),Bs,blend:0}; GL.n_vis=B; return true; }
     const L = dir>0 ? n : n-1, k=M.sheetOf(L), isFront=L<nS, S=sheets[k];
     const A=M.rest(k,n), Bs=M.rest(k,B);
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1326,6 +1502,9 @@ function render3D(){
   }
   function stepTurn(dt){
     const a=GL.anim; const s=a.strip;
+    if(a.pf){ if(!s.done) s.step(dt); else a.blend=Math.min(1,a.blend+dt/0.25);
+      const pts=[]; for(let i=0;i<s.N;i++) pts.push([s.x[i]+(a.Bs[i][0]-s.x[i])*a.blend, s.z[i]+(a.Bs[i][1]-s.z[i])*a.blend]);
+      setLeaf(a.S,pts); if(s.done && a.blend>=1){ GL.n=a.B; GL.anim=null; setState(GL.n); } return; }
     if(!s.done){ s.step(dt); }
     else a.blend=Math.min(1,a.blend+dt/0.25);
     const e=Math.min(1,s.time/s.dur), ee=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;
@@ -1406,7 +1585,10 @@ function turnTo(n){ if(GL&&GL.turnTo) GL.turnTo(n); }
 /* ---------- 설정 패널 ---------- */
 function syncControls(){
   $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===ST.lang));
-  $$('[data-cover]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cover===ST.cover));
+  $$('[data-bind]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bind===ST.bind));
+  $$('[data-cover]').forEach(b=>{ b.setAttribute('aria-pressed',PERF()?b.dataset.cover==='plus':b.dataset.cover===ST.cover); b.disabled=PERF(); });
+  $('#gutF').style.display=PERF()?'':'none'; $('#gut').value=ST.gut; $('#creep').disabled=PERF();
+  $('#tab-sheets').textContent=PERF()?'표지 펼침':'인쇄 대지'; $('#tab-fold').textContent=PERF()?'등 단면':'접지 단면';
   $$('[data-notes]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.notes===ST.notes));
   const zs=$('#size'); if(!zs.options.length) zs.innerHTML=SIZES.map(s=>`<option value="${s[0]}">${s[1]}${s[2]?` ${s[2]}x${s[3]}`:''}</option>`).join('');
   zs.value=ST.size; $('#customSize').hidden = ST.size!=='x'; $('#cw').value=ST.cw; $('#ch').value=ST.ch;
@@ -1415,7 +1597,7 @@ function syncControls(){
   ps.value=ST.paper;
   ['cal','ccal','fs','lh','mt','mb','mi','mo'].forEach(k=>{ $('#'+k).value=ST[k]; });
   { const g=marg(), side=ST.notes==='side'; ['mt','mb','mi','mo'].forEach(k=>{ const el=$('#'+k); el.disabled=side; if(side) el.value=g[k]; }); }
-  $('#ccal').disabled = ST.cover==='self';
+  $('#ccal').disabled = ST.cover==='self' && !PERF();
   $('#fsV').textContent=(+ST.fs).toFixed(2).replace(/0$/,''); $('#lhV').textContent=(+ST.lh).toFixed(2);
   $('#start').value=ST.start; $('#anikin').value=ST.anikin;
   ['figs','supp','toc','bios','colo','guides','creep'].forEach(k=>{ $('#'+k).checked=!!ST[k]; });
@@ -1446,6 +1628,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.lang){ ST.lang=t.dataset.lang; changed(); }
   else if(t.dataset.notes){ ST.notes=t.dataset.notes; changed(); }
   else if(t.dataset.cover){ ST.cover=t.dataset.cover; ST.at=0; changed(); }
+  else if(t.dataset.bind){ ST.bind=t.dataset.bind; ST.at=0; ST.turn=0; changed(); }
   else if(t.dataset.v){ setView(t.dataset.v); }
   else if(t.dataset.mv){ const i=ST.order.indexOf(t.dataset.id), j=i+(+t.dataset.mv); [ST.order[i],ST.order[j]]=[ST.order[j],ST.order[i]]; changed(); const b=$(`[data-id="${t.dataset.id}"][data-mv="${t.dataset.mv}"]`); if(b&&!b.disabled) b.focus(); }
   else if(t.id==='reset'){ const v=ST.view; ST=JSON.parse(JSON.stringify(DEF)); ST.view=v; changed(); }
@@ -1464,6 +1647,7 @@ document.addEventListener('change',e=>{
   else if(id.startsWith('on-')){ ST.on[id.slice(3)]=t.checked; changed(); }
   else if(id==='n-agnes'){ ST.agnesN=Math.max(0,Math.min(24,+t.value|0)); changed(); }
   else if(id==='artSrc'){ ST.artSrc=t.value; changed(); }
+  else if(id==='gut'){ ST.gut=Math.max(0,Math.min(15,+t.value||0)); changed(); }
   else if(id==='artPct'){ ST.artPct=Math.max(0,Math.min(40,+t.value|0)); changed(); }
 });
 document.addEventListener('input',e=>{
