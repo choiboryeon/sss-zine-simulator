@@ -946,6 +946,22 @@ function pressEl(pair, shift){
   if(shift) e.insertAdjacentHTML('beforeend',`<span class="shiftlbl" style="left:8mm">${ST.creep?'보정 적용':'보정 필요'} ${shift.toFixed(2)}mm</span>`);
   return e;
 }
+/* 무선 책등 그림: SSS 로고와 제목을 위에서 아래로 읽히게 세웁니다. 글자의 윗쪽이 앞표지(오른쪽)를 봅니다.
+   sp, h는 mm, s는 mm당 픽셀 */
+function spineArt(sp, h, s){
+  const W=Math.max(2,Math.round(sp*s)), H=Math.round(h*s), cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  const c=cv.getContext('2d'); c.fillStyle='#efeae0'; c.fillRect(0,0,W,H);
+  const top=14*s, L=Math.min(h*0.26, sp*0.7*1300/535)*s, lh=L*535/1300;
+  if(MARKIMG.complete && MARKIMG.naturalWidth && L>2){
+    const t=document.createElement('canvas'); t.width=Math.round(L); t.height=Math.max(1,Math.round(lh)); const tc=t.getContext('2d');
+    tc.drawImage(MARKIMG,0,0,t.width,t.height); tc.globalCompositeOperation='source-in'; tc.fillStyle='#141210'; tc.fillRect(0,0,t.width,t.height);
+    c.save(); c.translate(W/2, top+L/2); c.rotate(Math.PI/2); c.drawImage(t,-L/2,-lh/2,L,lh); c.restore();
+  }
+  const fs=Math.min(2.6, sp*0.32)*s;
+  if(fs>=4){ c.save(); c.translate(W/2, top+L+7*s); c.rotate(Math.PI/2); c.fillStyle='#141210'; c.textBaseline='middle';
+    c.font=`${fs}px "IM Fell French Canon","Song Myung",Georgia,serif`; c.fillText('System for Subsonic Skills',0,0); c.restore(); }
+  return cv;
+}
 /* 무선: 표지 한 장을 펼친 모습. 바깥면은 표4 | 책등 | 표1, 안쪽면은 표2 | 책등 | 표3 */
 function renderCoverSpread(){
   const c=calc(), sp=c.spine, B=3, Wt=2*PW+sp, C=BOOK.cover||[];
@@ -960,13 +976,15 @@ function renderCoverSpread(){
     const x0=6+B, y0=6+B;
     const put=(x,pg)=>{ const w=document.createElement('div'); w.style.cssText=`position:absolute;left:${x}mm;top:${y0}mm;width:${PW}mm;height:${PH}mm;overflow:hidden`; if(pg) w.append(pageEl(pg.p,pg.idx)); e.append(w); };
     put(x0,L); put(x0+PW+sp,Rr);
-    e.insertAdjacentHTML('beforeend',`<div style="position:absolute;left:${x0+PW}mm;top:${y0}mm;width:${sp}mm;height:${PH}mm;background:#efeae0;display:flex;align-items:center;justify-content:center;overflow:hidden"><span style="writing-mode:vertical-rl;font:${Math.min(7,Math.max(3,sp*.55))}pt/1 'IM Fell French Canon','Song Myung',serif;color:#141210;white-space:nowrap">${spineTxt}</span></div>`);
+    const spd=document.createElement('div'); spd.style.cssText=`position:absolute;left:${x0+PW}mm;top:${y0}mm;width:${sp}mm;height:${PH}mm;background:#efeae0;overflow:hidden`;
+    if(spineTxt){ const im=spineArt(sp,PH,12); im.style.cssText='width:100%;height:100%;display:block'; spd.append(im); }
+    e.append(spd);
     [x0+PW, x0+PW+sp].forEach(x=>e.insertAdjacentHTML('beforeend',`<div class="fold" style="left:${x}mm;top:${6}mm;bottom:${6}mm"></div>`));
     e.insertAdjacentHTML('beforeend',`<div style="position:absolute;left:${x0}mm;top:${y0}mm;width:${Wt}mm;height:${PH}mm;outline:.15mm solid #000;pointer-events:none"></div><div style="position:absolute;left:6mm;top:6mm;width:${Wt+2*B}mm;height:${PH+2*B}mm;background:var(--bleed);z-index:-1"></div>`);
     e.insertAdjacentHTML('beforeend',`<span class="pn" style="left:${x0+2}mm">${esc(nm(L))}</span><span class="pn" style="left:${x0+PW+sp+2}mm">${esc(nm(Rr))}</span><span class="shiftlbl" style="left:${x0+PW-2}mm">책등 ${sp.toFixed(1)}mm</span>`);
     sv.append(e); d.append(sv); box.append(d);
   };
-  one('바깥면', cv(3), cv(0), 'SSS  System for Subsonic Skills');
+  one('바깥면', cv(3), cv(0), true);
   one('안쪽면', cv(1), cv(2), '');
 }
 function renderSheets(){
@@ -1150,7 +1168,7 @@ function PerfectModel(opt){
   /* 표지가 감싸는 책등 면의 점들 */
   function spinePath(n, K=24){
     const sp=spine(n), out=[];
-    if(!sp){ const x = n>=nL ? 0.15 : -0.15; for(let i=0;i<=K;i++) out.push([x, T*i/K]); return out; }
+    if(!sp){ const x = n>=nL ? 0.15 : -0.15; for(let i=0;i<=K;i++) out.push([x, n>=nL ? T*i/K : T*(1-i/K)]); return out; }
     for(let i=0;i<=K;i++){ const r=sp(T*i/K); out.push([r.x-r.nx*0.2, r.z-r.nz*0.2]); }
     return out;
   }
@@ -1401,8 +1419,10 @@ function render3D(){
   let spineMesh=null;
   if(PF && BOOK.cover){ const K=24; const g=new THREE.BufferGeometry(); const pos=new Float32Array((K+1)*2*3), idx=[];
     for(let i=0;i<K;i++){ const q=2*i; idx.push(q,q+1,q+2, q+1,q+3,q+2); }
-    g.setAttribute('position',new THREE.BufferAttribute(pos,3)); g.setIndex(idx);
-    const mat=new THREE.MeshLambertMaterial({color:0xd9d2c4,side:THREE.DoubleSide}); dispose.push(g,mat);
+    const uv=new Float32Array((K+1)*2*2); for(let i=0;i<=K;i++){ const u=1-i/K; uv.set([u,1, u,0],i*4); }
+    g.setAttribute('position',new THREE.BufferAttribute(pos,3)); g.setAttribute('uv',new THREE.BufferAttribute(uv,2)); g.setIndex(idx);
+    const stex=new THREE.CanvasTexture(spineArt(M.T,Hp,Math.min(12,1200/Math.max(1,M.T)))); stex.encoding=THREE.sRGBEncoding||stex.encoding; stex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+    const mat=new THREE.MeshLambertMaterial({map:stex,side:THREE.DoubleSide}); dispose.push(g,mat,stex);
     spineMesh={mesh:new THREE.Mesh(g,mat),g,pos,K}; scene.add(spineMesh.mesh); }
   function setLeaf(S, arr){
     const m=S.m, t=S.t;
