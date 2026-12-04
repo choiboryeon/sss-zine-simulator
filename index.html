@@ -144,6 +144,14 @@ h1,h2,h3,p{margin:0}
 .ph.bleed b{color:#1f1b17}
 .cover .mk{position:absolute;left:14mm;right:14mm;top:16mm;aspect-ratio:1300/535;background:#141210;-webkit-mask:var(--mark) no-repeat center/contain;mask:var(--mark) no-repeat center/contain}
 .cover .ph{top:62mm}
+/* 판권면: 아래쪽 여백 위에 작게 */
+.colo-in{position:absolute;left:var(--mo);right:var(--mi);bottom:var(--mb);display:flex;flex-direction:column;gap:5mm;color:#141210}
+.pg.r .colo-in{left:var(--mi);right:var(--mo)}
+.colo dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:1.2mm 5mm;margin:0;font-size:7.5pt;line-height:1.4}
+.colo dl.ko{font-family:"Gowun Batang",serif}
+.colo dl.en{font-family:"IM Fell DW Pica",Georgia,serif}
+.colo dt{color:#57504a}
+.colo dd{margin:0}
 .ttl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 18mm;gap:5mm}
 .ttl .mk{width:100%;aspect-ratio:1300/535;background:#141210;-webkit-mask:var(--mark) no-repeat center/contain;mask:var(--mark) no-repeat center/contain}
 .ttl p{font-family:"IM Fell French Canon","Song Myung",serif;font-size:15pt;line-height:1.25}
@@ -751,6 +759,15 @@ function artImg(pg){
   const x=(AW-iw)/2-(pg.half===1?PW:0), y=(PH-ih)/2;
   return `<img src="${w.src}" data-art="${w.id}" alt="" style="left:${x.toFixed(2)}mm;top:${y.toFixed(2)}mm;width:${iw.toFixed(2)}mm;height:${ih.toFixed(2)}mm">`;
 }
+/* 판권면. 합본은 한국어와 영어를 위아래로 */
+const COLO = {
+  ko:[['발행일','2026.12.15'],['발행처','System for Subsonic Skill'],['디자인','최보련']],
+  en:[['Published','2026.12.15'],['Publisher','System for Subsonic Skill'],['Design','Boryeon Choi']]
+};
+function coloHTML(){
+  const one = lg => `<dl class="${lg}">${COLO[lg].map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+  return `<div class="colo-in">${ST.lang==='both' ? one('ko')+one('en') : one(ST.lang==='ko'?'ko':'en')}</div>`;
+}
 function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 표지면 null */
   const e=document.createElement('div'); applyVars(e);
   const right = idx==null ? (pg.label==='표1'||pg.label==='표3') : idx%2===1;
@@ -775,7 +792,7 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
   } else if(pg.kind==='score'){
     h+=`<div class="full"><div class="ph"><b>그래픽 스코어 자리</b>아그네스 흐비즈달렉</div></div>`;
   } else if(pg.kind==='colophon'){
-    h+=`<div class="full"><div class="ph" style="top:auto;height:60mm"><b>판권면 자리</b>발행일, 발행처, 디자인, 인쇄, 저작권 표기</div></div>`;
+    h+=`<div class="full colo">${coloHTML()}</div>`;
   }
   h+=`<div class="gd"><div class="mg"></div><div class="sf"></div><div class="tag">${esc(pg.label|| (idx!=null? idx+'쪽':''))}</div></div>`;
   e.innerHTML=h;
