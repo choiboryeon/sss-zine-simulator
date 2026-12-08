@@ -205,6 +205,7 @@ h1,h2,h3,p{margin:0}
 .tx p.first,.tx p.gap,.tx p.verse,.tx p.cont,.tx p.flush{text-indent:0}
 .tx p.gap{margin-top:calc(var(--fs) * var(--lh))}
 .tx p.verse{text-align:left;padding-left:1.5em}
+.tx p.ref{text-indent:-1.5em;padding-left:1.5em;text-align:left;font-size:.86em;line-height:1.45;margin-bottom:.35em;hyphens:manual;overflow-wrap:anywhere}
 .tx p.verse.start{margin-top:calc(var(--fs) * var(--lh))}
 .tx .brk{text-align-last:justify}
 .tx a{color:inherit;text-decoration:none}
@@ -564,6 +565,8 @@ function paperBlocks(){
   for(const el of doc.body.firstChild.children){
     const t=el.tagName.toLowerCase();
     if(t==='nav') continue;
+    /* 참고문헌은 항목마다 나눠야 쪽을 넘어 이어집니다 */
+    if(t==='div' && el.classList.contains('refs')){ const it=[...el.children]; it.forEach((x,i)=>out.push({k:'p',html:x.innerHTML,cls:'ref'+(i===0?' s':'')})); after=true; continue; }
     if(t==='div' && el.classList.contains('note')){ out.push({k:'note',html:el.innerHTML}); continue; }
     if(/^h[234]$/.test(t)){ out.push({k:t,html:el.innerHTML,keep:1}); after=true; continue; }
     if(t==='p'){ out.push({k:'p',html:el.innerHTML,cls:after?'first':''}); after=false; continue; }
