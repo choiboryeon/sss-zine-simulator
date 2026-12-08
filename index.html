@@ -690,7 +690,8 @@ function sections(){
     for(const lg of langs){ ST.lang=lg;
     const p=P[id], opp=ST.opPage!=='none';
     /* 제목 쪽을 따로 두면 오른쪽 쪽에 제목만 놓고, 본문은 다음 쪽(또는 뒷면을 비우고 그다음 오른쪽)부터 */
-    const blocks = opp ? [{k:'full',kind:'opener',pid:id,lang:lg,label:`${NAME(id)} 제목`}].concat(ST.opPage==='blank'?[{k:'full',kind:'blank',label:'제목 쪽 뒷면'}]:[]) : [opener(id)];
+    /* 제목 쪽(제목만)을 따로 두고, 본문 첫 쪽에 필자와 제목을 한 번 더 씁니다 */
+    const blocks = (opp ? [{k:'full',kind:'opener',pid:id,lang:lg,label:`${NAME(id)} 제목`}].concat(ST.opPage==='blank'?[{k:'full',kind:'blank',label:'제목 쪽 뒷면'}]:[]) : []).concat([opener(id)]);
     if(id==='agnes'){
       blocks.push({k:'p',cls:'flush',html:esc(L(p.role))});
       if(lg===langs[langs.length-1]) for(let i=0;i<ST.agnesN;i++) blocks.push({k:'full',kind:'score',label:`스코어 ${i+1}`});
@@ -931,7 +932,7 @@ function paginate(){
     let firstPage=true;
     for(const b of sec.blocks){
       if(b.k==='full'){ close(); flushDef(sec); push({kind:b.kind,sec:sec.id,label:b.label,work:b.work,half:b.half,pid:b.pid,lang:b.lang}); continue; }
-      if(!cur){ open(sec); if(firstPage){ cur.first=!sec.opp; firstPage=false; } }
+      if(!cur){ open(sec); if(firstPage){ cur.first=true; firstPage=false; } }
       let node=make(b), guard=0;
       while(guard++<4000){
         M.append(node);
@@ -1094,7 +1095,8 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
     if(pg.fn) h+=`<div class="fnb tx ${pg.lang||TL()}" lang="${pg.lang||TL()}">${pg.fn}</div>`;
   } else if(pg.kind==='opener'){
     const keep=ST.lang; ST.lang=pg.lang||keep; const o=opener(pg.pid); ST.lang=keep;
-    h+=`<div class="fr tx ${pg.lang||TL()} opp" lang="${pg.lang||TL()}"><div class="op">${o.html}</div></div>`;
+    const tt=(o.html.match(/<h1 class="op-t">[\s\S]*?<\/h1>/)||[''])[0];
+    h+=`<div class="fr tx ${pg.lang||TL()} opp" lang="${pg.lang||TL()}"><div class="op">${tt}</div></div>`;
   } else if(pg.kind==='cover'){
     h+=`<div class="full cover"><div class="mk"></div><div class="ph"><b>표지 그림 자리</b>박지수 작업이 들어올 곳</div></div>`;
   } else if(pg.kind==='cover4'){
