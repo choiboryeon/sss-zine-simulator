@@ -20,7 +20,7 @@ GitHub Pages가 켜져 있으면 https://choiboryeon.github.io/sss-zine-simulato
 
 - `index.html`: 화면, 조판, 쪽 나누기, 인쇄 대지, 3D 책자 코드
 - `data/manuscripts.js`: 필자별 원고(한국어, 영어)와 아니킨 논문. sss-zine 커밋 f03f020 기준, 아니킨 인쇄본은 b53b031
-- `data/figures.js`: 아니킨, 박항시, 로힛 차오지 그림과 SSS 로고
+- `data/figures.js`: 아니킨 그림(컬러, 배경 투명 webp. 웹진 SVG에서 남은 흰 바탕을 지우고 옅은 회색을 반투명으로 바꿈)과 SSS 로고
 - `data/art.js`: 박지수 작업 사진 5점(간지)
 - `data/snd.js`: 소리 스니펫 30개의 스펙트로그램(박항시 v1~v28, 최보련 b1a, b1b). 웹진의 그리기 코드로 미리 그린 그림이고, 웹진 소리가 바뀌면 다시 그려야 합니다
 
