@@ -439,7 +439,7 @@ const PAPERS = [
 const COLORS = {front:'#8C8478',hangsi:'#C9A227',ghost2:'#7A6A9A',agnes:'#5E8C6A',anikin:'#3F6E8C',aditya:'#B5643C',boryeon:'#8C3F4F',rohit:'#4F7F7A',art:'#A08A5A',back:'#8C8478'};
 /* 중철에 흔히 쓰는 판형 (가로 x 세로 mm) */
 const SIZES = [
-  ['a6','A6',105,148],['a6v','A6 변형',105,150],['b6','B6',128,182],['46','4x6판',128,188],['a5','A5 (국판)',148,210],
+  ['a6','A6',105,148],['a6v','한시간총서',105,150,1],['urb','Urbanomic',115,175,1],['b6','B6',128,182],['46','4x6판',128,188],['a5','A5 (국판)',148,210],
   ['hl','하프레터 (5.5x8.5in)',140,216],['sk','신국판',152,225],['cr','크라운판',176,248],
   ['b5','B5',182,257],['46b','46배판',188,257],['a4','A4',210,297],['let','US 레터',216,279],
   ['sq15','정사각 150',150,150],['sq21','정사각 210',210,210],['x','직접 입력',null,null]
@@ -1721,7 +1721,7 @@ function syncControls(){
   $('#gutF').style.display=PERF()?'':'none'; $('#gut').value=ST.gut; $('#creep').disabled=PERF();
   $('#tab-sheets').textContent=PERF()?'표지 펼침':'인쇄 대지'; $('#tab-fold').textContent=PERF()?'등 단면':'접지 단면';
   $$('[data-notes]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.notes===ST.notes));
-  const zs=$('#size'); if(!zs.options.length) zs.innerHTML=SIZES.map(s=>`<option value="${s[0]}">${s[1]}${s[2]?` ${s[2]}x${s[3]}`:''}</option>`).join('');
+  const zs=$('#size'); if(!zs.options.length) zs.innerHTML=SIZES.map(s=>`<option value="${s[0]}">${s[4] ? `${s[2]}x${s[3]}mm (${s[1]})` : `${s[1]}${s[2]?` ${s[2]}x${s[3]}`:''}`}</option>`).join('');   /* 끝에 1이 붙은 판형은 크기를 앞에, 이름을 괄호에 */
   zs.value=ST.size; $('#customSize').hidden = ST.size!=='x'; $('#cw').value=ST.cw; $('#ch').value=ST.ch;
   applySize();
   const ps=$('#paper'); if(!ps.options.length) ps.innerHTML=PAPERS.map(p=>`<option value="${p[0]}">${p[1]}${p[2]?` (약 ${p[2]}mm)`:''}</option>`).join('');
