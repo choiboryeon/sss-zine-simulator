@@ -23,6 +23,20 @@
 *,*::before,*::after{box-sizing:border-box}
 html,body{height:100%}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+/* 인쇄 파일: 화면에서는 숨기고, 인쇄할 때는 이것만 남깁니다 */
+#printRoot{position:absolute;left:-100000px;top:0}
+#printRoot .pp{position:relative;overflow:hidden;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot .pp > .slot{position:absolute;top:0}
+#printRoot .pg{background:#fff}
+#printRoot .pg.k-art{overflow:visible}
+@media print{
+  html.printing,html.printing body{background:#fff!important;margin:0;padding:0;height:auto}
+  html.printing body::before{display:none}
+  html.printing body > *:not(#printRoot){display:none!important}
+  html.printing #printRoot{position:static;left:auto}
+  html.printing #printRoot .pp{break-after:page;page-break-after:always}
+  html.printing #printRoot .pp:last-child{break-after:auto;page-break-after:auto}
+}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -377,6 +391,15 @@ h1,h2,h3,p{margin:0}
       <label class="chk"><input id="creep" type="checkbox"> 밀림 보정</label>
       <button id="reset" style="align-self:flex-start;border:1px solid var(--rule);background:none;border-radius:2px;padding:4px 10px;cursor:pointer;font-size:12.5px">기본값으로</button>
     </div>
+
+    <div class="grp">
+      <h2>인쇄 파일</h2>
+      <div class="seg" role="group" aria-label="PDF로 내보내기">
+        <button id="pdf-inner" data-pdf="inner">본문 PDF</button>
+        <button id="pdf-cover" data-pdf="cover">표지 PDF</button>
+      </div>
+      <p class="hint" id="pdfHint"></p>
+    </div>
   </aside>
 
   <main class="main">
@@ -416,7 +439,7 @@ const PAPERS = [
 const COLORS = {front:'#8C8478',hangsi:'#C9A227',ghost2:'#7A6A9A',agnes:'#5E8C6A',anikin:'#3F6E8C',aditya:'#B5643C',boryeon:'#8C3F4F',rohit:'#4F7F7A',art:'#A08A5A',back:'#8C8478'};
 /* 중철에 흔히 쓰는 판형 (가로 x 세로 mm) */
 const SIZES = [
-  ['a6','A6',105,148],['b6','B6',128,182],['46','4x6판',128,188],['a5','A5 (국판)',148,210],
+  ['a6','A6',105,148],['a6v','A6 변형',105,150],['b6','B6',128,182],['46','4x6판',128,188],['a5','A5 (국판)',148,210],
   ['hl','하프레터 (5.5x8.5in)',140,216],['sk','신국판',152,225],['cr','크라운판',176,248],
   ['b5','B5',182,257],['46b','46배판',188,257],['a4','A4',210,297],['let','US 레터',216,279],
   ['sq15','정사각 150',150,150],['sq21','정사각 210',210,210],['x','직접 입력',null,null]
@@ -768,6 +791,63 @@ function coloHTML(){
   const one = lg => `<dl class="${lg}">${COLO[lg].map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
   return `<div class="colo-in">${ST.lang==='both' ? one('ko')+one('en') : one(ST.lang==='ko'?'ko':'en')}</div>`;
 }
+/* ---------- 인쇄 파일 ----------
+   본문은 한 쪽씩, 표지는 펼친 한 장(바깥면, 안쪽면)으로 만듭니다. 사방 도련 3mm를 더한 크기이고,
+   종이 색은 흰색(인쇄하지 않음)으로 둡니다. 펼침면에 걸친 그림은 등 쪽 도련까지 이어집니다.
+   브라우저 인쇄 창에서 'PDF로 저장'을 고르면 글자가 그대로 살아 있는 PDF가 됩니다. */
+const BLEED=3;
+function buildPrint(kind){
+  const old=$('#printRoot'); if(old) old.remove();
+  const root=document.createElement('div'); root.id='printRoot';
+  const B=BLEED; let W, H=PH+2*B, n=0;
+  const sheet=()=>{ const d=document.createElement('div'); d.className='pp'; d.style.width=W+'mm'; d.style.height=H+'mm'; root.append(d); n++; return d; };
+  const put=(d,x,pg,idx)=>{ const w=document.createElement('div'); w.className='slot'; w.style.left=x+'mm'; w.style.top=B+'mm'; if(pg) w.append(pageEl(pg,idx)); d.append(w); };
+  if(kind==='inner'){
+    W=PW+2*B;
+    BOOK.pages.forEach((p,i)=>{ const d=sheet(); put(d,B,p,i+1); });
+  } else {
+    if(!BOOK.cover) return null;
+    const sp = PERF() ? calc().spine : 0, C=BOOK.cover;
+    W=2*PW+sp+2*B;
+    const out=sheet(); put(out,B,C[3],null); put(out,B+PW+sp,C[0],null);
+    if(sp>0){ const im=spineArt(sp,PH,24,'#ffffff'); im.style.cssText=`position:absolute;left:${B+PW}mm;top:${B}mm;width:${sp}mm;height:${PH}mm`; out.append(im); }
+    const inn=sheet(); put(inn,B,C[1],null); put(inn,B+PW+sp,C[2],null);
+  }
+  const st=document.createElement('style'); st.textContent=`@page{size:${W}mm ${H}mm;margin:0}`; root.append(st);
+  document.body.append(root);
+  return {W:+W.toFixed(1),H,n};
+}
+function pdfName(kind){
+  const sz=(SIZES.find(x=>x[0]===ST.size)||[0,'custom'])[1].replace(/\s+/g,'');
+  const ed={both:'합본',en:'영어',ko:'한국어'}[ST.lang]||ST.lang;
+  return kind==='inner' ? `SSS_본문_${ed}_${sz}_${BOOK.pages.length}p` : `SSS_표지_${ed}_${sz}_책등${calc().spine.toFixed(1)}mm`;
+}
+/* 웹 글꼴은 쓰이는 글자 묶음만 그때그때 받아 오므로, 인쇄할 쪽을 다 깐 뒤 글꼴이 다 들어올 때까지 기다립니다 */
+async function fontsSettled(){ for(let i=0;i<3;i++){ await document.fonts.ready; await new Promise(r=>setTimeout(r,250)); } }
+async function printPDF(kind){
+  const r=buildPrint(kind); if(!r) return;
+  const st=$('#status'); if(st) st.textContent='인쇄 파일 준비 중';
+  await fontsSettled(); if(st) st.textContent='';
+  const t=document.title; document.title=pdfName(kind);
+  document.documentElement.classList.add('printing');
+  const done=()=>{ document.documentElement.classList.remove('printing'); document.title=t; const x=$('#printRoot'); if(x) x.remove(); window.removeEventListener('afterprint',done); };
+  window.addEventListener('afterprint',done);
+  setTimeout(()=>{ try{ window.print(); }catch(_){ done(); } },300);
+}
+/* 내보내기 전에 남은 자리 표시를 알려 줍니다 */
+function pdfHint(){
+  const el=$('#pdfHint'); if(!el) return;
+  const c=calc(), B=BLEED, left=[];
+  const k={}; BOOK.pages.concat(BOOK.cover||[]).forEach(p=>k[p.kind]=(k[p.kind]||0)+1);
+  if(k.cover) left.push('표지 그림'); if(k.cover4) left.push('뒤표지'); if(k.score) left.push(`스코어 ${k.score}쪽`);
+  if(k.art && !worksMode()) left.push(`간지 ${k.art}쪽`);
+  const sb=BOOK.pages.reduce((a,p)=>a+(p.frag?p.frag.querySelectorAll('.sbox').length:0),0); if(sb) left.push(`소리 자리 ${sb}곳`);
+  $('#pdf-cover').disabled=!BOOK.cover;
+  el.innerHTML = `본문 ${PW+2*B} x ${PH+2*B}mm, ${c.N}쪽. `+(BOOK.cover?`표지 ${(2*PW+(PERF()?c.spine:0)+2*B).toFixed(1)} x ${PH+2*B}mm, 2쪽. `:'')
+    + `도련 3mm 포함. 인쇄 창에서 대상은 'PDF로 저장', 여백은 '없음', 배경 그래픽은 켜 주세요.`
+    + (left.length?`<br>아직 자리 표시로 남은 곳: ${left.join(', ')}.`:'')
+    + `<br>Claude 안에서 인쇄 창이 뜨지 않으면 GitHub Pages 주소에서 여세요.`;
+}
 function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 표지면 null */
   const e=document.createElement('div'); applyVars(e);
   const right = idx==null ? (pg.label==='표1'||pg.label==='표3') : idx%2===1;
@@ -838,6 +918,7 @@ function calc(){
 /* ---------- 화면 ---------- */
 const V=$('#view');
 function renderStats(){
+  pdfHint();
   const c=calc(), ko=ST.lang==='ko';
   const warn = !PERF() && (c.total>64 || c.thick>5);
   if(PERF()){ const g=marg();
@@ -967,9 +1048,9 @@ function pressEl(pair, shift){
 }
 /* 무선 책등 그림: SSS 로고와 제목을 위에서 아래로 읽히게 세웁니다. 글자의 윗쪽이 앞표지(오른쪽)를 봅니다.
    sp, h는 mm, s는 mm당 픽셀 */
-function spineArt(sp, h, s){
+function spineArt(sp, h, s, bg='#efeae0'){
   const W=Math.max(2,Math.round(sp*s)), H=Math.round(h*s), cv=document.createElement('canvas'); cv.width=W; cv.height=H;
-  const c=cv.getContext('2d'); c.fillStyle='#efeae0'; c.fillRect(0,0,W,H);
+  const c=cv.getContext('2d'); c.fillStyle=bg; c.fillRect(0,0,W,H);
   const top=14*s, L=Math.min(h*0.26, sp*0.7*1300/535)*s, lh=L*535/1300;
   if(MARKIMG.complete && MARKIMG.naturalWidth && L>2){
     const t=document.createElement('canvas'); t.width=Math.round(L); t.height=Math.max(1,Math.round(lh)); const tc=t.getContext('2d');
@@ -1681,6 +1762,7 @@ document.addEventListener('click',e=>{
   else if(t.dataset.bind){ ST.bind=t.dataset.bind; ST.at=0; ST.turn=0; changed(); }
   else if(t.dataset.v){ setView(t.dataset.v); }
   else if(t.dataset.mv){ const i=ST.order.indexOf(t.dataset.id), j=i+(+t.dataset.mv); [ST.order[i],ST.order[j]]=[ST.order[j],ST.order[i]]; changed(); const b=$(`[data-id="${t.dataset.id}"][data-mv="${t.dataset.mv}"]`); if(b&&!b.disabled) b.focus(); }
+  else if(t.dataset.pdf){ printPDF(t.dataset.pdf); }
   else if(t.id==='reset'){ const v=ST.view; ST=JSON.parse(JSON.stringify(DEF)); ST.view=v; changed(); }
 });
 document.addEventListener('change',e=>{
