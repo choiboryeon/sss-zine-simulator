@@ -1,0 +1,130 @@
+/* 박항시 글의 두 도판(아포페니아 연산 흐름, 회계정책)을 글꼴과 색을 바꿀 수 있는 도판으로 다시 그린 자료.
+   흐름도 배치는 '아포페니아 연산 흐름 도판' 편집기의 처음 배치를 따릅니다 */
+(function(){
+const N0 = [
+ ['title','T',0,40,1493,90,'Apophenia Computation Flow','아포페니아 연산 흐름'],
+ ['rv','r',746,158,0,1797],['rl','r',18,998,728,0],['rr','r',748,1267,727,0],
+ // 그림 1
+ ['h1','h',18,160,710,50,'[Figure 1] Per-sample computation','[그림 1] 샘플마다 하는 계산'],
+ ['in','t',36,256,212,88,'in1 input signal\ndial frequency (Hz)','in1 입력 신호\n다이얼 주파수 (Hz)',{l:1.66}],
+ ['fc','f',277,262,307,82,'Carrier frequency f_c\n(limited to 1.5–24 kHz)','반송파 주파수 f_c\n(1.5~24 kHz로 제한)'],
+ ['prev','t',36,392,212,66,'(Previous cycle state)\nFrequency ratio ρ','(이전 주기의 상태)\n주파수비 ρ',{s:.92,l:1.38}],
+ ['bpf','f',277,375,307,82,'Two-stage bandpass filter\n(center f_c, width k_q⋅f_c [w_q])','대역통과필터 2단\n(중심 f_c, 폭 k_q⋅f_c [w_q])'],
+ ['acc','f',239,540,203,82,'Accumulate\nsquared output\n(cycle energy)','출력 제곱 누적\n(주기 에너지)',{s:.92,l:1.09}],
+ ['zc','d',474,526,162,108,'Upward zero\ncrossing?','상향\n영교차?',{s:.92,l:1.05}],
+ ['y1','t',646,540,44,34,'yes','예'],
+ ['n1','t',566,634,40,34,'no','아니오',{a:'start'}],
+ ['cyc','t',354,644,196,34,'yes: cycle length t_p','예: 주기 길이 t_p',{a:'start',s:.95}],
+ ['tb','f',48,643,183,79,'Tracking bandwidth\nf_b = ρ⋅f_c/8','추적 대역폭\nf_b = ρ⋅f_c/8',{s:.92,l:1.45}],
+ ['pcc','f',277,697,307,81,'Per-carrier-cycle\ncomputation (Figure 2)','반송파 주기마다\n하는 계산 (그림 2)'],
+ ['res','f',277,810,307,113,'Resynthesis\n(carrier phase at f_c,\nmodulator phase at ρ⋅f_c)','재합성\n(반송파 위상은 f_c로,\n변조 위상은 ρ⋅f_c로 진행)'],
+ ['o1r','t',644,822,64,34,'out1','out1',{a:'start'}],['o2r','t',644,866,64,34,'out2','out2',{a:'start'}],
+ ['o1b','t',340,954,66,34,'out1','out1'],['o2b','t',454,954,66,34,'out2','out2'],
+ // 그림 2
+ ['h2','h',797,160,612,50,'[Figure 2] Per-carrier-cycle computation','[그림 2] 반송파 주기마다 하는 계산'],
+ ['b1','f',797,262,651,51,'Moving-average rate a / Q-adaptation rate q_r [qdpt]','이동평균 계수 a / Q 적응 계수 q_r [qdpt]'],
+ ['b2','f',797,343,651,51,'Relative loudness w_a, weights a_{wp} [pra] / aw_m [mra]','상대 음량 w_a, 가중치 a_{wp} [pra] / a_{wm} [mra]'],
+ ['b3','f',797,424,651,52,'Frequency deviation n_v / normalized deviation d_n / crossing indicator c_u','주파수 편차 n_v / 정규화 편차 d_n / 편차 영교차 지시값 c_u',{s:.85}],
+ ['b4','f',797,505,651,52,'Phase before update ψ = φ + ρ/2','갱신 전 위상 ψ = φ + ρ/2'],
+ ['kf','f',818,588,298,77,'Phase and ratio\nKalman filter (Figure 3)','위상과 주파수비\n칼만 필터 (그림 3)'],
+ ['coh','f',1149,588,298,77,'Coherence statistics\n[skep / mra]','결맞음 통계\n[skep / mra]'],
+ ['hkf','f',929,695,386,78,'Harmonic index Kalman filter c_k (16)\n[mqb, mqu, mr_b, mru]','배음 계수 칼만 필터 c_k (16개)\n[mqb, mqu, mrb, mru]'],
+ ['tic','f',942,802,360,50,'Total index ceiling 16 rad','전체 변조 지수 상한 16 rad'],
+ ['oct','d',1038,880,168,92,'Octave\ncheck','옥타브\n판정',{s:.92,l:1.12}],
+ ['half','t',800,888,236,34,'half harmonic strong','반배음이 강함',{a:'end'}],
+ ['odd','t',1211,888,240,34,'odd harmonics weak','홀수 배음이 약함',{a:'start'}],
+ ['d2','f',870,976,96,50,'ρ÷2','ρ÷2'],['x2','f',1074,973,97,55,'ρ×2','ρ×2'],['nei','f',1284,976,118,50,'neither','해당 없음'],
+ ['prr','f',963,1078,318,51,'Phase reference reset','위상 기준 재설정'],
+ ['rt','f',963,1159,318,80,'Resynthesis targets (glide\nto o_k⋅c_k and φ over one cycle)','재합성 목표 설정\n(o_k⋅c_k와 φ로 미끄러짐)'],
+ // 그림 3
+ ['h3a','h',38,1028,700,44,'[Figure 3] Order inside Phase & Ratio','[그림 3] 위상과 주파수비 칼만 필터의 순서',{a:'start'}],
+ ['h3b','h',230,1071,300,44,'Kalman Filter','',{lk:.82}],
+ ['m1','f',48,1127,655,81,'Measurement 1: normalized deviation d_n\n(pred = harmonic model, R1 [pr_b, p_{ru}, p_{fa}])','측정 1: 정규화 편차 d_n\n(예측값 = 배음 모형, R1 [pr_b, pr_u, pr_a])'],
+ ['qa','f',48,1238,655,55,'Q adaptation: log2 gain G [pqu, qdpt] / immediate P expansion [pqu]','Q 적응: log2 이득 G [pqu, qdpt] / P 즉시 확대 [pqu]',{s:.92}],
+ ['m2','f',48,1322,655,55,'Measurement 2: deviation crossing indicator c_u (pred = ρ, R2 [pr_a])','측정 2: 편차 영교차 지시값 c_u (예측값 = ρ, R2 [pr_a])',{s:.92}],
+ ['tu','f',48,1415,655,54,'Time update: φ ← φ + ρ, Q [pqb] × 2^G','시간 갱신: φ ← φ + ρ, Q [pqb] × 2^G'],
+ ['pr','f',48,1502,655,55,'P repair (positive diagonal, bounded p12), P ceiling','P 정리 (대각 양수, p12 크기 제한), P 상한'],
+ ['m3','f',48,1589,655,56,'Measurement 3: integer-phase pseudo-measurement R3 [pgb]','측정 3: 정수 위상 의사 측정 R3 [pgb]'],
+ ['rng','t',380,1656,260,34,'ρ range 1/64 to 1/4','ρ 범위 1/64~1/4',{a:'start'}],
+ ['nan','d',270,1708,198,115,'NaN or\nrunaway?','NaN 또는\n폭주?',{l:1.2}],
+ ['ret','o',47,1724,176,80,'Return to\nfirst state','첫 상태로\n복구'],
+ ['spl','o',514,1724,199,80,'Split integer from\nφ, update parity','φ에서 정수 분리,\n짝홀 갱신'],
+ ['yes3','t',230,1724,44,34,'yes','예'],['no3','t',460,1724,50,34,'no','아니오'],
+ ['ev','o',204,1888,342,48,'Integer-crossing event → out4','정수 통과 사건 → out4'],
+ // 그림 4
+ ['h4','h',800,1288,640,50,'[Figure 4] Dependencies between values','[그림 4] 값의 의존 관계'],
+ ['sub4','t',800,1340,640,36,'Solid lines: within one cycle | Dashed lines: next cycle','실선: 한 주기 안 | 점선: 다음 주기'],
+ ['dn','o',782,1396,63,54,'d_n','d_n'],['cu','o',781,1488,64,54,'c_u','c_u'],
+ ['g1','o',901,1396,106,55,'Measure-\nment 1','측정 1',{s:.85,l:1.04}],['g2','o',901,1488,106,54,'Measure-\nment 2','측정 2',{s:.85,l:1.04}],
+ ['ppp','o',1068,1396,163,54,'φ , ρ , P','φ , ρ , P',{s:1.15}],
+ ['hm','o',1294,1418,160,54,'(harmonic\nmodel)','(배음 모형)',{s:.88,l:1}],['hi','o',1294,1487,160,55,'(harmonic\nindices)','(배음 계수)',{s:.88,l:1}],
+ ['coh2','o',1070,1553,166,61,'Coherence\nstatistics','결맞음 통계',{s:.95,l:1.02}],
+ ['hc1','o',1295,1553,159,60,'Harmonic\nindices c_k','배음 계수 c_k',{s:.95,l:1.02}],
+ ['g3','o',781,1606,103,55,'Measure-\nment 3','측정 3',{s:.85,l:1.04}],['ppp2','o',903,1606,104,55,'φ, ρ, P','φ, ρ, P',{s:1.05}],
+ ['tb2','o',1070,1669,165,76,'Tracking\nbandwidth','추적 대역폭',{l:1.15}],['hc2','o',1294,1670,160,77,'Harmonic\nindices c_k','배음 계수 c_k',{l:1.15}],
+ ['ow','o',1070,1766,166,82,'Observability\nweights o_k','관측 가능성\n가중치 o_k',{l:1.23}],['rs1','o',1294,1781,160,55,'Resynthesis','재합성'],
+ ['ic','o',782,1880,104,56,'Integer-\ncrossing','정수 통과',{s:.85,l:1.04}],['rs2','o',1295,1880,160,56,'Resynthesis','재합성'],
+ ['j1','p',1262,1479,0,0],['j2','p',1262,1807,0,0],
+ ['lC','t',1238,1550,40,34,'(C)','(C)'],['lpsi','t',1022,1550,42,34,'(ψ)','(ψ)'],['lIQ','t',1396,1626,66,34,'(I_k, Q_k)','(I_k, Q_k)',{s:.92}],
+ ['lr1','t',990,1671,40,34,'(ρ)','(ρ)'],['lr2','t',990,1773,40,34,'(ρ)','(ρ)'],['lr3','t',874,1753,40,34,'(ρ)','(ρ)']
+];
+// 연결: [출발, 쪽, 비율, 도착, 쪽, 비율, 거치는 좌표들, 점선, 양끝 화살표]
+const E0 = [
+ ['in','r',.5,'fc','l',.46],['fc','b',.5,'bpf','t',.5],['prev','r',.3,'bpf','l',.45],
+ ['bpf','b',.5,'acc','t',.5,[495]],['bpf','b',.5,'zc','t',.5,[495]],['acc','r',.48,'zc','l',.5],
+ ['zc','b',.5,'pcc','t',.904],['acc','b',.5,'pcc','t',.208],['zc','r',.5,'res','t',.5,[680,790]],
+ ['prev','b',.5,'tb','t',.5],['tb','b',.5,'pcc','l',.5],['pcc','b',.5,'res','t',.5],
+ ['res','r',.25,'o1r','l',.5],['res','r',.64,'o2r','l',.5],['res','b',.31,'o1b','t',.5],['res','b',.68,'o2b','t',.5],
+ ['b1','b',.5,'b2','t',.5],['b2','b',.5,'b3','t',.5],['b3','b',.5,'b4','t',.5],
+ ['b4','b',.5,'kf','t',.5,[573]],['b4','b',.5,'coh','t',.5,[573]],['kf','r',.5,'coh','l',.5],
+ ['coh','b',.5,'hkf','t',.5,[680]],['hkf','b',.5,'tic','t',.5],['tic','b',.5,'oct','t',.5],
+ ['oct','l',.5,'d2','t',.5],['oct','b',.5,'x2','t',.5],['oct','r',.5,'nei','t',.5],
+ ['d2','b',.5,'prr','t',.5,[1047]],['x2','b',.5,'prr','t',.5],['nei','b',.5,'prr','t',.5,[1047]],
+ ['prr','b',.5,'rt','t',.5],['rt','l',.475,'kf','l',.5,[785],0,1],
+ ['m1','b',.5,'qa','t',.5],['qa','b',.5,'m2','t',.5],['m2','b',.5,'tu','t',.5],['tu','b',.5,'pr','t',.5],['pr','b',.5,'m3','t',.5],
+ ['m3','b',.495,'nan','t',.5],['nan','l',.5,'ret','r',.51],['nan','r',.5,'spl','l',.51],
+ ['ret','b',.5,'ev','t',.485,[1860]],['spl','b',.5,'ev','t',.485,[1860]],
+ ['dn','r',.48,'g1','l',.47],['cu','r',.46,'g2','l',.46],['g1','r',.44,'ppp','l',.44],['g2','r',.46,'ppp','l',.76,[1037]],
+ ['j1','t',.5,'hm','l',.5],['j1','b',.5,'hi','l',.47],
+ ['ppp','b',.18,'coh2','t',.39,[1500],1],['ppp','b',.515,'coh2','t',.49,[],1],['ppp','b',.8,'coh2','t',.59,[1500],1],
+ ['coh2','r',.5,'hc1','l',.5],['coh2','l',.49,'ppp2','t',.64,[],1],
+ ['hc1','b',.36,'ppp2','r',.47,[],1],['coh2','b',.5,'hc1','b',.48,[1645],1],
+ ['g3','r',.49,'ppp2','l',.49],['ppp2','b',.64,'tb2','l',.49,[],1],['tb2','r',.49,'hc2','l',.47,[],1],
+ ['hc2','b',.5,'rs1','t',.5],['ppp2','b',.38,'ow','l',.5],['ow','r',.5,'rs1','l',.47],['rs1','b',.5,'rs2','t',.5],
+ ['g3','b',.38,'ic','t',.37],['ppp2','b',.09,'ic','t',.62,[1840],1],['ppp2','b',.09,'ow','b',.5,[1880],1],['j2','b',.5,'ow','b',.5,[1880],1],
+ ['ic','r',.5,'rs2','l',.5]
+];
+
+
+const FW=1493, FH=2000;
+
+/* 아포페니아 기계의 회계정책. 웹진 도판의 글을 그대로 옮기되, 한국어판의 가운뎃점은 쉼표와 '와/과'로 풀었습니다 */
+const POL = {
+ en:{title:'The Accounting Policies of the Apophenia Machine', knobs:'Naming the Knobs',
+  cols:[['First, Ledger',[['p','Modulator ledger'],['m','Modulation index ledger']]],
+        ['Middle, Account',[['q','Q'],['r','R'],['g','Integer-phase pseudo-measurement']]],
+        ['Last, Base and range',[['b','<small>(base)</small> Base of each account'],['u','<small>(update)</small> Measurement contribution'],['a','<small>(amplitude)</small> Loudness contribution']]]],
+  outside:'Outside the grammar: <b>wq, skep</b> (antenna) <span class="sep">|</span> <b>qdpt</b> (clock shared by both ledgers)',
+  left:[['Antenna',[['Temperament',[['wq','[Antenna] Width of the bandpass filter','Hears components farther away'],['skep','[Antenna] Threshold of coherence','Lowers the threshold for accepting a pattern']]]]],
+        ['Account Q',[['Temperament',[['pqb','[Modulator] Q','Takes the ratio and phase to change easily'],['mqb','[Modulation index] Q','Takes the shape of the harmonics to change easily']]],
+                      ['Character',[['pqu','[Modulator] Audit range of Q, strength of suspense entry','Q travels far and P opens wide'],['mqu','[Modulation index] Audit range of Q, strength of suspense entry','Q travels far and P opens wide'],['qdpt','[Both ledgers] Speed of the audit','Moves Q faster']]]]]],
+  right:[['Account R',[['Temperament',[['prb','[Modulator] Innate multiple of R (deviation)','Trusts the measurement more'],['mrb','[Modulation index] Innate multiple of R (harmonic)','Trusts the measurement more']]],
+                       ['Character',[['pru','[Modulator] Exponent of (1 − C) in R','Trusts the measurement more as coherence rises'],['mru','[Modulation index] Exponent of (1 − C) in R','Trusts the measurement more as coherence rises'],['pra','[Modulator] Exponent of loudness in R (deviation & crossing)','Trusts louder cycles more'],['mra','[Modulation index] Exponent of loudness in coherence & harmonic averages','Louder cycles weigh more in the averages']]]]],
+         ['Account g',[['Temperament',[['pgb','[Modulator] R of the integer-phase pseudo-measurement','Weakens the assumption']]]]]],
+  foot:'Arrows (→) indicate the effect of raising each parameter'},
+ ko:{title:'아포페니아 기계의 회계정책', knobs:'손잡이 이름의 규칙',
+  cols:[['첫 글자: 장부',[['p','변조신호 장부'],['m','변조지수 장부']]],
+        ['가운데 글자: 계정',[['q','Q'],['r','R'],['g','정수 위상 의사 측정']]],
+        ['마지막 글자: 바닥과 폭',[['b','각 계정의 바닥'],['u','내역 수정 시 측정 기여도'],['a','소리 크기 기여도']]]],
+  outside:'문법 외: <b>wq, skep</b> (안테나) <span class="sep">|</span> <b>qdpt</b> (두 장부 공통 시계)',
+  left:[['안테나',[['기질',[['wq','[안테나] 대역통과 필터의 폭','멀리 떨어진 성분까지 듣는다'],['skep','[안테나] 결맞음의 문턱','무늬로 인정하는 문턱이 낮아진다']]]]],
+        ['Q 계정',[['기질',[['pqb','[변조신호] Q','주파수비와 위상이 쉽게 변한다고 본다'],['mqb','[변조지수] Q','배음의 모양이 쉽게 변한다고 본다']]],
+                    ['성격',[['pqu','[변조신호] Q 감사 범위, 가수금 세기','Q가 멀리 오가고 P가 크게 열린다'],['mqu','[변조지수] Q 감사 범위, 가수금 세기','Q가 멀리 오가고 P가 크게 열린다'],['qdpt','[두 장부] 감사의 빠르기','Q를 더 빨리 옮긴다']]]]]],
+  right:[['R 계정',[['기질',[['prb','[변조신호] 편차 측정 R의 타고난 배수','측정을 더 믿는다'],['mrb','[변조지수] 배음 측정 R의 타고난 배수','측정을 더 믿는다']]],
+                    ['성격',[['pru','[변조신호] R에 붙는 (1 − C)의 지수','결맞음이 오를 때 측정을 더 믿는다'],['mru','[변조지수] R에 붙는 (1 − C)의 지수','결맞음이 오를 때 측정을 더 믿는다'],['pra','[변조신호] 편차와 영교차 R의 음량 지수','음량이 큰 주기를 더 믿는다'],['mra','[변조지수] 결맞음과 배음 평균의 음량 지수','음량이 큰 주기가 평균을 더 좌우한다']]]]],
+         ['g 계정',[['기질',[['pgb','[변조신호] 정수 위상 의사 측정의 R','가정이 약해진다']]]]]],
+  foot:'화살표(→)는 해당 파라미터를 올렸을 때의 변화'}
+};
+
+window.DATA.dg={N0,E0,FW,FH,POL};
+})();

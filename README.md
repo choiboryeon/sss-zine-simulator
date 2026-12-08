@@ -23,6 +23,8 @@ GitHub Pages가 켜져 있으면 https://choiboryeon.github.io/sss-zine-simulato
 - `data/manuscripts.js`: 필자별 원고(한국어, 영어)와 아니킨 논문. sss-zine 커밋 f03f020 기준, 아니킨 인쇄본은 bcbaad2
 - `data/figures.js`: 아니킨 그림(컬러, 배경 투명 webp. 웹진 SVG에서 남은 흰 바탕을 지우고 옅은 회색을 반투명으로 바꿈)과 SSS 로고
 - `data/art.js`: 박지수 작업 사진 5점(간지)
+- `data/hangsi_dg.js`: 박항시 글의 두 도판(아포페니아 연산 흐름, 회계정책)을 책 글꼴과 설정 색으로 다시 그리는 자료. 도판은 한 쪽 전체에 들어가고 색은 '박항시 도판' 설정에서 바꿈(처음에는 흑백)
+- `data/appendix.js`: 부록. 《아홉 개의 숲》(Wess+), SSS 진 발간회, 《7》(공간 힘)의 글, 크레딧, 2bpencil 영상 기록에서 갈무리한 사진
 - `data/snd.js`: 소리 스니펫 30개의 스펙트로그램(박항시 v1~v28, 최보련 b1a, b1b). 웹진의 그리기 코드로 미리 그린 그림이고, 웹진 소리가 바뀌면 다시 그려야 합니다
 
 `data/` 파일은 용량 때문에 GitHub 화면에서 내용이 보이지 않을 수 있습니다.
