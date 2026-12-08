@@ -67,6 +67,21 @@ h1,h2,h3,p{margin:0}
 .chk{display:flex;gap:8px;align-items:baseline;font-size:13px;cursor:pointer}
 .chk input{accent-color:var(--ink);margin:0;transform:translateY(2px)}
 .hint{font-size:11.5px;color:var(--ink-2);line-height:1.5}
+.szbtn{display:flex;align-items:center;gap:8px;width:100%;border:1px solid var(--rule);background:var(--sheet);color:var(--sheet-ink);padding:5px 8px;border-radius:2px;cursor:pointer;font-size:13px;text-align:left}
+.szbtn b{font-weight:400;flex:1;min-width:0}
+.szbtn .car{font-size:11px;transition:transform .15s}
+.szbtn[aria-expanded="true"] .car{transform:rotate(180deg)}
+.szi{display:block;flex:none;border:1px solid #57504a;background:#fff}
+/* 판형 고르기: 같은 비율로 줄인 종이를 바닥선에 맞춰 늘어놓아 크기를 바로 견줄 수 있게 */
+.szpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 6px;padding:10px 0 4px;align-items:end}
+.szpick[hidden]{display:none}
+.sz{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;padding:4px 2px;border-radius:2px;color:var(--ink);min-width:0}
+.sz:hover{background:var(--desk)}
+.sz .box{background:var(--sheet);border:1px solid var(--ink-2);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.sz.cus .box{border-style:dashed;background:transparent}
+.sz[aria-pressed="true"] .box{border-color:var(--ink);outline:2px solid var(--ink);outline-offset:1px}
+.sz b{font-weight:400;font-size:11.5px;line-height:1.2;text-align:center}
+.sz small{font-family:var(--mono);font-size:10px;color:var(--ink-2)}
 .order{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--rule)}
 .order li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule)}
 .order .sw{width:9px;height:9px;border-radius:50%}
@@ -326,7 +341,11 @@ h1,h2,h3,p{margin:0}
 
     <div class="grp">
       <h2>판형</h2>
-      <label class="fld"><span>크기</span><select id="size"></select></label>
+      <div class="fld"><span>크기</span>
+        <button id="sizeBtn" class="szbtn" aria-expanded="false" aria-controls="sizePick"><i class="szi" id="sizeIco"></i><b id="sizeLbl"></b><span class="car" aria-hidden="true">▾</span></button>
+        <div id="sizePick" class="szpick" role="group" aria-label="판형" hidden></div>
+        <select id="size" hidden></select>
+      </div>
       <div class="row2" id="customSize">
         <label class="fld"><span>가로 mm</span><input id="cw" type="number" min="60" max="320" step="1"></label>
         <label class="fld"><span>세로 mm</span><input id="ch" type="number" min="60" max="420" step="1"></label>
@@ -847,6 +866,18 @@ function pdfHint(){
     + `도련 3mm 포함. 인쇄 창에서 대상은 'PDF로 저장', 여백은 '없음', 배경 그래픽은 켜 주세요.`
     + (left.length?`<br>아직 자리 표시로 남은 곳: ${left.join(', ')}.`:'')
     + `<br>Claude 안에서 인쇄 창이 뜨지 않으면 GitHub Pages 주소에서 여세요.`;
+}
+/* 판형 고르기 썸네일. A4 세로가 64px이 되도록 모두 같은 비율로 줄입니다 */
+function sizePick(){
+  const K=64/297, box=(w,h)=>`width:${Math.round(w*K)}px;height:${Math.round(h*K)}px`;
+  const P=$('#sizePick');
+  if(!P.children.length) P.innerHTML=SIZES.map(s=>{ const cus=s[0]==='x', w=cus?ST.cw:s[2], h=cus?ST.ch:s[3];
+    return `<button class="sz${cus?' cus':''}" data-size="${s[0]}" aria-pressed="false" title="${s[1]}${w?` ${w}x${h}mm`:''}"><span class="box" style="${box(w||148,h||210)}"></span><b>${s[1].replace(/\s*\(.*\)$/,'')}</b><small>${cus?'직접':`${w}x${h}`}</small></button>`; }).join('');
+  P.querySelectorAll('.sz').forEach(b=>b.setAttribute('aria-pressed', b.dataset.size===ST.size));
+  const cb=P.querySelector('.sz.cus .box'); if(cb) cb.setAttribute('style',box(ST.cw||148,ST.ch||210));
+  const cur=SIZES.find(s=>s[0]===ST.size)||SIZES[0];
+  $('#sizeLbl').textContent = cur[0]==='x' ? `직접 입력 ${ST.cw}x${ST.ch}mm` : `${cur[1]} ${cur[2]}x${cur[3]}mm`;
+  const k=18/297; $('#sizeIco').setAttribute('style',`width:${Math.max(6,Math.round(PW*k*1.6))}px;height:${Math.max(8,Math.round(PH*k*1.6))}px`);
 }
 function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 표지면 null */
   const e=document.createElement('div'); applyVars(e);
@@ -1723,7 +1754,7 @@ function syncControls(){
   $$('[data-notes]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.notes===ST.notes));
   const zs=$('#size'); if(!zs.options.length) zs.innerHTML=SIZES.map(s=>`<option value="${s[0]}">${s[4] ? `${s[2]}x${s[3]}mm (${s[1]})` : `${s[1]}${s[2]?` ${s[2]}x${s[3]}`:''}`}</option>`).join('');   /* 끝에 1이 붙은 판형은 크기를 앞에, 이름을 괄호에 */
   zs.value=ST.size; $('#customSize').hidden = ST.size!=='x'; $('#cw').value=ST.cw; $('#ch').value=ST.ch;
-  applySize();
+  applySize(); sizePick();
   const ps=$('#paper'); if(!ps.options.length) ps.innerHTML=PAPERS.map(p=>`<option value="${p[0]}">${p[1]}${p[2]?` (약 ${p[2]}mm)`:''}</option>`).join('');
   ps.value=ST.paper;
   ['cal','ccal','fs','lh','mt','mb','mi','mo'].forEach(k=>{ $('#'+k).value=ST[k]; });
@@ -1756,6 +1787,8 @@ function setView(v){ ST.view=v; save(); draw(); window.scrollTo(0,0); }
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('button'); if(!t) return;
+  if(t.id==='sizeBtn'){ const P=$('#sizePick'), open=P.hidden; P.hidden=!open; t.setAttribute('aria-expanded',open); return; }
+  if(t.dataset.size){ ST.size=t.dataset.size; ST.at=0; ST.turn=0; $('#sizePick').hidden=true; $('#sizeBtn').setAttribute('aria-expanded','false'); changed(); return; }
   if(t.dataset.lang){ ST.lang=t.dataset.lang; changed(); }
   else if(t.dataset.notes){ ST.notes=t.dataset.notes; changed(); }
   else if(t.dataset.cover){ ST.cover=t.dataset.cover; ST.at=0; changed(); }
