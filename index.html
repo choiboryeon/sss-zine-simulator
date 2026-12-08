@@ -1694,14 +1694,14 @@ function render3D(){
     if(PF){ const L=dir>0?n:n-1, A=M.rest(L,n), Bs=M.rest(L,B);
       if(matchMedia('(prefers-reduced-motion: reduce)').matches){ GL.n=B; setState(B); return true; }
       for(const S of leaves) if(S.L!==L) setLeaf(S,M.rest(S.L,B)); setSpine(B); showLeaves(Math.min(n,B)-1,Math.max(n,B));
-      /* 바닥은 평평한 묶음 윗면이 아니라, 펼친 뒤 바로 밑에 놓일 낱장(왼쪽 L-1, 오른쪽 L+1)의 실제 모양입니다.
-         등 쪽에서 솟은 곡면 위로 내려앉아야 앞마구리가 다른 낱장과 맞습니다 */
-      const prof = k => { if(k<0||k>=nL) return null; const P=M.rest(k,B), t=M.th(k)/2; return P.map(q=>[q[0],q[1]+t]); };
-      const PLf=prof(L-1), PRt=prof(L+1);
-      const onProf=(P,x)=>{ if(!P) return 0; let z=0; for(let i=0;i<P.length-1;i++){ const a=P[i], b=P[i+1], lo=Math.min(a[0],b[0]), hi=Math.max(a[0],b[0]);
-        if(x>=lo && x<=hi){ const f=hi>lo?(x-a[0])/(b[0]-a[0]):0; z=Math.max(z,a[1]+(b[1]-a[1])*f); } } return z; };
-      const ground = x => x<0 ? onProf(PLf,x) : onProf(PRt,x);
-      GL.anim={pf:true,dir,B,L,S:leaves[L],strip:Strip(M,L,A,A[0],Bs[0],ground,dir,{}),Bs,blend:0}; GL.n_vis=B; return true; }
+      /* 무선은 물리 대신 정해진 길로 넘깁니다. 낱장을 마디마다의 기울기로 보고, 쉬던 모양 A의 기울기에서 내려앉을 모양 B의
+         기울기로 부드럽게 옮깁니다. 등 쪽이 먼저 돌고 앞마구리가 조금 늦게 따라와 종이처럼 휘지만, 튀거나 출렁이지 않고
+         끝에는 B와 정확히 같은 모양으로 놓입니다 */
+      const ang=P=>P.slice(0,-1).map((q,i)=>Math.atan2(P[i+1][1]-q[1],P[i+1][0]-q[0]));
+      const aA=ang(A), aB=ang(Bs), len=A.slice(0,-1).map((q,i)=>Math.hypot(A[i+1][0]-q[0],A[i+1][1]-q[1]));
+      for(let i=0;i<aB.length;i++){ while(dir>0 && aB[i]<aA[i]-1e-6) aB[i]+=2*Math.PI; while(dir<0 && aB[i]>aA[i]+1e-6) aB[i]-=2*Math.PI; }
+      const cum=[0]; for(const l of len) cum.push(cum[cum.length-1]+l);
+      GL.anim={pf:true,dir,B,L,S:leaves[L],A,Bs,aA,aB,len,cum,t:0,dur:0.95}; GL.n_vis=B; return true; }
     const L = dir>0 ? n : n-1, k=M.sheetOf(L), isFront=L<nS, S=sheets[k];
     const A=M.rest(k,n), Bs=M.rest(k,B);
     const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1715,9 +1715,12 @@ function render3D(){
   }
   function stepTurn(dt){
     const a=GL.anim; const s=a.strip;
-    if(a.pf){ if(!s.done) s.step(dt); else a.blend=Math.min(1,a.blend+dt/0.25);
-      const pts=[]; for(let i=0;i<s.N;i++) pts.push([s.x[i]+(a.Bs[i][0]-s.x[i])*a.blend, s.z[i]+(a.Bs[i][1]-s.z[i])*a.blend]);
-      setLeaf(a.S,pts); if(s.done && a.blend>=1){ GL.n=a.B; GL.anim=null; setState(GL.n); } return; }
+    if(a.pf){ a.t+=Math.min(dt,1/30); const u=Math.min(1,a.t/a.dur), W=a.cum[a.cum.length-1], LAG=0.22;
+      const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+      const r=ease(u), pts=[[a.A[0][0]+(a.Bs[0][0]-a.A[0][0])*r, a.A[0][1]+(a.Bs[0][1]-a.A[0][1])*r]];
+      for(let i=0;i<a.len.length;i++){ const e=ease((u-LAG*a.cum[i]/W)/(1-LAG)), th=a.aA[i]+(a.aB[i]-a.aA[i])*e, q=pts[i];
+        pts.push([q[0]+Math.cos(th)*a.len[i], q[1]+Math.sin(th)*a.len[i]]); }
+      setLeaf(a.S,pts); if(u>=1){ GL.n=a.B; GL.anim=null; setState(GL.n); } return; }
     if(!s.done){ s.step(dt); }
     else a.blend=Math.min(1,a.blend+dt/0.25);
     const e=Math.min(1,s.time/s.dur), ee=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;
