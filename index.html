@@ -346,8 +346,9 @@ h1,h2,h3,p{margin:0}
 .tx .sbox{margin:.8em 0;height:24mm;border:.3mm dashed #8a8178;display:flex;align-items:center;justify-content:center;font:7.5pt/1.4 var(--F-ko);color:#6c645b;text-align:center;padding:0 3mm}
 .tx .toc-h{font-family:var(--F-hd);font-size:1.6em;margin-bottom:1.2em}
 .tx .toc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.8em 1.2em;text-align:left}
-.tx .toc .t{line-height:1.35}
-.tx .toc .tp{grid-column:1/-1;margin-top:.6em;letter-spacing:.04em}
+.tx .toc .t{line-height:1.35;hyphens:manual;-webkit-hyphens:manual}
+.tx .toc .tp{grid-column:1;margin-top:.6em;letter-spacing:.04em}
+.tx .toc .tp + .n{margin-top:.6em}
 .tx .toc .t i{display:block;font-style:normal;color:#57504a;font-size:.88em}
 .tx .toc .n{font-family:var(--F-num);font-variant-numeric:tabular-nums}
 .tx .bio{text-indent:0;text-align:left;margin-bottom:calc(var(--lh) * 1em)}
@@ -1941,8 +1942,11 @@ function rasterPage(x){
   while((n=tw.nextNode())){
     const p=n.parentElement; if(!p||p.closest('.gd')||p.closest('.rh')) continue; const s=n.data; if(!s.trim()) continue;
     const cs=getComputedStyle(p); if(cs.visibility==='hidden'||cs.display==='none') continue;
-    const size=parseFloat(cs.fontSize)*Z;
+    /* 차례처럼 쪽에 맞추려고 zoom을 준 블록은 계산된 글자 크기에 zoom이 빠져 있으므로 조상의 zoom을 곱합니다 */
+    let zz=1; for(let q=p;q&&q!==el.parentElement;q=q.parentElement){ const v=parseFloat(getComputedStyle(q).zoom); if(v>0) zz*=v; }
+    const size=parseFloat(cs.fontSize)*Z*zz;
     c.font=`${cs.fontStyle} ${cs.fontWeight} ${size}px ${cs.fontFamily}`; c.textBaseline='alphabetic';
+    if('letterSpacing' in c) c.letterSpacing=(parseFloat(cs.letterSpacing)||0)*Z*zz+'px';
     /* 종이 위 글자는 화면 테마와 상관없이 잉크색입니다. 밝게 계산된 색이 오면 잉크색으로 바꿉니다 */
     { const mm2=cs.color.match(/\d+(\.\d+)?/g)||[0,0,0]; const lum=(+mm2[0]*299+ +mm2[1]*587+ +mm2[2]*114)/1000; c.fillStyle = lum>140 && !p.closest('.keepc') ? '#141210' : cs.color; }
     const snd=!!p.closest('.snd'), en=!!p.closest('.en');
