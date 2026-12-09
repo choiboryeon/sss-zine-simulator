@@ -323,6 +323,7 @@ h1,h2,h3,p{margin:0}
 .tx .snd{box-shadow:inset 0 -.38em 0 rgba(231,214,74,.75)}
 .tx .sfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5mm 4mm;margin:calc(var(--lh) * .8em) 0 calc(var(--lh) * 1em);break-inside:avoid}
 .tx .sfg figure{margin:0;break-inside:avoid}
+.pcap{position:absolute;left:7mm;right:7mm;bottom:6mm;color:#fff;font:6.5pt/1.4 var(--F-ko);text-shadow:0 0 2px rgba(0,0,0,.7),0 0 6px rgba(0,0,0,.5);text-align:left}
 .tx .phf .phb{border:.3mm dashed #8a8178;display:flex;align-items:center;justify-content:center;color:#8a8178;font-size:.8em;background:repeating-linear-gradient(135deg,transparent 0 3mm,rgba(0,0,0,.03) 3mm 3.6mm)}
 .tx .sfg img{display:block;width:100%;height:auto}
 .tx .sfg figcaption{font-size:.68em;line-height:1.4;margin-top:.35em;text-align:left;color:#3b3530}
@@ -563,6 +564,7 @@ h1,h2,h3,p{margin:0}
       <h2>앞뒤</h2>
       <label class="chk"><input id="toc" type="checkbox"> 앞부분: 표제지, 차례</label>
       <label class="chk"><input id="parts" type="checkbox"> 두 부분으로: 진 원고, 프로젝트 아카이브</label>
+      <label class="chk"><input id="photoSpread" type="checkbox"> 아카이브 사진을 펼침면 가득(여백 없이)</label>
       <label class="chk"><input id="bios" type="checkbox"> 필자 소개</label>
       <div class="row2">
         <label class="fld"><span>앞표지 이미지</span><select id="cov1"></select></label>
@@ -668,7 +670,7 @@ function applySize(){
   PW = s[2]||Math.max(60,Math.min(320,+ST.cw||148)); PH = s[3]||Math.max(60,Math.min(420,+ST.ch||210));
   document.documentElement.style.setProperty('--pw',PW+'mm'); document.documentElement.style.setProperty('--ph',PH+'mm');
 }
-const DEF = {dgFill:'#141210', dgOn:'#ffffff', dgInk:'#141210', dgM:6, dgS:1, notes:'page', opPage:'page', foPos:'top', coloPos:'front',size:'a5',cw:148,ch:210,lang:'en',cover:'self',paper:'m100',cal:0.11,ccal:0.26,fs:9.5,lh:1.72,mt:22,mb:26,mi:16,mo:30,tv:10, bind:'perfect', parts:true, cov1:'av_01', cov4:'av_02', gut:4,start:'page',
+const DEF = {dgFill:'#141210', dgOn:'#ffffff', dgInk:'#141210', dgM:6, dgS:1, notes:'page', opPage:'page', foPos:'top', coloPos:'front',size:'a5',cw:148,ch:210,lang:'en',cover:'self',paper:'m100',cal:0.11,ccal:0.26,fs:9.5,lh:1.72,mt:22,mb:26,mi:16,mo:30,tv:11, photoSpread:true, bind:'perfect', parts:true, cov1:'av_01', cov4:'av_02', gut:4,start:'page',
   fEn:'IM Fell DW Pica', fKo:'Gowun Batang', fHd:'IM Fell French Canon', fHdKo:'Song Myung', koLat:false, kolh:0.08, fn:0.78, h2s:1.16, ttl:2, fo:8, rhs:6.5, ind:1.5, align:'justify', hyph:true,
   order:['hangsi','ghost2','agnes','anikin','aditya','boryeon','rohit','arc'],
   on:{hangsi:true,ghost2:true,agnes:false,anikin:true,aditya:true,boryeon:true,rohit:true,arc:true},
@@ -677,7 +679,7 @@ let ST = load();
 /* 예전 설정: 판형만 바꾸고 여백은 A5 그대로였다면 한 번 판형에 맞춥니다 */
 if(ST._fit){ delete ST._fit; if(['mt','mb','mi','mo'].every(k=>ST[k]===DEF[k])) fitMargins(); }
 const KEY='sss-a5-sim-2';
-function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ if(!(s.tv>=2)){ ['fs','lh','mt','mb','mi','mo'].forEach(k=>delete s[k]); s.tv=2; } if(!(s.tv>=3)){ delete s.anikin; delete s.artSrc; s.tv=3; } if(!(s.tv>=4)){ s.bind='perfect'; s.tv=4; } if(!(s.tv>=5)){ s.on={...(s.on||{}),agnes:false}; s.tv=5; } if(!(s.tv>=6)){ s.lang='both'; s.tv=6; } if(!(s.tv>=7)){ s.lang='en'; s.tv=7; } if(!(s.tv>=8)){ s._fit=1; s.tv=8; } if(!(s.tv>=9)){ s.notes='page'; s.opPage='page'; s.foPos='top'; s.coloPos='front'; s.tv=9; } if(!(s.tv>=10)){ s.artSrc='avlive'; s.tv=10; } const o={...DEF,...s,on:{...DEF.on,...(s.on||{})}}; o.order=o.order.filter(id=>DEF.order.includes(id)); DEF.order.forEach(id=>{ if(!o.order.includes(id)) o.order.push(id); }); return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); }
+function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ if(!(s.tv>=2)){ ['fs','lh','mt','mb','mi','mo'].forEach(k=>delete s[k]); s.tv=2; } if(!(s.tv>=3)){ delete s.anikin; delete s.artSrc; s.tv=3; } if(!(s.tv>=4)){ s.bind='perfect'; s.tv=4; } if(!(s.tv>=5)){ s.on={...(s.on||{}),agnes:false}; s.tv=5; } if(!(s.tv>=6)){ s.lang='both'; s.tv=6; } if(!(s.tv>=7)){ s.lang='en'; s.tv=7; } if(!(s.tv>=8)){ s._fit=1; s.tv=8; } if(!(s.tv>=9)){ s.notes='page'; s.opPage='page'; s.foPos='top'; s.coloPos='front'; s.tv=9; } if(!(s.tv>=10)){ s.artSrc='avlive'; s.tv=10; } if(!(s.tv>=11)){ s.photoSpread=true; s.tv=11; } const o={...DEF,...s,on:{...DEF.on,...(s.on||{})}}; o.order=o.order.filter(id=>DEF.order.includes(id)); DEF.order.forEach(id=>{ if(!o.order.includes(id)) o.order.push(id); }); return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(ST)); }catch(e){} }
 const P = Object.fromEntries(D.pieces.map(p=>[p.id,p]));
 const L = o => o ? (o[ST.lang] ?? o.ko ?? '') : '';
@@ -704,6 +706,8 @@ function bodyBlocks(arr, notes){   /* notes: 측면 각주를 모을 객체. 없
     if(b.gap){ out.push({k:'p',html:inl(b.gap),cls:'gap'}); after=false; continue; }
     if(b.pb){ out.push({k:'pb'}); after=true; continue; }
     if(b.ph){ out.push({k:'phf',float:1,html:esc(b.ph),r:b.r||.6}); continue; }
+    if(b.img && ST.photoSpread && ARTMAP[b.img] && (ARTMAP[b.img].photo || ARTMAP[b.img].bleed)){
+      const w=ARTMAP[b.img]; out.push({k:'full',kind:'art',defer:1,work:w.id,spread:w.mode==='spread',cap:b.cap?inl(b.cap):'',label:'사진'}); continue; }
     if(b.img && !D.figs[b.img] && ARTMAP[b.img]){ const w=ARTMAP[b.img]; out.push({k:'fig',float:1,src:w.src,w:w.w,h:w.h,cap:b.cap?inl(b.cap):''}); continue; }
     if(b.dl && b.cr){ out.push({k:'dl',cls:'cr',keep:1,html:`<dt class="ch">${b.head||''}</dt>`+b.dl.map(([t,d])=>`<dt>${t}</dt><dd>${inl(d)}</dd>`).join('')}); continue; }
     if(b.dl){ out.push({k:'dl',html:b.dl.map(([t,d])=>`<dt>${t}</dt><dd>${inl(d)}</dd>`).join('')}); continue; }
@@ -767,7 +771,9 @@ let ART=[]; let NOTES={};
 /* 박지수 작업. spread는 두 쪽에 걸쳐 펼침면으로, single은 한 쪽에 놓습니다 */
 /* 간지 묶음: 박지수 작업, AV 라이브 이미지. 표지 1, 4에 쓴 AV 라이브 두 장은 간지에서 뺍니다 */
 const ARTSETS = { works:(D.art||[]), avlive:(D.avlive||[]) };
-const ALLART = [...ARTSETS.works, ...ARTSETS.avlive];
+/* 아카이브 사진(전시 전경, 2bpencil 기록)은 펼침면 두 쪽을 여백 없이 채웁니다 */
+const PHOTOS = Object.entries(D.figs||{}).filter(([k,f])=>/^arc\//.test(k) && f.w>f.h).map(([k,f])=>({id:k,src:f.src,w:f.w,h:f.h,mode:'spread',bleed:1,bg:'#111',photo:1}));
+const ALLART = [...ARTSETS.works, ...ARTSETS.avlive, ...PHOTOS];
 const ARTMAP = Object.fromEntries(ALLART.map(w=>[w.id,w]));
 const artList = () => (ARTSETS[ST.artSrc]||[]).filter(w=> ST.artSrc!=='avlive' || (w.id!==ST.cov1 && w.id!==ST.cov4));
 /* 스펙트로그램도 3D 쪽 그림에 바로 쓸 수 있게 미리 풀어 둡니다 */
@@ -1132,8 +1138,13 @@ function paginate(){
     cur.notes=list.map(it=>({n:it.n,html:it.html,y:it.y/MM}));
   };
   let pendFull=[];
+  /* 미뤄 둔 전면 쪽을 넣습니다. 펼침 사진은 왼쪽 쪽에서 시작해야 하므로, 오른쪽 차례면 다음 본문 쪽을 먼저 채웁니다 */
+  /* 본문 쪽이 닫히면 쌓인 사진을 넣습니다. 사진이 제 글 가까이 남도록 한꺼번에 넣습니다 */
+  const flushPend = (force, max=Infinity) => { let n=0; while(pendFull.length && n<max){ const g=pendFull[0];
+      if(g.length===2 && nextIdx()%2===1){ if(!force) return; push({kind:'blank',sec:g[0].sec,label:'빈 쪽'}); }
+      pendFull.shift(); g.forEach(x=>push(x)); n++; } };
   const close = () => { if(!cur){ return; } placeNotes();
-    if(FNMAP){ const ns=[...M.querySelectorAll('sup.nref')].map(r=>r.dataset.n).filter((n,i,a)=>FNMAP[n]&&a.indexOf(n)===i); if(ns.length) cur.fn=fnHTML(ns,FNMAP); } if(M.childNodes.length){ const f=document.createDocumentFragment(); while(M.firstChild) f.append(M.firstChild); cur.frag=f; push(cur); } cur=null; while(pendFull.length) push(pendFull.shift()); };
+    if(FNMAP){ const ns=[...M.querySelectorAll('sup.nref')].map(r=>r.dataset.n).filter((n,i,a)=>FNMAP[n]&&a.indexOf(n)===i); if(ns.length) cur.fn=fnHTML(ns,FNMAP); } if(M.childNodes.length){ const f=document.createDocumentFragment(); while(M.firstChild) f.append(M.firstChild); cur.frag=f; push(cur); } cur=null; flushPend(false); };
   const flushDef = sec => { while(deferred.length){ open(sec); close(); } };
   const nextIdx = () => pages.length+1;
   let carry=0; artUsed=0;
@@ -1162,7 +1173,9 @@ function paginate(){
     let firstPage=true;
     for(const b of sec.blocks){
       if(b.k==='pb'){ close(); flushDef(sec); continue; }
-      if(b.k==='full' && b.defer){ const pgo={kind:b.kind,sec:sec.id,label:b.label,dg:b.dg,lang:b.lang}; if(cur) pendFull.push(pgo); else push(pgo); continue; }
+      if(b.k==='full' && b.defer){
+        const grp = b.spread ? [0,1].map(h=>({kind:'art',sec:sec.id,label:b.label,work:b.work,half:h,cap:h===0?b.cap:''})) : [{kind:b.kind,sec:sec.id,label:b.label,dg:b.dg,lang:b.lang,work:b.work,cap:b.cap}];
+        pendFull.push(grp); if(!cur) flushPend(false); continue; }
       if(b.k==='full'){ close(); flushDef(sec); push({kind:b.kind,sec:sec.id,label:b.label,work:b.work,half:b.half,pid:b.pid,lang:b.lang,part:b.part}); continue; }
       if(!cur){ open(sec); if(firstPage){ cur.first=true; firstPage=false; } }
       let node=make(b), guard=0;
@@ -1185,7 +1198,7 @@ function paginate(){
         close(); open(sec);
       }
     }
-    close(); flushDef(sec); while(pendFull.length) push(pendFull.shift());
+    close(); flushDef(sec); flushPend(true);
   }
   FNMAP=null; FNKEY='~'; fnUpdate();
   /* 4의 배수로 맞추기 */
@@ -1353,7 +1366,8 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
     const who=ST.order.filter(id=>ST.on[id]&&P[id].bio).map(id=>strip(BOTH()?P[id].plain.en:L(P[id].plain))).join(', ');
     h+=`<div class="full ttl"><div class="mk"></div><p>System for Subsonic Skills</p>${ST.lang!=='en'?'<small>아음속 기량을 위한 시스템</small>':''}<small class="who">${esc(who)}</small></div>`;
   } else if(pg.kind==='art' && pg.work){
-    { const aw=ARTMAP[pg.work]; h+=`<div class="full art"${aw&&aw.bleed?` style="background:${aw.bg}"`:''}>${artImg(pg)}</div>`; }
+    { const aw=ARTMAP[pg.work]; h+=`<div class="full art"${aw&&aw.bleed?` style="background:${aw.bg}"`:''}>${artImg(pg)}</div>`;
+      if(pg.cap) h+=`<div class="pcap keepc">${pg.cap}</div>`; }
   } else if(pg.kind==='art' && worksMode()){
     h+=`<div class="full art"></div>`;
   } else if(pg.kind==='art'){
@@ -1463,6 +1477,7 @@ function renderSpread(){
 function jumpList(){
   const L=[], seen=new Set();
   readingList().forEach((x,ri)=>{ const s=x.p.sec;
+    if(x.p.kind==='art' && x.p.work && ARTMAP[x.p.work] && ARTMAP[x.p.work].photo) return;
     if(x.p.kind==='art' && x.p.work && !seen.has('w:'+x.p.work)){ seen.add('w:'+x.p.work); const w=ARTMAP[x.p.work]; L.push({sec:'art', ri, label:`${ST.artSrc==='avlive'?'AV 라이브 간지':'박지수 간지'}: ${w?w.title:''}`}); return; }
     if(seen.has(s)||s==='art'||x.p.kind==='blank') return; seen.add(s);
     L.push({sec:s, ri, label: s==='front'?'표지':s==='back'?'필자 소개, 판권':NAME(s)}); });
@@ -2238,7 +2253,7 @@ function syncControls(){
   $('#fsV').textContent=(+ST.fs).toFixed(2).replace(/0$/,''); $('#lhV').textContent=(+ST.lh).toFixed(2);
   $('#start').value=ST.start; $('#anikin').value=ST.anikin; $('#opPage').value=ST.opPage; $('#foPos').value=ST.foPos; $('#coloPos').value=ST.coloPos;
   $('#startF').style.display = ST.opPage==='none' ? '' : 'none'; $('#coloPosF').style.display = ST.colo&&ST.toc ? '' : 'none';
-  ['figs','supp','toc','bios','colo','guides','creep','parts'].forEach(k=>{ $('#'+k).checked=!!ST[k]; });
+  ['figs','supp','toc','bios','colo','guides','creep','parts','photoSpread'].forEach(k=>{ $('#'+k).checked=!!ST[k]; });
   ['cov1','cov4'].forEach(k=>{ const el=$('#'+k); if(!el.options.length) el.innerHTML='<option value="">없음(자리만)</option>'+(D.avlive||[]).map(w=>`<option value="${w.id}">${esc(w.title)}</option>`).join(''); el.value=ST[k]||''; });
   $('#artPct').value=ST.artPct; $('#artSrc').value=ST.artSrc; $('#artPctF').style.display = worksMode() ? 'none' : '';
   $('#anikinHint').textContent = ST.anikin==='short' && ST.lang==='en' ? '영어 축약본은 길이 추정치' : '';
@@ -2348,7 +2363,7 @@ document.addEventListener('change',e=>{
   else if(id==='ccal'){ ST.ccal=+t.value||DEF.ccal; changed(false); }
   else if(['mt','mb','mi','mo'].includes(id)){ ST[id]=Math.max(3,Math.min(40,+t.value||DEF[id])); changed(); }
   else if(['start','anikin','opPage','foPos','coloPos'].includes(id)){ ST[id]=t.value; changed(); }
-  else if(['figs','supp','toc','bios','colo','parts'].includes(id)){ ST[id]=t.checked; changed(); }
+  else if(['figs','supp','toc','bios','colo','parts','photoSpread'].includes(id)){ ST[id]=t.checked; changed(); }
   else if(id==='cov1'||id==='cov4'){ ST[id]=t.value; changed(); }
   else if(id==='guides'||id==='creep'){ ST[id]=t.checked; changed(false); }
   else if(id.startsWith('on-')){ ST.on[id.slice(3)]=t.checked; changed(); }
