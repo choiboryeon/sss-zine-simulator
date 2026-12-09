@@ -250,6 +250,7 @@ h1,h2,h3,p{margin:0}
 .tx p.ref{text-indent:-1.5em;padding-left:1.5em;text-align:left;font-size:.86em;line-height:1.45;margin-bottom:.35em;hyphens:manual;overflow-wrap:anywhere}
 .tx p.verse.start{margin-top:calc(var(--fs) * var(--lh))}
 .tx .brk{text-align-last:justify}
+.tx .bio.brk{text-align-last:auto}
 .tx a{color:inherit;text-decoration:none}
 .tx sup{font-size:.68em;line-height:0}
 .tx h2,.tx h3,.tx h4{font-weight:400;break-after:avoid}
@@ -297,6 +298,7 @@ h1,h2,h3,p{margin:0}
 .pg.v .fnb{left:var(--mo);right:var(--mi)}
 .fnb,#FB{font-size:calc(var(--fs) * var(--fnr,.78));line-height:1.45}
 .fnb .fr0,#FB .fr0{width:100%;border-top:.15mm solid #8a8178;margin-bottom:.55em}
+.fnb p,#FB p{text-align:left}
 .fnb p,#FB p{margin:0 0 .25em;padding-left:1.6em;text-indent:-1.6em;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
 .fnb p b,#FB p b{font-weight:400;display:inline-block;width:1.6em;text-indent:0}
 /* 쪽 번호를 위에 둘 때: 바깥 위 모서리에 쪽 번호, 그 아래로 세로 머리글 */
@@ -336,6 +338,8 @@ h1,h2,h3,p{margin:0}
 .tx p.sndn{font-size:.76em;line-height:1.5;color:#57504a;margin:-.4em 0 calc(var(--lh) * 1em)}
 .tx table{border-collapse:collapse;width:100%;font-size:.8em;line-height:1.3}
 .tx th,.tx td{border-bottom:.15mm solid #b5ada3;padding:.25em .3em;text-align:left;font-weight:400;vertical-align:top}
+.tx th,.tx td{hyphens:manual;-webkit-hyphens:manual}
+.tx tr > :first-child{white-space:nowrap}
 .tx .snd{box-shadow:inset 0 -.38em 0 rgba(231,214,74,.75)}
 .tx .sfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5mm 4mm;margin:calc(var(--lh) * .8em) 0 calc(var(--lh) * 1em);break-inside:avoid}
 .tx .sfg figure{margin:0;break-inside:avoid}
