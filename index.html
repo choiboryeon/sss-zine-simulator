@@ -1285,20 +1285,20 @@ function artImg(pg){
 }
 /* 판권면. 합본은 한국어와 영어를 위아래로 */
 const COLO = {
-  ko:[['발행일','2026.12.15'],['발행처','System for Subsonic Skill'],['디자인','최보련']],
-  en:[['Published','2026.12.15'],['Publisher','System for Subsonic Skill'],['Design','Boryeon Choi']]
+  ko:[['발행일','2026.12.15'],['발행처','System for Subsonic Skills'],['디자인','최보련']],
+  en:[['Published','2026.12.15'],['Publisher','System for Subsonic Skills'],['Design','Boryeon Choi']]
 };
 /* 사업 크레딧: 책의 마지막 쪽. 홍보 문안과 판권 정보에서 확인한 것만 적습니다 */
 function credHTML(){
   const ids=ST.order.filter(id=>ST.on[id] && P[id] && P[id].bio);
   const T={
     ko:{h:'크레딧', p:'SSS(System for Subsonic Skills)<br>아음속 기량을 위한 시스템',
-      rows:[['기획 총괄, 사운드 디자인','최보련'],['호기심 에이전트 개발','아디탸 슈클라'],['아트워크','박지수'],['제작 및 설치','최주원'],['행사 기록, 영상, 사운드','2bpencil'],['상영','주민경, 〈7〉'],['장소','Wess+(서울), 공간 힘(부산)']],
-      z:'SSS 진 Vol.1', zrows:[['필자',ids.map(id=>P[id].plain.ko+(id==='hangsi'?'(VKHNC)':'')).join(', ')],['디자인','최보련'],['발행처','System for Subsonic Skill'],['발행일','2026.12.15']],
+      rows:[['기획 총괄, 사운드 디자인','최보련'],['호기심 에이전트 개발','아디탸 슈클라'],['아트워크','박지수'],['제작 및 설치','최주원'],['행사 기록, 영상, 사운드','2bpencil'],['상영','주민경, 〈7〉'],['장소','Wess+(서울), 공간 힘(부산)'],['웹사이트','systemforsubsonicskills.com']],
+      z:'SSS 진 Vol.1', zrows:[['필자',ids.map(id=>P[id].plain.ko+(id==='hangsi'?'(VKHNC)':'')).join(', ')],['디자인','최보련'],['발행처','System for Subsonic Skills'],['발행일','2026.12.15']],
       sup:'이 책과 SSS 프로젝트는 예술경영지원센터 아트코리아랩의 2026 AI 창제작 프로젝트 지원사업으로 만들어졌습니다.', logo:'예술경영지원센터, 아트코리아랩 로고 자리'},
     en:{h:'Credits', p:'SSS (System for Subsonic Skills)',
-      rows:[['Concept and sound design','Boryeon Choi'],['Curiosity agent development','Aditya Shukla'],['Artwork','Jisu Park'],['Fabrication and installation','Joowon Choi'],['Event documentation, video and sound','2bpencil'],['Screening','Minkyeong Joo, 7'],['Venues','Wess+ (Seoul), Gonggan Him (Busan)']],
-      z:'SSS Zine Vol. 1', zrows:[['Contributors',ids.map(id=>P[id].plain.en).join(', ')],['Design','Boryeon Choi'],['Publisher','System for Subsonic Skill'],['Published','15 December 2026']],
+      rows:[['Concept and sound design','Boryeon Choi'],['Curiosity agent development','Aditya Shukla'],['Artwork','Jisu Park'],['Fabrication and installation','Joowon Choi'],['Event documentation, video and sound','2bpencil'],['Screening','Minkyeong Joo, 7'],['Venues','Wess+ (Seoul), Gonggan Him (Busan)'],['Website','systemforsubsonicskills.com']],
+      z:'SSS Zine Vol. 1', zrows:[['Contributors',ids.map(id=>P[id].plain.en).join(', ')],['Design','Boryeon Choi'],['Publisher','System for Subsonic Skills'],['Published','15 December 2026']],
       sup:'This book and the SSS project were supported by the 2026 Arts Korea Lab AI Creative Production Project Support Program of the Korea Arts Management Service.', logo:'Logo area: Korea Arts Management Service, Arts Korea Lab'}
   };
   const dl=r=>`<dl>${r.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
