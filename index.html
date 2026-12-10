@@ -249,6 +249,7 @@ h1,h2,h3,p{margin:0}
 .tx p.verse{text-align:left;padding-left:1.5em}
 .tx p.ref{text-indent:-1.5em;padding-left:1.5em;text-align:left;font-size:.86em;line-height:1.45;margin-bottom:.35em;hyphens:manual;overflow-wrap:anywhere}
 .tx p.verse.start{margin-top:calc(var(--fs) * var(--lh))}
+.lnk{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .tx .brk{text-align-last:justify}
 .tx p.meta{font-size:.82em;color:#6c645b;margin:0 0 1.2em;text-indent:0;text-align:left}
 .tx .bio.brk{text-align-last:auto}
@@ -610,6 +611,8 @@ h1,h2,h3,p{margin:0}
         <button id="pdf-inner" data-pdf="inner">본문 PDF</button>
         <button id="pdf-cover" data-pdf="cover">표지 PDF</button>
       </div>
+      <label class="fld"><span>해상도</span><select id="pdfDpi"><option value="300">300dpi (인쇄용)</option><option value="200">200dpi</option><option value="150">150dpi (교정용, 가벼움)</option></select></label>
+      <p class="hint">설정한 판형에 사방 도련 3mm를 더한 크기의 PDF를 바로 내려받습니다. 쪽마다 이미지로 굽기 때문에 글자는 선택되지 않습니다. 글자가 살아 있는 PDF가 필요하면 <button type="button" class="lnk" data-print="inner">본문</button>, <button type="button" class="lnk" data-print="cover">표지</button>를 인쇄 창에서 'PDF로 저장'하세요.</p>
       <p class="hint" id="pdfHint"></p>
     </div>
   </aside>
@@ -1391,6 +1394,77 @@ async function printPDF(kind){
   window.addEventListener('afterprint',done);
   setTimeout(()=>{ try{ window.print(); }catch(_){ done(); } },300);
 }
+/* ---------- PDF 바로 내려받기 ----------
+   쪽마다 캔버스에 구워 JPEG로 담은 PDF를 직접 만듭니다(외부 라이브러리 없이). 크기는 판형에 사방 도련 3mm를 더한 것이고,
+   TrimBox에 마름질 크기를 적어 둡니다. 도련까지 가득 차는 그림은 원본 해상도 파일로 도련 상자를 덮도록 다시 그립니다 */
+function loadImg(src){ return new Promise(res=>{ const i=new Image(); i.decoding='async'; i.onload=()=>res(i); i.onerror=()=>res(null); i.src=src; }); }
+const HIIMG=new Map();
+async function artSource(w){ const u=(D.hires||{})[w.id]; if(u){ if(!HIIMG.has(u)) HIIMG.set(u, await loadImg(u)); const im=HIIMG.get(u); if(im) return im; } return ARTIMG[w.id]; }
+async function bakePage(pg,idx,pxW){
+  RHOST.innerHTML=''; const el=pageEl(pg,idx); RHOST.append(el); el.getBoundingClientRect(); await document.fonts.ready; await new Promise(r=>requestAnimationFrame(r));
+  const bw=pg.kind==='cover'?ARTMAP[ST.cov1]:pg.kind==='cover4'?ARTMAP[ST.cov4]:pg.kind==='art'?ARTMAP[pg.work]:null, bleed=!!(bw&&bw.bleed);
+  return {cv:rasterPage({p:pg,idx},{el,width:pxW,paper:bleed?null:'#ffffff',skipArt:bleed}), bw:bleed?bw:null};
+}
+/* 도련 그림: 그림 좌표(펼침면이면 두 쪽 너비)에서 도련까지 덮도록 맞춘 뒤, 이 쪽이 시트에 놓인 자리로 옮겨 그립니다 */
+async function drawBleed(c,pxmm,w,pg,pageX,clip){
+  const B=BLEED, spread=pg.kind==='art' && pg.half>=0, AW=spread?2*PW:PW, bw=AW+2*B, bh=PH+2*B;
+  const k=Math.max(bw/w.w, bh/w.h), iw=w.w*k, ih=w.h*k, ix=-B+(bw-iw)/2, iy=-B+(bh-ih)/2, off=spread&&pg.half===1?PW:0;
+  c.save(); c.beginPath(); c.rect(clip[0]*pxmm,0,(clip[1]-clip[0])*pxmm,c.canvas.height); c.clip();
+  c.fillStyle=w.bg||'#fff'; c.fillRect(clip[0]*pxmm,0,(clip[1]-clip[0])*pxmm,c.canvas.height);
+  const im=await artSource(w); if(im) c.drawImage(im,(pageX+ix-off)*pxmm,(B+iy)*pxmm,iw*pxmm,ih*pxmm);
+  c.restore();
+}
+function pdfBlob(pages){   /* pages: [{wmm,hmm,jpeg:Blob,pw,ph}] */
+  const pt=mm=>(mm*72/25.4).toFixed(2), B=BLEED, parts=[], xref=[]; let off=0;
+  const add=x=>{ parts.push(x); off += typeof x==='string' ? x.length : x.size; };
+  const obj=(n,body)=>{ xref[n]=off; add(`${n} 0 obj\n${body}\nendobj\n`); };
+  add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  const N=pages.length, kids=pages.map((_,i)=>`${3+3*i} 0 R`).join(' ');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>'); obj(2,`<< /Type /Pages /Count ${N} /Kids [${kids}] >>`);
+  pages.forEach((p,i)=>{ const a=3+3*i, W=pt(p.wmm), H=pt(p.hmm);
+    obj(a,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /BleedBox [0 0 ${W} ${H}] /TrimBox [${pt(B)} ${pt(B)} ${pt(p.wmm-B)} ${pt(p.hmm-B)}] /Resources << /XObject << /Im0 ${a+2} 0 R >> >> /Contents ${a+1} 0 R >>`);
+    const cs=`q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`; obj(a+1,`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
+    xref[a+2]=off; add(`${a+2} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${p.pw} /Height ${p.ph} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.jpeg.size} >>\nstream\n`); add(p.jpeg); add('\nendstream\nendobj\n'); });
+  const xo=off, n=3+3*N; let t=`xref\n0 ${n}\n0000000000 65535 f \n`; for(let i=1;i<n;i++) t+=String(xref[i]).padStart(10,'0')+' 00000 n \n';
+  add(t+`trailer\n<< /Size ${n} /Root 1 0 R >>\nstartxref\n${xo}\n%%EOF\n`);
+  return new Blob(parts.map(x=>typeof x==='string'?new Uint8Array([...x].map(ch=>ch.charCodeAt(0)&255)):x),{type:'application/pdf'});
+}
+const toJpeg=cv=>new Promise(r=>cv.toBlob(b=>r(b),'image/jpeg',0.92));
+async function saveFile(name,blob){
+  try{ const dl = window.claude && window.claude.use ? await Promise.race([window.claude.use('downloads'), new Promise(r=>setTimeout(()=>r(null),4000))]) : null;
+    if(dl){ await dl.save({filename:name,data:blob}); return true; } }catch(e){ if(e && e.code==='declined') return false; }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.append(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },60000); return true;
+}
+let EXPORTING=false;
+async function exportPDF(kind){
+  if(EXPORTING) return; if(kind==='cover' && !BOOK.cover) return;
+  EXPORTING=true; const st=$('#status'), btns=$$('[data-pdf]'); btns.forEach(b=>b.disabled=true);
+  const dpi=+(($('#pdfDpi')||{}).value||300), pxmm=dpi/25.4, B=BLEED, out=[];
+  const mk=(wmm,hmm)=>{ const cv=document.createElement('canvas'); cv.width=Math.round(wmm*pxmm); cv.height=Math.round(hmm*pxmm); const c=cv.getContext('2d'); c.fillStyle='#fff'; c.fillRect(0,0,cv.width,cv.height); return {cv,c,wmm,hmm}; };
+  const place=async(S,pg,idx,x,clip)=>{ if(!pg) return; const r=await bakePage(pg,idx,Math.round(PW*pxmm)); if(r.bw) await drawBleed(S.c,pxmm,r.bw,pg,x,clip); S.c.drawImage(r.cv,x*pxmm,B*pxmm,PW*pxmm,PH*pxmm); };
+  try{
+    await fontsSettled();
+    if(kind==='inner'){
+      const P=BOOK.pages;
+      for(let i=0;i<P.length;i++){ if(st) st.textContent=`PDF 만드는 중 ${i+1}/${P.length}쪽`;
+        const S=mk(PW+2*B,PH+2*B); await place(S,P[i],i+1,B,[0,PW+2*B]);
+        out.push({wmm:S.wmm,hmm:S.hmm,pw:S.cv.width,ph:S.cv.height,jpeg:await toJpeg(S.cv)}); }
+    } else {
+      const sp=PERF()?calc().spine:0, C=BOOK.cover, W=2*PW+sp+2*B;
+      if(st) st.textContent='표지 PDF 만드는 중';
+      const O=mk(W,PH+2*B); await place(O,C[3],null,B,[0,B+PW]); await place(O,C[0],null,B+PW+sp,[B+PW+sp,W]);
+      if(sp>0){ O.c.fillStyle=coverBg(); O.c.fillRect((B+PW)*pxmm,0,sp*pxmm,O.cv.height); const sa=spineArt(sp,PH,pxmm); O.c.drawImage(sa,(B+PW)*pxmm,B*pxmm,sp*pxmm,PH*pxmm); }
+      out.push({wmm:W,hmm:PH+2*B,pw:O.cv.width,ph:O.cv.height,jpeg:await toJpeg(O.cv)});
+      const I=mk(W,PH+2*B); await place(I,C[1],null,B,[0,B+PW]); await place(I,C[2],null,B+PW+sp,[B+PW+sp,W]);
+      out.push({wmm:W,hmm:PH+2*B,pw:I.cv.width,ph:I.cv.height,jpeg:await toJpeg(I.cv)});
+    }
+    RHOST.innerHTML='';
+    if(st) st.textContent='PDF 묶는 중';
+    const blob=pdfBlob(out), ok=await saveFile(pdfName(kind)+`_${dpi}dpi.pdf`,blob);
+    if(st) st.textContent= ok ? `PDF ${(blob.size/1048576).toFixed(0)}MB 내려받기를 넘겼습니다` : '내려받기를 취소했습니다';
+  }catch(e){ console.error(e); if(st) st.textContent='PDF를 만들지 못했습니다: '+(e&&e.message||e); }
+  finally{ EXPORTING=false; btns.forEach(b=>b.disabled=false); window.__pdfLast=out.length; }
+}
 /* 내보내기 전에 남은 자리 표시를 알려 줍니다 */
 function pdfHint(){
   const el=$('#pdfHint'); if(!el) return;
@@ -1938,14 +2012,15 @@ const TEXW=1100;
 let BOOKVER=0; const TEXCACHE=new Map();
 const MARKIMG=(()=>{ const i=new Image(); i.src=D.mark; return i; })();
 const RHOST=(()=>{ const d=document.createElement('div'); d.setAttribute('aria-hidden','true'); d.style.cssText='position:absolute;left:-12000px;top:0;pointer-events:none'; document.body.append(d); return d; })();
-function rasterPage(x){
-  RHOST.innerHTML=''; const el=pageEl(x.p,x.idx); RHOST.append(el);
-  const R0=el.getBoundingClientRect(), sc=TEXW/R0.width;
+/* opts: width(픽셀 폭), paper(종이 색, null이면 투명), skipArt(도련 그림은 따로 그리므로 빼기), el(이미 붙여 둔 쪽) */
+function rasterPage(x,opts={}){
+  let el=opts.el; if(!el){ RHOST.innerHTML=''; el=pageEl(x.p,x.idx); RHOST.append(el); }
+  const TW=opts.width||TEXW, R0=el.getBoundingClientRect(), sc=TW/R0.width;
   /* 화면이 확대나 축소된 틀 안에 있으면 측정값에 배율이 섞입니다. 글자 크기와 선 굵기에 같은 배율을 곱합니다 */
   const Z=R0.width/(el.offsetWidth||R0.width)||1;
-  const cv=document.createElement('canvas'); cv.width=TEXW; cv.height=Math.round(R0.height*sc);
+  const cv=document.createElement('canvas'); cv.width=TW; cv.height=Math.round(R0.height*sc);
   const c=cv.getContext('2d'); c.scale(sc,sc);
-  c.fillStyle='#FCFBF8'; c.fillRect(0,0,R0.width,R0.height);
+  if(opts.paper!==null){ c.fillStyle=opts.paper||'#FCFBF8'; c.fillRect(0,0,R0.width,R0.height); }
   const rel=r=>({x:r.left-R0.left,y:r.top-R0.top,w:r.width,h:r.height});
   const mm=MM*Z;
   for(const e of el.querySelectorAll('*')){
@@ -1963,10 +2038,11 @@ function rasterPage(x){
         tc.drawImage(MARKIMG,(t.width-w)/2,(t.height-h)/2,w,h); tc.globalCompositeOperation='source-in'; tc.fillStyle='#141210'; tc.fillRect(0,0,t.width,t.height);
         c.drawImage(t,r.x,r.y,r.w,r.h); }
     } else {
-      const bg=cs.backgroundColor; if(bg && bg!=='transparent' && !/rgba\([^)]*,\s*0\)$/.test(bg)){ c.fillStyle=bg; c.fillRect(r.x,r.y,r.w,r.h); }
+      const bg=cs.backgroundColor; if(bg && bg!=='transparent' && !/rgba\([^)]*,\s*0\)$/.test(bg) && !(opts.paper!==undefined && e===el) && !(opts.skipArt && e.classList.contains('full'))){ c.fillStyle=bg; c.fillRect(r.x,r.y,r.w,r.h); }
     }
     if(e.tagName.toLowerCase()==='svg' && e.classList.contains('dgs')){ dgDrawCanvas(c, r, e.dataset.lang); continue; }
     if(e.closest('svg')) continue;
+    if(e.tagName==='IMG' && opts.skipArt && e.dataset.art) continue;
     if(e.tagName==='IMG'){ const im=e.dataset.art ? ARTIMG[e.dataset.art] : e.dataset.snd ? SNDIMG[e.dataset.snd] : e.dataset.logo ? LOGOIMG[e.dataset.logo] : e; if(im && im.complete && im.naturalWidth){ try{ c.drawImage(im,r.x,r.y,r.w,r.h); }catch(_){} } }
     [['Top',r.x,r.y,r.x+r.w,r.y],['Bottom',r.x,r.y+r.h,r.x+r.w,r.y+r.h],['Left',r.x,r.y,r.x,r.y+r.h],['Right',r.x+r.w,r.y,r.x+r.w,r.y+r.h]].forEach(([s,x1,y1,x2,y2])=>{
       const w=parseFloat(cs['border'+s+'Width']); const st=cs['border'+s+'Style']; if(!w||st==='none'||st==='hidden') return;
@@ -2442,7 +2518,8 @@ document.addEventListener('click',e=>{
     else ST.fz=z; save(); renderFlat(ri); }
   else if(t.id==='fDark'){ ST.fdark=!ST.fdark; save(); renderFlat(ST.fat); }
   else if(t.dataset.mv){ const i=ST.order.indexOf(t.dataset.id), j=i+(+t.dataset.mv); [ST.order[i],ST.order[j]]=[ST.order[j],ST.order[i]]; changed(); const b=$(`[data-id="${t.dataset.id}"][data-mv="${t.dataset.mv}"]`); if(b&&!b.disabled) b.focus(); }
-  else if(t.dataset.pdf){ printPDF(t.dataset.pdf); }
+  else if(t.dataset.pdf){ exportPDF(t.dataset.pdf); }
+  else if(t.dataset.print){ printPDF(t.dataset.print); }
   else if(t.id==='reset'){ const v=ST.view; ST=JSON.parse(JSON.stringify(DEF)); delete ST._fit; ST.view=v; fitMargins(); changed(); }
 });
 document.addEventListener('change',e=>{
