@@ -213,18 +213,18 @@ h1,h2,h3,p{margin:0}
 .colo-in{position:absolute;left:var(--mo);right:var(--mi);bottom:var(--mb);display:flex;flex-direction:column;gap:5mm;color:#141210}
 .pg.r .colo-in{left:var(--mi);right:var(--mo)}
 .colo dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:1.2mm 5mm;margin:0;font-size:7.5pt;line-height:1.4}
-.cred-in{position:absolute;left:var(--mo);right:var(--mi);top:var(--mt);bottom:var(--mb);display:flex;flex-direction:column;gap:5mm;font-size:7pt;line-height:1.45;color:#2b2622}
+.cred-in{position:absolute;left:var(--mo);right:var(--mi);top:var(--mt);bottom:var(--mb);display:flex;flex-direction:column;gap:4mm;font-size:6.6pt;line-height:1.4;color:#2b2622}
 .pg.r .cred-in{left:var(--mi);right:var(--mo)}
-.cred-in .cols{display:flex;flex-direction:column;gap:5mm}
-.cred-in.two{font-size:5.3pt;gap:3mm}
+.cred-in .cols{display:flex;flex-direction:column;gap:3.5mm}
+.cred-in.two{font-size:5.1pt;gap:2.5mm}
 .cred-in.two .cols{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
-.cred-in.two dl{grid-template-columns:minmax(0,1fr)}
-.cred-in.two dd{margin-bottom:.8mm}
+.cred-in.two dl{grid-template-columns:minmax(0,.42fr) minmax(0,.58fr);gap:.6mm 2mm}
+.cred-in.two dd{margin-bottom:0}
 .cred-in .logo.img{border:0;height:auto;padding:0;justify-content:flex-start}
 .cred-in .logo.img img{width:100%;max-width:62mm;height:auto;display:block}
 .cred-in h3{margin:0 0 2.5mm;font:400 1.5em/1.2 var(--F-hd)}
 .cred-in .cb.ko{font-family:var(--F-ko)} .cred-in .cb.en{font-family:var(--F-en)}
-.cred-in .cp{margin:2.2mm 0 1mm;font-weight:700}
+.cred-in .cp{margin:1.8mm 0 .8mm;font-weight:700}
 .cred-in dl{display:grid;grid-template-columns:minmax(0,.46fr) minmax(0,.54fr);gap:.4mm 3mm;margin:0}
 .cred-in dt{color:#6c645b} .cred-in dd{margin:0}
 .cred-in .sup{margin:2.5mm 0 0}
@@ -568,7 +568,7 @@ h1,h2,h3,p{margin:0}
     <div class="grp">
       <h2>순서</h2>
       <ul class="order" id="order"></ul>
-      <label class="fld"><span>간지</span><select id="artSrc"><option value="avlive">AV 라이브 이미지</option><option value="works">박지수 작업</option><option value="pct">비율로 자리만</option></select></label>
+      <label class="fld"><span>간지</span><select id="artSrc"><option value="mix">AV 라이브와 박지수 작업 섞기</option><option value="avlive">AV 라이브 이미지</option><option value="works">박지수 작업</option><option value="pct">비율로 자리만</option></select></label>
       <label class="fld" id="artPctF"><span>간지 %</span><input id="artPct" type="number" min="0" max="40" step="1"></label>
     </div>
 
@@ -655,6 +655,7 @@ h1,h2,h3,p{margin:0}
 <script src="data/avlive.js"></script>
 <script src="data/archive.js"></script>
 <script src="data/logos.js"></script>
+<script src="data/hires.js"></script>
 <script>
 const MM = 96/25.4;
 const D = window.DATA;
@@ -693,16 +694,16 @@ function applySize(){
   PW = s[2]||Math.max(60,Math.min(320,+ST.cw||148)); PH = s[3]||Math.max(60,Math.min(420,+ST.ch||210));
   document.documentElement.style.setProperty('--pw',PW+'mm'); document.documentElement.style.setProperty('--ph',PH+'mm');
 }
-const DEF = {dgFill:'#141210', dgOn:'#ffffff', dgInk:'#141210', dgM:6, dgS:1, notes:'page', opPage:'page', foPos:'top', coloPos:'front',size:'urb',cw:115,ch:175,_fit:1,lang:'en',cover:'self',paper:'m100',cal:0.11,ccal:0.26,fs:9.5,lh:1.72,mt:22,mb:26,mi:16,mo:30,tv:13, cred:true, photoSpread:true, bind:'perfect', parts:true, cov1:'av_01', cov4:'av_02', gut:4,start:'page',
+const DEF = {dgFill:'#141210', dgOn:'#ffffff', dgInk:'#141210', dgM:6, dgS:1, notes:'page', opPage:'page', foPos:'top', coloPos:'front',size:'urb',cw:115,ch:175,_fit:1,lang:'en',cover:'self',paper:'m100',cal:0.11,ccal:0.26,fs:9.5,lh:1.72,mt:22,mb:26,mi:16,mo:30,tv:14, cred:true, photoSpread:true, bind:'perfect', parts:true, cov1:'av_01', cov4:'av_02', gut:4,start:'page',
   fEn:'IM Fell DW Pica', fKo:'Gowun Batang', fHd:'IM Fell French Canon', fHdKo:'Song Myung', koLat:false, kolh:0.08, fn:0.78, h2s:1.16, ttl:2, fo:8, rhs:6.5, ind:1.5, align:'justify', hyph:true,
   order:['hangsi','ghost2','agnes','anikin','aditya','boryeon','rohit','arc'],
   on:{hangsi:true,ghost2:true,agnes:false,anikin:true,aditya:true,boryeon:true,rohit:true,arc:true},
-  agnesN:4, artPct:10, artSrc:'avlive', anikin:'quarter', figs:true, supp:false, toc:true, bios:true, colo:true, guides:false, creep:true, view:'3d', mode:'sim', ft:2, fz:'fit', fdark:true, fat:0, at:0, turn:0, ax:22, ay:-18, zoom:1, focus:'c'};
+  agnesN:4, artPct:10, artSrc:'mix', anikin:'quarter', figs:true, supp:false, toc:true, bios:true, colo:true, guides:false, creep:true, view:'3d', mode:'sim', ft:2, fz:'fit', fdark:true, fat:0, at:0, turn:0, ax:22, ay:-18, zoom:1, focus:'c'};
 let ST = load();
 /* 예전 설정: 판형만 바꾸고 여백은 A5 그대로였다면 한 번 판형에 맞춥니다 */
 if(ST._fit){ delete ST._fit; if(['mt','mb','mi','mo'].every(k=>ST[k]===DEF[k])) fitMargins(); }
 const KEY='sss-a5-sim-2';
-function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ if(!(s.tv>=2)){ ['fs','lh','mt','mb','mi','mo'].forEach(k=>delete s[k]); s.tv=2; } if(!(s.tv>=3)){ delete s.anikin; delete s.artSrc; s.tv=3; } if(!(s.tv>=4)){ s.bind='perfect'; s.tv=4; } if(!(s.tv>=5)){ s.on={...(s.on||{}),agnes:false}; s.tv=5; } if(!(s.tv>=6)){ s.lang='both'; s.tv=6; } if(!(s.tv>=7)){ s.lang='en'; s.tv=7; } if(!(s.tv>=8)){ s._fit=1; s.tv=8; } if(!(s.tv>=9)){ s.notes='page'; s.opPage='page'; s.foPos='top'; s.coloPos='front'; s.tv=9; } if(!(s.tv>=10)){ s.artSrc='avlive'; s.tv=10; } if(!(s.tv>=11)){ s.photoSpread=true; s.tv=11; } if(!(s.tv>=12)){ s.cred=true; s.tv=12; } if(!(s.tv>=13)){ if(s.size==='a5'){ s.size='urb'; s.cw=115; s.ch=175; s._fit=1; } s.tv=13; } const o={...DEF,...s,on:{...DEF.on,...(s.on||{})}}; o.order=o.order.filter(id=>DEF.order.includes(id)); DEF.order.forEach(id=>{ if(!o.order.includes(id)) o.order.push(id); }); return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); }
+function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ if(!(s.tv>=2)){ ['fs','lh','mt','mb','mi','mo'].forEach(k=>delete s[k]); s.tv=2; } if(!(s.tv>=3)){ delete s.anikin; delete s.artSrc; s.tv=3; } if(!(s.tv>=4)){ s.bind='perfect'; s.tv=4; } if(!(s.tv>=5)){ s.on={...(s.on||{}),agnes:false}; s.tv=5; } if(!(s.tv>=6)){ s.lang='both'; s.tv=6; } if(!(s.tv>=7)){ s.lang='en'; s.tv=7; } if(!(s.tv>=8)){ s._fit=1; s.tv=8; } if(!(s.tv>=9)){ s.notes='page'; s.opPage='page'; s.foPos='top'; s.coloPos='front'; s.tv=9; } if(!(s.tv>=10)){ s.artSrc='avlive'; s.tv=10; } if(!(s.tv>=11)){ s.photoSpread=true; s.tv=11; } if(!(s.tv>=12)){ s.cred=true; s.tv=12; } if(!(s.tv>=13)){ if(s.size==='a5'){ s.size='urb'; s.cw=115; s.ch=175; s._fit=1; } s.tv=13; } if(!(s.tv>=14)){ s.artSrc='mix'; s.tv=14; } const o={...DEF,...s,on:{...DEF.on,...(s.on||{})}}; o.order=o.order.filter(id=>DEF.order.includes(id)); DEF.order.forEach(id=>{ if(!o.order.includes(id)) o.order.push(id); }); return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(ST)); }catch(e){} }
 const P = Object.fromEntries(D.pieces.map(p=>[p.id,p]));
 const L = o => o ? (o[ST.lang] ?? o.ko ?? '') : '';
@@ -711,7 +712,8 @@ const TL = () => ST.lang==='both' ? 'en' : ST.lang;
 const BOTH = () => ST.lang==='both';
 /* 무선 제본: 낱장을 쌓아 등을 접착. 표지는 늘 별도이고 책등이 생깁니다 */
 const PERF = () => ST.bind==='perfect';
-const NAME = id => id==='art' ? (ST.artSrc==='avlive'?'AV 라이브 간지':'박지수 간지') : id==='part' ? '부 제목' : P[id] ? strip(L(P[id].plain)) : id;
+const ARTNAME = () => ST.artSrc==='avlive'?'AV 라이브 간지':ST.artSrc==='works'?'박지수 간지':'간지';
+const NAME = id => id==='art' ? ARTNAME() : id==='part' ? '부 제목' : P[id] ? strip(L(P[id].plain)) : id;
 
 /* ---------- 원고를 블록으로 ---------- */
 const inl = s => String(s).replace(/\{([a-z0-9]+):([^{}]*)\}/g,'<span class="snd">$2</span>');
@@ -731,7 +733,7 @@ function bodyBlocks(arr, notes){   /* notes: 측면 각주를 모을 객체. 없
     if(b.ph){ out.push({k:'phf',float:1,html:esc(b.ph),r:b.r||.6}); continue; }
     if(b.img && ST.photoSpread && ARTMAP[b.img] && (ARTMAP[b.img].photo || ARTMAP[b.img].bleed)){
       const w=ARTMAP[b.img]; out.push({k:'full',kind:'art',defer:1,work:w.id,spread:w.mode==='spread',cap:b.cap?inl(b.cap):'',label:'사진'}); continue; }
-    if(b.img && !D.figs[b.img] && ARTMAP[b.img]){ const w=ARTMAP[b.img]; out.push({k:'fig',float:1,src:w.src,w:w.w,h:w.h,cap:b.cap?inl(b.cap):''}); continue; }
+    if(b.img && !D.figs[b.img] && ARTMAP[b.img]){ const w=ARTMAP[b.img]; out.push({k:'fig',float:1,src:w.src,w:w.w,h:w.h,key:w.id,cap:b.cap?inl(b.cap):''}); continue; }
     if(b.dl && b.cr){ out.push({k:'dl',cls:'cr',keep:1,html:`<dt class="ch">${b.head||''}</dt>`+b.dl.map(([t,d])=>`<dt>${t}</dt><dd>${inl(d)}</dd>`).join('')}); continue; }
     if(b.dl){ out.push({k:'dl',html:b.dl.map(([t,d])=>`<dt>${t}</dt><dd>${inl(d)}</dd>`).join('')}); continue; }
     if(b.f){ out.push({k:'pre',html:b.f.replace(/<br\s*\/?>/gi,'\n')}); continue; }   /* 원고의 수식은 <br>로 줄을 나누고 &nbsp;로 맞춥니다 */
@@ -747,7 +749,7 @@ function bodyBlocks(arr, notes){   /* notes: 측면 각주를 모을 객체. 없
     if(b.img && /^hangsi_fig\/(flow|policy)_/.test(b.img) && D.dg){ const k=b.img.match(/(flow|policy)/)[1];
       out.push({k:'full',kind:'dg',dg:k,lang:ST.lang,defer:1,label:k==='flow'?'도판: 아포페니아 연산 흐름':'도판: 회계정책'}); continue; }
     if(b.img){ const f=D.figs[b.img]; if(!f) continue; const lg=b.legend&&D.figs[b.legend];
-      out.push({k:'fig',float:1,src:f.src,w:f.w,h:f.h,cap:(b.cap?inl(b.cap):'')+(lg?`<img class="lg" alt="" src="${lg.src}">`:'')}); continue; }
+      out.push({k:'fig',float:1,src:f.src,w:f.w,h:f.h,key:b.img,cap:(b.cap?inl(b.cap):'')+(lg?`<img class="lg" alt="" data-fig="${b.legend}" src="${lg.src}">`:'')}); continue; }
   }
   return out;
 }
@@ -776,7 +778,7 @@ function paperBlocks(){
       if(!ST.figs) continue;
       const img=el.querySelector('img[data-fig]'); const cap=el.querySelector('figcaption');
       if(img){ const key=img.dataset.fig; if(/^t?S/.test(key) && !ST.supp) continue; const f=D.figs[key]; if(!f) continue;
-        out.push({k:'fig',src:f.src,w:f.w,h:f.h,cap:cap?cap.innerHTML:'',float:1}); continue; }
+        out.push({k:'fig',src:f.src,w:f.w,h:f.h,key,cap:cap?cap.innerHTML:'',float:1}); continue; }
       const tb=el.querySelector('table');
       if(tb){ if(!ST.supp && /S\d/.test(cap?cap.textContent:'')) continue; out.push({k:'tbl',html:el.innerHTML,float:1}); continue; }
       continue;
@@ -798,7 +800,10 @@ const ARTSETS = { works:(D.art||[]), avlive:(D.avlive||[]) };
 const PHOTOS = Object.entries(D.figs||{}).filter(([k,f])=>/^arc\//.test(k) && f.w>f.h).map(([k,f])=>({id:k,src:f.src,w:f.w,h:f.h,mode:'spread',bleed:1,bg:'#111',photo:1}));
 const ALLART = [...ARTSETS.works, ...ARTSETS.avlive, ...PHOTOS];
 const ARTMAP = Object.fromEntries(ALLART.map(w=>[w.id,w]));
-const artList = () => (ARTSETS[ST.artSrc]||[]).filter(w=> ST.artSrc!=='avlive' || (w.id!==ST.cov1 && w.id!==ST.cov4));
+/* 섞기: 표지에 쓰지 않은 AV 라이브 이미지 사이에 박지수 작업을 고르게 끼워 넣습니다 */
+const noCov = L => L.filter(w=>w.id!==ST.cov1 && w.id!==ST.cov4);
+const artList = () => { if(ST.artSrc==='mix'){ const a=noCov(ARTSETS.avlive), b=ARTSETS.works; return [...a.map((w,i)=>[(i+.5)/a.length,w]), ...b.map((w,i)=>[(i+.5)/b.length+1e-6,w])].sort((x,y)=>x[0]-y[0]).map(x=>x[1]); }
+  return ST.artSrc==='avlive' ? noCov(ARTSETS.avlive) : (ARTSETS[ST.artSrc]||[]); };
 /* 스펙트로그램도 3D 쪽 그림에 바로 쓸 수 있게 미리 풀어 둡니다 */
 const SNDIMG = Object.fromEntries(Object.entries(D.snd||{}).map(([k,g])=>{ const i=new Image(); i.src=g.src; return [k,i]; }));
 /* 3D 쪽 그림을 그릴 때 바로 쓸 수 있게 미리 풀어 둡니다 */
@@ -878,7 +883,7 @@ function make(b){
     case 'fn': e=document.createElement('p'); e.className='note-fn flush'; e.style.cssText='font-size:var(--fn,.78em);line-height:1.55;text-align:left;'+(b.cls?'margin-top:1.2em;padding-top:.5em;border-top:.2mm solid #b5ada3':''); e.innerHTML=b.html; break;
     case 'sbox': e=document.createElement('div'); e.className='sbox'; e.style.height=(b.n>2?Math.ceil(b.n/2)*18:24)+'mm'; e.textContent=b.html; break;
     case 'bio': e=document.createElement('p'); e.className='bio'; e.innerHTML=b.html; break;
-    case 'fig': e=document.createElement('figure'); e.innerHTML=`<img alt="" width="${b.w}" height="${b.h}" src="${b.src}">${b.cap?`<figcaption>${b.cap}</figcaption>`:''}`; break;
+    case 'fig': e=document.createElement('figure'); e.innerHTML=`<img alt="" width="${b.w}" height="${b.h}"${b.key?` data-fig="${b.key}"`:''} src="${b.src}">${b.cap?`<figcaption>${b.cap}</figcaption>`:''}`; break;
     case 'tbl': e=document.createElement('figure'); e.className='tb'; e.innerHTML=b.html; break;
     case 'sfg': e=document.createElement('div'); e.className='sfg'; e.innerHTML=b.html; break;
     case 'phf': e=document.createElement('figure'); e.className='phf'; e.innerHTML=`<div class="phb" style="aspect-ratio:${(1/b.r).toFixed(3)}"><span>도판 자리</span></div><figcaption>${b.html}</figcaption>`; break;
@@ -1179,7 +1184,10 @@ function paginate(){
     if(sec.start==='art' && sec.works){
       /* 펼침면 작업은 왼쪽 쪽(짝수)에서 시작해야 하므로, 필요하면 앞에 흰 쪽을 하나 둡니다 */
       const bl=[]; let idx=nextIdx();
-      for(const wid of sec.works){ const w=ARTMAP[wid];
+      /* 흰 쪽이 덜 생기게, 오른쪽 차례에는 한 쪽짜리를, 왼쪽 차례에는 펼침면을 먼저 놓습니다 */
+      const rest=[...sec.works];
+      while(rest.length){ const want = idx%2===1 ? 'single' : 'spread'; let j=rest.findIndex(id=>(ARTMAP[id].mode==='spread'?'spread':'single')===want); if(j<0) j=0;
+        const wid=rest.splice(j,1)[0], w=ARTMAP[wid];
         if(w.mode==='spread'){
           if(idx%2===1){ bl.push({k:'full',kind:'art',label:`간지 ${sec.gap+1} 여백`}); idx++; }
           bl.push({k:'full',kind:'art',work:wid,half:0,label:`간지 ${sec.gap+1} ${w.title} 왼쪽`}); bl.push({k:'full',kind:'art',work:wid,half:1,label:`간지 ${sec.gap+1} ${w.title} 오른쪽`}); idx+=2;
@@ -1293,16 +1301,18 @@ function credHTML(){
   const ids=ST.order.filter(id=>ST.on[id] && P[id] && P[id].bio);
   const T={
     ko:{h:'크레딧', p:'SSS(System for Subsonic Skills)<br>아음속 기량을 위한 시스템',
-      rows:[['기획 총괄, 사운드 디자인','최보련'],['호기심 에이전트 개발','아디탸 슈클라'],['아트워크','박지수'],['제작 및 설치','최주원'],['행사 기록, 영상, 사운드','2bpencil'],['상영','주민경, 〈7〉'],['장소','Wess+(서울), 공간 힘(부산)'],['웹사이트','systemforsubsonicskills.com']],
+      rows:[['기획 총괄, 사운드 디자인','최보련'],['호기심 에이전트 개발','아디탸 슈클라'],['아트워크','박지수'],['제작 및 설치','최주원'],['행사 기록, 영상, 사운드','2bpencil(박재형, vegetable wife)'],['장소','Wess+(서울), 공간 힘(부산)'],['웹사이트','systemforsubsonicskills.com']],
+      f:'상영작 영화 〈7〉', frows:[['감독','주민경'],['가은 역 배우','김가은'],['PD','오예슬'],['타입 디자인','전수빈'],['음악','최보련, 아디탸 슈클라']],
       z:'SSS 진 Vol.1', zrows:[['필자',ids.map(id=>P[id].plain.ko+(id==='hangsi'?'(VKHNC)':'')).join(', ')],['디자인','최보련'],['발행처','System for Subsonic Skills'],['발행일','2026.12.15']],
       sup:'이 책과 SSS 프로젝트는 예술경영지원센터 아트코리아랩의 2026 AI 창제작 프로젝트 지원사업으로 만들어졌습니다.', logo:'예술경영지원센터, 아트코리아랩 로고 자리'},
     en:{h:'Credits', p:'SSS (System for Subsonic Skills)',
-      rows:[['Concept and sound design','Boryeon Choi'],['Curiosity agent development','Aditya Shukla'],['Artwork','Jisu Park'],['Fabrication and installation','Joowon Choi'],['Event documentation, video and sound','2bpencil'],['Screening','Minkyeong Joo, 7'],['Venues','Wess+ (Seoul), Gonggan Him (Busan)'],['Website','systemforsubsonicskills.com']],
+      rows:[['Concept and sound design','Boryeon Choi'],['Curiosity agent development','Aditya Shukla'],['Artwork','Jisu Park'],['Fabrication and installation','Joowon Choi'],['Event documentation, video and sound','2bpencil (Jaehyung Park, vegetable wife)'],['Venues','Wess+ (Seoul), Gonggan Him (Busan)'],['Website','systemforsubsonicskills.com']],
+      f:'Screened film: <i>7</i>', frows:[['Director','Minkyeong Joo'],['Cast (Gaeun)','Gaeun Kim'],['Producer','Yeseul Oh'],['Type design','Subin Jeon'],['Music','Boryeon Choi, Aditya Shukla']],
       z:'SSS Zine Vol. 1', zrows:[['Contributors',ids.map(id=>P[id].plain.en).join(', ')],['Design','Boryeon Choi'],['Publisher','System for Subsonic Skills'],['Published','15 December 2026']],
       sup:'This book and the SSS project were supported by the 2026 Arts Korea Lab AI Creative Production Project Support Program of the Korea Arts Management Service.', logo:'Logo area: Korea Arts Management Service, Arts Korea Lab'}
   };
   const dl=r=>`<dl>${r.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
-  const one=lg=>{ const t=T[lg]; return `<div class="cb ${lg}" lang="${lg}"><h3>${t.h}</h3><p class="cp">${t.p}</p>${dl(t.rows)}<p class="cp">${t.z}</p>${dl(t.zrows)}<p class="sup">${t.sup}</p></div>`; };
+  const one=lg=>{ const t=T[lg]; return `<div class="cb ${lg}" lang="${lg}"><h3>${t.h}</h3><p class="cp">${t.p}</p>${dl(t.rows)}${t.f?`<p class="cp">${t.f}</p>${dl(t.frows)}`:''}<p class="cp">${t.z}</p>${dl(t.zrows)}<p class="sup">${t.sup}</p></div>`; };
   const L2 = ST.lang==='both' ? ['ko','en'] : [ST.lang==='ko'?'ko':'en'];
   const lg0=L2[0], LG=(D.logos||{})[lg0==='en'?'en':'ko'];
   const logo = LG ? `<div class="logo img"><img src="${LG.src}" data-logo="${lg0==='en'?'en':'ko'}" alt="${lg0==='en'?'Arts Korea Lab, Korea Arts Management Service':'아트코리아랩, 예술경영지원센터'}"></div>` : `<div class="logo"><span>${T[lg0].logo}</span></div>`;
@@ -1525,7 +1535,7 @@ function jumpList(){
   const L=[], seen=new Set();
   readingList().forEach((x,ri)=>{ const s=x.p.sec;
     if(x.p.kind==='art' && x.p.work && ARTMAP[x.p.work] && ARTMAP[x.p.work].photo) return;
-    if(x.p.kind==='art' && x.p.work && !seen.has('w:'+x.p.work)){ seen.add('w:'+x.p.work); const w=ARTMAP[x.p.work]; L.push({sec:'art', ri, label:`${ST.artSrc==='avlive'?'AV 라이브 간지':'박지수 간지'}: ${w?w.title:''}`}); return; }
+    if(x.p.kind==='art' && x.p.work && !seen.has('w:'+x.p.work)){ seen.add('w:'+x.p.work); const w=ARTMAP[x.p.work]; L.push({sec:'art', ri, label:`${ARTNAME()}: ${w?((ARTSETS.works.includes(w)?'박지수 ':'')+w.title):''}`}); return; }
     if(seen.has(s)||s==='art'||x.p.kind==='blank') return; seen.add(s);
     L.push({sec:s, ri, label: s==='front'?'표지':s==='back'?'필자 소개, 판권':NAME(s)}); });
   return L;
@@ -2356,7 +2366,7 @@ function renderFlat(keepRi){
   FL.rows=flatRows(); col.innerHTML='';
   FL.io=new IntersectionObserver(es=>es.forEach(en=>{ if(!en.isIntersecting) return; const r=en.target; FL.io.unobserve(r);
     FL.rows[+r.dataset.i].items.forEach((x,j)=>{ const slot=r.children[j]; if(!x||slot.firstChild) return;
-      const e=pageEl(x.p,x.idx); e.style.transform=`scale(${s})`; slot.append(e); }); }), {root:sc, rootMargin:'1200px 0px'});
+      const e=pageEl(x.p,x.idx); hires(e); e.style.transform=`scale(${s})`; slot.append(e); }); }), {root:sc, rootMargin:'1200px 0px'});
   FL.rows.forEach((row,i)=>{ const r=document.createElement('div'); r.className='frow'; r.dataset.i=i;
     const items = ST.ft===2 ? row.items : row.items;
     items.forEach(x=>{ const d=document.createElement('div'); d.className='fpg'+(x?'':' gap'); d.style.width=pw+'px'; d.style.height=ph+'px'; r.append(d); });
@@ -2365,6 +2375,10 @@ function renderFlat(keepRi){
   sc.onscroll=()=>{ cancelAnimationFrame(FL.raf); FL.raf=requestAnimationFrame(flatTrack); };
   flatTrack();
 }
+/* 디지털 뷰어에서는 삽입 이미지를 원본 해상도 파일로 바꿔 끼웁니다. 파일을 못 읽으면 가벼운 사본이 그대로 남습니다 */
+function hires(root){ const H=D.hires||{};
+  root.querySelectorAll('img[data-art],img[data-fig]').forEach(im=>{ const u=H[im.dataset.art||im.dataset.fig]; if(!u) return;
+    const lo=im.src, pre=new Image(); pre.decoding='async'; pre.onload=()=>{ im.src=u; }; pre.onerror=()=>{ im.src=lo; }; pre.src=u; }); }
 function flatRowOf(ri){ return Math.max(0, FL.rows.findIndex(r=>r.ri.includes(ri))); }
 function flatGo(ri,instant){ const i=flatRowOf(ri), r=$('#fCol').children[i]; if(!r) return; const sc=$('#fScroll');
   sc.scrollTo({top:r.offsetTop-18, behavior:instant?'instant':'smooth'}); }
