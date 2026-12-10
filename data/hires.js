@@ -83,5 +83,18 @@ window.DATA.hires={
 "arc/busan_3399": "img/busan_3399.jpg",
 "arc/busan_6022": "img/busan_6022.jpg",
 "arc/busan_6677": "img/busan_6677.jpg",
-"arc/busan_9956": "img/busan_9956.jpg"
+"arc/busan_9956": "img/busan_9956.jpg",
+"arc/g2_01": "img/g2_01.webp",
+"arc/g2_02": "img/g2_02.webp",
+"arc/g2_03": "img/g2_03.webp",
+"arc/g2_04": "img/g2_04.webp",
+"arc/g2_05": "img/g2_05.webp",
+"arc/g2_06": "img/g2_06.webp",
+"arc/g2_07": "img/g2_07.webp",
+"arc/g2_08": "img/g2_08.webp",
+"arc/g2_09": "img/g2_09.webp",
+"arc/g2_10": "img/g2_10.webp",
+"arc/g2_11": "img/g2_11.webp",
+"arc/g2_12": "img/g2_12.webp",
+"arc/g2_13": "img/g2_13.webp"
 };

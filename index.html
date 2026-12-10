@@ -120,7 +120,7 @@ h1,h2,h3,p{margin:0}
 #flat .fbar .seg button:first-child{border-radius:6px 0 0 6px;margin-left:0}
 #flat .fbar .seg button:last-child{border-radius:0 6px 6px 0}
 #flat .fbar button[aria-pressed=true]{background:var(--fink);color:var(--fbg);border-color:var(--fink)}
-#flat .fbar select{font:inherit;max-width:min(260px,60vw);min-height:34px;border-radius:6px;padding:4px 6px}
+#flat .fbar select{font:inherit;color:#2b2622;background:#f4f1ea;border:1px solid rgba(127,127,127,.45);max-width:min(260px,60vw);min-height:34px;border-radius:6px;padding:4px 6px}
 #flat .fpos{min-width:7em;opacity:.85}
 #flat .fscroll{flex:1;overflow:auto;overscroll-behavior:contain;outline:none;position:relative}
 #flat .fbar button{white-space:nowrap}
@@ -250,6 +250,7 @@ h1,h2,h3,p{margin:0}
 .tx p.ref{text-indent:-1.5em;padding-left:1.5em;text-align:left;font-size:.86em;line-height:1.45;margin-bottom:.35em;hyphens:manual;overflow-wrap:anywhere}
 .tx p.verse.start{margin-top:calc(var(--fs) * var(--lh))}
 .tx .brk{text-align-last:justify}
+.tx p.meta{font-size:.82em;color:#6c645b;margin:0 0 1.2em;text-indent:0;text-align:left}
 .tx .bio.brk{text-align-last:auto}
 .tx a{color:inherit;text-decoration:none}
 .tx sup{font-size:.68em;line-height:0}
@@ -330,13 +331,13 @@ h1,h2,h3,p{margin:0}
 .tx figure{margin:calc(var(--lh) * 1em) 0;break-inside:avoid}
 .tx figure img{display:block;width:100%;height:auto;margin:0 auto;mix-blend-mode:multiply}
 .tx figcaption{font-size:.76em;line-height:1.5;margin-top:.45em;text-align:left;color:#3b3530}
-.tx figure.tb{font-size:.78em}
+.tx figure.tb{font-size:.95em}
 .tx figure img.lg{width:60%;margin:.4em 0 0;mix-blend-mode:multiply}
 .tx .quote{margin:calc(var(--lh) * 1em) 0 calc(var(--lh) * 1em) 1.5em;font-size:.92em}
 .tx .quote p{text-indent:0;text-align:left}
 .tx .quote cite{display:block;font-style:normal;font-size:.85em;color:#57504a;margin-top:.3em}
 .tx p.sndn{font-size:.76em;line-height:1.5;color:#57504a;margin:-.4em 0 calc(var(--lh) * 1em)}
-.tx table{border-collapse:collapse;width:100%;font-size:.8em;line-height:1.3}
+.tx table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.3}
 .tx th,.tx td{border-bottom:.15mm solid #b5ada3;padding:.25em .3em;text-align:left;font-weight:400;vertical-align:top}
 .tx th,.tx td{hyphens:manual;-webkit-hyphens:manual}
 .tx tr > :first-child{white-space:nowrap}
@@ -727,6 +728,7 @@ function bodyBlocks(arr, notes){   /* notes: 측면 각주를 모을 객체. 없
     if(typeof b==='string'){ out.push({k:'p',html:inl(b),cls:after?'first':''}); after=false; continue; }
     if(b.h){ out.push({k:'h2',html:b.h,keep:1}); after=true; continue; }
     if(b.h3){ out.push({k:'h3',html:b.h3,keep:1}); after=true; continue; }
+    if(b.meta){ out.push({k:'p',cls:'meta flush',html:inl(b.meta)}); after=true; continue; }
     if(b.verse){ b.verse.forEach((v,i)=>out.push({k:'p',html:inl(v),cls:'verse'+(i===0?' start':'')})); after=false; continue; }
     if(b.gap){ out.push({k:'p',html:inl(b.gap),cls:'gap'}); after=false; continue; }
     if(b.pb){ out.push({k:'pb'}); after=true; continue; }
@@ -797,7 +799,8 @@ let ART=[]; let NOTES={};
 /* 간지 묶음: 박지수 작업, AV 라이브 이미지. 표지 1, 4에 쓴 AV 라이브 두 장은 간지에서 뺍니다 */
 const ARTSETS = { works:(D.art||[]), avlive:(D.avlive||[]) };
 /* 아카이브 사진(전시 전경, 2bpencil 기록)은 펼침면 두 쪽을 여백 없이 채웁니다 */
-const PHOTOS = Object.entries(D.figs||{}).filter(([k,f])=>/^arc\//.test(k) && f.w>f.h).map(([k,f])=>({id:k,src:f.src,w:f.w,h:f.h,mode:'spread',bleed:1,bg:'#111',photo:1}));
+const PHOTOS = Object.entries(D.figs||{}).filter(([k,f])=>/^arc\//.test(k) && f.w>f.h).map(([k,f])=>{ const sl=/^arc\/g2_/.test(k);   /* 유령2 발표 자료는 자르지 않고 흰 펼침면에 통째로 */
+  return {id:k,src:f.src,w:f.w,h:f.h,mode:'spread',bleed:sl?0:1,bg:sl?'#ffffff':'#111',photo:1}; });
 const ALLART = [...ARTSETS.works, ...ARTSETS.avlive, ...PHOTOS];
 const ARTMAP = Object.fromEntries(ALLART.map(w=>[w.id,w]));
 /* 섞기: 표지에 쓰지 않은 AV 라이브 이미지 사이에 박지수 작업을 고르게 끼워 넣습니다 */
@@ -838,6 +841,27 @@ function sections(){
     if(gi>0 && worksMode() && ART[gi-1] && ART[gi-1].length) S.push({id:'art',start:'art',gap:gi-1,works:ART[gi-1],blocks:[]});
     else if(gi>0 && !worksMode() && ART[gi-1]>0) S.push({id:'art',start:'art',gap:gi-1,n:ART[gi-1],blocks:Array.from({length:ART[gi-1]},(_,i)=>({k:'full',kind:'art',label:`간지 ${gi}-${i+1}`}))});
     if(id==='arc' && parts) S.push(partPage(2));
+    /* 아카이브는 행사마다 설명 쪽 하나와 이미지로 짭니다. 글 묶음은 판의 언어로(합본은 한국어, 영어 순으로),
+       이미지 묶음은 한 번만 넣고 캡션은 그 판의 언어로(합본은 두 언어를 함께) 답니다. 묶음마다 새 쪽에서 시작합니다 */
+    if(P[id].body && P[id].body.chunks){
+      const p=P[id], opp=ST.opPage!=='none', both=BOTH(), L0=both?['ko','en']:[ST.lang]; let opened=false;
+      p.body.chunks.forEach((c,ci)=>{
+        if(c.t){ for(const lg of L0){ ST.lang=lg; const bl=[];
+            if(!opened){ if(opp){ bl.push({k:'full',kind:'opener',pid:id,lang:lg,label:`${NAME(id)} 제목`}); if(ST.opPage==='blank') bl.push({k:'full',kind:'blank',label:'제목 쪽 뒷면'}); } else bl.push(opener(id)); }
+            bl.push(...bodyBlocks(c.t[lg]||[]));
+            /* 한 언어 판에서는 설명 쪽(왼쪽) 맞은편에 그 행사 사진 한 장을 한 쪽 가득 둡니다. 합본은 맞은편이 다른 언어의 설명 쪽입니다 */
+            if(c.face && !both) bl.push({k:'full',kind:'art',work:c.face,half:-1,cap:c.fcap?(c.fcap[lg]||c.fcap.ko):'',label:'사진'});
+            S.push({id,start:opened?((c.face && (!both||lg===L0[0]))?'verso':'page'):(opp?'recto':ST.start),blocks:bl,lang:lg,nk:`${id}:${ci}:${lg}`,rh:[strip(L(p.plain)),strip(L(p.title))],opp:!opened&&opp}); opened=true; } }
+        else if(c.f){ for(const lg of L0){ ST.lang=lg;
+            /* 유령2 토크: 슬라이드는 다음 왼쪽 쪽에 펼침면으로 놓이고 원고는 이어 흐릅니다. 합본의 두 번째 언어에는 슬라이드를 다시 넣지 않습니다 */
+            const src=(c.f[lg]||[]).filter(b=>!(b.slide && lg!==L0[0]));
+            S.push({id,start:'page',blocks:bodyBlocks(src),lang:lg,nk:`${id}:${ci}:${lg}`,rh:[strip(L(p.plain)),strip(L(p.title))]}); } }
+        else if(c.i){ const lg=L0[0]; ST.lang=lg;
+          const cap=x=>!x?'':both?`${x.ko} / ${x.en}`:(x[lg]||x.ko);
+          S.push({id,start:'page',blocks:bodyBlocks(c.i.map(b=>({...b,cap:cap(b.cap)}))),lang:lg,nk:`${id}:${ci}`,rh:[strip(L(p.plain)),strip(L(p.title))]}); }
+      });
+      ST.lang=keep; return;
+    }
     /* 합본이면 글마다 영어, 한국어 순으로 잇고, 스코어와 간지는 한 번만 넣습니다 */
     for(const lg of langs){ ST.lang=lg;
     const p=P[id], opp=ST.opPage!=='none';
@@ -1063,7 +1087,7 @@ function polFit(lang,bw,bh,inner,fam){
   const key=[lang,bw,bh,fam,ST.dgS,ST.fs].join('|'); if(POLFIT.has(key)) return POLFIT.get(key);
   const t=document.createElement('div'); t.className='pol'; t.style.cssText=`position:absolute;left:-20000px;top:0;visibility:hidden;width:${bw}mm;font-family:${fam.replace(/"/g,"'")}`; t.innerHTML=inner; document.body.append(t);
   const pxmm=96/25.4; let lo=1, hi=4.5;
-  for(let i=0;i<14;i++){ const m=(lo+hi)/2; t.style.fontSize=m+'mm'; if(t.scrollHeight<=bh*pxmm && t.scrollWidth<=bw*pxmm+1) lo=m; else hi=m; }
+  for(let i=0;i<14;i++){ const m=(lo+hi)/2; t.style.fontSize=m+'mm'; if(t.scrollHeight<=bh*pxmm*0.95 && t.scrollWidth<=bw*pxmm+1) lo=m; else hi=m; }
   t.remove(); const v=lo*Math.min(1,+ST.dgS||1); POLFIT.set(key,v); return v;
 }
 function dgHTML(kind,lang,bw,bh){ if(!DG) return ''; return kind==='flow' ? dgFlow(lang,bw,bh) : dgPolicy(lang,bw,bh); }
@@ -1202,6 +1226,7 @@ function paginate(){
       sec.blocks=Array.from({length:n},(_,i)=>({k:'full',kind:'art',label:`간지 ${sec.gap+1}-${i+1}`}));
     }
     if(sec.start==='recto' && nextIdx()%2===0) push({kind:'blank',sec:sec.id,label:'오른쪽 시작 맞춤'});
+    if(sec.start==='verso' && nextIdx()%2===1) push({kind:'blank',sec:sec.id,label:'왼쪽 시작 맞춤'});
     let firstPage=true;
     for(const b of sec.blocks){
       if(b.k==='pb'){ close(); flushDef(sec); continue; }
@@ -1404,7 +1429,9 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
     if(pg.fn) h+=`<div class="fnb tx ${pg.lang||TL()}" lang="${pg.lang||TL()}">${pg.fn}</div>`;
   } else if(pg.kind==='dg'){
     const M0=+ST.dgM||0, gx=PERF()?(+ST.gut||0):0, L=right?M0+gx:M0, Rr=right?M0:M0+gx, w=PW-L-Rr, hh=PH-2*M0;
-    h+=`<div class="dgw" style="left:${L}mm;top:${M0}mm;width:${w}mm;height:${hh}mm">${dgHTML(pg.dg,pg.lang||TL(),w,hh)}</div>`;
+    /* 회계정책 도판도 연산 흐름 도판이 실제로 차지하는 크기(같은 비율로 맞춘 상자)에 맞춰 두 도판의 크기를 같게 합니다 */
+    const k=DG?Math.min(w/DG.FW, hh/DG.FH):1, bw=DG?DG.FW*k:w, bh=DG?DG.FH*k:hh, bx=L+(w-bw)/2, by=M0+(hh-bh)/2;
+    h+=`<div class="dgw" style="left:${bx}mm;top:${by}mm;width:${bw}mm;height:${bh}mm">${dgHTML(pg.dg,pg.lang||TL(),bw,bh)}</div>`;
   } else if(pg.kind==='part'){
     const T=PARTS[pg.part]||PARTS[1], lg=TL(), t=BOTH()?`${T.en}<br>${T.ko}`:T[lg]||T.en;
     h+=`<div class="fr tx ${lg} opp" lang="${lg}"><div class="op"><p class="op-by">${pg.part===1?'I':'II'}</p><h1 class="op-t">${t}</h1></div></div>`;
