@@ -847,21 +847,22 @@ function sections(){
     /* 아카이브는 행사마다 설명 쪽 하나와 이미지로 짭니다. 글 묶음은 판의 언어로(합본은 한국어, 영어 순으로),
        이미지 묶음은 한 번만 넣고 캡션은 그 판의 언어로(합본은 두 언어를 함께) 답니다. 묶음마다 새 쪽에서 시작합니다 */
     if(P[id].body && P[id].body.chunks){
-      const p=P[id], opp=ST.opPage!=='none', both=BOTH(), L0=both?['ko','en']:[ST.lang]; let opened=false;
+      const p=P[id], opp=ST.opPage!=='none', both=BOTH(), L0=both?['ko','en']:[ST.lang]; let opened=true, tkDone={};   /* 2부 제목 쪽이 있으므로 아카이브 자체의 제목 쪽은 두지 않습니다 */
+      const EV=p.events||[], rhOf=(c,lg)=>[strip(L(p.plain)), c.ev&&EV[c.ev-1] ? strip(EV[c.ev-1][lg]||EV[c.ev-1].ko) : strip(L(p.plain))];
       p.body.chunks.forEach((c,ci)=>{
         if(c.t){ for(const lg of L0){ ST.lang=lg; const bl=[];
             if(!opened){ if(opp){ bl.push({k:'full',kind:'opener',pid:id,lang:lg,label:`${NAME(id)} 제목`}); if(ST.opPage==='blank') bl.push({k:'full',kind:'blank',label:'제목 쪽 뒷면'}); } else bl.push(opener(id)); }
             bl.push(...bodyBlocks(c.t[lg]||[]));
             /* 한 언어 판에서는 설명 쪽(왼쪽) 맞은편에 그 행사 사진 한 장을 한 쪽 가득 둡니다. 합본은 맞은편이 다른 언어의 설명 쪽입니다 */
             if(c.face && !both) bl.push({k:'full',kind:'art',work:c.face,half:-1,cap:c.fcap?(c.fcap[lg]||c.fcap.ko):'',label:'사진'});
-            S.push({id,start:opened?((c.face && (!both||lg===L0[0]))?'verso':'page'):(opp?'recto':ST.start),blocks:bl,lang:lg,nk:`${id}:${ci}:${lg}`,rh:[strip(L(p.plain)),strip(L(p.title))],opp:!opened&&opp}); opened=true; } }
+            S.push({id,start:opened?((c.face && (!both||lg===L0[0]))?'verso':'page'):(opp?'recto':ST.start),blocks:bl,lang:lg,nk:`${id}:${ci}:${lg}`,rh:rhOf(c,lg),tk:(c.ev&&!tkDone[c.ev])?(tkDone[c.ev]=1,'arc'+c.ev):undefined,opp:!opened&&opp}); opened=true; } }
         else if(c.f){ for(const lg of L0){ ST.lang=lg;
             /* 유령2 토크: 슬라이드는 다음 왼쪽 쪽에 펼침면으로 놓이고 원고는 이어 흐릅니다. 합본의 두 번째 언어에는 슬라이드를 다시 넣지 않습니다 */
             const src=(c.f[lg]||[]).filter(b=>!(b.slide && lg!==L0[0]));
-            S.push({id,start:'page',blocks:bodyBlocks(src),lang:lg,nk:`${id}:${ci}:${lg}`,rh:[strip(L(p.plain)),strip(L(p.title))]}); } }
+            S.push({id,start:'page',blocks:bodyBlocks(src),lang:lg,nk:`${id}:${ci}:${lg}`,rh:rhOf(c,lg)}); } }
         else if(c.i){ const lg=L0[0]; ST.lang=lg;
           const cap=x=>!x?'':both?`${x.ko} / ${x.en}`:(x[lg]||x.ko);
-          S.push({id,start:'page',blocks:bodyBlocks(c.i.map(b=>({...b,cap:cap(b.cap)}))),lang:lg,nk:`${id}:${ci}`,rh:[strip(L(p.plain)),strip(L(p.title))]}); }
+          S.push({id,start:'page',blocks:bodyBlocks(c.i.map(b=>({...b,cap:cap(b.cap)}))),lang:lg,nk:`${id}:${ci}`,rh:rhOf(c,lg)}); }
       });
       ST.lang=keep; return;
     }
@@ -928,6 +929,9 @@ function tocHTML(){
   if(parts) h+=pt(1);
   for(const id of ST.order){ if(!ST.on[id]) continue; const p=P[id];
     if(id==='arc' && parts){ if(ST.bios) h+=`<div class="t">${BOTH()?'Contributors / 필자':ko?'필자':'Contributors'}</div><div class="n" data-toc="back">00</div>`; h+=pt(2); }
+    /* 아카이브는 행사 셋을 차례에 따로 올립니다 */
+    if(p.events){ p.events.forEach((e,k)=>{ const nm=BOTH()?`${strip(e.en)} / ${e.ko}`:ko?e.ko:strip(e.en), sb=BOTH()?`${e.sen} / ${e.sko}`:ko?e.sko:e.sen;
+      h+=`<div class="t">${nm}<i>${sb}</i></div><div class="n" data-toc="arc${k+1}">00</div>`; }); continue; }
     const tt = BOTH() ? `<i>${p.title.en}</i><i>${p.title.ko}</i>` : `<i>${L(p.title)}</i>`;
     h+=`<div class="t">${strip(BOTH()?p.plain.en:L(p.plain))}${tt}</div><div class="n" data-toc="${id}">00</div>`; }
   if(ST.bios && !parts) h+=`<div class="t">${BOTH()?'Contributors / 필자':ko?'필자':'Contributors'}</div><div class="n" data-toc="back">00</div>`;
@@ -1203,6 +1207,7 @@ function paginate(){
     if(FNMAP){ const ns=[...M.querySelectorAll('sup.nref')].map(r=>r.dataset.n).filter((n,i,a)=>FNMAP[n]&&a.indexOf(n)===i); if(ns.length) cur.fn=fnHTML(ns,FNMAP); } if(M.childNodes.length){ const f=document.createDocumentFragment(); while(M.firstChild) f.append(M.firstChild); cur.frag=f; push(cur); } cur=null; flushPend(false); };
   const flushDef = sec => { while(deferred.length){ open(sec); close(); } };
   const nextIdx = () => pages.length+1;
+  const TKS={};   /* 아카이브의 행사별 시작 쪽(차례용) */
   let carry=0; artUsed=0;
   const secs=sections();
   for(let si=0; si<secs.length; si++){
@@ -1230,6 +1235,7 @@ function paginate(){
     }
     if(sec.start==='recto' && nextIdx()%2===0) push({kind:'blank',sec:sec.id,label:'오른쪽 시작 맞춤'});
     if(sec.start==='verso' && nextIdx()%2===1) push({kind:'blank',sec:sec.id,label:'왼쪽 시작 맞춤'});
+    if(sec.tk && TKS[sec.tk]==null) TKS[sec.tk]=nextIdx();
     let firstPage=true;
     for(const b of sec.blocks){
       if(b.k==='pb'){ close(); flushDef(sec); continue; }
@@ -1274,7 +1280,7 @@ function paginate(){
   const cover = self ? null : [{kind:'cover',sec:'front',label:'표1'},{kind:'blank',sec:'front',label:'표2'},{kind:'blank',sec:'back',label:'표3'},{kind:'cover4',sec:'back',label:'표4'}];
   /* 차례 쪽 번호 */
   const startOf={};
-  pages.forEach((p,i)=>{ if(p.kind!=='blank' && startOf[p.sec]==null) startOf[p.sec]=i+1; });
+  pages.forEach((p,i)=>{ if(p.kind!=='blank' && startOf[p.sec]==null) startOf[p.sec]=i+1; }); Object.assign(startOf,TKS);
   pages.forEach(p=>{ if(p.frag) $$('[data-toc]',p.frag).forEach(n=>{ n.textContent = startOf[n.dataset.toc] ?? ''; }); });
   BOOK={pages,cover,pad,contentN,art:artUsed};
 }
