@@ -802,7 +802,7 @@ let ART=[]; let NOTES={};
 /* 간지 묶음: 박지수 작업, AV 라이브 이미지. 표지 1, 4에 쓴 AV 라이브 두 장은 간지에서 뺍니다 */
 const ARTSETS = { works:(D.art||[]), avlive:(D.avlive||[]) };
 /* 아카이브 사진(전시 전경, 2bpencil 기록)은 펼침면 두 쪽을 여백 없이 채웁니다 */
-const PHOTOS = Object.entries(D.figs||{}).filter(([k,f])=>/^arc\//.test(k) && f.w>f.h).map(([k,f])=>{ const sl=/^arc\/g2_/.test(k);   /* 유령2 발표 자료는 자르지 않고 흰 펼침면에 통째로 */
+const PHOTOS = Object.entries(D.figs||{}).filter(([k,f])=>/^arc\//.test(k) && !/^arc\/g2i_/.test(k) && f.w>f.h).map(([k,f])=>{ const sl=/^arc\/g2_/.test(k);   /* 유령2 발표 자료는 자르지 않고 흰 펼침면에 통째로 */
   return {id:k,src:f.src,w:f.w,h:f.h,mode:'spread',bleed:sl?0:1,bg:sl?'#ffffff':'#111',photo:1}; });
 const ALLART = [...ARTSETS.works, ...ARTSETS.avlive, ...PHOTOS];
 const ARTMAP = Object.fromEntries(ALLART.map(w=>[w.id,w]));
