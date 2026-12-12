@@ -1406,13 +1406,13 @@ function credHTML(){
   const ids=ST.order.filter(id=>ST.on[id] && P[id] && P[id].bio);
   const T={
     ko:{h:'크레딧', p:'SSS(System for Subsonic Skills)<br>아음속 기량을 위한 시스템',
-      rows:[['기획 총괄, 사운드 디자인','최보련'],['호기심 에이전트 개발','아디탸 슈클라'],['아트워크','박지수'],['제작 및 설치','최주원'],['행사 기록, 영상, 사운드','2bpencil(박재형, vegetable wife)'],['장소','Wess+(서울), 공간 힘(부산)'],['웹사이트','systemforsubsonicskills.com']],
-      f:'상영작 영화 〈7〉', frows:[['감독','주민경'],['가은 역 배우','김가은'],['PD','오예슬'],['타입 디자인','전수빈'],['음악','최보련, 아디탸 슈클라']],
-      z:'SSS 진 Vol.1', zrows:[['필자',ids.map(id=>P[id].plain.ko+(id==='hangsi'?'(VKHNC)':'')).join(', ')],['디자인','최보련'],['발행처','System for Subsonic Skills'],['발행일','2026.12.15']],
+      rows:[['기획 총괄, 사운드 디자인','최보련'],['호기심 에이전트 개발','아디탸 슈클라'],['아트워크','박지수'],['제작 및 설치','최주원'],['영상 기록 및 실시간 송출','2bpencil'],['영상 편집','박재형'],['마스터링 및 녹취','vegetable wife'],['장소','Wess+(서울), 공간 힘(부산)'],['웹사이트','systemforsubsonicskills.com']],
+      f:'단편영화 〈7〉', frows:[['감독','주민경'],['가은 역 배우','김가은'],['PD','오예슬'],['타입 디자인','전수빈'],['음악','최보련, 아디탸 슈클라']],
+      z:'SSS 진 Vol.1', zrows:[['필자',ids.map(id=>P[id].plain.ko).join(', ')],['디자인','최보련'],['발행처','System for Subsonic Skills'],['발행일','2026.12.15']],
       sup:'이 책과 SSS 프로젝트는 예술경영지원센터 아트코리아랩의 2026 AI 창제작 프로젝트 지원사업으로 만들어졌습니다.', logo:'예술경영지원센터, 아트코리아랩 로고 자리'},
     en:{h:'Credits', p:'SSS (System for Subsonic Skills)',
-      rows:[['Concept and sound design','Boryeon Choi'],['Curiosity agent development','Aditya Shukla'],['Artwork','Jisu Park'],['Fabrication and installation','Joowon Choi'],['Event documentation, video and sound','2bpencil (Jaehyung Park, vegetable wife)'],['Venues','Wess+ (Seoul), Gonggan Him (Busan)'],['Website','systemforsubsonicskills.com']],
-      f:'Screened film: <i>7</i>', frows:[['Director','Minkyeong Joo'],['Cast (Gaeun)','Gaeun Kim'],['Producer','Yeseul Oh'],['Type design','Subin Jeon'],['Music','Boryeon Choi, Aditya Shukla']],
+      rows:[['Concept and sound design','Boryeon Choi'],['Curiosity agent development','Aditya Shukla'],['Artwork','Jisu Park'],['Fabrication and installation','Joowon Choi'],['Video documentation and live streaming','2bpencil'],['Video editing','Jaehyung Park'],['Mastering and recording','vegetable wife'],['Venues','Wess+ (Seoul), Gonggan Him (Busan)'],['Website','systemforsubsonicskills.com']],
+      f:'Short film <i>7</i>', frows:[['Director','Minkyeong Joo'],['Cast (Gaeun)','Gaeun Kim'],['Producer','Yeseul Oh'],['Type design','Subin Jeon'],['Music','Boryeon Choi, Aditya Shukla']],
       z:'SSS Zine Vol. 1', zrows:[['Contributors',ids.map(id=>P[id].plain.en).join(', ')],['Design','Boryeon Choi'],['Publisher','System for Subsonic Skills'],['Published','15 December 2026']],
       sup:'This book and the SSS project were supported by the 2026 Arts Korea Lab AI Creative Production Project Support Program of the Korea Arts Management Service.', logo:'Logo area: Korea Arts Management Service, Arts Korea Lab'}
   };
