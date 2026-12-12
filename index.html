@@ -347,6 +347,7 @@ h1,h2,h3,p{margin:0}
 .tx .snd{box-shadow:inset 0 -.38em 0 rgba(231,214,74,.75)}
 .tx .sfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5mm 4mm;margin:calc(var(--lh) * .8em) 0 calc(var(--lh) * 1em);break-inside:avoid}
 .tx .sfg figure{margin:0;break-inside:avoid}
+.pcap.lt{color:#3b3530;text-shadow:none}
 .pcap{position:absolute;left:7mm;right:7mm;bottom:6mm;color:#fff;font:6.5pt/1.4 var(--F-ko);text-shadow:0 0 2px rgba(0,0,0,.7),0 0 6px rgba(0,0,0,.5);text-align:left}
 .tx .phf .phb{border:.3mm dashed #8a8178;display:flex;align-items:center;justify-content:center;color:#8a8178;font-size:.8em;background:repeating-linear-gradient(135deg,transparent 0 3mm,rgba(0,0,0,.03) 3mm 3.6mm)}
 .tx .sfg img{display:block;width:100%;height:auto}
@@ -356,6 +357,7 @@ h1,h2,h3,p{margin:0}
 .tx .toc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.8em 1.2em;text-align:left}
 .tx .toc .t{line-height:1.35;hyphens:manual;-webkit-hyphens:manual}
 .tx .toc .tp{grid-column:1;margin-top:.6em;letter-spacing:.04em}
+.tx .toc .t.sub{padding-left:1.2em;font-size:.94em}
 .tx .toc .tp + .n{margin-top:.6em}
 .tx .toc .t i{display:block;font-style:normal;color:#57504a;font-size:.88em}
 .tx .toc .n{font-family:var(--F-num);font-variant-numeric:tabular-nums}
@@ -808,8 +810,9 @@ let ART=[]; let NOTES={};
 const ARTSETS = { works:(D.art||[]), avlive:(D.avlive||[]), cover:(D.cover||[]) };
 /* 아카이브 사진(전시 전경, 2bpencil 기록)은 펼침면 두 쪽을 여백 없이 채웁니다 */
 /* 유령2 발표 이미지 가운데 원본 이미지(page 표시)는 한 쪽을 여백 없이 채우고, 오려 낸 그림과 화면 캡처는 본문 속 도판으로 둡니다 */
-const PHOTOS = Object.entries(D.figs||{}).filter(([k,f])=>/^arc\//.test(k) && (/^arc\/g2i_/.test(k) ? f.page : f.w>f.h)).map(([k,f])=>
-  ({id:k,src:f.src,w:f.w,h:f.h,mode:f.page?'single':'spread',bleed:1,bg:'#111',photo:1}));
+/* 발표 도판(bc_)도 같습니다. 다만 넓은 도판(spread 표시)은 펼침면에 여백을 두고 종이 바탕에 놓습니다 */
+const PHOTOS = Object.entries(D.figs||{}).filter(([k,f])=>/^arc\//.test(k) && (/^arc\/(g2i|bc)_/.test(k) ? (f.page||f.spread) : f.w>f.h)).map(([k,f])=>
+  ({id:k,src:f.src,w:f.w,h:f.h,mode:f.page?'single':'spread',bleed:f.spread?0:1,bg:f.bg||(f.spread?'#fcfbf8':'#111'),photo:1}));
 const ALLART = [...ARTSETS.works, ...ARTSETS.avlive, ...ARTSETS.cover, ...PHOTOS];
 const ARTMAP = Object.fromEntries(ALLART.map(w=>[w.id,w]));
 /* 섞기: 표지에 쓰지 않은 AV 라이브 이미지 사이에 박지수 작업을 고르게 끼워 넣습니다 */
@@ -865,7 +868,7 @@ function sections(){
         else if(c.f){ for(const lg of L0){ ST.lang=lg;
             /* 유령2 토크: 슬라이드는 다음 왼쪽 쪽에 펼침면으로 놓이고 원고는 이어 흐릅니다. 합본의 두 번째 언어에는 슬라이드를 다시 넣지 않습니다 */
             const src=(c.f[lg]||[]).filter(b=>!(b.slide && lg!==L0[0]));
-            S.push({id,start:'page',blocks:bodyBlocks(src),lang:lg,nk:`${id}:${ci}:${lg}`,rh:rhOf(c,lg),cls:'g2'}); } }
+            S.push({id,start:'page',blocks:bodyBlocks(src),lang:lg,nk:`${id}:${ci}:${lg}`,rh:rhOf(c,lg),cls:c.tk?undefined:'g2',tk:(c.tk&&lg===L0[0])?c.tk:undefined}); } }
         else if(c.i){ const lg=L0[0]; ST.lang=lg;
           const cap=x=>!x?'':both?`${x.ko} / ${x.en}`:(x[lg]||x.ko);
           S.push({id,start:'page',blocks:bodyBlocks(c.i.map(b=>({...b,cap:cap(b.cap)}))),lang:lg,nk:`${id}:${ci}`,rh:rhOf(c,lg)}); }
@@ -939,7 +942,10 @@ function tocHTML(){
     if(id==='arc' && parts){ if(ST.bios) h+=`<div class="t">${BOTH()?'Contributors / 필자':ko?'필자':'Contributors'}</div><div class="n" data-toc="back">00</div>`; h+=pt(2); }
     /* 아카이브는 행사 셋을 차례에 따로 올립니다 */
     if(p.events){ p.events.forEach((e,k)=>{ const nm=BOTH()?`${strip(e.en)} / ${e.ko}`:ko?e.ko:strip(e.en), sb=BOTH()?`${e.sen} / ${e.sko}`:ko?e.sko:e.sen;
-      h+=`<div class="t">${nm}<i>${sb}</i></div><div class="n" data-toc="arc${k+1}">00</div>`; }); continue; }
+      h+=`<div class="t">${nm}<i>${sb}</i></div><div class="n" data-toc="arc${k+1}">00</div>`;
+      /* 행사 안의 발표는 그 행사 아래 들여 씁니다 */
+      (e.subs||[]).forEach(u=>{ const un=BOTH()?`${strip(u.en)} / ${u.ko}`:ko?u.ko:strip(u.en), us=BOTH()?`${u.sen} / ${u.sko}`:ko?u.sko:u.sen;
+        h+=`<div class="t sub">${un}<i>${us}</i></div><div class="n" data-toc="${u.tk}">00</div>`; }); }); continue; }
     const tt = BOTH() ? `<i>${p.title.en}</i><i>${p.title.ko}</i>` : `<i>${L(p.title)}</i>`;
     h+=`<div class="t">${strip(BOTH()?p.plain.en:L(p.plain))}${tt}</div><div class="n" data-toc="${id}">00</div>`; }
   if(ST.bios && !parts) h+=`<div class="t">${BOTH()?'Contributors / 필자':ko?'필자':'Contributors'}</div><div class="n" data-toc="back">00</div>`;
@@ -1553,7 +1559,7 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
     h+=`<div class="full ttl"><div class="mk"></div><p>System for Subsonic Skills</p>${ST.lang!=='en'?'<small>아음속 기량을 위한 시스템</small>':''}<small class="who">${esc(who)}</small></div>`;
   } else if(pg.kind==='art' && pg.work){
     { const aw=ARTMAP[pg.work]; h+=`<div class="full art"${aw&&aw.bleed?` style="background:${aw.bg}"`:''}>${artImg(pg)}</div>`;
-      if(pg.cap) h+=`<div class="pcap keepc">${pg.cap}</div>`; }
+      if(pg.cap) h+=`<div class="pcap keepc${aw&&!coverDark(aw.bleed?aw.bg:'#fcfbf8')?' lt':''}">${pg.cap}</div>`; }   /* 밝은 바탕에서는 캡션을 잉크색으로 */
   } else if(pg.kind==='art' && worksMode()){
     h+=`<div class="full art"></div>`;
   } else if(pg.kind==='art'){
@@ -1664,8 +1670,9 @@ function renderSpread(){
 /* 글로 이동: 각 구간의 첫 쪽(빈 쪽, 간지 제외)을 읽는 순서의 위치로 */
 /* 이동 목록은 둘로 나눕니다. which='toc': 앞부분, 부 제목, 글과 아카이브 행사, 필자, 크레딧 / which='art': 간지 이미지 */
 function jumpList(which='toc'){
-  const out=[], seen=new Set(), TK=BOOK.tks||{}, evAt={}; Object.entries(TK).forEach(([k,n])=>evAt[n]=+k.slice(3));
+  const out=[], seen=new Set(), TK=BOOK.tks||{}, evAt={}; Object.entries(TK).forEach(([k,n])=>evAt[n]=k.slice(3));
   const EV=(P.arc&&P.arc.events)||[], ko=ST.lang!=='en', short=t=>t.length>34?t.slice(0,33)+'…':t;
+  const SUB={}; EV.forEach(e=>(e.subs||[]).forEach(u=>SUB[u.tk.slice(3)]=u));
   readingList().forEach((x,ri)=>{ const p=x.p, s=p.sec;
     if(which==='art'){
       if(p.kind==='art' && s!=='arc' && p.work && ARTMAP[p.work] && !ARTMAP[p.work].photo && !seen.has('w:'+p.work)){ seen.add('w:'+p.work); const w=ARTMAP[p.work];
@@ -1674,7 +1681,8 @@ function jumpList(which='toc'){
     if(p.kind==='blank' || p.kind==='art') return;
     if(p.kind==='part'){ out.push({ri,label:p.part===1?'I. '+(ko?'진 원고':'Zine Texts'):'II. '+(ko?'프로젝트 아카이브':'Project Archive')}); return; }
     if(p.kind==='credits'){ out.push({ri,label:ko?'사업 크레딧':'Credits'}); return; }
-    if(x.idx && evAt[x.idx]){ const e=EV[evAt[x.idx]-1]; if(e) out.push({ri,label:ko?`　${e.ko} ${e.sko}`:`　${strip(e.en)}, ${e.sen}`}); return; }
+    if(x.idx && evAt[x.idx]){ const k=evAt[x.idx], u=SUB[k], e=u?null:EV[+k-1];
+      if(u) out.push({ri,label:ko?`　　${u.ko}`:`　　${short(strip(u.en))}`}); else if(e) out.push({ri,label:ko?`　${e.ko} ${e.sko}`:`　${strip(e.en)}, ${e.sen}`}); return; }
     if(s==='arc' || seen.has(s) || s==='art' || s==='part') return; seen.add(s);
     if(s==='front') out.push({ri,label:ko?'표지, 앞부분':'Cover, front matter'});
     else if(s==='back') out.push({ri,label:ko?'필자':'Contributors'});
@@ -2091,6 +2099,11 @@ function rasterPage(x,opts={}){
     if(e.tagName.toLowerCase()==='svg' && e.classList.contains('dgs')){ dgDrawCanvas(c, r, e.dataset.lang); continue; }
     if(e.closest('svg')) continue;
     if(e.tagName==='IMG' && opts.skipArt && e.dataset.art) continue;
+    /* 목록 번호와 글머리표: 캔버스에는 ::marker가 그려지지 않으므로 직접 찍습니다(아카이브 발표 원고의 주 등) */
+    if(e.tagName==='LI'){ const pl=e.parentElement, lst=cs.listStyleType;
+      if(pl && lst && lst!=='none'){ const n=(pl.tagName==='OL'?(pl.start||1):1)+[...pl.children].filter(x=>x.tagName==='LI').indexOf(e), size=parseFloat(cs.fontSize)*Z, lh=(parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.4)*Z;
+        c.save(); c.font=`${cs.fontStyle} ${cs.fontWeight} ${size}px ${cs.fontFamily}`; c.fillStyle='#141210'; c.textAlign='right'; c.textBaseline='alphabetic';
+        c.fillText(pl.tagName==='OL'?n+'.':'•', r.x-size*0.45, r.y+lh/2+size*0.36); c.restore(); } }
     if(e.tagName==='IMG'){ const im=e.dataset.art ? ARTIMG[e.dataset.art] : e.dataset.snd ? SNDIMG[e.dataset.snd] : e.dataset.logo ? LOGOIMG[e.dataset.logo] : e; if(im && im.complete && im.naturalWidth){ try{ c.drawImage(im,r.x,r.y,r.w,r.h); }catch(_){} } }
     [['Top',r.x,r.y,r.x+r.w,r.y],['Bottom',r.x,r.y+r.h,r.x+r.w,r.y+r.h],['Left',r.x,r.y,r.x,r.y+r.h],['Right',r.x+r.w,r.y,r.x+r.w,r.y+r.h]].forEach(([s,x1,y1,x2,y2])=>{
       const w=parseFloat(cs['border'+s+'Width']); const st=cs['border'+s+'Style']; if(!w||st==='none'||st==='hidden') return;

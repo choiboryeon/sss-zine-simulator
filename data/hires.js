@@ -100,5 +100,21 @@ window.DATA.hires={
 "arc/g2i_10": "img/g2i_10.png",
 "arc/g2i_11": "img/g2i_11.png",
 "arc/g2i_12": "img/g2i_12.png",
-"arc/g2i_13": "img/g2i_13.png"
+"arc/g2i_13": "img/g2i_13.png",
+"arc/bc_01": "img/bc_01.jpg",
+"arc/bc_02": "img/bc_02.jpg",
+"arc/bc_03a": "img/bc_03a.png",
+"arc/bc_03b": "img/bc_03b.png",
+"arc/bc_04": "img/bc_04.png",
+"arc/bc_05": "img/bc_05.png",
+"arc/bc_06a": "img/bc_06a.jpg",
+"arc/bc_06b": "img/bc_06b.jpg",
+"arc/bc_06c": "img/bc_06c.jpg",
+"arc/bc_06d": "img/bc_06d.jpg",
+"arc/bc_07a": "img/bc_07a.png",
+"arc/bc_07b": "img/bc_07b.png",
+"arc/bc_08": "img/bc_08.png",
+"arc/bc_09a": "img/bc_09a.png",
+"arc/bc_09b": "img/bc_09b.png",
+"arc/bc_10": "img/bc_10.png"
 };
