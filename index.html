@@ -362,6 +362,7 @@ h1,h2,h3,p{margin:0}
 .tx .toc .tp + .n{margin-top:.6em}
 .tx .toc .t i{display:block;font-style:normal;color:#57504a;font-size:.88em}
 .tx .toc .n{font-family:var(--F-num);font-variant-numeric:tabular-nums}
+.fr.opp .arc-toc{margin-top:calc(var(--lh) * 2.5em);font-size:.86em;gap:.55em 1.2em}   /* 2부 제목 쪽의 아카이브 차례 */
 .tx .bio{text-indent:0;text-align:left;margin-bottom:calc(var(--lh) * 1em)}
 .tx.nc{font-size:calc(var(--fs) * var(--fnr,.78));line-height:1.45}
 .tx .bio b{font-weight:400;font-family:var(--F-hd);font-size:1.08em;display:block}
@@ -935,6 +936,17 @@ function make(b){
   $$('a',e).forEach(a=>{a.removeAttribute('href');});
   return e;
 }
+/* 2부 제목 쪽 아래의 작은 차례: 아카이브의 행사와 그 안의 발표 */
+function arcTocHTML(){
+  const a=P.arc; if(!a||!a.events||!ST.on.arc) return '';
+  const ko=ST.lang==='ko', st=(BOOK&&BOOK.startOf)||{}, n=k=>st[k]??'';
+  let h='<div class="toc arc-toc">';
+  a.events.forEach((e,k)=>{ const nm=BOTH()?`${strip(e.en)} / ${e.ko}`:ko?e.ko:strip(e.en), sb=BOTH()?`${e.sen} / ${e.sko}`:ko?e.sko:e.sen;
+    h+=`<div class="t">${nm}<i>${sb}</i></div><div class="n">${n('arc'+(k+1))}</div>`;
+    (e.subs||[]).forEach(u=>{ const un=BOTH()?`${strip(u.en)} / ${u.ko}`:ko?u.ko:strip(u.en), us=BOTH()?`${u.sen} / ${u.sko}`:ko?u.sko:u.sen;
+      h+=`<div class="t sub">${un}<i>${us}</i></div><div class="n">${n(u.tk)}</div>`; }); });
+  return h+'</div>';
+}
 function tocHTML(){
   const ko=ST.lang==='ko';
   let h=`<p class="toc-h flush">${ko?'목차':'Contents'}</p><div class="toc">`;
@@ -1304,7 +1316,7 @@ function paginate(){
   pages.forEach((p,i)=>{ if(p.kind!=='blank' && startOf[p.sec]==null) startOf[p.sec]=i+1; }); Object.assign(startOf,TKS);
   pages.forEach(p=>{ if(p.frag) $$('[data-toc]',p.frag).forEach(n=>{ n.textContent = startOf[n.dataset.toc] ?? ''; }); });
   markFades(pages);
-  BOOK={pages,cover,pad,contentN,art:artUsed,tks:TKS};
+  BOOK={pages,cover,pad,contentN,art:artUsed,tks:TKS,startOf};
 }
 let artUsed=0;
 /* 간지가 전체의 ST.artPct %가 되도록 쪽수를 정하고 다시 나눕니다 */
@@ -1566,7 +1578,7 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
     h+=`<div class="dgw" style="left:${bx}mm;top:${by}mm;width:${bw}mm;height:${bh}mm">${dgHTML(pg.dg,pg.lang||TL(),bw,bh)}</div>`;
   } else if(pg.kind==='part'){
     const T=PARTS[pg.part]||PARTS[1], lg=TL(), t=BOTH()?`${T.en}<br>${T.ko}`:T[lg]||T.en;
-    h+=`<div class="fr tx ${lg} opp" lang="${lg}"><div class="op"><p class="op-by">${pg.part===1?'I':'II'}</p><h1 class="op-t">${t}</h1></div></div>`;
+    h+=`<div class="fr tx ${lg} opp" lang="${lg}"><div class="op"><p class="op-by">${pg.part===1?'I':'II'}</p><h1 class="op-t">${t}</h1></div>${pg.part===2?arcTocHTML():''}</div>`;
   } else if(pg.kind==='opener'){
     const keep=ST.lang; ST.lang=pg.lang||keep; const o=opener(pg.pid); ST.lang=keep;
     h+=`<div class="fr tx ${pg.lang||TL()} opp" lang="${pg.lang||TL()}"><div class="op">${o.html}</div></div>`;
