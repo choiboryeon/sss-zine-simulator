@@ -653,6 +653,7 @@ h1,h2,h3,p{margin:0}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="data/manuscripts.js"></script>
+<script src="data/preface.js"></script>
 <script src="data/figures.js"></script>
 <script src="data/art.js"></script>
 <script src="data/snd.js"></script>
@@ -699,16 +700,16 @@ function applySize(){
   PW = s[2]||Math.max(60,Math.min(320,+ST.cw||148)); PH = s[3]||Math.max(60,Math.min(420,+ST.ch||210));
   document.documentElement.style.setProperty('--pw',PW+'mm'); document.documentElement.style.setProperty('--ph',PH+'mm');
 }
-const DEF = {dgFill:'#141210', dgOn:'#ffffff', dgInk:'#141210', dgM:6, dgS:1, notes:'page', opPage:'page', foPos:'top', coloPos:'front',size:'urb',cw:115,ch:175,_fit:1,lang:'en',cover:'self',paper:'m100',cal:0.11,ccal:0.26,fs:9.5,lh:1.72,mt:22,mb:26,mi:16,mo:30,tv:14, cred:true, photoSpread:true, bind:'perfect', parts:true, cov1:'av_01', cov4:'av_02', gut:4,start:'page',
+const DEF = {dgFill:'#141210', dgOn:'#ffffff', dgInk:'#141210', dgM:6, dgS:1, notes:'page', opPage:'page', foPos:'top', coloPos:'front',size:'urb',cw:115,ch:175,_fit:1,lang:'en',cover:'self',paper:'m100',cal:0.11,ccal:0.26,fs:9.5,lh:1.72,mt:22,mb:26,mi:16,mo:30,tv:15, cred:true, photoSpread:true, bind:'perfect', parts:true, cov1:'av_01', cov4:'av_02', gut:4,start:'page',
   fEn:'IM Fell DW Pica', fKo:'Gowun Batang', fHd:'IM Fell French Canon', fHdKo:'Song Myung', koLat:false, kolh:0.08, fn:0.78, h2s:1.16, ttl:2, fo:8, rhs:6.5, ind:1.5, align:'justify', hyph:true,
-  order:['hangsi','ghost2','agnes','anikin','aditya','boryeon','rohit','arc'],
-  on:{hangsi:true,ghost2:true,agnes:false,anikin:true,aditya:true,boryeon:true,rohit:true,arc:true},
-  agnesN:4, artPct:10, artSrc:'mix', anikin:'quarter', figs:true, supp:false, toc:true, bios:true, colo:true, guides:false, creep:true, view:'3d', mode:'sim', ft:2, fz:'fit', fdark:true, fat:0, at:0, turn:0, ax:22, ay:-18, zoom:1, focus:'c'};
+  order:['pref','hangsi','ghost2','agnes','anikin','aditya','boryeon','rohit','arc'],
+  on:{pref:true,hangsi:true,ghost2:true,agnes:false,anikin:true,aditya:true,boryeon:true,rohit:true,arc:true},
+  agnesN:4, artPct:10, artSrc:'mix', anikin:'quarter', figs:true, supp:false, toc:true, bios:true, colo:false, guides:false, creep:true, view:'3d', mode:'sim', ft:2, fz:'fit', fdark:true, fat:0, at:0, turn:0, ax:22, ay:-18, zoom:1, focus:'c'};
 let ST = load();
 /* 예전 설정: 판형만 바꾸고 여백은 A5 그대로였다면 한 번 판형에 맞춥니다 */
 if(ST._fit){ delete ST._fit; if(['mt','mb','mi','mo'].every(k=>ST[k]===DEF[k])) fitMargins(); }
 const KEY='sss-a5-sim-2';
-function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ if(!(s.tv>=2)){ ['fs','lh','mt','mb','mi','mo'].forEach(k=>delete s[k]); s.tv=2; } if(!(s.tv>=3)){ delete s.anikin; delete s.artSrc; s.tv=3; } if(!(s.tv>=4)){ s.bind='perfect'; s.tv=4; } if(!(s.tv>=5)){ s.on={...(s.on||{}),agnes:false}; s.tv=5; } if(!(s.tv>=6)){ s.lang='both'; s.tv=6; } if(!(s.tv>=7)){ s.lang='en'; s.tv=7; } if(!(s.tv>=8)){ s._fit=1; s.tv=8; } if(!(s.tv>=9)){ s.notes='page'; s.opPage='page'; s.foPos='top'; s.coloPos='front'; s.tv=9; } if(!(s.tv>=10)){ s.artSrc='avlive'; s.tv=10; } if(!(s.tv>=11)){ s.photoSpread=true; s.tv=11; } if(!(s.tv>=12)){ s.cred=true; s.tv=12; } if(!(s.tv>=13)){ if(s.size==='a5'){ s.size='urb'; s.cw=115; s.ch=175; s._fit=1; } s.tv=13; } if(!(s.tv>=14)){ s.artSrc='mix'; s.tv=14; } const o={...DEF,...s,on:{...DEF.on,...(s.on||{})}}; o.order=o.order.filter(id=>DEF.order.includes(id)); DEF.order.forEach(id=>{ if(!o.order.includes(id)) o.order.push(id); }); return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); }
+function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ if(!(s.tv>=2)){ ['fs','lh','mt','mb','mi','mo'].forEach(k=>delete s[k]); s.tv=2; } if(!(s.tv>=3)){ delete s.anikin; delete s.artSrc; s.tv=3; } if(!(s.tv>=4)){ s.bind='perfect'; s.tv=4; } if(!(s.tv>=5)){ s.on={...(s.on||{}),agnes:false}; s.tv=5; } if(!(s.tv>=6)){ s.lang='both'; s.tv=6; } if(!(s.tv>=7)){ s.lang='en'; s.tv=7; } if(!(s.tv>=8)){ s._fit=1; s.tv=8; } if(!(s.tv>=9)){ s.notes='page'; s.opPage='page'; s.foPos='top'; s.coloPos='front'; s.tv=9; } if(!(s.tv>=10)){ s.artSrc='avlive'; s.tv=10; } if(!(s.tv>=11)){ s.photoSpread=true; s.tv=11; } if(!(s.tv>=12)){ s.cred=true; s.tv=12; } if(!(s.tv>=13)){ if(s.size==='a5'){ s.size='urb'; s.cw=115; s.ch=175; s._fit=1; } s.tv=13; } if(!(s.tv>=14)){ s.artSrc='mix'; s.tv=14; } if(!(s.tv>=15)){ s.order=['pref',...(s.order||[]).filter(x=>x!=='pref')]; s.colo=false; s.tv=15; } const o={...DEF,...s,on:{...DEF.on,...(s.on||{})}}; o.order=o.order.filter(id=>DEF.order.includes(id)); DEF.order.forEach(id=>{ if(!o.order.includes(id)) o.order.push(id); }); return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(ST)); }catch(e){} }
 const P = Object.fromEntries(D.pieces.map(p=>[p.id,p]));
 const L = o => o ? (o[ST.lang] ?? o.ko ?? '') : '';
@@ -838,12 +839,13 @@ function sections(){
       for(const id of ids){ const p=P[id]; if(!p.bio) continue; bl.push({k:'bio',html:`<b>${L(p.plain)}</b>${L(p.bio)}`}); }
       S.push({id:'back',start:'page',blocks:bl,lang:lg,rh:[k?'필자':'Contributors',k?'필자':'Contributors']});
       ST.lang=keep; } };
-  if(parts) S.push(partPage(1));
+  let p1=false;   /* 서문은 1부 제목 쪽 앞에 */
   ids.forEach((id,gi)=>{
     const langs = P[id].onlyLang ? [P[id].onlyLang] : langs0;
     if(id==='arc' && parts) biosSec();
     if(gi>0 && worksMode() && ART[gi-1] && ART[gi-1].length) S.push({id:'art',start:'art',gap:gi-1,works:ART[gi-1],blocks:[]});
     else if(gi>0 && !worksMode() && ART[gi-1]>0) S.push({id:'art',start:'art',gap:gi-1,n:ART[gi-1],blocks:Array.from({length:ART[gi-1]},(_,i)=>({k:'full',kind:'art',label:`간지 ${gi}-${i+1}`}))});
+    if(parts && !p1 && !P[id].preface){ S.push(partPage(1)); p1=true; }
     if(id==='arc' && parts) S.push(partPage(2));
     /* 아카이브는 행사마다 설명 쪽 하나와 이미지로 짭니다. 글 묶음은 판의 언어로(합본은 한국어, 영어 순으로),
        이미지 묶음은 한 번만 넣고 캡션은 그 판의 언어로(합본은 두 언어를 함께) 답니다. 묶음마다 새 쪽에서 시작합니다 */
@@ -927,8 +929,10 @@ function tocHTML(){
   const ko=ST.lang==='ko';
   let h=`<p class="toc-h flush">${ko?'목차':'Contents'}</p><div class="toc">`;
   const parts = ST.parts && ST.on.arc, pt = n => `<div class="t tp">${n===1?'I':'II'}. ${BOTH()?PARTS[n].en+' / '+PARTS[n].ko:PARTS[n][ko?'ko':'en']}</div><div class="n" data-toc="part${n}"></div>`;
-  if(parts) h+=pt(1);
+  let p1=false;
   for(const id of ST.order){ if(!ST.on[id]) continue; const p=P[id];
+    if(p.preface){ h+=`<div class="t tp">${BOTH()?'Preface / 서문':ko?'서문':'Preface'}</div><div class="n"></div>`; }
+    else if(parts && !p1){ h+=pt(1); p1=true; }
     if(id==='arc' && parts){ if(ST.bios) h+=`<div class="t">${BOTH()?'Contributors / 필자':ko?'필자':'Contributors'}</div><div class="n" data-toc="back">00</div>`; h+=pt(2); }
     /* 아카이브는 행사 셋을 차례에 따로 올립니다 */
     if(p.events){ p.events.forEach((e,k)=>{ const nm=BOTH()?`${strip(e.en)} / ${e.ko}`:ko?e.ko:strip(e.en), sb=BOTH()?`${e.sen} / ${e.sko}`:ko?e.sko:e.sen;
@@ -1291,14 +1295,16 @@ function build(){
   const ids=ST.order.filter(id=>ST.on[id]); const gaps=Math.max(0,ids.length-1);
   /* 글 사이마다 최소 한 쪽, 남는 쪽은 고르게 */
   const plan = A => { A=Math.max(gaps,A); const a=Array(gaps).fill(Math.floor(A/gaps)); const r=A%gaps; for(let i=0;i<r;i++) a[Math.floor((i+0.5)*gaps/r)]++; return a; };
-  if(worksMode()){ ART=worksPlan(gaps); paginate(); return; }
+  /* 서문 바로 뒤(1부 제목 쪽 앞)에는 간지를 두지 않습니다 */
+  const pre = ids[0] && P[ids[0]] && P[ids[0]].preface ? 1 : 0;
+  if(worksMode()){ ART=[...Array(pre).fill([]), ...worksPlan(gaps-pre)]; paginate(); return; }
   if(!gaps || !ST.artPct){ ART=[]; paginate(); return; }
-  ART=plan(0); paginate();
+  ART=plan(0); if(pre){ ART[1]=(ART[1]||0)+ART[0]; ART[0]=0; } paginate();
   let A=Math.round(BOOK.pages.length*ST.artPct/(100-ST.artPct));
   let best=null; const seen=new Set();
   for(let k=0;k<8;k++){
     A=Math.max(gaps,A); if(seen.has(A)) break; seen.add(A);
-    ART=plan(A); paginate();
+    ART=plan(A); if(pre){ ART[1]=(ART[1]||0)+ART[0]; ART[0]=0; } paginate();
     const total=BOOK.pages.length+(BOOK.cover?4:0);
     const err=Math.abs(BOOK.art/total*100-ST.artPct);
     if(!best||err<best.err) best={A,err};
@@ -1655,6 +1661,7 @@ function jumpList(which='toc'){
     if(s==='arc' || seen.has(s) || s==='art' || s==='part') return; seen.add(s);
     if(s==='front') out.push({ri,label:ko?'표지, 앞부분':'Cover, front matter'});
     else if(s==='back') out.push({ri,label:ko?'필자':'Contributors'});
+    else if(P[s] && P[s].preface) out.push({ri,label:ko?'서문':'Preface'});
     else if(P[s]) out.push({ri,label:`　${NAME(s)}, ${short(strip(L(P[s].title)))}`});
     else out.push({ri,label:NAME(s)}); });
   return out;
