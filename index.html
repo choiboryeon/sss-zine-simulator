@@ -711,16 +711,16 @@ function applySize(){
   PW = s[2]||Math.max(60,Math.min(320,+ST.cw||148)); PH = s[3]||Math.max(60,Math.min(420,+ST.ch||210));
   document.documentElement.style.setProperty('--pw',PW+'mm'); document.documentElement.style.setProperty('--ph',PH+'mm');
 }
-const DEF = {dgFill:'#141210', dgOn:'#ffffff', dgInk:'#141210', dgM:6, dgS:1, notes:'page', opPage:'page', foPos:'top', coloPos:'front',size:'urb',cw:115,ch:175,lang:'en',cover:'self',paper:'m100',cal:0.11,ccal:0.26,fs:9.5,lh:1.72,mt:15,mb:15,mi:15,mo:12,tv:17, cred:true, photoSpread:true, bind:'perfect', parts:true, gut:4,start:'page',
+const DEF = {dgFill:'#141210', dgOn:'#ffffff', dgInk:'#141210', dgM:6, dgS:1, notes:'page', opPage:'page', foPos:'top', coloPos:'front',size:'urb',cw:115,ch:175,lang:'en',cover:'self',paper:'m100',cal:0.11,ccal:0.26,fs:9.5,lh:1.72,mt:15,mb:15,mi:15,mo:12,tv:18, cred:true, photoSpread:true, bind:'perfect', parts:true, gut:4,start:'page',
   fEn:'IM Fell DW Pica', fKo:'Gowun Batang', fHd:'IM Fell French Canon', fHdKo:'Song Myung', fG2:'HY울릉도B', koLat:false, kolh:0.08, fn:0.78, h2s:1.16, ttl:2, fo:8, rhs:6.5, ind:1.5, align:'justify', hyph:true,
   order:['pref','hangsi','ghost2','agnes','anikin','aditya','boryeon','rohit','arc'],
   on:{pref:true,hangsi:true,ghost2:true,agnes:false,anikin:true,aditya:true,boryeon:true,rohit:true,arc:true},
-  agnesN:4, artPct:10, artSrc:'works', cov1:'cv_front', cov4:'cv_back', anikin:'quarter', figs:true, supp:false, toc:true, bios:true, colo:false, guides:false, creep:true, view:'3d', mode:'sim', ft:2, fz:'fit', fdark:true, fat:0, at:0, turn:0, ax:22, ay:-18, zoom:1, focus:'c'};
+  agnesN:4, artPct:10, artSrc:'works', cov1:'cv_wrap', cov4:'cv_back', anikin:'quarter', figs:true, supp:false, toc:true, bios:true, colo:false, guides:false, creep:true, view:'3d', mode:'sim', ft:2, fz:'fit', fdark:true, fat:0, at:0, turn:0, ax:22, ay:-18, zoom:1, focus:'c'};
 let ST = load();
 /* 예전 설정: 판형만 바꾸고 여백은 A5 그대로였다면 한 번 판형에 맞춥니다 */
 if(ST._fit){ delete ST._fit; if(['mt','mb','mi','mo'].every(k=>ST[k]===DEF[k])) fitMargins(); }
 const KEY='sss-a5-sim-2';
-function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ if(!(s.tv>=2)){ ['fs','lh','mt','mb','mi','mo'].forEach(k=>delete s[k]); s.tv=2; } if(!(s.tv>=3)){ delete s.anikin; delete s.artSrc; s.tv=3; } if(!(s.tv>=4)){ s.bind='perfect'; s.tv=4; } if(!(s.tv>=5)){ s.on={...(s.on||{}),agnes:false}; s.tv=5; } if(!(s.tv>=6)){ s.lang='both'; s.tv=6; } if(!(s.tv>=7)){ s.lang='en'; s.tv=7; } if(!(s.tv>=8)){ s._fit=1; s.tv=8; } if(!(s.tv>=9)){ s.notes='page'; s.opPage='page'; s.foPos='top'; s.coloPos='front'; s.tv=9; } if(!(s.tv>=10)){ s.artSrc='avlive'; s.tv=10; } if(!(s.tv>=11)){ s.photoSpread=true; s.tv=11; } if(!(s.tv>=12)){ s.cred=true; s.tv=12; } if(!(s.tv>=13)){ if(s.size==='a5'){ s.size='urb'; s.cw=115; s.ch=175; s._fit=1; } s.tv=13; } if(!(s.tv>=14)){ s.artSrc='mix'; s.tv=14; } if(!(s.tv>=15)){ s.order=['pref',...(s.order||[]).filter(x=>x!=='pref')]; s.colo=false; s.tv=15; } if(!(s.tv>=16)){ s.artSrc='works'; s.cov1='cv_front'; s.cov4='cv_back'; s.tv=16; } if(!(s.tv>=17)){ Object.assign(s,{mt:15,mb:15,mi:15,mo:12}); s.tv=17; } const o={...DEF,...s,on:{...DEF.on,...(s.on||{})}}; o.order=o.order.filter(id=>DEF.order.includes(id)); DEF.order.forEach(id=>{ if(!o.order.includes(id)) o.order.push(id); }); return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); }
+function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ if(!(s.tv>=2)){ ['fs','lh','mt','mb','mi','mo'].forEach(k=>delete s[k]); s.tv=2; } if(!(s.tv>=3)){ delete s.anikin; delete s.artSrc; s.tv=3; } if(!(s.tv>=4)){ s.bind='perfect'; s.tv=4; } if(!(s.tv>=5)){ s.on={...(s.on||{}),agnes:false}; s.tv=5; } if(!(s.tv>=6)){ s.lang='both'; s.tv=6; } if(!(s.tv>=7)){ s.lang='en'; s.tv=7; } if(!(s.tv>=8)){ s._fit=1; s.tv=8; } if(!(s.tv>=9)){ s.notes='page'; s.opPage='page'; s.foPos='top'; s.coloPos='front'; s.tv=9; } if(!(s.tv>=10)){ s.artSrc='avlive'; s.tv=10; } if(!(s.tv>=11)){ s.photoSpread=true; s.tv=11; } if(!(s.tv>=12)){ s.cred=true; s.tv=12; } if(!(s.tv>=13)){ if(s.size==='a5'){ s.size='urb'; s.cw=115; s.ch=175; s._fit=1; } s.tv=13; } if(!(s.tv>=14)){ s.artSrc='mix'; s.tv=14; } if(!(s.tv>=15)){ s.order=['pref',...(s.order||[]).filter(x=>x!=='pref')]; s.colo=false; s.tv=15; } if(!(s.tv>=16)){ s.artSrc='works'; s.cov1='cv_front'; s.cov4='cv_back'; s.tv=16; } if(!(s.tv>=17)){ Object.assign(s,{mt:15,mb:15,mi:15,mo:12}); s.tv=17; } if(!(s.tv>=18)){ s.cov1='cv_wrap'; s.tv=18; } const o={...DEF,...s,on:{...DEF.on,...(s.on||{})}}; o.order=o.order.filter(id=>DEF.order.includes(id)); DEF.order.forEach(id=>{ if(!o.order.includes(id)) o.order.push(id); }); return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(ST)); }catch(e){} }
 const P = Object.fromEntries(D.pieces.map(p=>[p.id,p]));
 const L = o => o ? (o[ST.lang] ?? o.ko ?? '') : '';
@@ -1330,9 +1330,17 @@ function build(){
 /* ---------- 쪽 그리기 ---------- */
 /* 작업 사진을 쪽 안에 맞춰 놓습니다. 펼침면은 두 쪽 너비에 맞추고 쪽마다 반씩 보입니다. 단위 mm */
 /* 표지: AV 라이브 이미지를 도련까지 채우고, 앞표지에는 SSS 로고를 얹습니다 */
+/* 감싸는 표지(wrap): 그림 한 장이 표4, 책등, 표1을 이어 덮습니다. 앞표지에 감싸는 그림을 고르면 뒤표지도 같은 그림의 왼쪽 부분이 됩니다 */
+const WRAP = () => { const w=ARTMAP[ST.cov1]; return w&&w.wrap ? w : null; };
+const COV4 = () => WRAP() || ARTMAP[ST.cov4];
+/* 표4 왼쪽 마름질선을 원점으로 한 그림의 자리(mm). 도련까지 덮도록 맞춥니다 */
+function wrapGeom(w){ const sp=PERF()?calc().spine:0, Wt=2*PW+sp, B=BLEED, k=Math.max((Wt+2*B)/w.w,(PH+2*B)/w.h), iw=w.w*k, ih=w.h*k;
+  return {sp, Wt, iw, ih, ix:(Wt-iw)/2, iy:(PH-ih)/2}; }
 function coverImg(id, front){
-  const w=ARTMAP[id], k=Math.max(PW/w.w, PH/w.h), iw=w.w*k, ih=w.h*k, dark=coverDark(w.bg);
-  return `<div class="full cover art" style="background:${w.bg}"><img src="${w.src}" data-art="${w.id}" alt="" style="left:${((PW-iw)/2).toFixed(2)}mm;top:${((PH-ih)/2).toFixed(2)}mm;width:${iw.toFixed(2)}mm;height:${ih.toFixed(2)}mm"></div>`;   /* SSS 로고는 책등에만 */
+  const w=ARTMAP[id], k=Math.max(PW/w.w, PH/w.h), dark=coverDark(w.bg);
+  let iw=w.w*k, ih=w.h*k, x=(PW-iw)/2, y=(PH-ih)/2;
+  if(w.wrap){ const g=wrapGeom(w); iw=g.iw; ih=g.ih; y=g.iy; x = front ? g.ix-(PW+g.sp) : g.ix; }
+  return `<div class="full cover art" style="background:${w.bg}"><img src="${w.src}" data-art="${w.id}" alt="" style="left:${x.toFixed(2)}mm;top:${y.toFixed(2)}mm;width:${iw.toFixed(2)}mm;height:${ih.toFixed(2)}mm"></div>`;   /* SSS 로고는 책등에만 */
 }
 const coverDark = bg => { const m=(bg||'#fff').match(/[0-9a-f]{2}/gi)||['ff','ff','ff']; const [r,g,b]=m.map(x=>parseInt(x,16)); return (r*299+g*587+b*114)/1000 < 140; };
 const coverBg = () => (ARTMAP[ST.cov1]||{}).bg || '#efeae0';
@@ -1385,7 +1393,7 @@ function buildPrint(kind){
   const root=document.createElement('div'); root.id='printRoot';
   const B=BLEED; let W, H=PH+2*B, n=0;
   const sheet=()=>{ const d=document.createElement('div'); d.className='pp'; d.style.width=W+'mm'; d.style.height=H+'mm'; root.append(d); n++; return d; };
-  const put=(d,x,pg,idx)=>{ const bw = pg && (pg.kind==='cover'?ARTMAP[ST.cov1]:pg.kind==='cover4'?ARTMAP[ST.cov4]:pg.kind==='art'?ARTMAP[pg.work]:null); if(bw&&bw.bleed) d.style.background=bw.bg;
+  const put=(d,x,pg,idx)=>{ const bw = pg && (pg.kind==='cover'?ARTMAP[ST.cov1]:pg.kind==='cover4'?COV4():pg.kind==='art'?ARTMAP[pg.work]:null); if(bw&&bw.bleed) d.style.background=bw.bg;
     const w=document.createElement('div'); w.className='slot'; w.style.left=x+'mm'; w.style.top=B+'mm'; if(pg) w.append(pageEl(pg,idx)); d.append(w); };
   if(kind==='inner'){
     W=PW+2*B;
@@ -1427,7 +1435,7 @@ const HIIMG=new Map();
 async function artSource(w){ const u=(D.hires||{})[w.id]; if(u){ if(!HIIMG.has(u)) HIIMG.set(u, await loadImg(u)); const im=HIIMG.get(u); if(im) return im; } return ARTIMG[w.id]; }
 async function bakePage(pg,idx,pxW){
   RHOST.innerHTML=''; const el=pageEl(pg,idx); RHOST.append(el); el.getBoundingClientRect(); await document.fonts.ready; await new Promise(r=>requestAnimationFrame(r));
-  const bw=pg.kind==='cover'?ARTMAP[ST.cov1]:pg.kind==='cover4'?ARTMAP[ST.cov4]:pg.kind==='art'?ARTMAP[pg.work]:null, bleed=!!(bw&&bw.bleed);
+  const bw=pg.kind==='cover'?ARTMAP[ST.cov1]:pg.kind==='cover4'?COV4():pg.kind==='art'?ARTMAP[pg.work]:null, bleed=!!(bw&&bw.bleed);
   return {cv:rasterPage({p:pg,idx},{el,width:pxW,paper:bleed?null:'#ffffff',skipArt:bleed}), bw:bleed?bw:null};
 }
 /* 도련 그림: 그림 좌표(펼침면이면 두 쪽 너비)에서 도련까지 덮도록 맞춘 뒤, 이 쪽이 시트에 놓인 자리로 옮겨 그립니다 */
@@ -1477,8 +1485,11 @@ async function exportPDF(kind){
     } else {
       const sp=PERF()?calc().spine:0, C=BOOK.cover, W=2*PW+sp+2*B;
       if(st) st.textContent='표지 PDF 만드는 중';
-      const O=mk(W,PH+2*B); await place(O,C[3],null,B,[0,B+PW]); await place(O,C[0],null,B+PW+sp,[B+PW+sp,W]);
-      if(sp>0){ O.c.fillStyle=coverBg(); O.c.fillRect((B+PW)*pxmm,0,sp*pxmm,O.cv.height); const sa=spineArt(sp,PH,pxmm); O.c.drawImage(sa,(B+PW)*pxmm,B*pxmm,sp*pxmm,PH*pxmm); }
+      const O=mk(W,PH+2*B), ww=WRAP();
+      if(ww){ const g=wrapGeom(ww), im=await artSource(ww); O.c.fillStyle=ww.bg; O.c.fillRect(0,0,O.cv.width,O.cv.height); if(im) O.c.drawImage(im,(B+g.ix)*pxmm,(B+g.iy)*pxmm,g.iw*pxmm,g.ih*pxmm);
+        if(sp>0){ const sa=spineArt(sp,PH,pxmm,'none'); O.c.drawImage(sa,(B+PW)*pxmm,B*pxmm,sp*pxmm,PH*pxmm); } }
+      else { await place(O,C[3],null,B,[0,B+PW]); await place(O,C[0],null,B+PW+sp,[B+PW+sp,W]); }
+      if(sp>0 && !ww){ O.c.fillStyle=coverBg(); O.c.fillRect((B+PW)*pxmm,0,sp*pxmm,O.cv.height); const sa=spineArt(sp,PH,pxmm); O.c.drawImage(sa,(B+PW)*pxmm,B*pxmm,sp*pxmm,PH*pxmm); }
       out.push({wmm:W,hmm:PH+2*B,pw:O.cv.width,ph:O.cv.height,jpeg:await toJpeg(O.cv)});
       const I=mk(W,PH+2*B); await place(I,C[1],null,B,[0,B+PW]); await place(I,C[2],null,B+PW+sp,[B+PW+sp,W]);
       out.push({wmm:W,hmm:PH+2*B,pw:I.cv.width,ph:I.cv.height,jpeg:await toJpeg(I.cv)});
@@ -1539,8 +1550,8 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
     h+=`<div class="fr tx ${pg.lang||TL()} opp" lang="${pg.lang||TL()}"><div class="op">${o.html}</div></div>`;
   } else if(pg.kind==='cover'){
     h+= ARTMAP[ST.cov1] ? coverImg(ST.cov1,true) : `<div class="full cover"><div class="mk"></div><div class="ph"><b>표지 그림 자리</b>박지수 작업이 들어올 곳</div></div>`;
-  } else if(pg.kind==='cover4' && ARTMAP[ST.cov4]){
-    h+=coverImg(ST.cov4,false);
+  } else if(pg.kind==='cover4' && COV4()){
+    h+=coverImg(COV4().id,false);
   } else if(pg.kind==='cover4'){
     h+=`<div class="full"><div class="ph"><b>뒤표지 자리</b>소개 문구, 가격, ISBN 등</div></div>`;
   } else if(pg.kind==='title'){
@@ -1753,9 +1764,10 @@ function pressEl(pair, shift){
 /* 무선 책등 그림: SSS 로고와 제목을 위에서 아래로 읽히게 세웁니다. 글자의 윗쪽이 앞표지(오른쪽)를 봅니다.
    sp, h는 mm, s는 mm당 픽셀 */
 function spineArt(sp, h, s, bg){
-  bg = bg || coverBg();
+  const bare = bg==='none'; bg = bare ? coverBg() : (bg || coverBg());   /* 'none': 그림 없이 로고와 제목만(PDF에서 감싸는 그림 위에 얹을 때) */
   const W=Math.max(2,Math.round(sp*s)), H=Math.round(h*s), cv=document.createElement('canvas'); cv.width=W; cv.height=H;
-  const c=cv.getContext('2d'); c.fillStyle=bg; c.fillRect(0,0,W,H);
+  const c=cv.getContext('2d'); if(!bare){ c.fillStyle=bg; c.fillRect(0,0,W,H); }
+  const ww=WRAP(); if(ww && !bare){ const g=wrapGeom(ww), u=h/PH, im=ARTIMG[ww.id]; if(im && im.complete && im.naturalWidth) c.drawImage(im,(g.ix-PW)*u*s,g.iy*u*s,g.iw*u*s,g.ih*u*s); }
   const top=14*s, L=Math.min(h*0.26, sp*0.7*1300/535)*s, lh=L*535/1300;
   if(MARKIMG.complete && MARKIMG.naturalWidth && L>2){
     const t=document.createElement('canvas'); t.width=Math.round(L); t.height=Math.max(1,Math.round(lh)); const tc=t.getContext('2d');

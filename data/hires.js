@@ -1,5 +1,6 @@
 /* 디지털 뷰어용 원본 해상도 이미지. 시뮬레이터와 인쇄 미리보기는 data/*.js의 가벼운 사본을 씁니다 */
 window.DATA.hires={
+"cv_wrap": "img/cv_wrap.jpg",
 "cv_front": "img/cv_front.jpg",
 "cv_back": "img/cv_back.jpg",
 "av_01": "img/av_01.webp",
