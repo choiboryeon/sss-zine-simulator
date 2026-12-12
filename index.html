@@ -818,8 +818,8 @@ const ZINE_BLUE='#304396';
 const ARTSETS = { works:(D.art||[]).map(w=>({...w,pbg:ZINE_BLUE})), avlive:(D.avlive||[]), cover:(D.cover||[]) };
 /* 아카이브 사진(전시 전경, 2bpencil 기록)은 펼침면 두 쪽을 여백 없이 채웁니다 */
 /* 유령2 발표 이미지 가운데 원본 이미지(page 표시)는 한 쪽을 여백 없이 채우고, 오려 낸 그림과 화면 캡처는 본문 속 도판으로 둡니다 */
-/* 발표 도판(bc_)도 같습니다. 다만 넓은 도판(spread 표시)은 펼침면에 여백을 두고 종이 바탕에 놓습니다 */
-const PHOTOS = Object.entries(D.figs||{}).filter(([k,f])=>/^arc\//.test(k) && (/^arc\/(g2i|bc)_/.test(k) ? (f.page||f.spread) : f.w>f.h)).map(([k,f])=>
+/* 발표 도판(bc_)과 아디탸 슬라이드(as7/)도 같습니다. 다만 넓은 도판(spread 표시)은 펼침면에 여백을 두고 종이 바탕에 놓습니다 */
+const PHOTOS = Object.entries(D.figs||{}).filter(([k,f])=>/^(arc|as7)\//.test(k) && (/^(arc\/(g2i|bc)_|as7\/)/.test(k) ? (f.page||f.spread) : f.w>f.h)).map(([k,f])=>
   ({id:k,src:f.src,w:f.w,h:f.h,mode:f.page?'single':'spread',bleed:f.spread?0:1,bg:f.bg||(f.spread?'#fcfbf8':'#111'),photo:1}));
 const ALLART = [...ARTSETS.works, ...ARTSETS.avlive, ...ARTSETS.cover, ...PHOTOS];
 const ARTMAP = Object.fromEntries(ALLART.map(w=>[w.id,w]));
