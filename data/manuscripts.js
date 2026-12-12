@@ -861,11 +861,11 @@ window.DATA = {
    "id": "ghost2",
    "name": {
     "ko": "유령2",
-    "en": "Ghost2"
+    "en": "ghost2"
    },
    "plain": {
     "ko": "유령2",
-    "en": "Ghost2"
+    "en": "ghost2"
    },
    "title": {
     "ko": "알고 싶은 것들이 많이 있어",
