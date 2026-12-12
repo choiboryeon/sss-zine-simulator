@@ -104,7 +104,6 @@ window.DATA.hires={
 "arc/bc_01": "img/bc_01.jpg",
 "arc/bc_02": "img/bc_02.jpg",
 "arc/bc_03a": "img/bc_03a.png",
-"arc/bc_03b": "img/bc_03b.png",
 "arc/bc_04": "img/bc_04.png",
 "arc/bc_05": "img/bc_05.png",
 "arc/bc_06a": "img/bc_06a.jpg",
