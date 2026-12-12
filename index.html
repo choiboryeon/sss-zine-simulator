@@ -878,7 +878,7 @@ function sections(){
             let src=(c.f[lg]||[]).filter(b=>!(b.slide && lg!==L0[0]));
             /* 발표 원고는 제목(과 출처 설명)을 따로 한 쪽에 세우고 원고는 다음 쪽에서 시작합니다 */
             const top=[]; if(src[0]&&src[0].h3){ top.push({k:'full',kind:'talkop',lang:lg,op:{h3:src[0].h3,meta:src[1]&&src[1].meta||''},label:'발표 제목'}); src=src.slice(src[1]&&src[1].meta?2:1); }
-            S.push({id,start:top.length&&ST.opPage==='page'?'verso':'page',blocks:top.concat(bodyBlocks(src)),lang:lg,nk:`${id}:${ci}:${lg}`,rh:rhOf(c,lg),cls:c.tk?undefined:'g2',tk:(c.tk&&lg===L0[0])?c.tk:undefined}); } }
+            S.push({id,start:top.length?'recto':'page',blocks:top.concat(bodyBlocks(src)),lang:lg,nk:`${id}:${ci}:${lg}`,rh:rhOf(c,lg),cls:c.tk?undefined:'g2',tk:(c.tk&&lg===L0[0])?c.tk:undefined}); } }
         else if(c.i){ const lg=L0[0]; ST.lang=lg;
           const cap=x=>!x?'':both?`${x.ko} / ${x.en}`:(x[lg]||x.ko);
           S.push({id,start:'page',blocks:bodyBlocks(c.i.map(b=>({...b,cap:cap(b.cap)}))),lang:lg,nk:`${id}:${ci}`,rh:rhOf(c,lg)}); }
@@ -906,7 +906,7 @@ function sections(){
     }
     /* 아니킨 인쇄본이 그 언어로 없으면 한국어 인쇄본을 한국어 조판으로 흘립니다 */
     const lang = id==='anikin' && ST.anikin==='quarter' && !D.paper[lg+'_quarter'] ? 'ko' : lg;
-    S.push({id,start:opp?(ST.opPage==='blank'?'recto':'verso'):ST.start,blocks,lang,nk:id+':'+lg,rh:[strip(L(p.plain)),strip(L(p.title))],opp});   /* 제목 쪽은 왼쪽에 두어 본문 첫 쪽과 마주 보게 합니다(뒷면을 비우는 설정이면 오른쪽). 간지 쪽수로 짝을 맞춰 흰 쪽이 생기지 않게 합니다 */
+    S.push({id,start:opp?'recto':ST.start,blocks,lang,nk:id+':'+lg,rh:[strip(L(p.plain)),strip(L(p.title))],opp});   /* 모든 글의 제목 쪽은 오른쪽에 둡니다. 앞의 간지 쪽수로 짝을 맞춰 흰 쪽이 덜 생기게 합니다 */
     }
     ST.lang=keep;
   });
@@ -1268,14 +1268,16 @@ function paginate(){
           bl.push({k:'full',kind:'art',work:wid,half:0,label:`간지 ${sec.gap+1} ${w.title} 왼쪽`}); bl.push({k:'full',kind:'art',work:wid,half:1,label:`간지 ${sec.gap+1} ${w.title} 오른쪽`}); idx+=2;
         } else {
           /* 한 쪽짜리가 마지막 간지로 왼쪽에 오면 다음 제목 쪽이 오른쪽이 되므로, 앞에 파란 여백을 두어 작업을 오른쪽에 놓습니다 */
-          if(!rest.length && idx%2===0 && ST.opPage==='page'){ bl.push({k:'full',kind:'art',label:`간지 ${sec.gap+1} 여백`}); idx++; }
           bl.push({k:'full',kind:'art',work:wid,half:-1,label:`간지 ${sec.gap+1} ${w.title}`}); idx++; }
       }
+      /* 간지 다음 제목 쪽이 오른쪽에 오도록: 다음 쪽이 왼쪽이면 마지막 한 쪽짜리 작업 앞에(없으면 끝에) 파란 여백을 하나 둡니다 */
+      if(ST.opPage!=='none' && idx%2===0){ const sp={k:'full',kind:'art',label:`간지 ${sec.gap+1} 여백`}, li=bl.length-1;
+        if(li>=0 && bl[li].half===-1) bl.splice(li,0,sp); else bl.push(sp); idx++; }
       sec.blocks=bl; artUsed+=bl.length;
     } else if(sec.start==='art'){
       /* 간지 다음 글이 오른쪽에서 시작해야 하면 간지 쪽수를 하나 늘리거나 줄여 빈 쪽을 만들지 않습니다 */
       let n=sec.n;
-      const off = ST.opPage==='page' ? (nextIdx()+n)%2===1 : (ST.start==='recto'||ST.opPage!=='none') && (nextIdx()+n)%2===0;   /* 제목 쪽이 왼쪽에 오도록 */
+      const off = (ST.start==='recto'||ST.opPage!=='none') && (nextIdx()+n)%2===0;   /* 제목 쪽이 오른쪽에 오도록 */
       if(off){ if(carry>0 && n>1) n--; else n++; }
       carry += n-sec.n; artUsed+=n;
       sec.blocks=Array.from({length:n},(_,i)=>({k:'full',kind:'art',label:`간지 ${sec.gap+1}-${i+1}`}));
