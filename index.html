@@ -267,6 +267,7 @@ h1,h2,h3,p{margin:0}
 .opp{display:flex;flex-direction:column}
 .fr.opp .op{padding-top:calc(var(--ph) * .22);margin:0}
 .fr.opp .op-t{font-size:calc(var(--ttls,2em) * 1.15)}
+.fr.opp .op-meta{margin-top:1.4em;font-size:.86em;line-height:1.45;color:#57504a;text-indent:0;text-align:left;max-width:80%}   /* 발표 제목 쪽의 출처 설명 */
 /* 박항시 도판: 한 쪽을 채우는 도판. 글꼴은 책의 글꼴, 색은 설정에서 */
 .dgw{position:absolute;display:flex;align-items:center;justify-content:center}
 .dg{position:relative;flex:none}
@@ -872,8 +873,10 @@ function sections(){
             S.push({id,start:opened?((c.face && (!both||lg===L0[0]))?'verso':'page'):(opp?'recto':ST.start),blocks:bl,lang:lg,nk:`${id}:${ci}:${lg}`,rh:rhOf(c,lg),tk:(c.ev&&!tkDone[c.ev])?(tkDone[c.ev]=1,'arc'+c.ev):undefined,opp:!opened&&opp}); opened=true; } }
         else if(c.f){ for(const lg of L0){ ST.lang=lg;
             /* 유령2 토크: 슬라이드는 다음 왼쪽 쪽에 펼침면으로 놓이고 원고는 이어 흐릅니다. 합본의 두 번째 언어에는 슬라이드를 다시 넣지 않습니다 */
-            const src=(c.f[lg]||[]).filter(b=>!(b.slide && lg!==L0[0]));
-            S.push({id,start:'page',blocks:bodyBlocks(src),lang:lg,nk:`${id}:${ci}:${lg}`,rh:rhOf(c,lg),cls:c.tk?undefined:'g2',tk:(c.tk&&lg===L0[0])?c.tk:undefined}); } }
+            let src=(c.f[lg]||[]).filter(b=>!(b.slide && lg!==L0[0]));
+            /* 발표 원고는 제목(과 출처 설명)을 따로 한 쪽에 세우고 원고는 다음 쪽에서 시작합니다 */
+            const top=[]; if(src[0]&&src[0].h3){ top.push({k:'full',kind:'talkop',lang:lg,op:{h3:src[0].h3,meta:src[1]&&src[1].meta||''},label:'발표 제목'}); src=src.slice(src[1]&&src[1].meta?2:1); }
+            S.push({id,start:'page',blocks:top.concat(bodyBlocks(src)),lang:lg,nk:`${id}:${ci}:${lg}`,rh:rhOf(c,lg),cls:c.tk?undefined:'g2',tk:(c.tk&&lg===L0[0])?c.tk:undefined}); } }
         else if(c.i){ const lg=L0[0]; ST.lang=lg;
           const cap=x=>!x?'':both?`${x.ko} / ${x.en}`:(x[lg]||x.ko);
           S.push({id,start:'page',blocks:bodyBlocks(c.i.map(b=>({...b,cap:cap(b.cap)}))),lang:lg,nk:`${id}:${ci}`,rh:rhOf(c,lg)}); }
@@ -1275,7 +1278,7 @@ function paginate(){
       if(b.k==='full' && b.defer){
         const grp = b.spread ? [0,1].map(h=>({kind:'art',sec:sec.id,label:b.label,work:b.work,half:h,cap:h===0?b.cap:''})) : [{kind:b.kind,sec:sec.id,label:b.label,dg:b.dg,lang:b.lang,work:b.work,cap:b.cap}];
         pendFull.push(grp); if(!cur) flushPend(false); continue; }
-      if(b.k==='full'){ close(); flushDef(sec); push({kind:b.kind,sec:sec.id,label:b.label,work:b.work,half:b.half,pid:b.pid,lang:b.lang,part:b.part}); continue; }
+      if(b.k==='full'){ close(); flushDef(sec); push({kind:b.kind,sec:sec.id,label:b.label,work:b.work,half:b.half,pid:b.pid,lang:b.lang,part:b.part,op:b.op}); continue; }
       if(!cur){ open(sec); if(firstPage){ cur.first=true; firstPage=false; } }
       let node=make(b), guard=0;
       while(guard++<4000){
@@ -1579,6 +1582,9 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
   } else if(pg.kind==='part'){
     const T=PARTS[pg.part]||PARTS[1], lg=TL(), t=BOTH()?`${T.en}<br>${T.ko}`:T[lg]||T.en;
     h+=`<div class="fr tx ${lg} opp" lang="${lg}"><div class="op"><p class="op-by">${pg.part===1?'I':'II'}</p><h1 class="op-t">${t}</h1></div>${pg.part===2?arcTocHTML():''}</div>`;
+  } else if(pg.kind==='talkop'){   /* 발표 제목 쪽: '이름, 〈제목〉'을 나눠 진 원고의 제목 쪽처럼 세웁니다 */
+    const lg=pg.lang||TL(), t=pg.op.h3, k=t.indexOf(', '), by=k>0?t.slice(0,k):'', ti=(k>0?t.slice(k+2):t).replace(/^〈|〉$/g,'').replace(/<\/?i>/g,'');
+    h+=`<div class="fr tx ${lg} opp" lang="${lg}"><div class="op">${by?`<p class="op-by">${by}</p>`:''}<h1 class="op-t">${ti}</h1>${pg.op.meta?`<p class="op-meta">${inl(pg.op.meta)}</p>`:''}</div></div>`;
   } else if(pg.kind==='opener'){
     const keep=ST.lang; ST.lang=pg.lang||keep; const o=opener(pg.pid); ST.lang=keep;
     h+=`<div class="fr tx ${pg.lang||TL()} opp" lang="${pg.lang||TL()}"><div class="op">${o.html}</div></div>`;
