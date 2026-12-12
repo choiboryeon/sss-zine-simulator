@@ -203,6 +203,7 @@ h1,h2,h3,p{margin:0}
 .full{position:absolute;inset:0}
 .full.art{overflow:hidden}
 .full.art img{position:absolute;max-width:none}
+.full.art .fade{position:absolute;top:0;bottom:0;pointer-events:none}   /* 맞닿은 두 그림 쪽의 바탕색을 안쪽에서 섞음 */
 .ph{position:absolute;inset:12mm;border:.35mm dashed #8a8178;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2mm;text-align:center;font:8.5pt/1.5 var(--F-ko);color:#6c645b;
   background:repeating-linear-gradient(135deg,transparent 0 3mm,rgba(0,0,0,.035) 3mm 3.6mm)}
 .ph b{font-weight:400;font-size:11pt;color:#3b3530}
@@ -243,8 +244,9 @@ h1,h2,h3,p{margin:0}
 /* 본문 조판 */
 .tx{font-size:var(--fs);line-height:var(--lh);hyphens:var(--hyph,auto);-webkit-hyphens:var(--hyph,auto)}
 .tx.en{font-family:var(--F-en)}
-.tx.g2{font-family:var(--F-g2)}   /* 유령2 발표 원고: 동그라미재단B, 장평과 자간은 서체 기본값 */
+.tx.g2{font-family:var(--F-g2)}   /* 유령2 발표 원고: HY울릉도B, 장평과 자간은 서체 기본값 */
 .tx.ko{font-family:var(--F-ko);word-break:keep-all;line-break:strict;line-height:calc(var(--lh) + var(--kolh,.08))}
+.tx.ko p:not(.op-by):not(.meta):not(.verse){word-break:normal}   /* 한국어 본문: 양끝 맞춤에서 낱말 사이가 크게 벌어지지 않도록 글자 단위로 줄을 바꿈. 제목과 캡션은 낱말 단위 */
 .tx p{margin:0;text-indent:var(--ind,1.5em);text-align:var(--align,justify)}
 .tx p.first,.tx p.gap,.tx p.verse,.tx p.cont,.tx p.flush{text-indent:0}
 .tx p.gap{margin-top:calc(var(--fs) * var(--lh))}
@@ -266,6 +268,7 @@ h1,h2,h3,p{margin:0}
 .opp{display:flex;flex-direction:column}
 .fr.opp .op{padding-top:calc(var(--ph) * .22);margin:0}
 .fr.opp .op-t{font-size:calc(var(--ttls,2em) * 1.15)}
+.fr.opp .op-meta{margin-top:1.4em;font-size:.86em;line-height:1.45;color:#57504a;text-indent:0;text-align:left;max-width:80%}   /* 발표 제목 쪽의 출처 설명 */
 /* 박항시 도판: 한 쪽을 채우는 도판. 글꼴은 책의 글꼴, 색은 설정에서 */
 .dgw{position:absolute;display:flex;align-items:center;justify-content:center}
 .dg{position:relative;flex:none}
@@ -312,6 +315,7 @@ h1,h2,h3,p{margin:0}
 .tx .op{padding-top:calc(var(--ph) * .17);margin:0 0 calc(var(--lh) * 3em)}
 .tx .op-by{font-size:.86em;line-height:1.4;letter-spacing:.06em;text-indent:0;text-align:left;color:#3b3530}
 .tx .op-by small{font-size:.9em;margin-left:.5em;letter-spacing:.1em}
+.tx h1,.tx h2,.tx h3,.tx h4,.tx .op-t,.tx .op-by,.tx .toc .t{hyphens:manual;-webkit-hyphens:manual}   /* 제목은 하이픈으로 끊지 않습니다 */
 .tx .op-t{font-family:var(--F-hd);font-weight:400;font-size:var(--ttls,2em);line-height:1.16;margin-top:.6em;text-wrap:balance;max-width:92%}
 .tx .op-r{font-size:.78em;color:#57504a;margin-top:.8em;text-indent:0;text-align:left}
 .tx .note{font-size:.8em;line-height:1.55;color:#4a443e;border-top:.2mm solid #b5ada3;border-bottom:.2mm solid #b5ada3;padding:.5em 0;margin-bottom:1.2em}
@@ -361,6 +365,7 @@ h1,h2,h3,p{margin:0}
 .tx .toc .tp + .n{margin-top:.6em}
 .tx .toc .t i{display:block;font-style:normal;color:#57504a;font-size:.88em}
 .tx .toc .n{font-family:var(--F-num);font-variant-numeric:tabular-nums}
+.fr.opp .arc-toc{margin-top:calc(var(--lh) * 2.5em);font-size:.86em;gap:.55em 1.2em}   /* 2부 제목 쪽의 아카이브 차례 */
 .tx .bio{text-indent:0;text-align:left;margin-bottom:calc(var(--lh) * 1em)}
 .tx.nc{font-size:calc(var(--fs) * var(--fnr,.78));line-height:1.45}
 .tx .bio b{font-weight:400;font-family:var(--F-hd);font-size:1.08em;display:block}
@@ -706,8 +711,8 @@ function applySize(){
   PW = s[2]||Math.max(60,Math.min(320,+ST.cw||148)); PH = s[3]||Math.max(60,Math.min(420,+ST.ch||210));
   document.documentElement.style.setProperty('--pw',PW+'mm'); document.documentElement.style.setProperty('--ph',PH+'mm');
 }
-const DEF = {dgFill:'#141210', dgOn:'#ffffff', dgInk:'#141210', dgM:6, dgS:1, notes:'page', opPage:'page', foPos:'top', coloPos:'front',size:'urb',cw:115,ch:175,lang:'en',cover:'self',paper:'m100',cal:0.11,ccal:0.26,fs:9.5,lh:1.72,mt:15,mb:15,mi:15,mo:12,tv:20, cred:true, photoSpread:true, bind:'perfect', parts:true, gut:4,start:'page',
-  fEn:'IM Fell DW Pica', fKo:'Gowun Batang', fHd:'IM Fell French Canon', fHdKo:'Song Myung', fG2:'동그라미재단B', koLat:false, kolh:0.08, fn:0.78, h2s:1.16, ttl:2, fo:8, rhs:6.5, ind:1.5, align:'justify', hyph:true,
+const DEF = {dgFill:'#141210', dgOn:'#ffffff', dgInk:'#141210', dgM:6, dgS:1, notes:'page', opPage:'page', foPos:'top', coloPos:'front',size:'urb',cw:115,ch:175,lang:'en',cover:'self',paper:'m100',cal:0.11,ccal:0.26,fs:9.5,lh:1.72,mt:15,mb:15,mi:15,mo:12,tv:21, cred:true, photoSpread:true, bind:'perfect', parts:true, gut:4,start:'page',
+  fEn:'IM Fell DW Pica', fKo:'Gowun Batang', fHd:'IM Fell French Canon', fHdKo:'Song Myung', fG2:'HY울릉도B', koLat:false, kolh:0.08, fn:0.78, h2s:1.16, ttl:2, fo:8, rhs:6.5, ind:1.5, align:'justify', hyph:true,
   order:['pref','hangsi','ghost2','agnes','anikin','aditya','boryeon','rohit','arc'],
   on:{pref:true,hangsi:true,ghost2:true,agnes:false,anikin:true,aditya:true,boryeon:true,rohit:true,arc:true},
   agnesN:4, artPct:10, artSrc:'works', cov1:'cv_wrap_blue', cov4:'cv_back', anikin:'quarter', figs:true, supp:false, toc:true, bios:true, colo:false, guides:false, creep:true, view:'3d', mode:'sim', ft:2, fz:'fit', fdark:true, fat:0, at:0, turn:0, ax:22, ay:-18, zoom:1, focus:'c'};
@@ -715,7 +720,7 @@ let ST = load();
 /* 예전 설정: 판형만 바꾸고 여백은 A5 그대로였다면 한 번 판형에 맞춥니다 */
 if(ST._fit){ delete ST._fit; if(['mt','mb','mi','mo'].every(k=>ST[k]===DEF[k])) fitMargins(); }
 const KEY='sss-a5-sim-2';
-function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ if(!(s.tv>=2)){ ['fs','lh','mt','mb','mi','mo'].forEach(k=>delete s[k]); s.tv=2; } if(!(s.tv>=3)){ delete s.anikin; delete s.artSrc; s.tv=3; } if(!(s.tv>=4)){ s.bind='perfect'; s.tv=4; } if(!(s.tv>=5)){ s.on={...(s.on||{}),agnes:false}; s.tv=5; } if(!(s.tv>=6)){ s.lang='both'; s.tv=6; } if(!(s.tv>=7)){ s.lang='en'; s.tv=7; } if(!(s.tv>=8)){ s._fit=1; s.tv=8; } if(!(s.tv>=9)){ s.notes='page'; s.opPage='page'; s.foPos='top'; s.coloPos='front'; s.tv=9; } if(!(s.tv>=10)){ s.artSrc='avlive'; s.tv=10; } if(!(s.tv>=11)){ s.photoSpread=true; s.tv=11; } if(!(s.tv>=12)){ s.cred=true; s.tv=12; } if(!(s.tv>=13)){ if(s.size==='a5'){ s.size='urb'; s.cw=115; s.ch=175; s._fit=1; } s.tv=13; } if(!(s.tv>=14)){ s.artSrc='mix'; s.tv=14; } if(!(s.tv>=15)){ s.order=['pref',...(s.order||[]).filter(x=>x!=='pref')]; s.colo=false; s.tv=15; } if(!(s.tv>=16)){ s.artSrc='works'; s.cov1='cv_front'; s.cov4='cv_back'; s.tv=16; } if(!(s.tv>=17)){ Object.assign(s,{mt:15,mb:15,mi:15,mo:12}); s.tv=17; } if(!(s.tv>=18)){ s.cov1='cv_wrap'; s.tv=18; } if(!(s.tv>=19)){ if(!s.fG2||s.fG2==='HY울릉도B') s.fG2='동그라미재단B'; s.tv=19; } if(!(s.tv>=20)){ s.cov1='cv_wrap_blue'; s.tv=20; } const o={...DEF,...s,on:{...DEF.on,...(s.on||{})}}; o.order=o.order.filter(id=>DEF.order.includes(id)); DEF.order.forEach(id=>{ if(!o.order.includes(id)) o.order.push(id); }); return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); }
+function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ if(!(s.tv>=2)){ ['fs','lh','mt','mb','mi','mo'].forEach(k=>delete s[k]); s.tv=2; } if(!(s.tv>=3)){ delete s.anikin; delete s.artSrc; s.tv=3; } if(!(s.tv>=4)){ s.bind='perfect'; s.tv=4; } if(!(s.tv>=5)){ s.on={...(s.on||{}),agnes:false}; s.tv=5; } if(!(s.tv>=6)){ s.lang='both'; s.tv=6; } if(!(s.tv>=7)){ s.lang='en'; s.tv=7; } if(!(s.tv>=8)){ s._fit=1; s.tv=8; } if(!(s.tv>=9)){ s.notes='page'; s.opPage='page'; s.foPos='top'; s.coloPos='front'; s.tv=9; } if(!(s.tv>=10)){ s.artSrc='avlive'; s.tv=10; } if(!(s.tv>=11)){ s.photoSpread=true; s.tv=11; } if(!(s.tv>=12)){ s.cred=true; s.tv=12; } if(!(s.tv>=13)){ if(s.size==='a5'){ s.size='urb'; s.cw=115; s.ch=175; s._fit=1; } s.tv=13; } if(!(s.tv>=14)){ s.artSrc='mix'; s.tv=14; } if(!(s.tv>=15)){ s.order=['pref',...(s.order||[]).filter(x=>x!=='pref')]; s.colo=false; s.tv=15; } if(!(s.tv>=16)){ s.artSrc='works'; s.cov1='cv_front'; s.cov4='cv_back'; s.tv=16; } if(!(s.tv>=17)){ Object.assign(s,{mt:15,mb:15,mi:15,mo:12}); s.tv=17; } if(!(s.tv>=18)){ s.cov1='cv_wrap'; s.tv=18; } if(!(s.tv>=19)){ if(!s.fG2||s.fG2==='HY울릉도B') s.fG2='동그라미재단B'; s.tv=19; } if(!(s.tv>=20)){ s.cov1='cv_wrap_blue'; s.tv=20; } if(!(s.tv>=21)){ s.fG2='HY울릉도B'; s.tv=21; } const o={...DEF,...s,on:{...DEF.on,...(s.on||{})}}; o.order=o.order.filter(id=>DEF.order.includes(id)); DEF.order.forEach(id=>{ if(!o.order.includes(id)) o.order.push(id); }); return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(ST)); }catch(e){} }
 const P = Object.fromEntries(D.pieces.map(p=>[p.id,p]));
 const L = o => o ? (o[ST.lang] ?? o.ko ?? '') : '';
@@ -870,8 +875,10 @@ function sections(){
             S.push({id,start:opened?((c.face && (!both||lg===L0[0]))?'verso':'page'):(opp?'recto':ST.start),blocks:bl,lang:lg,nk:`${id}:${ci}:${lg}`,rh:rhOf(c,lg),tk:(c.ev&&!tkDone[c.ev])?(tkDone[c.ev]=1,'arc'+c.ev):undefined,opp:!opened&&opp}); opened=true; } }
         else if(c.f){ for(const lg of L0){ ST.lang=lg;
             /* 유령2 토크: 슬라이드는 다음 왼쪽 쪽에 펼침면으로 놓이고 원고는 이어 흐릅니다. 합본의 두 번째 언어에는 슬라이드를 다시 넣지 않습니다 */
-            const src=(c.f[lg]||[]).filter(b=>!(b.slide && lg!==L0[0]));
-            S.push({id,start:'page',blocks:bodyBlocks(src),lang:lg,nk:`${id}:${ci}:${lg}`,rh:rhOf(c,lg),cls:c.tk?undefined:'g2',tk:(c.tk&&lg===L0[0])?c.tk:undefined}); } }
+            let src=(c.f[lg]||[]).filter(b=>!(b.slide && lg!==L0[0]));
+            /* 발표 원고는 제목(과 출처 설명)을 따로 한 쪽에 세우고 원고는 다음 쪽에서 시작합니다 */
+            const top=[]; if(src[0]&&src[0].h3){ top.push({k:'full',kind:'talkop',lang:lg,op:{h3:src[0].h3,meta:src[1]&&src[1].meta||''},label:'발표 제목'}); src=src.slice(src[1]&&src[1].meta?2:1); }
+            S.push({id,start:top.length&&ST.opPage==='page'?'verso':'page',blocks:top.concat(bodyBlocks(src)),lang:lg,nk:`${id}:${ci}:${lg}`,rh:rhOf(c,lg),cls:c.tk?undefined:'g2',tk:(c.tk&&lg===L0[0])?c.tk:undefined}); } }
         else if(c.i){ const lg=L0[0]; ST.lang=lg;
           const cap=x=>!x?'':both?`${x.ko} / ${x.en}`:(x[lg]||x.ko);
           S.push({id,start:'page',blocks:bodyBlocks(c.i.map(b=>({...b,cap:cap(b.cap)}))),lang:lg,nk:`${id}:${ci}`,rh:rhOf(c,lg)}); }
@@ -882,8 +889,8 @@ function sections(){
     for(const lg of langs){ ST.lang=lg;
     const p=P[id], opp=ST.opPage!=='none';
     /* 제목 쪽을 따로 두면 오른쪽 쪽에 제목만 놓고, 본문은 다음 쪽(또는 뒷면을 비우고 그다음 오른쪽)부터 */
-    /* 제목 쪽(제목만)을 따로 두고, 본문 첫 쪽에 필자와 제목을 한 번 더 씁니다 */
-    const blocks = (opp ? [{k:'full',kind:'opener',pid:id,lang:lg,label:`${NAME(id)} 제목`}].concat(ST.opPage==='blank'?[{k:'full',kind:'blank',label:'제목 쪽 뒷면'}]:[]) : []).concat([opener(id)]);
+    /* 제목 쪽을 따로 두면 본문 첫 쪽에는 제목을 다시 쓰지 않습니다. 제목 쪽이 없을 때만 본문 첫머리에 필자와 제목을 씁니다 */
+    const blocks = opp ? [{k:'full',kind:'opener',pid:id,lang:lg,label:`${NAME(id)} 제목`}].concat(ST.opPage==='blank'?[{k:'full',kind:'blank',label:'제목 쪽 뒷면'}]:[]) : [opener(id)];
     if(id==='agnes'){
       blocks.push({k:'p',cls:'flush',html:esc(L(p.role))});
       if(lg===langs[langs.length-1]) for(let i=0;i<ST.agnesN;i++) blocks.push({k:'full',kind:'score',label:`스코어 ${i+1}`});
@@ -899,7 +906,7 @@ function sections(){
     }
     /* 아니킨 인쇄본이 그 언어로 없으면 한국어 인쇄본을 한국어 조판으로 흘립니다 */
     const lang = id==='anikin' && ST.anikin==='quarter' && !D.paper[lg+'_quarter'] ? 'ko' : lg;
-    S.push({id,start:opp?'recto':ST.start,blocks,lang,nk:id+':'+lg,rh:[strip(L(p.plain)),strip(L(p.title))],opp});
+    S.push({id,start:opp?(ST.opPage==='blank'?'recto':'verso'):ST.start,blocks,lang,nk:id+':'+lg,rh:[strip(L(p.plain)),strip(L(p.title))],opp});   /* 제목 쪽은 왼쪽에 두어 본문 첫 쪽과 마주 보게 합니다(뒷면을 비우는 설정이면 오른쪽). 간지 쪽수로 짝을 맞춰 흰 쪽이 생기지 않게 합니다 */
     }
     ST.lang=keep;
   });
@@ -933,6 +940,17 @@ function make(b){
   }
   $$('a',e).forEach(a=>{a.removeAttribute('href');});
   return e;
+}
+/* 2부 제목 쪽 아래의 작은 차례: 아카이브의 행사와 그 안의 발표 */
+function arcTocHTML(){
+  const a=P.arc; if(!a||!a.events||!ST.on.arc) return '';
+  const ko=ST.lang==='ko', st=(BOOK&&BOOK.startOf)||{}, n=k=>st[k]??'';
+  let h='<div class="toc arc-toc">';
+  a.events.forEach((e,k)=>{ const nm=BOTH()?`${strip(e.en)} / ${e.ko}`:ko?e.ko:strip(e.en), sb=BOTH()?`${e.sen} / ${e.sko}`:ko?e.sko:e.sen;
+    h+=`<div class="t">${nm}<i>${sb}</i></div><div class="n">${n('arc'+(k+1))}</div>`;
+    (e.subs||[]).forEach(u=>{ const un=BOTH()?`${strip(u.en)} / ${u.ko}`:ko?u.ko:strip(u.en), us=BOTH()?`${u.sen} / ${u.sko}`:ko?u.sko:u.sen;
+      h+=`<div class="t sub">${un}<i>${us}</i></div><div class="n">${n(u.tk)}</div>`; }); });
+  return h+'</div>';
 }
 function tocHTML(){
   const ko=ST.lang==='ko';
@@ -1221,7 +1239,12 @@ function paginate(){
   /* 미뤄 둔 전면 쪽을 넣습니다. 펼침 사진은 왼쪽 쪽에서 시작해야 하므로, 오른쪽 차례면 다음 본문 쪽을 먼저 채웁니다 */
   /* 본문 쪽이 닫히면 쌓인 사진을 넣습니다. 사진이 제 글 가까이 남도록 한꺼번에 넣습니다 */
   const flushPend = (force, max=Infinity) => { let n=0; while(pendFull.length && n<max){ const g=pendFull[0];
-      if(g.length===2 && nextIdx()%2===1){ if(!force) return; push({kind:'blank',sec:g[0].sec,label:'빈 쪽'}); }
+      if(g.length===2 && nextIdx()%2===1){ const j=pendFull.findIndex(x=>x.length===1); if(j>0){ pendFull.splice(j,1)[0].forEach(x=>push(x)); n++; continue; } if(!force) return;
+        /* 그래도 빈 쪽이 생기면: 바로 앞의 한 쪽 사진(행사 설명 맞은편 사진)이 펼침면 사진이면 두 쪽으로 펼치고, 낱장 그림이면 맞은편을 그 그림의 바탕색으로 채웁니다 */
+        const last=pages[pages.length-1], lw=last&&last.kind==='art'&&last.work&&!(last.half>=0)&&ARTMAP[last.work];
+        if(lw && lw.mode==='spread'){ last.half=0; push({...last,half:1,cap:'',label:last.label}); }
+        else if(lw && lw.bleed && lw.bg) push({kind:'fill',sec:g[0].sec,bg:lw.bg,label:'바탕색 쪽'});
+        else push({kind:'blank',sec:g[0].sec,label:'빈 쪽'}); }   /* 펼침면이 오른쪽에서 시작하게 되면 한 쪽짜리 사진을 앞당기고, 없을 때만 빈 쪽 */
       pendFull.shift(); g.forEach(x=>push(x)); n++; } };
   const close = () => { if(!cur){ return; } placeNotes();
     if(FNMAP){ const ns=[...M.querySelectorAll('sup.nref')].map(r=>r.dataset.n).filter((n,i,a)=>FNMAP[n]&&a.indexOf(n)===i); if(ns.length) cur.fn=fnHTML(ns,FNMAP); } if(M.childNodes.length){ const f=document.createDocumentFragment(); while(M.firstChild) f.append(M.firstChild); cur.frag=f; push(cur); } cur=null; flushPend(false); };
@@ -1243,13 +1266,17 @@ function paginate(){
         if(w.mode==='spread'){
           if(idx%2===1){ bl.push({k:'full',kind:'art',label:`간지 ${sec.gap+1} 여백`}); idx++; }
           bl.push({k:'full',kind:'art',work:wid,half:0,label:`간지 ${sec.gap+1} ${w.title} 왼쪽`}); bl.push({k:'full',kind:'art',work:wid,half:1,label:`간지 ${sec.gap+1} ${w.title} 오른쪽`}); idx+=2;
-        } else { bl.push({k:'full',kind:'art',work:wid,half:-1,label:`간지 ${sec.gap+1} ${w.title}`}); idx++; }
+        } else {
+          /* 한 쪽짜리가 마지막 간지로 왼쪽에 오면 다음 제목 쪽이 오른쪽이 되므로, 앞에 파란 여백을 두어 작업을 오른쪽에 놓습니다 */
+          if(!rest.length && idx%2===0 && ST.opPage==='page'){ bl.push({k:'full',kind:'art',label:`간지 ${sec.gap+1} 여백`}); idx++; }
+          bl.push({k:'full',kind:'art',work:wid,half:-1,label:`간지 ${sec.gap+1} ${w.title}`}); idx++; }
       }
       sec.blocks=bl; artUsed+=bl.length;
     } else if(sec.start==='art'){
       /* 간지 다음 글이 오른쪽에서 시작해야 하면 간지 쪽수를 하나 늘리거나 줄여 빈 쪽을 만들지 않습니다 */
       let n=sec.n;
-      if((ST.start==='recto'||ST.opPage!=='none') && (nextIdx()+n)%2===0){ if(carry>0 && n>1) n--; else n++; }
+      const off = ST.opPage==='page' ? (nextIdx()+n)%2===1 : (ST.start==='recto'||ST.opPage!=='none') && (nextIdx()+n)%2===0;   /* 제목 쪽이 왼쪽에 오도록 */
+      if(off){ if(carry>0 && n>1) n--; else n++; }
       carry += n-sec.n; artUsed+=n;
       sec.blocks=Array.from({length:n},(_,i)=>({k:'full',kind:'art',label:`간지 ${sec.gap+1}-${i+1}`}));
     }
@@ -1262,7 +1289,7 @@ function paginate(){
       if(b.k==='full' && b.defer){
         const grp = b.spread ? [0,1].map(h=>({kind:'art',sec:sec.id,label:b.label,work:b.work,half:h,cap:h===0?b.cap:''})) : [{kind:b.kind,sec:sec.id,label:b.label,dg:b.dg,lang:b.lang,work:b.work,cap:b.cap}];
         pendFull.push(grp); if(!cur) flushPend(false); continue; }
-      if(b.k==='full'){ close(); flushDef(sec); push({kind:b.kind,sec:sec.id,label:b.label,work:b.work,half:b.half,pid:b.pid,lang:b.lang,part:b.part}); continue; }
+      if(b.k==='full'){ close(); flushDef(sec); push({kind:b.kind,sec:sec.id,label:b.label,work:b.work,half:b.half,pid:b.pid,lang:b.lang,part:b.part,op:b.op}); continue; }
       if(!cur){ open(sec); if(firstPage){ cur.first=true; firstPage=false; } }
       let node=make(b), guard=0;
       while(guard++<4000){
@@ -1302,7 +1329,8 @@ function paginate(){
   const startOf={};
   pages.forEach((p,i)=>{ if(p.kind!=='blank' && startOf[p.sec]==null) startOf[p.sec]=i+1; }); Object.assign(startOf,TKS);
   pages.forEach(p=>{ if(p.frag) $$('[data-toc]',p.frag).forEach(n=>{ n.textContent = startOf[n.dataset.toc] ?? ''; }); });
-  BOOK={pages,cover,pad,contentN,art:artUsed,tks:TKS};
+  markFades(pages);
+  BOOK={pages,cover,pad,contentN,art:artUsed,tks:TKS,startOf};
 }
 let artUsed=0;
 /* 간지가 전체의 ST.artPct %가 되도록 쪽수를 정하고 다시 나눕니다 */
@@ -1345,6 +1373,19 @@ function coverImg(id, front){
   if(w.wrap){ const g=wrapGeom(w); iw=g.iw; ih=g.ih; y=g.iy; x = front ? g.ix-(PW+g.sp) : g.ix; }
   return `<div class="full cover art" style="background:${w.bg}"><img src="${w.src}" data-art="${w.id}" alt="" style="left:${x.toFixed(2)}mm;top:${y.toFixed(2)}mm;width:${iw.toFixed(2)}mm;height:${ih.toFixed(2)}mm"></div>`;   /* SSS 로고는 책등에만 */
 }
+const hexRgb = h => ((h||'#fff').match(/[0-9a-f]{2}/gi)||['ff','ff','ff']).map(x=>parseInt(x,16));
+const FADE = 0.3;   /* 맞닿은 쪽 그라데이션 너비(쪽 너비 비율) */
+/* 맞닿은 두 쪽이 모두 도련까지 채운 낱장 그림이고 바탕색이 다르면, 안쪽 가장자리에서 두 색의 중간색으로 이어지게 표시해 둡니다 */
+function markFades(pages){
+  const one = p => p && p.kind==='art' && p.work && !(p.half>=0) && ARTMAP[p.work] && ARTMAP[p.work].bleed && ARTMAP[p.work].mode!=='spread' ? ARTMAP[p.work] : null;
+  pages.forEach(p=>{ delete p.fade; });
+  for(let i=1;i+1<pages.length;i+=2){   /* 0부터 세어 홀수 칸이 왼쪽 쪽(짝수 쪽), 다음 칸이 맞은편 */
+    const a=one(pages[i]), b=one(pages[i+1]); if(!a||!b||a.bg.toLowerCase()===b.bg.toLowerCase()) continue;
+    const A=hexRgb(a.bg), Bc=hexRgb(b.bg), mid=A.map((v,k)=>Math.round((v+Bc[k])/2));
+    pages[i].fade={side:'r',own:A,mid}; pages[i+1].fade={side:'l',own:Bc,mid};
+  }
+}
+const fadeCss = f => `linear-gradient(to ${f.side==='r'?'right':'left'}, rgba(${f.own},0), rgb(${f.mid}))`;
 const coverDark = bg => { const m=(bg||'#fff').match(/[0-9a-f]{2}/gi)||['ff','ff','ff']; const [r,g,b]=m.map(x=>parseInt(x,16)); return (r*299+g*587+b*114)/1000 < 140; };
 const coverBg = () => (ARTMAP[ST.cov1]||{}).bg || '#efeae0';
 const PARTS = {1:{ko:'진 원고',en:'Zine Texts'}, 2:{ko:'프로젝트 아카이브',en:'Project Archive'}};
@@ -1439,7 +1480,7 @@ async function artSource(w){ const u=(D.hires||{})[w.id]; if(u){ if(!HIIMG.has(u
 async function bakePage(pg,idx,pxW){
   RHOST.innerHTML=''; const el=pageEl(pg,idx); RHOST.append(el); el.getBoundingClientRect(); await document.fonts.ready; await new Promise(r=>requestAnimationFrame(r));
   const bw=pg.kind==='cover'?ARTMAP[ST.cov1]:pg.kind==='cover4'?COV4():pg.kind==='art'?ARTMAP[pg.work]:null, bleed=!!(bw&&bw.bleed);
-  return {cv:rasterPage({p:pg,idx},{el,width:pxW,paper:bleed?null:'#ffffff',skipArt:bleed}), bw:bleed?bw:null, fill:!bleed&&bw&&bw.pbg||null};   /* fill: 도련까지 칠할 바탕색 */
+  return {cv:rasterPage({p:pg,idx},{el,width:pxW,paper:bleed?null:'#ffffff',skipArt:bleed}), bw:bleed?bw:null, fill:pg.kind==='fill'?pg.bg:(pg.kind==='art'&&!pg.work&&worksMode())?ZINE_BLUE:(!bleed&&bw&&bw.pbg||null)};   /* fill: 도련까지 칠할 바탕색 */
 }
 /* 도련 그림: 그림 좌표(펼침면이면 두 쪽 너비)에서 도련까지 덮도록 맞춘 뒤, 이 쪽이 시트에 놓인 자리로 옮겨 그립니다 */
 async function drawBleed(c,pxmm,w,pg,pageX,clip){
@@ -1448,6 +1489,10 @@ async function drawBleed(c,pxmm,w,pg,pageX,clip){
   c.save(); c.beginPath(); c.rect(clip[0]*pxmm,0,(clip[1]-clip[0])*pxmm,c.canvas.height); c.clip();
   c.fillStyle=w.bg||'#fff'; c.fillRect(clip[0]*pxmm,0,(clip[1]-clip[0])*pxmm,c.canvas.height);
   const im=await artSource(w); if(im) c.drawImage(im,(pageX+ix-off)*pxmm,(B+iy)*pxmm,iw*pxmm,ih*pxmm);
+  if(pg.fade){ const f=pg.fade, F=FADE*PW, e=f.side==='r'?pageX+PW:pageX, x0=f.side==='r'?e-F:e+F;
+    const g=c.createLinearGradient(x0*pxmm,0,e*pxmm,0); g.addColorStop(0,`rgba(${f.own},0)`); g.addColorStop(1,`rgb(${f.mid})`);
+    c.fillStyle=g; c.fillRect(Math.min(x0,e)*pxmm,0,F*pxmm,c.canvas.height);
+    c.fillStyle=`rgb(${f.mid})`; c.fillRect((f.side==='r'?e:e-B)*pxmm,0,B*pxmm,c.canvas.height); }   /* 안쪽 도련은 중간색 */
   c.restore();
 }
 function pdfBlob(pages){   /* pages: [{wmm,hmm,jpeg:Blob,pw,ph}] */
@@ -1547,7 +1592,12 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
     h+=`<div class="dgw" style="left:${bx}mm;top:${by}mm;width:${bw}mm;height:${bh}mm">${dgHTML(pg.dg,pg.lang||TL(),bw,bh)}</div>`;
   } else if(pg.kind==='part'){
     const T=PARTS[pg.part]||PARTS[1], lg=TL(), t=BOTH()?`${T.en}<br>${T.ko}`:T[lg]||T.en;
-    h+=`<div class="fr tx ${lg} opp" lang="${lg}"><div class="op"><p class="op-by">${pg.part===1?'I':'II'}</p><h1 class="op-t">${t}</h1></div></div>`;
+    h+=`<div class="fr tx ${lg} opp" lang="${lg}"><div class="op"><p class="op-by">${pg.part===1?'I':'II'}</p><h1 class="op-t">${t}</h1></div>${pg.part===2?arcTocHTML():''}</div>`;
+  } else if(pg.kind==='fill'){   /* 맞은편 그림의 바탕색으로 채운 쪽 */
+    h+=`<div class="full" style="background:${pg.bg}"></div>`;
+  } else if(pg.kind==='talkop'){   /* 발표 제목 쪽: '이름, 〈제목〉'을 나눠 진 원고의 제목 쪽처럼 세웁니다 */
+    const lg=pg.lang||TL(), t=pg.op.h3, k=t.indexOf(', '), by=k>0?t.slice(0,k):'', ti=(k>0?t.slice(k+2):t).replace(/^〈|〉$/g,'').replace(/<\/?i>/g,'');
+    h+=`<div class="fr tx ${lg} opp" lang="${lg}"><div class="op">${by?`<p class="op-by">${by}</p>`:''}<h1 class="op-t">${ti}</h1>${pg.op.meta?`<p class="op-meta">${inl(pg.op.meta)}</p>`:''}</div></div>`;
   } else if(pg.kind==='opener'){
     const keep=ST.lang; ST.lang=pg.lang||keep; const o=opener(pg.pid); ST.lang=keep;
     h+=`<div class="fr tx ${pg.lang||TL()} opp" lang="${pg.lang||TL()}"><div class="op">${o.html}</div></div>`;
@@ -1561,10 +1611,10 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
     const who=ST.order.filter(id=>ST.on[id]&&P[id].bio).map(id=>strip(BOTH()?P[id].plain.en:L(P[id].plain))).join(', ');
     h+=`<div class="full ttl"><div class="mk"></div><p>System for Subsonic Skills</p>${ST.lang!=='en'?'<small>아음속 기량을 위한 시스템</small>':''}<small class="who">${esc(who)}</small></div>`;
   } else if(pg.kind==='art' && pg.work){
-    { const aw=ARTMAP[pg.work], pb=aw&&(aw.bleed?aw.bg:aw.pbg); h+=`<div class="full art"${pb?` style="background:${pb}"`:''}>${artImg(pg)}</div>`;
+    { const aw=ARTMAP[pg.work], pb=aw&&(aw.bleed?aw.bg:aw.pbg); h+=`<div class="full art"${pb?` style="background:${pb}"`:''}>${artImg(pg)}${pg.fade?`<div class="fade" style="${pg.fade.side==='r'?'right':'left'}:0;width:${(FADE*100).toFixed(1)}%;background:${fadeCss(pg.fade)}"></div>`:''}</div>`;
       if(pg.cap) h+=`<div class="pcap keepc${aw&&!coverDark(pb||'#fcfbf8')?' lt':''}">${pg.cap}</div>`; }   /* 밝은 바탕에서는 캡션을 잉크색으로 */
-  } else if(pg.kind==='art' && worksMode()){
-    h+=`<div class="full art"></div>`;
+  } else if(pg.kind==='art' && worksMode()){   /* 간지 여백: 박지수 간지와 같은 파란 바탕 */
+    h+=`<div class="full art" style="background:${ZINE_BLUE}"></div>`;
   } else if(pg.kind==='art'){
     h+=`<div class="full"><div class="ph bleed"><b>간지 자리</b>박지수 그림, 도련까지 채움</div></div>`;
   } else if(pg.kind==='score'){
