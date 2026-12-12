@@ -807,7 +807,9 @@ function opener(id){
 let ART=[]; let NOTES={};
 /* 박지수 작업. spread는 두 쪽에 걸쳐 펼침면으로, single은 한 쪽에 놓습니다 */
 /* 간지는 박지수 작업만 씁니다. AV 라이브 이미지는 프로젝트 아카이브의 《7》(공간 힘) 섹션에만 놓습니다. 표지는 박지수 작업을 안쪽만 잘라 확대한 것 */
-const ARTSETS = { works:(D.art||[]), avlive:(D.avlive||[]), cover:(D.cover||[]) };
+/* 박지수 간지의 투명한 배경은 웹진(웹사이트)의 파란색으로 채웁니다 */
+const ZINE_BLUE='#304396';
+const ARTSETS = { works:(D.art||[]).map(w=>({...w,pbg:ZINE_BLUE})), avlive:(D.avlive||[]), cover:(D.cover||[]) };
 /* 아카이브 사진(전시 전경, 2bpencil 기록)은 펼침면 두 쪽을 여백 없이 채웁니다 */
 /* 유령2 발표 이미지 가운데 원본 이미지(page 표시)는 한 쪽을 여백 없이 채우고, 오려 낸 그림과 화면 캡처는 본문 속 도판으로 둡니다 */
 /* 발표 도판(bc_)도 같습니다. 다만 넓은 도판(spread 표시)은 펼침면에 여백을 두고 종이 바탕에 놓습니다 */
@@ -1393,7 +1395,7 @@ function buildPrint(kind){
   const root=document.createElement('div'); root.id='printRoot';
   const B=BLEED; let W, H=PH+2*B, n=0;
   const sheet=()=>{ const d=document.createElement('div'); d.className='pp'; d.style.width=W+'mm'; d.style.height=H+'mm'; root.append(d); n++; return d; };
-  const put=(d,x,pg,idx)=>{ const bw = pg && (pg.kind==='cover'?ARTMAP[ST.cov1]:pg.kind==='cover4'?COV4():pg.kind==='art'?ARTMAP[pg.work]:null); if(bw&&bw.bleed) d.style.background=bw.bg;
+  const put=(d,x,pg,idx)=>{ const bw = pg && (pg.kind==='cover'?ARTMAP[ST.cov1]:pg.kind==='cover4'?COV4():pg.kind==='art'?ARTMAP[pg.work]:null); if(bw&&bw.bleed) d.style.background=bw.bg; else if(bw&&bw.pbg) d.style.background=bw.pbg;
     const w=document.createElement('div'); w.className='slot'; w.style.left=x+'mm'; w.style.top=B+'mm'; if(pg) w.append(pageEl(pg,idx)); d.append(w); };
   if(kind==='inner'){
     W=PW+2*B;
@@ -1436,7 +1438,7 @@ async function artSource(w){ const u=(D.hires||{})[w.id]; if(u){ if(!HIIMG.has(u
 async function bakePage(pg,idx,pxW){
   RHOST.innerHTML=''; const el=pageEl(pg,idx); RHOST.append(el); el.getBoundingClientRect(); await document.fonts.ready; await new Promise(r=>requestAnimationFrame(r));
   const bw=pg.kind==='cover'?ARTMAP[ST.cov1]:pg.kind==='cover4'?COV4():pg.kind==='art'?ARTMAP[pg.work]:null, bleed=!!(bw&&bw.bleed);
-  return {cv:rasterPage({p:pg,idx},{el,width:pxW,paper:bleed?null:'#ffffff',skipArt:bleed}), bw:bleed?bw:null};
+  return {cv:rasterPage({p:pg,idx},{el,width:pxW,paper:bleed?null:'#ffffff',skipArt:bleed}), bw:bleed?bw:null, fill:!bleed&&bw&&bw.pbg||null};   /* fill: 도련까지 칠할 바탕색 */
 }
 /* 도련 그림: 그림 좌표(펼침면이면 두 쪽 너비)에서 도련까지 덮도록 맞춘 뒤, 이 쪽이 시트에 놓인 자리로 옮겨 그립니다 */
 async function drawBleed(c,pxmm,w,pg,pageX,clip){
@@ -1474,7 +1476,7 @@ async function exportPDF(kind){
   EXPORTING=true; const st=$('#status'), btns=$$('[data-pdf]'); btns.forEach(b=>b.disabled=true);
   const dpi=+(($('#pdfDpi')||{}).value||300), pxmm=dpi/25.4, B=BLEED, out=[];
   const mk=(wmm,hmm)=>{ const cv=document.createElement('canvas'); cv.width=Math.round(wmm*pxmm); cv.height=Math.round(hmm*pxmm); const c=cv.getContext('2d'); c.fillStyle='#fff'; c.fillRect(0,0,cv.width,cv.height); return {cv,c,wmm,hmm}; };
-  const place=async(S,pg,idx,x,clip)=>{ if(!pg) return; const r=await bakePage(pg,idx,Math.round(PW*pxmm)); if(r.bw) await drawBleed(S.c,pxmm,r.bw,pg,x,clip); S.c.drawImage(r.cv,x*pxmm,B*pxmm,PW*pxmm,PH*pxmm); };
+  const place=async(S,pg,idx,x,clip)=>{ if(!pg) return; const r=await bakePage(pg,idx,Math.round(PW*pxmm)); if(r.bw) await drawBleed(S.c,pxmm,r.bw,pg,x,clip); else if(r.fill){ S.c.fillStyle=r.fill; S.c.fillRect(clip[0]*pxmm,0,(clip[1]-clip[0])*pxmm,S.cv.height); } S.c.drawImage(r.cv,x*pxmm,B*pxmm,PW*pxmm,PH*pxmm); };
   try{
     await fontsSettled();
     if(kind==='inner'){
@@ -1558,8 +1560,8 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
     const who=ST.order.filter(id=>ST.on[id]&&P[id].bio).map(id=>strip(BOTH()?P[id].plain.en:L(P[id].plain))).join(', ');
     h+=`<div class="full ttl"><div class="mk"></div><p>System for Subsonic Skills</p>${ST.lang!=='en'?'<small>아음속 기량을 위한 시스템</small>':''}<small class="who">${esc(who)}</small></div>`;
   } else if(pg.kind==='art' && pg.work){
-    { const aw=ARTMAP[pg.work]; h+=`<div class="full art"${aw&&aw.bleed?` style="background:${aw.bg}"`:''}>${artImg(pg)}</div>`;
-      if(pg.cap) h+=`<div class="pcap keepc${aw&&!coverDark(aw.bleed?aw.bg:'#fcfbf8')?' lt':''}">${pg.cap}</div>`; }   /* 밝은 바탕에서는 캡션을 잉크색으로 */
+    { const aw=ARTMAP[pg.work], pb=aw&&(aw.bleed?aw.bg:aw.pbg); h+=`<div class="full art"${pb?` style="background:${pb}"`:''}>${artImg(pg)}</div>`;
+      if(pg.cap) h+=`<div class="pcap keepc${aw&&!coverDark(pb||'#fcfbf8')?' lt':''}">${pg.cap}</div>`; }   /* 밝은 바탕에서는 캡션을 잉크색으로 */
   } else if(pg.kind==='art' && worksMode()){
     h+=`<div class="full art"></div>`;
   } else if(pg.kind==='art'){
