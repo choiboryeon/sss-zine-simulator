@@ -324,6 +324,10 @@ body.flatm #view{display:none}
 .tx .op-by small{font-size:.9em;margin-left:.5em;letter-spacing:.1em}
 .tx h1,.tx h2,.tx h3,.tx h4,.tx .op-t,.tx .op-by,.tx .toc .t{hyphens:manual;-webkit-hyphens:manual}   /* 제목은 하이픈으로 끊지 않습니다 */
 .tx .op-t{font-family:var(--F-hd);font-weight:400;font-size:var(--ttls,2em);line-height:1.16;margin-top:.6em;text-wrap:balance;max-width:92%}
+.tx.fit1{font-size:.96em}.tx.fit2{font-size:.92em}.tx.fit3{font-size:.88em}.tx.fit4{font-size:.85em}
+.tx.fit5{font-size:.82em}.tx.fit6{font-size:.79em}.tx.fit7{font-size:.76em}.tx.fit8{font-size:.73em}   /* 쪽수에 맞추려고 줄인 글자 */
+.tx .op.pref{padding-top:0;margin:0 0 calc(var(--lh) * 1.2em)}
+.tx .op.pref .op-t{font-size:1.6em;margin-top:0}
 .tx .op-r{font-size:.78em;color:#57504a;margin-top:.8em;text-indent:0;text-align:left}
 .tx .note{font-size:.8em;line-height:1.55;color:#4a443e;border-top:.2mm solid #b5ada3;border-bottom:.2mm solid #b5ada3;padding:.5em 0;margin-bottom:1.2em}
 .tx .note p{text-indent:0;text-align:left}
@@ -897,7 +901,9 @@ function sections(){
     const p=P[id], opp=ST.opPage!=='none';
     /* 제목 쪽을 따로 두면 오른쪽 쪽에 제목만 놓고, 본문은 다음 쪽(또는 뒷면을 비우고 그다음 오른쪽)부터 */
     /* 제목 쪽을 따로 두면 본문 첫 쪽에는 제목을 다시 쓰지 않습니다. 제목 쪽이 없을 때만 본문 첫머리에 필자와 제목을 씁니다 */
-    const blocks = opp ? [{k:'full',kind:'opener',pid:id,lang:lg,label:`${NAME(id)} 제목`}].concat(ST.opPage==='blank'?[{k:'full',kind:'blank',label:'제목 쪽 뒷면'}]:[]) : [opener(id)];
+    /* 서문은 제목 쪽 없이 왼쪽 쪽 맨 위에 '서문'이라고만 쓰고 펼침면 두 쪽 안에서 끝냅니다 */
+    const blocks = p.preface ? [{k:'op',cls:'pref',html:`<h1 class="op-t">${lg==='ko'?'서문':'Preface'}</h1>`,keep:1}]
+      : opp ? [{k:'full',kind:'opener',pid:id,lang:lg,label:`${NAME(id)} 제목`}].concat(ST.opPage==='blank'?[{k:'full',kind:'blank',label:'제목 쪽 뒷면'}]:[]) : [opener(id)];
     if(id==='agnes'){
       blocks.push({k:'p',cls:'flush',html:esc(L(p.role))});
       if(lg===langs[langs.length-1]) for(let i=0;i<ST.agnesN;i++) blocks.push({k:'full',kind:'score',label:`스코어 ${i+1}`});
@@ -913,7 +919,8 @@ function sections(){
     }
     /* 아니킨 인쇄본이 그 언어로 없으면 한국어 인쇄본을 한국어 조판으로 흘립니다 */
     const lang = id==='anikin' && ST.anikin==='quarter' && !D.paper[lg+'_quarter'] ? 'ko' : lg;
-    S.push({id,start:opp?'recto':ST.start,blocks,lang,nk:id+':'+lg,rh:[strip(L(p.plain)),strip(L(p.title))],opp});   /* 모든 글의 제목 쪽은 오른쪽에 둡니다. 앞의 간지 쪽수로 짝을 맞춰 흰 쪽이 덜 생기게 합니다 */
+    const PL = lg==='ko'?'서문':'Preface';
+    S.push({id,start:p.preface?'verso':opp?'recto':ST.start,blocks,lang,nk:id+':'+lg,rh:p.preface?[PL,PL]:[strip(L(p.plain)),strip(L(p.title))],opp:opp&&!p.preface,fit:p.preface?2:0});   /* 모든 글의 제목 쪽은 오른쪽에 둡니다. 앞의 간지 쪽수로 짝을 맞춰 흰 쪽이 덜 생기게 합니다 */
     }
     ST.lang=keep;
   });
@@ -927,7 +934,7 @@ function make(b){
   switch(b.k){
     case 'p': e=document.createElement('p'); if(b.cls) e.className=b.cls; e.innerHTML=b.html; break;
     case 'h2': case 'h3': case 'h4': e=document.createElement(b.k); e.innerHTML=b.html; break;
-    case 'op': e=document.createElement('div'); e.className='op'; e.innerHTML=b.html; break;
+    case 'op': e=document.createElement('div'); e.className='op'+(b.cls?' '+b.cls:''); e.innerHTML=b.html; break;
     case 'note': e=document.createElement('div'); e.className='note'; e.innerHTML=b.html; break;
     case 'dl': e=document.createElement('dl'); if(b.cls) e.className=b.cls; e.innerHTML=b.html; break;
     case 'pre': e=document.createElement('pre'); e.innerHTML=b.html; break;
@@ -1398,6 +1405,9 @@ function paginate(){
       }
       if(!done){ restore(); TPN=0; runBlocks(); SHORT=0; }
     }
+    /* 쪽수를 정해 둔 글(서문: 펼침면 두 쪽)은 넘치면 글자를 한 단계씩 줄여 다시 흘립니다 */
+    if(sec.fit && tps().length>sec.fit){ const c0=sec.cls||'';
+      for(let k=1;k<=8;k++){ restore(); sec.cls=(c0+' fit'+k).trim(); TPN=0; runBlocks(); SHORT=0; if(tps().length<=sec.fit) break; } }
   }
   FNMAP=null; FNKEY='~'; fnUpdate();
   /* 4의 배수로 맞추기 */
