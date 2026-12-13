@@ -244,7 +244,11 @@ h1,h2,h3,p{margin:0}
 /* 본문 조판 */
 .tx{font-size:var(--fs);line-height:var(--lh);hyphens:var(--hyph,auto);-webkit-hyphens:var(--hyph,auto)}
 .tx.en{font-family:var(--F-en)}
-.tx.g2{font-family:var(--F-g2)}   /* 유령2 발표 원고: HY울릉도B, 장평과 자간은 서체 기본값 */
+.tx.g2,.tx.ko.g2{font-family:var(--F-g2)}   /* 유령2 발표 원고: HY울릉도B, 장평과 자간은 서체 기본값. 한국어판(.tx.ko)의 본문 서체보다 앞서도록 .tx.ko.g2도 적음 */
+/* HY울릉도는 웹 폰트로 싣지 않고 보는 컴퓨터에 설치된 것을 씁니다. 파일마다 내부 이름이 달라(L은 한글 이름이 깨져 있음) 영문 이름으로도 찾습니다 */
+@font-face{font-family:'HY울릉도B';src:local('HY울릉도B'),local('HYwulB')}
+@font-face{font-family:'HY울릉도E';src:local('HY울릉도E'),local('H2wulE')}
+@font-face{font-family:'HY울릉도L';src:local('HY울릉도L'),local('H2wulL'),local('HY뿯뢪떵L')}
 .tx.ko{font-family:var(--F-ko);word-break:keep-all;line-break:strict;line-height:calc(var(--lh) + var(--kolh,.08))}
 .tx.ko p:not(.op-by):not(.meta):not(.verse){word-break:normal}   /* 한국어 본문: 양끝 맞춤에서 낱말 사이가 크게 벌어지지 않도록 글자 단위로 줄을 바꿈. 제목과 캡션은 낱말 단위 */
 .tx p{margin:0;text-indent:var(--ind,1.5em);text-align:var(--align,justify)}
@@ -1160,6 +1164,7 @@ function dgHTML(kind,lang,bw,bh){ if(!DG) return ''; return kind==='flow' ? dgFl
 const FONTKEYS=['fEn','fKo','fHd','fHdKo','fG2','koLat','kolh','fn','h2s','ttl','fo','rhs','ind','align','hyph','fs','lh'];
 /* Google Fonts에서 불러올 수 있는 서체와 그 굵기, 기울임 묶음. 처음부터 읽어 둔 넷은 비워 둡니다 */
 const FONTS={
+  'HY울릉도B':['설치 서체',null],'HY울릉도E':['설치 서체',null],'HY울릉도L':['설치 서체',null],
   'IM Fell DW Pica':['영문 세리프',null],'IM Fell French Canon':['영문 세리프',null],
   'EB Garamond':['영문 세리프','ital,wght@0,400;0,700;1,400'],'Cormorant Garamond':['영문 세리프','ital,wght@0,400;0,700;1,400'],
   'Libre Caslon Text':['영문 세리프','ital,wght@0,400;0,700;1,400'],'Libre Baskerville':['영문 세리프','ital,wght@0,400;0,700;1,400'],
@@ -1181,7 +1186,7 @@ const FPRE={
   caslon:{fEn:'Libre Caslon Text',fKo:'Noto Serif KR',fHd:'Libre Caslon Text',fHdKo:'Noto Serif KR',koLat:false,fs:9,lh:1.55,kolh:0.1,fn:0.8,h2s:1.12,ttl:1.9,ind:1.5,align:'justify'}
 };
 /* 컴퓨터마다 같은 서체가 다른 이름으로 설치되므로 알려진 이름을 함께 찾습니다 */
-const G2ALIAS={'동그라미재단B':['동그라미재단B','동그라미재단 B','DonggeuramiB','Donggeurami B','Dongramijaedan B'],'HY울릉도B':['HY울릉도B','HYUlleungdoB']};
+const G2ALIAS={'동그라미재단B':['동그라미재단B','동그라미재단 B','DonggeuramiB','Donggeurami B','Dongramijaedan B'],'HY울릉도B':['HY울릉도B','HYwulB','HYUlleungdoB'],'HY울릉도E':['HY울릉도E','H2wulE'],'HY울릉도L':['HY울릉도L','H2wulL','HY뿯뢪떵L']};
 const q=n=>'"'+String(n||'').replace(/["\\]/g,'')+'"';
 function fontStacks(){
   const en=q(ST.fEn||DEF.fEn), ko=q(ST.fKo||DEF.fKo), hd=q(ST.fHd||DEF.fHd), hk=q(ST.fHdKo||DEF.fHdKo);
@@ -1205,7 +1210,7 @@ function ensureFont(name){
   return new Promise(res=>{ l.onload=l.onerror=()=>res(); document.head.append(l); setTimeout(res,5000); })
     .then(()=>Promise.race([Promise.all([document.fonts.load(`10pt ${q(name)}`,'Aa가'),document.fonts.load(`italic 10pt ${q(name)}`,'Aa')]),new Promise(r=>setTimeout(r,5000))])).catch(()=>{});
 }
-async function ensureFonts(){ await Promise.all([ST.fEn,ST.fKo,ST.fHd,ST.fHdKo,ST.fG2,'Noto Sans KR'].map(ensureFont)); }
+async function ensureFonts(){ await Promise.all([ST.fEn,ST.fKo,ST.fHd,ST.fHdKo,ST.fG2,'Noto Sans KR'].map(ensureFont).concat((G2ALIAS[ST.fG2]||[]).map(n=>document.fonts.load(`10pt ${q(n)}`,'가A').catch(()=>{})))); }
 /* 서체가 실제로 있는지: 대체 글꼴 두 가지와 너비가 모두 같으면 없는 것으로 봅니다 */
 function fontAvail(name){
   if(!name) return false;
