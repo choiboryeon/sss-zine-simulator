@@ -359,7 +359,7 @@ window.DATA = {
       ]
      },
      {
-      "sndnote": "[음원 13–18] 핑크 노이즈에 대한 두 기계의 해석의 중첩. FFT size: 각각 512, 2048, 8192, 중첩도는 1, 4"
+      "sndnote": "[음원 13–18] 핑크 노이즈에 대한 두 기계의 해석의 중첩. 설정은 음원 7–12와 같음"
      },
      {
       "h3": "양성 대조<sup>23</sup>"
@@ -389,7 +389,7 @@ window.DATA = {
       ]
      },
      {
-      "sndnote": "[음원 23–28] FM 신호에 대한 두 기계의 해석의 중첩. FFT size: 각각 512, 2048, 8192, 중첩도는 1, 4"
+      "sndnote": "[음원 23–28] FM 신호에 대한 두 기계의 해석의 중첩. 설정은 음원 7–12와 같음"
      },
      {
       "h": "금성에는 바퀴살 자국"
@@ -742,7 +742,7 @@ window.DATA = {
       ]
      },
      {
-      "sndnote": "[Audio 13–18] Superposition of the two machines' interpretations of pink noise. FFT sizes 512, 2048 and 8192; overlap factors 1 and 4"
+      "sndnote": "[Audio 13–18] Superposition of the two machines' interpretations of pink noise. Same settings as Audio 7–12"
      },
      {
       "h3": "Positive Control<sup>23</sup>"
@@ -772,7 +772,7 @@ window.DATA = {
       ]
      },
      {
-      "sndnote": "[Audio 23–28] Superposition of the two machines' interpretations of the FM signal. FFT sizes 512, 2048 and 8192; overlap factors 1 and 4"
+      "sndnote": "[Audio 23–28] Superposition of the two machines' interpretations of the FM signal. Same settings as Audio 7–12"
      },
      {
       "h": "Spokes on Venus"
