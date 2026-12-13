@@ -1494,8 +1494,10 @@ function artImg(pg){
     const x=(AW-cw*k)/2 - w.w*c[0]*k - (pg.half===1?PW:0), y=(PH-ch*k)/2 - w.h*c[1]*k;
     return `<img src="${w.src}" data-art="${w.id}" alt="" style="left:${x.toFixed(2)}mm;top:${y.toFixed(2)}mm;width:${iw.toFixed(2)}mm;height:${ih.toFixed(2)}mm">`; }
   const m=w.bleed?0:Math.min(PW,PH)*0.07;
-  const k=w.bleed ? Math.max(AW/w.w, PH/w.h) : Math.min((AW-2*m)/w.w,(PH-2*m)/w.h), iw=w.w*k, ih=w.h*k;
-  const x=(AW-iw)/2-(pg.half===1?PW:0), y=(PH-ih)/2;
+  /* 여백을 두는 사진 도판은 아래쪽 캡션 자리(약 9mm)를 비워 두어 캡션이 그림 위에 얹히지 않게 합니다 */
+  const cr = !w.bleed && w.photo ? 9 : 0;
+  const k=w.bleed ? Math.max(AW/w.w, PH/w.h) : Math.min((AW-2*m)/w.w,(PH-2*m-cr)/w.h), iw=w.w*k, ih=w.h*k;
+  const x=(AW-iw)/2-(pg.half===1?PW:0), y=(PH-cr-ih)/2;
   return `<img src="${w.src}" data-art="${w.id}" alt="" style="left:${x.toFixed(2)}mm;top:${y.toFixed(2)}mm;width:${iw.toFixed(2)}mm;height:${ih.toFixed(2)}mm">`;
 }
 /* 판권면. 합본은 한국어와 영어를 위아래로 */
