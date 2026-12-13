@@ -343,15 +343,14 @@ h1,h2,h3,p{margin:0}
 .tx figcaption{font-size:.76em;line-height:1.5;margin-top:.45em;text-align:left;color:#3b3530}
 .tx figure.tb{font-size:.95em}
 .tx figure img.lg{width:60%;margin:.4em 0 0;mix-blend-mode:multiply}
-.tx .quote{margin:calc(var(--lh) * 1em) 0 calc(var(--lh) * 1em) 1.5em;font-size:.92em}
+.tx .quote{margin:calc(var(--lh) * 1em) 0 calc(var(--lh) * 1em) 0;padding-left:1em;border-left:.6pt solid currentColor;font-size:.92em}   /* 인용구: 문단 앞에 세로선 */
 .tx .quote p{text-indent:0;text-align:left}
 .tx .quote cite{display:block;font-style:normal;font-size:.85em;color:#57504a;margin-top:.3em}
 .tx p.sndn{font-size:.76em;line-height:1.5;color:#57504a;margin:-.4em 0 calc(var(--lh) * 1em)}
-.tx table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.3}
+.tx table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.3;color:inherit}   /* 표 글자도 본문 잉크색(화면 테마색이 아니라) */
 .tx th,.tx td{border-bottom:.15mm solid #b5ada3;padding:.25em .3em;text-align:left;font-weight:400;vertical-align:top}
 .tx th,.tx td{hyphens:manual;-webkit-hyphens:manual}
 .tx tr > :first-child{white-space:nowrap}
-.tx .snd{box-shadow:inset 0 -.38em 0 rgba(231,214,74,.75)}
 .tx .sfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5mm 4mm;margin:calc(var(--lh) * .8em) 0 calc(var(--lh) * 1em);break-inside:avoid}
 .tx .sfg figure{margin:0;break-inside:avoid}
 .pcap.lt{color:#3b3530;text-shadow:none}
@@ -527,10 +526,9 @@ h1,h2,h3,p{margin:0}
       </div>
       <div class="row2">
         <label class="fld"><span>선과 글</span><input id="dgInk" type="color"></label>
-        <label class="fld"><span>쪽 여백 mm</span><input id="dgM" type="number" min="0" max="30" step="0.5"></label>
       </div>
       <label class="fld"><span>글 크기 배율</span><input id="dgS" type="number" min="0.6" max="1.5" step="0.05"></label>
-      <p class="hint">글꼴은 위 '글꼴과 크기'의 책 글꼴을 따릅니다. 도판은 그 자리 쪽이 다 찬 다음 쪽에 들어갑니다.</p>
+      <p class="hint">글꼴은 위 '글꼴과 크기'의 책 글꼴을, 크기는 본문 판면(여백)을 따릅니다. 도판은 그 자리 쪽이 다 찬 다음 쪽에 들어갑니다.</p>
     </div>
 
     <div class="grp" id="fontGrp">
@@ -1008,9 +1006,27 @@ function bounds(el){
 }
 function upTo(el,p){ const r=document.createRange(); r.setStart(el,0); r.setEnd(p.n,p.o); const e=el.cloneNode(false); e.append(r.cloneContents()); return e; }
 function from(el,p){ const r=document.createRange(); r.setStart(p.n,p.o); r.setEnd(el,el.childNodes.length); const e=el.cloneNode(false); e.append(r.cloneContents()); return e; }
+/* 문단이 실제로 줄을 바꾸는 자리(다음 줄의 첫 글자)를 모읍니다. 한국어는 글자 단위로 줄을 바꾸므로
+   띄어쓰기에서만 자르면 앞 쪽 마지막 줄이 짧아지고, 양끝 맞춤으로 늘어나 낱말 사이가 크게 벌어집니다 */
+function lineStarts(el){
+  M.append(el); const out=[], r=document.createRange(), w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), lh=lineH()*0.6;
+  let n, top=null;
+  while((n=w.nextNode())){ const s=n.data;
+    for(let i=0;i<s.length;i++){ if(/\s/.test(s[i])) continue; r.setStart(n,i); r.setEnd(n,i+1); const q=r.getClientRects(); if(!q.length) continue; const t=q[0].top;
+      if(top===null) top=t; else if(t>top+lh){ out.push(latinBack(el,{n,o:i})); top=t; } else if(t<top) top=t; } }
+  el.remove(); return out;
+}
+/* 영어 낱말 중간(하이픈 자리)에서 줄이 바뀌면 그 낱말의 앞 띄어쓰기로 물립니다. 낱말 조각에 하이픈을 붙이면 줄에 다시 들어가지 않기 때문입니다 */
+function latinBack(el,p){
+  const prev=p.o>0?p.n.data[p.o-1]:'', next=p.n.data[p.o]||'';
+  if(!(/[A-Za-z]/.test(prev) && /[A-Za-z]/.test(next))) return p;
+  const r=document.createRange(); r.setStart(p.n,p.o); r.collapse(true); let q=null;
+  for(const b of bounds(el)){ if(r.comparePoint(b.n,b.o)<0) q=b; else break; }
+  return q ? {n:q.n,o:q.o,mid:p} : p;   /* mid: 원래 하이픈 자리. 조각이 줄에 들어가면 split에서 이 자리를 씁니다 */
+}
 function split(el){
-  const pos=bounds(el); if(pos.length<2) return null;
-  let lo=0,hi=pos.length-2,best=-1;
+  const pos=lineStarts(el); if(!pos.length) return null;
+  let lo=0,hi=pos.length-1,best=-1;
   while(lo<=hi){ const mid=(lo+hi)>>1, c=upTo(el,pos[mid]); M.append(c); const ok=!over(); c.remove(); if(ok){best=mid;lo=mid+1;}else hi=mid-1; }
   if(best<0) return null;
   const hOf = e => { M.append(e); const v=e.getBoundingClientRect().height; e.remove(); return v; };
@@ -1021,7 +1037,12 @@ function split(el){
     let k=best-1; while(k>=0 && hOf(rest(k)) < lineH()*1.7) k--;
     if(k<0) return null; best=k; a=upTo(el,pos[best]); h=hOf(a); }
   if(h < lineH()*1.7 && M.childElementCount>0) return null;           /* 외톨이 첫 줄은 다음 쪽으로 */
-  const b=from(el,pos[best]);
+  let cut=pos[best];
+  /* 영어 낱말이 하이픈 자리에서 갈렸으면: 조각에 하이픈을 붙여도 줄 수가 같고 쪽에 들어가면 그 자리에서 자릅니다 */
+  if(cut.mid){ const a2=upTo(el,cut.mid), tw=document.createTreeWalker(a2,NodeFilter.SHOW_TEXT); let t,last=null; while((t=tw.nextNode())) last=t;
+    if(last){ last.data+='\u2010'; M.append(a2); const ok=!over(), h2=a2.getBoundingClientRect().height; a2.remove();
+      if(ok && Math.abs(h2-h)<lineH()*0.5 && hOf(from(el,cut.mid))>=lineH()*1.7){ a=a2; cut=cut.mid; } } }
+  const b=from(el,cut);
   if(!b.textContent.trim()) return null;
   if(a.tagName==='P') a.classList.add('brk');
   if(b.tagName==='P'){ b.classList.add('cont'); b.classList.remove('first','start','gap'); }
@@ -1647,9 +1668,10 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
     if(idx!=null) h+=`<div class="fo">${idx}</div>`;
     if(pg.fn) h+=`<div class="fnb tx ${pg.lang||TL()}" lang="${pg.lang||TL()}">${pg.fn}</div>`;
   } else if(pg.kind==='dg'){
-    const M0=+ST.dgM||0, gx=PERF()?(+ST.gut||0):0, L=right?M0+gx:M0, Rr=right?M0:M0+gx, w=PW-L-Rr, hh=PH-2*M0;
+    /* 도판은 본문과 같은 판면(위아래, 안쪽, 바깥 여백) 안에 맞춥니다 */
+    const g=marg(), L=right?g.mi:g.mo, Rr=right?g.mo:g.mi, T0=g.mt, w=PW-L-Rr, hh=PH-g.mt-g.mb;
     /* 회계정책 도판도 연산 흐름 도판이 실제로 차지하는 크기(같은 비율로 맞춘 상자)에 맞춰 두 도판의 크기를 같게 합니다 */
-    const k=DG?Math.min(w/DG.FW, hh/DG.FH):1, bw=DG?DG.FW*k:w, bh=DG?DG.FH*k:hh, bx=L+(w-bw)/2, by=M0+(hh-bh)/2;
+    const k=DG?Math.min(w/DG.FW, hh/DG.FH):1, bw=DG?DG.FW*k:w, bh=DG?DG.FH*k:hh, bx=L+(w-bw)/2, by=T0+(hh-bh)/2;
     h+=`<div class="dgw" style="left:${bx}mm;top:${by}mm;width:${bw}mm;height:${bh}mm">${dgHTML(pg.dg,pg.lang||TL(),bw,bh)}</div>`;
   } else if(pg.kind==='part'){
     const T=PARTS[pg.part]||PARTS[1], lg=TL(), t=BOTH()?`${T.en}<br>${T.ko}`:T[lg]||T.en;
@@ -2227,7 +2249,6 @@ function rasterPage(x,opts={}){
   /* 글자 */
   const rg=document.createRange(), tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
   const word=(txt,q,snd,size)=>{ const r=rel(q), m=c.measureText(txt), asc=m.fontBoundingBoxAscent ?? size*.8;
-    if(snd){ const f=c.fillStyle; c.fillStyle='rgba(231,214,74,.75)'; c.fillRect(r.x,r.y+r.h-size*.38,r.w,size*.38); c.fillStyle=f; }
     c.fillText(txt,r.x,r.y+asc); };
   let n;
   while((n=tw.nextNode())){
@@ -2586,7 +2607,7 @@ function syncControls(){
   const ps=$('#paper'); if(!ps.options.length) ps.innerHTML=PAPERS.map(p=>`<option value="${p[0]}">${p[1]}${p[2]?` (약 ${p[2]}mm)`:''}</option>`).join('');
   ps.value=ST.paper;
   ['cal','ccal','fs','lh','mt','mb','mi','mo','fEn','fKo','fHd','fHdKo','fG2','kolh','fn','h2s','ttl','fo','rhs','ind','align'].forEach(k=>{ $('#'+k).value=ST[k]; });
-  ['dgFill','dgOn','dgInk','dgM','dgS'].forEach(k=>{ $('#'+k).value=ST[k]; });
+  ['dgFill','dgOn','dgInk','dgS'].forEach(k=>{ $('#'+k).value=ST[k]; });
   { const m=Object.entries(DGPRE).find(([,v])=>Object.entries(v).every(([k,x])=>String(ST[k]).toLowerCase()===x)); $('#dgPre').value=m?m[0]:''; }
   $('#koLat').checked=!!ST.koLat; $('#hyph').checked=!!ST.hyph;
   { const m=Object.entries(FPRE).find(([,v])=>Object.entries(v).every(([k,x])=>ST[k]===x)); $('#fpre').value=m?m[0]:''; }
@@ -2719,7 +2740,7 @@ document.addEventListener('change',e=>{
   else if(id==='gut'){ ST.gut=Math.max(0,Math.min(15,+t.value||0)); changed(); }
   else if(id==='dgPre'){ const v=DGPRE[t.value]; if(v){ Object.assign(ST,v); changed(); } }
   else if(['dgFill','dgOn','dgInk'].includes(id)){ ST[id]=t.value; changed(); }
-  else if(id==='dgM'||id==='dgS'){ const v=parseFloat(t.value); ST[id]=isFinite(v)?Math.max(+t.min,Math.min(+t.max,v)):DEF[id]; changed(); }
+  else if(id==='dgS'){ const v=parseFloat(t.value); ST[id]=isFinite(v)?Math.max(+t.min,Math.min(+t.max,v)):DEF[id]; changed(); }
   else if(id==='fpre'){ const v=FPRE[t.value]; if(v){ Object.assign(ST,v); fontsChanged(); } }
   else if(['fEn','fKo','fHd','fHdKo','fG2'].includes(id)){ ST[id]=t.value.trim().replace(/^["']|["']$/g,'')||DEF[id]; fontsChanged(); }
   else if(id==='koLat'||id==='hyph'){ ST[id]=t.checked; fontsChanged(); }
