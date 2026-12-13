@@ -773,6 +773,8 @@ function bodyBlocks(arr, notes){   /* notes: 측면 각주를 모을 객체. 없
     if(b.img){ const f=D.figs[b.img]; if(!f) continue; const lg=b.legend&&D.figs[b.legend];
       out.push({k:'fig',float:1,src:f.src,w:f.w,h:f.h,key:b.img,cap:(b.cap?inl(b.cap):'')+(lg?`<img class="lg" alt="" data-fig="${b.legend}" src="${lg.src}">`:'')}); continue; }
   }
+  /* 글 끝 각주 목록은 본문에 이어 쓰지 않고 새 쪽에서 시작합니다(제목 '주'가 있으면 제목부터) */
+  { const ni=out.findIndex(o=>o.k==='notes'); if(ni>0){ const at = /^h[234]$/.test(out[ni-1].k) ? ni-1 : ni; if(at>0) out.splice(at,0,{k:'pb',nb:1}); } }
   return out;
 }
 /* 소리 스니펫 스펙트로그램 묶음. 그림이 없으면 예전처럼 자리 표시로 */
@@ -1249,7 +1251,8 @@ function paginate(){
   const open = sec => { M.innerHTML=''; FNKEY='~'; FNMAP = ST.notes==='page' ? (NOTES[sec.nk]||null) : null; fnUpdate(); const lg=sec.lang||TL(); M.className='fr tx '+lg+(sec.cls?' '+sec.cls:''); M.lang=lg; NC.className='nc tx '+lg; cur={kind:'text',sec:sec.id,nk:sec.nk||sec.id,rh:sec.rh,first:false,lang:lg,cls:sec.cls};
     cur.tpn=TPN; SHORT = SHORTSET && SHORTSET.has(TPN) ? SHORTSET.get(TPN) : 0; TPN++;
     while(deferred.length){ const n=deferred[0]; M.append(n); if(over()){ if(M.childElementCount===1){ shrink(n); deferred.shift(); } else { n.remove(); break; } } else deferred.shift(); }
-    cur.carried=carryN.length; while(carryN.length) M.append(carryN.shift()); };
+    cur.carried=carryN.length; while(carryN.length) M.append(carryN.shift());
+    if(NBNEXT){ cur.nb=true; NBNEXT=false; } };   /* nb: 글 끝 각주가 시작되는 쪽 */
   const NC=$('#NC'); NC.className='nc tx '+TL();
   const placeNotes = () => {
     const map=NOTES[cur.nk]; if(ST.notes!=='side'||!map) return;
@@ -1267,7 +1270,8 @@ function paginate(){
   let pendFull=[];
   /* 미뤄 둔 전면 쪽을 넣습니다. 펼침 사진은 왼쪽 쪽에서 시작해야 하므로, 오른쪽 차례면 다음 본문 쪽을 먼저 채웁니다 */
   /* 본문 쪽이 닫히면 쌓인 사진을 넣습니다. 사진이 제 글 가까이 남도록 한꺼번에 넣습니다 */
-  const flushPend = (force, max=Infinity) => { let n=0; while(pendFull.length && n<max){ const g=pendFull[0];
+  let HOLD=false, NBNEXT=false;   /* HOLD: 각주가 시작되면 사진과 간지 쪽을 본문과 각주 사이에 넣지 않고 글이 다 끝난 뒤에 넣습니다 */
+  const flushPend = (force, max=Infinity) => { if(HOLD && !force) return; let n=0; while(pendFull.length && n<max){ const g=pendFull[0];
       if(g.length===2 && nextIdx()%2===1){ const j=pendFull.findIndex(x=>x.length===1); if(j>0){ pendFull.splice(j,1)[0].forEach(x=>push(x)); n++; continue; } if(!force) return;
         /* 그래도 빈 쪽이 생기면: 바로 앞의 한 쪽 사진(행사 설명 맞은편 사진)이 펼침면 사진이면 두 쪽으로 펼치고, 낱장 그림이면 맞은편을 그 그림의 바탕색으로 채웁니다 */
         const last=pages[pages.length-1], lw=last&&last.kind==='art'&&last.work&&!(last.half>=0)&&ARTMAP[last.work];
@@ -1319,9 +1323,9 @@ function paginate(){
     if(sec.start==='verso' && nextIdx()%2===1) push({kind:'blank',sec:sec.id,label:'왼쪽 시작 맞춤'});
     if(sec.tk && TKS[sec.tk]==null) TKS[sec.tk]=nextIdx();
     const runBlocks = () => {
-    let firstPage=true;
+    let firstPage=true; HOLD=false; NBNEXT=false;
     for(const b of sec.blocks){
-      if(b.k==='pb'){ close(); flushDef(sec); continue; }
+      if(b.k==='pb'){ if(b.nb) HOLD=true; close(); flushDef(sec); if(b.nb) NBNEXT=true; continue; }
       if(b.k==='full' && b.defer){
         const grp = b.spread ? [0,1].map(h=>({kind:'art',sec:sec.id,label:b.label,work:b.work,half:h,cap:h===0?b.cap:''})) : [{kind:b.kind,sec:sec.id,label:b.label,dg:b.dg,lang:b.lang,work:b.work,cap:b.cap}];
         pendFull.push(grp); if(!cur) flushPend(false); continue; }
@@ -1348,13 +1352,13 @@ function paginate(){
       }
     }
     if(carryN.length && !cur) open(sec);
-    close(true); flushDef(sec); flushPend(true);
+    close(true); flushDef(sec); HOLD=false; flushPend(true);
     };
     /* 규칙 4: 글의 마지막 쪽이 너무 짧으면, 가까운 펼침면부터 앞 쪽들을 한 줄씩 짧게 잡아 다시 흘립니다 */
     const snap={n:pages.length, last:pages.length?{...pages[pages.length-1]}:null, pend:pendFull.map(g=>g.slice()), tks:{...TKS}};
     const restore=()=>{ pages.length=snap.n; if(snap.last) pages[snap.n-1]=snap.last; pendFull=snap.pend.map(g=>g.slice()); for(const k in TKS) delete TKS[k]; Object.assign(TKS,snap.tks); carryN=[]; deferred=[]; cur=null; };
     SHORTSET=null; TPN=0; SHORT=0; runBlocks();
-    const tps=()=>pages.slice(snap.n).map((p,i)=>({p,no:snap.n+i+1})).filter(x=>x.p.kind==='text'&&x.p.sec===sec.id);
+    const tps=()=>{ const a=pages.slice(snap.n).map((p,i)=>({p,no:snap.n+i+1})).filter(x=>x.p.kind==='text'&&x.p.sec===sec.id), k=a.findIndex(x=>x.p.nb); return k>0 ? a.slice(0,k) : a; };   /* 글 끝 각주가 있으면 그 앞 본문의 마지막 쪽을 봅니다 */
     let T=tps();
     const textOnly = x => x && x.p.frag && [...x.p.frag.children].some(e=>/^(P|UL|OL|DL|BLOCKQUOTE|PRE)$/.test(e.tagName));
     if(T.length>=2 && textOnly(T[T.length-1]) && T[T.length-1].p.lines < LAST_MIN-0.3){
