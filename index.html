@@ -1485,9 +1485,15 @@ const fadeCss = f => `linear-gradient(to ${f.side==='r'?'right':'left'}, rgba(${
 const coverDark = bg => { const m=(bg||'#fff').match(/[0-9a-f]{2}/gi)||['ff','ff','ff']; const [r,g,b]=m.map(x=>parseInt(x,16)); return (r*299+g*587+b*114)/1000 < 140; };
 const coverBg = () => (ARTMAP[ST.cov1]||{}).bg || '#efeae0';
 const PARTS = {1:{ko:'SSS 제1호',en:'SSS No. 1'}, 2:{ko:'프로젝트 아카이브',en:'Project Archive'}};
+/* 같은 그림이 되풀이되는 작업은 CROP에 적은 부분(원본 대비 x, y, 폭, 높이 비율)만 쪽에 가득 채웁니다. 가장자리는 잘려도 됩니다 */
+const CROP = { w2:[0,0,.36,.3] };   /* 작업 2는 작업 1과 3을 위아래로 담은 사진이라, 작업 1의 왼쪽 위 1/4(파란 선)만 크게 */
 function artImg(pg){
   const w=ARTMAP[pg.work]; if(!w) return '';
-  const spread=pg.half>=0, AW=spread?2*PW:PW, m=w.bleed?0:Math.min(PW,PH)*0.07;
+  const spread=pg.half>=0, AW=spread?2*PW:PW, c=CROP[w.id];
+  if(c){ const cw=w.w*c[2], ch=w.h*c[3], k=Math.max(AW/cw, PH/ch), iw=w.w*k, ih=w.h*k;
+    const x=(AW-cw*k)/2 - w.w*c[0]*k - (pg.half===1?PW:0), y=(PH-ch*k)/2 - w.h*c[1]*k;
+    return `<img src="${w.src}" data-art="${w.id}" alt="" style="left:${x.toFixed(2)}mm;top:${y.toFixed(2)}mm;width:${iw.toFixed(2)}mm;height:${ih.toFixed(2)}mm">`; }
+  const m=w.bleed?0:Math.min(PW,PH)*0.07;
   const k=w.bleed ? Math.max(AW/w.w, PH/w.h) : Math.min((AW-2*m)/w.w,(PH-2*m)/w.h), iw=w.w*k, ih=w.h*k;
   const x=(AW-iw)/2-(pg.half===1?PW:0), y=(PH-ih)/2;
   return `<img src="${w.src}" data-art="${w.id}" alt="" style="left:${x.toFixed(2)}mm;top:${y.toFixed(2)}mm;width:${iw.toFixed(2)}mm;height:${ih.toFixed(2)}mm">`;
