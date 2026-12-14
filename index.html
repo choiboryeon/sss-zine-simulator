@@ -51,6 +51,11 @@ h1,h2,h3,p{margin:0}
 @media (min-width:861px){.side{position:sticky;top:0;height:100vh;overflow:auto}}
 @media (max-width:860px){.side{order:2;border-right:0;border-top:1px solid var(--rule);padding-right:max(16px,env(safe-area-inset-right,0px))}.main{order:1}}
 .brand h1{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.15;text-wrap:balance}
+.brand{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.uisw{flex:none;margin-top:4px}
+.brand h1{min-width:0}
+.uisw{display:flex;flex-direction:row}
+.uisw button{flex:none;padding:3px 8px;font-size:12px;white-space:nowrap;line-height:1.2}
 .brand p{color:var(--ink-2);font-size:12.5px;margin-top:6px}
 .grp{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--rule);padding-top:12px}
 .grp > h2{font-size:11.5px;font-weight:400;letter-spacing:.06em;color:var(--ink-2)}
@@ -458,6 +463,7 @@ body.flatm #view{display:none}
   <aside class="side" aria-label="설정">
     <div class="brand">
       <h1>SSS 제본 시뮬레이터</h1>
+      <div class="seg uisw" role="group" aria-label="화면 언어"><button data-ui="ko" lang="ko">한</button><button data-ui="en" lang="en">EN</button></div>
     </div>
 
     <div class="grp">
@@ -537,7 +543,7 @@ body.flatm #view{display:none}
         <label class="fld"><span>선과 글</span><input id="dgInk" type="color"></label>
       </div>
       <label class="fld"><span>글 크기 배율</span><input id="dgS" type="number" min="0.6" max="1.5" step="0.05"></label>
-      <p class="hint">글꼴은 위 '글꼴과 크기'의 책 글꼴을, 크기는 본문 판면(여백)을 따릅니다. 도판은 그 자리 쪽이 다 찬 다음 쪽에 들어갑니다.</p>
+      <p class="hint" data-en="Fonts follow the book face under &#x27;Fonts and sizes&#x27;, and size follows the text block (margins). A diagram goes on the page after the current one fills.">글꼴은 위 '글꼴과 크기'의 책 글꼴을, 크기는 본문 판면(여백)을 따릅니다. 도판은 그 자리 쪽이 다 찬 다음 쪽에 들어갑니다.</p>
     </div>
 
     <div class="grp" id="fontGrp">
@@ -632,7 +638,7 @@ body.flatm #view{display:none}
         <button id="pdf-cover" data-pdf="cover">표지 PDF</button>
       </div>
       <label class="fld"><span>해상도</span><select id="pdfDpi"><option value="300">300dpi (인쇄용)</option><option value="200">200dpi</option><option value="150">150dpi (교정용, 가벼움)</option></select></label>
-      <p class="hint">설정한 판형에 사방 도련 3mm를 더한 크기의 PDF를 바로 내려받습니다. 쪽마다 이미지로 굽기 때문에 글자는 선택되지 않습니다. 글자가 살아 있는 PDF가 필요하면 <button type="button" class="lnk" data-print="inner">본문</button>, <button type="button" class="lnk" data-print="cover">표지</button>를 인쇄 창에서 'PDF로 저장'하세요.</p>
+      <p class="hint" data-en="A PDF the size of the format plus 3mm bleed on every side downloads straight away. Each page is baked into an image, so the text cannot be selected. For a PDF with live text, open the &lt;button type=&quot;button&quot; class=&quot;lnk&quot; data-print=&quot;inner&quot;&gt;text&lt;/button&gt; or &lt;button type=&quot;button&quot; class=&quot;lnk&quot; data-print=&quot;cover&quot;&gt;cover&lt;/button&gt; in the print dialog and choose &#x27;Save as PDF&#x27;.">설정한 판형에 사방 도련 3mm를 더한 크기의 PDF를 바로 내려받습니다. 쪽마다 이미지로 굽기 때문에 글자는 선택되지 않습니다. 글자가 살아 있는 PDF가 필요하면 <button type="button" class="lnk" data-print="inner">본문</button>, <button type="button" class="lnk" data-print="cover">표지</button>를 인쇄 창에서 'PDF로 저장'하세요.</p>
       <p class="hint" id="pdfHint"></p>
     </div>
   </aside>
@@ -2747,6 +2753,7 @@ function setView(v){ if(ST.mode==='flat'){ ST.at=spreadOf(ST.fat||0); ST.turn=tu
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('button'); if(!t) return;
+  if(t.dataset.ui){ uiSet(t.dataset.ui); return; }
   if(t.id==='sizeBtn'){ const P=$('#sizePick'), open=P.hidden; P.hidden=!open; t.setAttribute('aria-expanded',open); return; }
   if(t.id==='mgFit'){ fitMargins(); changed(); return; }
   if(t.id==='fReset'){ FONTKEYS.forEach(k=>{ ST[k]=DEF[k]; }); fontsChanged(); return; }
@@ -2831,6 +2838,318 @@ let rz=0; window.addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout
   }catch(e){}
   fontWarn(); rebuild();
 })();
+
+/* 화면 언어 (한국어 / English)
+   설정, 안내, 구성표 같은 화면 문구만 바꿉니다. 책 쪽(.pg) 안의 글과 3D 책 그림은 판본 언어를 따르므로 건드리지 않습니다.
+   주소 끝에 ?ui=en 또는 ?ui=ko를 붙이면 그 언어로 엽니다. 고른 언어는 이 브라우저에 기억합니다. */
+const UI = { lang: (()=>{ const q=new URLSearchParams(location.search).get('ui'); if(q==='en'||q==='ko') return q;
+  try{ const s=localStorage.getItem('sss-ui'); if(s==='en'||s==='ko') return s; }catch(e){}
+  return /^ko\b/i.test(navigator.language||'') ? 'ko' : 'en'; })() };
+const UI_EN = {
+"설정": "Settings",
+"SSS 제본 시뮬레이터": "SSS Binding Simulator",
+"판본": "Edition",
+"언어": "Language",
+"한국어": "Korean",
+"한영 합본": "Bilingual",
+"제본": "Binding",
+"무선 제본": "Perfect bound",
+"중철": "Saddle stitch",
+"표지": "Cover",
+"자체 표지": "Self cover",
+"별도 표지": "Separate cover",
+"판형": "Format",
+"크기": "Size",
+"가로 mm": "Width mm",
+"세로 mm": "Height mm",
+"여백 mm": "Margins mm",
+"위": "Top",
+"안쪽": "Inner",
+"바깥": "Outer",
+"아래": "Bottom",
+"판형에 맞춰 여백 다시 잡기": "Reset margins for this format",
+"직접": "Custom",
+"직접 입력": "Custom",
+"종이": "Paper",
+"본문": "Text",
+"본문 mm": "Text mm",
+"표지 mm": "Cover mm",
+"모조지 80g": "Woodfree 80g",
+"모조지 100g": "Woodfree 100g",
+"모조지 120g": "Woodfree 120g",
+"미색 모조 100g": "Cream woodfree 100g",
+"랑데뷰 105g": "Rendezvous 105g",
+"아트지 120g": "Art paper 120g",
+"조판": "Typesetting",
+"각주 위치": "Note position",
+"쪽 아래 각주": "Footnotes",
+"글 끝 미주": "Endnotes",
+"측면 각주": "Side notes",
+"글 제목": "Article title",
+"오른쪽에 제목 쪽 따로, 다음 쪽부터 본문": "Title page on a recto, text from the next page",
+"오른쪽에 제목 쪽 따로, 뒷면 비우고 오른쪽부터 본문": "Title page on a recto, blank verso, text from the next recto",
+"본문 첫 쪽 위에": "At the top of the first text page",
+"글 시작": "Article start",
+"다음 쪽": "Next page",
+"오른쪽 쪽": "Recto",
+"쪽 번호": "Folios",
+"바깥 위 (머리글과 함께)": "Outer top (with running head)",
+"바깥 아래": "Outer bottom",
+"등 여유 mm (무선, 안쪽 여백에 더함)": "Spine allowance mm (perfect bound, added to inner margin)",
+"박항시 도판 (한 쪽 전체)": "Hangsi Park diagrams (full page)",
+"색 묶음": "Colour set",
+"직접 설정": "Custom",
+"흑백": "Black and white",
+"웹진 파랑": "Webzine blue",
+"상자 색": "Box colour",
+"상자 안 글": "Text in boxes",
+"선과 글": "Lines and text",
+"글 크기 배율": "Text scale",
+"글꼴과 크기": "Fonts and sizes",
+"프리셋": "Preset",
+"기본: IM Fell, 고운바탕": "Default: IM Fell, Gowun Batang",
+"산세리프 촘촘하게: Inter, Noto Sans KR 9/13pt": "Compact sans: Inter, Noto Sans KR 9/13pt",
+"EB Garamond, 나눔명조 9.5pt": "EB Garamond, Nanum Myeongjo 9.5pt",
+"영문 본문": "Latin text",
+"한글 본문": "Korean text",
+"영문 제목": "Latin titles",
+"한글 제목": "Korean titles",
+"유령2 발표 원고": "ghost2 talk script",
+"한국어 본문 속 로마자는 영문 본문 서체로": "Set Latin letters in Korean text in the Latin text face",
+"글자": "Size",
+"행간": "Leading",
+"한글 행간 더하기": "Extra Korean leading",
+"각주 크기 (본문 대비)": "Note size (to text)",
+"소제목 배율": "Subhead scale",
+"글 제목 배율": "Title scale",
+"쪽 번호 pt": "Folio pt",
+"머리글 pt": "Running head pt",
+"문단 들여쓰기 em": "Paragraph indent em",
+"정렬": "Alignment",
+"양끝 맞춤": "Justified",
+"왼쪽 맞춤": "Ragged right",
+"줄 끝 하이픈 나눔 (영문)": "Hyphenate line ends (Latin)",
+"폰트 파일 추가": "Add font files",
+"글꼴 기본값": "Default fonts",
+"목록에 없는 이름도 적을 수 있습니다. 이 컴퓨터에 설치된 서체나 불러온 폰트 파일을 이름으로 씁니다.": "You can type names that are not in the list. Fonts installed on this computer or loaded from files are used by name.",
+"찾지 못함": "not found",
+"불러온 파일": "Loaded files",
+"순서": "Order",
+"간지": "Interleaves",
+"박지수 작업": "Jisoo Park works",
+"비율로 자리만": "Placeholders by ratio",
+"간지 %": "Interleaves %",
+"스코어 쪽수": "Score pages",
+"아니킨": "Anikin",
+"범위": "Length",
+"인쇄본 (1/4, 한국어)": "Print edition (1/4, Korean)",
+"축약본": "Abridged",
+"전문": "Full text",
+"그림, 표": "Figures, tables",
+"부록 그림": "Supplementary figures",
+"영어 축약본은 길이 추정치": "Length of the English abridgement is an estimate",
+"앞뒤": "Front and back matter",
+"앞부분: 표제지, 차례": "Front matter: title page, contents",
+"두 부분으로: SSS 제1호, 프로젝트 아카이브": "Two parts: SSS No. 1, Project Archive",
+"아카이브 사진을 펼침면 가득(여백 없이)": "Archive photos full-bleed across the spread",
+"필자 소개": "Contributors",
+"앞표지 이미지": "Front cover image",
+"뒤표지 이미지": "Back cover image",
+"판권면": "Colophon",
+"사업 크레딧(마지막 쪽)": "Funding credits (last page)",
+"판권면 자리": "Colophon position",
+"앞: 표제지 뒷면": "Front: back of the title page",
+"뒤: 책 맨 끝": "Back: end of the book",
+"보기": "View",
+"안내선": "Guides",
+"밀림 보정": "Creep compensation",
+"기본값으로": "Reset to defaults",
+"인쇄 파일": "Print files",
+"PDF로 내보내기": "Export PDF",
+"본문 PDF": "Text PDF",
+"표지 PDF": "Cover PDF",
+"해상도": "Resolution",
+"300dpi (인쇄용)": "300dpi (for print)",
+"150dpi (교정용, 가벼움)": "150dpi (proofs, lighter)",
+"인쇄 파일 준비 중": "Preparing print file",
+"표지 PDF 만드는 중": "Making cover PDF",
+"PDF 묶는 중": "Assembling PDF",
+"내려받기를 취소했습니다": "Download cancelled",
+"PDF를 만들지 못했습니다: ": "Could not make the PDF: ",
+"도련 3mm 포함. 인쇄 창에서 대상은 'PDF로 저장', 여백은 '없음', 배경 그래픽은 켜 주세요.": "Includes 3mm bleed. In the print dialog choose 'Save as PDF', margins 'None', and turn on background graphics.",
+"Claude 안에서 인쇄 창이 뜨지 않으면 GitHub Pages 주소에서 여세요.": "If the print dialog does not open inside Claude, open the GitHub Pages address.",
+"보기 방식": "View mode",
+"시뮬레이터": "Simulator",
+"디지털 뷰어": "Digital viewer",
+"3D 책자": "3D book",
+"펼침면": "Spreads",
+"구성표": "Plan",
+"인쇄 대지": "Press sheets",
+"접지 단면": "Fold section",
+"표지 펼침": "Cover spread",
+"등 단면": "Spine section",
+"쪽 배치": "Page layout",
+"한 쪽": "Single",
+"두 쪽": "Double",
+"확대": "Zoom",
+"축소": "Zoom out",
+"쪽 맞춤": "Fit page",
+"폭 맞춤": "Fit width",
+"어두운 바탕": "Dark background",
+"쪽을 다시 나누는 중": "Repaginating",
+"글꼴을 불러오는 중": "Loading fonts",
+"본문 쪽 (+표지 4)": "text pages (+4 cover)",
+"쪽": "Pages",
+"내용": "content",
+"내용 + 빈 쪽": "content + blank",
+"책등": "spine",
+"표지 펼침 mm": "cover spread mm",
+"두께": "thickness",
+"간지 6%": "interleaves 6%",
+"무선 제본은 등 쪽이 다 펼쳐지지 않습니다. 안쪽 여백 18mm 이상을 권합니다": "Perfect binding does not open fully at the spine. An inner margin of 18mm or more is recommended",
+"중철 권장 범위(64쪽, 5mm)를 넘습니다": "Beyond the recommended range for saddle stitching (64 pages, 5mm)",
+"이전 펼침면": "Previous spread",
+"다음 펼침면": "Next spread",
+"펼침면 위치": "Spread position",
+"처음으로": "To the start",
+"앞 장으로": "Previous leaf",
+"다음 장으로": "Next leaf",
+"끝으로": "To the end",
+"넘긴 장 수": "Leaves turned",
+"사선": "Angled",
+"등": "Spine",
+"글, 기록으로 이동": "Go to article or record",
+"간지 이미지 보기": "Go to interleaf image",
+"표지, 앞부분": "Cover, front matter",
+"필자": "Contributors",
+"서문": "Preface",
+"프로젝트 아카이브": "Project Archive",
+"사업 크레딧": "Funding credits",
+"앞표지": "front cover",
+"뒤표지": "back cover",
+"표1": "Cover 1",
+"표2": "Cover 2",
+"표3": "Cover 3",
+"표4": "Cover 4",
+"빈 쪽 (분량 맞춤)": "Blank (to fill the signature)",
+"오른쪽 시작 맞춤": "Blank (recto start)",
+"왼쪽 시작 맞춤": "Blank (verso start)",
+"제목 쪽 뒷면": "Back of title page",
+"행사 제목": "Event title",
+"사진": "Photo",
+"표지 그림": "Cover image",
+"구성": "Section",
+"쪽수": "Count",
+"빈 쪽": "Blank",
+"별도 표지 (표1 ~ 표4)": "Separate cover (Cover 1 to 4)",
+"표지 대지": "Cover sheet",
+"이 구간 보기": "Show this section",
+"바깥면": "Outside",
+"안쪽면": "Inside",
+"앞면": "Front",
+"뒷면": "Back",
+"접착": "Glue",
+"재단선": "Trim line",
+"철심": "Staples",
+"보정 적용": "compensated",
+"보정 필요": "needs compensation",
+"아음속 기량을 위한 시스템": "System for Subsonic Skills",
+"화면 언어": "Interface language",
+"위로": "Move up",
+"아래로": "Move down",
+"없음(자리만)": "None (placeholder only)",
+"설치 서체": "Installed fonts",
+"영문 세리프": "Latin serif",
+"영문 산세리프": "Latin sans",
+"고정폭": "Monospace",
+"한글 명조": "Korean serif",
+"한글 고딕": "Korean sans",
+"처음": "Start",
+"끝": "End",
+"앞부분": "Front matter",
+"뒷부분": "Back matter",
+"부 제목": "Part title",
+"박지수 간지": "Jisoo Park interleaves",
+"이 펼침면 보기": "Show this spread",
+"밀림": "Creep"
+};
+const UI_RX = [
+ [/^안쪽에 등 여유 ([\d.]+)mm 더함$/, 'adds $1mm spine allowance to the inner margin'],
+ [/^(앞면|뒷면) (.+) \| (.+)$/, (m,a,b,c)=>`${a==='앞면'?'Front':'Back'} ${uiW(b)} | ${uiW(c)}`],
+ [/^(보정 적용|보정 필요|밀림) ([-\d.]+)mm$/, (m,a,b)=>`${uiW(a)} ${b}mm`],
+ [/^본문 (\S+) x (\S+)mm, (\d+)쪽\. (?:표지 (\S+) x (\S+)mm, 2쪽\. )?도련 3mm 포함\. .*$/, (m,a,b,n,c,d)=>`Text ${a} x ${b}mm, ${n} pages. ${c?`Cover ${c} x ${d}mm, 2 pages. `:''}Includes 3mm bleed. In the print dialog choose 'Save as PDF', margins 'None', and turn on background graphics.`],
+ [/^무선 제본은 본문 낱장 (\d+)장을 쌓아 등을 접착하고, 표지 한 장으로 감쌉니다\. 표지는 책등 ([\d.]+)mm를 사이에 둔 한 장으로 인쇄합니다\.$/, 'Perfect binding stacks $1 text leaves, glues the spine and wraps them in one cover. The cover is printed as one sheet with the $2mm spine between the covers.'],
+ [/^낱장 (\d+)장 \(본문 (\d+)쪽\)을 쌓아 등을 갈아 접착하고 표지로 감쌉니다\. 두께는 보기 쉽게 과장했습니다\. 색은 글마다 다릅니다\.$/, '$1 leaves ($2 text pages) are stacked, the spine is ground and glued, and the cover wraps them. Thickness is exaggerated for legibility. Colours differ by article.'],
+ [/^(.+) \(약 ([\d.]+)mm\)$/, (m,a,b)=>`${uiW(a)} (approx. ${b}mm)`],
+ [/^직접 입력 (\S+)mm$/, 'Custom $1mm'],
+ [/^(\d+)쪽$/, '$1 pp.'],
+ [/^(.+) \/ (\d+)쪽$/, (m,a,b)=>`${uiW(a)} / ${b} pp.`],
+ [/^(.+) \((앞표지|뒤표지)\)$/, (m,a,b)=>`${uiW(a)} (${b==='앞표지'?'front cover':'back cover'})`],
+ [/^간지 (\d+)쪽$/, '$1 interleaf pages'],
+ [/^스코어 (\d+)쪽$/, '$1 score pages'],
+ [/^소리 자리 (\d+)곳$/, '$1 sound placeholders'],
+ [/^간지 ([\d.]+%)$/, 'interleaves $1'],
+ [/^낱장 ([\d.]+x[\d.]+)$/, 'leaves $1'],
+ [/^대지 (\S+)( \+ 표지)?$/, (m,a,b)=>`sheets ${a}${b?' + cover':''}`],
+ [/^(\d+)번째 대지$/, 'Sheet $1'],
+ [/^책등 ([\d.]+)mm$/, 'spine $1mm'],
+ [/^재단 (.+)$/, 'trim $1'],
+ [/^도련 포함 (.+)$/, 'with bleed $1'],
+ [/^PDF 만드는 중 (\d+)\/(\d+)쪽$/, 'Making PDF, page $1 of $2'],
+ [/^PDF (\d+)MB 내려받기를 넘겼습니다$/, 'Handed over the $1MB PDF for download'],
+ [/^본문 (\S+) x (\S+)mm, (\d+)쪽\.$/, 'Text $1 x $2mm, $3 pages.'],
+ [/^표지 (\S+) x (\S+)mm, 2쪽\.$/, 'Cover $1 x $2mm, 2 pages.'],
+ [/^아직 자리 표시로 남은 곳: (.+)\.$/, (m,a)=>`Still placeholders: ${a.split(', ').map(uiW).join(', ')}.`],
+ [/^무선 제본은 등 쪽이 다 펼쳐지지 않습니다\. 안쪽 여백 18mm 이상을 권합니다 \(지금 (.+)\)$/, 'Perfect binding does not open fully at the spine. An inner margin of 18mm or more is recommended (now $1)'],
+ [/^책등이 (.+)로 얇아 무선 제본이 어려울 수 있습니다$/, 'At $1 the spine may be too thin for perfect binding'],
+ [/^(박지수|AV 라이브): (.+) \((.+)\)$/, (m,a,b,c)=>`${a==='박지수'?'Jisoo Park':'AV live'}: ${uiW(b)} (${uiW(c)})`],
+ [/^간지 (\d+) (.+?) (왼쪽|오른쪽)$/, (m,a,b,c)=>`Interleaf ${a} ${b} ${c==='왼쪽'?'left':'right'}`],
+ [/^간지 (\d+) 여백$/, 'Interleaf $1 margin'],
+ [/^간지 (\d+)-(\d+)$/, 'Interleaf $1-$2'],
+ [/^간지 (\d+) (.+)$/, 'Interleaf $1 $2'],
+ [/^(.+) 제목$/, '$1 title'],
+ [/^(.+) 싣기$/, 'Include $1'],
+ [/^불러옴: (.+)\. 위 칸에 이 이름을 적으면 씁니다\.$/, 'Loaded: $1. Type this name in a field above to use it.'],
+ [/^SSS 제1호$/, 'SSS No. 1']
+];
+const UI_TOK = [["박지수 잉크 드로잉", "Jisoo Park ink drawing"], ["박지수 작업", "Jisoo Park work"], ["박지수 컬러", "Jisoo Park colour"], ["박지수 파피루스 디테일", "Jisoo Park papyrus detail"], ["박지수 파피루스", "Jisoo Park papyrus"], ["박지수", "Jisoo Park"], ["AV 라이브", "AV live"], ["파피루스 디테일", "Papyrus detail"], ["파피루스", "Papyrus"], ["컬러", "Colour"], ["상단", "top"], ["하단", "bottom"], ["전체", "whole"], ["(부분)", "(detail)"], ["가로로 돌려 ", "turned sideways, "], ["표4, 책등, 표1을 감싸기", "wrapping cover 4, spine and cover 1"], ["표1, 책등, 표4을 감싸기", "wrapping cover 1, spine and cover 4"], ["앞표지 확대", "front cover, enlarged"], ["뒤표지 확대", "back cover, enlarged"], [", 푸른색", ", blue"], ["한시간총서", "Hansigan series"], ["하프레터", "Half Letter"], ["US 레터", "US Letter"], ["A5 (국판)", "A5 (Gukpan)"], ["신국판", "Singukpan"], ["크라운판", "Crown"], ["46배판", "4x6 double"], ["4x6판", "4x6"], ["정사각", "Square"], ["표1", "Cover 1"], ["표2", "Cover 2"], ["표3", "Cover 3"], ["표4", "Cover 4"]];
+function uiT(s){
+  const k=s.trim(); if(!k || !/[가-힣]/.test(k)) return null;
+  let v=UI_EN[k];
+  if(v==null) for(const [re,f] of UI_RX){ if(re.test(k)){ v=k.replace(re,f); break; } }
+  if(v==null){ let t=k; for(const [a,b] of UI_TOK) t=t.split(a).join(b); if(!/[가-힣]/.test(t)) v=t; }   /* 낱말 단위로 다 바뀔 때만 씁니다 */
+  return v==null ? null : s.replace(k,v);
+}
+/* 정규식 치환 안에서 앞부분을 다시 사전에 맞춰 볼 때 */
+const uiW = s => { const t=uiT(s); return t==null ? s : t; };
+const UI_TXT=new WeakMap(), UI_AT=new WeakMap(), UI_HTML=new WeakMap();
+function uiSwap(o, cur, en, set){
+  if(o && cur!==o.ko && cur!==o.en) o=null;                 /* 앱이 글을 새로 썼으면 다시 잡습니다 */
+  if(!o){ if(!/[가-힣]/.test(cur||'')) return null; const t=uiT(cur); if(t==null) return null; o={ko:cur,en:t}; }
+  const want=en?o.en:o.ko; if(cur!==want) set(want); return o;
+}
+function uiApply(){
+  const en=UI.lang==='en', root=document.getElementById('app');
+  const tw=document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT, { acceptNode:n =>
+    n.nodeType===1 && (n.classList.contains('pg') || n.tagName==='CANVAS' || n.tagName==='STYLE') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  for(let n=tw.currentNode; n; n=tw.nextNode()){
+    if(n.nodeType===3){ const o=uiSwap(UI_TXT.get(n), n.nodeValue, en, v=>{ n.nodeValue=v; }); if(o) UI_TXT.set(n,o); continue; }
+    if(n.dataset && n.dataset.en!=null){
+      let o=UI_HTML.get(n); if(!o){ o={ko:n.innerHTML,en:n.dataset.en}; UI_HTML.set(n,o); }
+      const want=en?o.en:o.ko; if(n.innerHTML!==want){ n.innerHTML=want; if(en) o.en=n.innerHTML; } continue;   /* 브라우저가 다시 적은 모양으로 기억해 되풀이를 막습니다 */
+    }
+    for(const a of ['aria-label','title','placeholder']){ if(!n.hasAttribute(a)) continue;
+      const m=UI_AT.get(n)||{}; const o=uiSwap(m[a], n.getAttribute(a), en, v=>n.setAttribute(a,v)); if(o){ m[a]=o; UI_AT.set(n,m); } }
+  }
+  document.documentElement.lang = en ? 'en' : 'ko';
+  document.title = en ? 'SSS Binding Simulator' : 'SSS 제본 시뮬레이터';
+  document.querySelectorAll('[data-ui]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.ui===UI.lang));
+}
+function uiSet(l){ UI.lang=l; try{ localStorage.setItem('sss-ui',l); }catch(e){} uiApply(); }
+let uiQ=0;
+new MutationObserver(()=>{ if(UI.lang!=='en' || uiQ) return; uiQ=requestAnimationFrame(()=>{ uiQ=0; uiApply(); }); })
+  .observe(document.getElementById('app'), {childList:true, subtree:true, characterData:true});
+uiApply();
 </script>
 
 
