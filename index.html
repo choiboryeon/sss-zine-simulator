@@ -22,7 +22,7 @@
   --on-sound:#2B2B2A; --warn:#E89A7A; --guide:#7CC0E2; color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html,body{height:100%}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 /* 인쇄 파일: 화면에서는 숨기고, 인쇄할 때는 이것만 남깁니다 */
 #printRoot{position:absolute;left:-100000px;top:0}
 #printRoot .pp{position:relative;overflow:hidden;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -48,7 +48,7 @@ h1,h2,h3,p{margin:0}
 
 /* 설정 열 */
 .side{border-right:1px solid var(--rule);padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px;display:flex;flex-direction:column;gap:18px;background:var(--paper)}
-@media (min-width:861px){.side{position:sticky;top:0;height:100vh;overflow:auto}}
+@media (min-width:861px){.side{position:sticky;top:0;height:100vh;overflow:auto;padding-bottom:0}}
 @media (max-width:860px){.side{order:2;border-right:0;border-top:1px solid var(--rule);padding-right:max(16px,env(safe-area-inset-right,0px))}.main{order:1}}
 .brand h1{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.15;text-wrap:balance}
 .brand{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
@@ -118,7 +118,7 @@ h1,h2,h3,p{margin:0}
 
 /* 작업대 */
 .main{min-width:0;display:flex;flex-direction:column}
-.modesw{margin-bottom:6px}
+.modesw{margin-bottom:0}
 /* 디지털 뷰어: PDF를 보듯 쪽을 평평하게 이어 봅니다 */
 /* 시뮬레이터처럼 왼쪽 설정과 상단 막대를 그대로 두고, 작업대 자리에 들어갑니다 */
 #flat{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;--fbg:#2a2a2d;--fink:#e9e6df;background:var(--fbg);color:var(--fink)}
@@ -127,14 +127,14 @@ body.flatm #view{display:none}
 @media (min-width:861px){body.flatm{overflow:hidden}body.flatm .main{height:100vh;height:100dvh}}
 @media (max-width:860px){#flat{flex:none;height:85vh;height:85dvh}}
 #flat.light{--fbg:#e4e1da;--fink:#2b2622}
-#flat .fbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid rgba(127,127,127,.3);font:13px/1.3 var(--ui,system-ui,sans-serif)}
-#flat .fbar button{font:inherit;color:inherit;background:transparent;border:1px solid rgba(127,127,127,.45);border-radius:6px;padding:6px 10px;min-height:34px;cursor:pointer}
+#flat .fbar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:4px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid rgba(127,127,127,.3);font:13px/1.3 var(--ui,system-ui,sans-serif)}
+#flat .fbar button{font:inherit;color:inherit;background:transparent;border:1px solid rgba(127,127,127,.45);border-radius:6px;padding:3px 9px;min-height:28px;cursor:pointer}
 #flat .fbar .seg{display:inline-flex}
 #flat .fbar .seg button{border-radius:0;margin-left:-1px}
 #flat .fbar .seg button:first-child{border-radius:6px 0 0 6px;margin-left:0}
 #flat .fbar .seg button:last-child{border-radius:0 6px 6px 0}
 #flat .fbar button[aria-pressed=true]{background:var(--fink);color:var(--fbg);border-color:var(--fink)}
-#flat .fbar select{font:inherit;color:#2b2622;background:#f4f1ea;border:1px solid rgba(127,127,127,.45);max-width:min(240px,42vw);min-height:34px;border-radius:6px;padding:4px 6px}
+#flat .fbar select{font:inherit;color:#2b2622;background:#f4f1ea;border:1px solid rgba(127,127,127,.45);max-width:min(240px,42vw);min-height:28px;border-radius:6px;padding:2px 6px}
 #flat .fpos{min-width:7em;opacity:.85}
 #flat .fscroll{flex:1;overflow:auto;overscroll-behavior:contain;outline:none;position:relative}
 #flat .fbar button{white-space:nowrap}
@@ -144,13 +144,21 @@ body.flatm #view{display:none}
 #flat .fpg.gap{background:transparent;box-shadow:none}
 #flat .fpg>.pg{position:absolute;left:0;top:0;transform-origin:0 0;box-shadow:none}
 @media (max-width:640px){#flat .fbar{gap:6px}#flat #fDark{display:none}}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule);padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:10px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--rule);padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:10px}
 @media (min-width:861px){.bar{padding-left:22px}}
-.stats{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+.bar{gap:6px}
+.barrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.barrow .modesw{margin:0;flex:none}
+.barrow .modesw button{flex:none;padding:3px 12px;font-size:12.5px}
+.barrow .tabs{flex:1;min-width:0;align-items:center}
+/* 문서 개요: 설정 칸 아래쪽에 작게 붙여 둡니다 */
+.ovw{position:sticky;bottom:0;margin:auto -16px 0;padding:8px 16px 10px;background:var(--paper);border-top:1px solid var(--rule)}
+@media (max-width:860px){.ovw{position:static;margin:0}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px}
 .stat{display:flex;flex-direction:column;min-width:0}
-.stat b{font-family:var(--mono);font-weight:400;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}
-.stat span{font-size:11.5px;color:var(--ink-2)}
-.stat.big b{font-family:var(--display);font-size:34px;line-height:1}
+.stat b{font-family:var(--mono);font-weight:400;font-size:12.5px;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat span{font-size:10.5px;line-height:1.3;color:var(--ink-2)}
+.stat.big b{font-family:var(--mono);font-size:12.5px;line-height:1.25}
 .stat.warn b,.stat.warn span{color:var(--warn)}
 .tabs{display:flex;gap:18px;flex-wrap:wrap}
 .tabs button{background:none;border:0;border-bottom:1px solid transparent;padding:2px 0;cursor:pointer;color:var(--ink-2)}
@@ -663,12 +671,13 @@ body.flatm #view{display:none}
       <p class="hint" data-en="A PDF the size of the format plus 3mm bleed on every side downloads straight away. Each page is baked into an image, so the text cannot be selected. For a PDF with live text, open the &lt;button type=&quot;button&quot; class=&quot;lnk&quot; data-print=&quot;inner&quot;&gt;text&lt;/button&gt; or &lt;button type=&quot;button&quot; class=&quot;lnk&quot; data-print=&quot;cover&quot;&gt;cover&lt;/button&gt; in the print dialog and choose &#x27;Save as PDF&#x27;.">설정한 판형에 사방 도련 3mm를 더한 크기의 PDF를 바로 내려받습니다. 쪽마다 이미지로 굽기 때문에 글자는 선택되지 않습니다. 글자가 살아 있는 PDF가 필요하면 <button type="button" class="lnk" data-print="inner">본문</button>, <button type="button" class="lnk" data-print="cover">표지</button>를 인쇄 창에서 'PDF로 저장'하세요.</p>
       <p class="hint" id="pdfHint"></p>
     </div>
+    <div class="ovw" role="group" aria-label="문서 개요"><div class="stats" id="stats"></div></div>
   </aside>
 
   <main class="main">
     <div class="bar">
-      <div class="stats" id="stats"></div>
       <div id="alerts"></div>
+      <div class="barrow">
       <div class="seg modesw" role="group" aria-label="보기 방식">
         <button data-mode="sim" aria-pressed="true">시뮬레이터</button>
         <button data-mode="flat" aria-pressed="false">디지털 뷰어</button>
@@ -680,6 +689,7 @@ body.flatm #view{display:none}
         <button role="tab" id="tab-sheets" data-v="sheets">인쇄 대지</button>
         <button role="tab" id="tab-fold" data-v="fold">접지 단면</button>
         <span id="status" aria-live="polite"></span>
+      </div>
       </div>
     </div>
     <div class="view" id="view"></div>
@@ -3121,6 +3131,7 @@ const UI_EN = {
 "도련 3mm 포함. 인쇄 창에서 대상은 'PDF로 저장', 여백은 '없음', 배경 그래픽은 켜 주세요.": "Includes 3mm bleed. In the print dialog choose 'Save as PDF', margins 'None', and turn on background graphics.",
 "Claude 안에서 인쇄 창이 뜨지 않으면 GitHub Pages 주소에서 여세요.": "If the print dialog does not open inside Claude, open the GitHub Pages address.",
 "보기 방식": "View mode",
+"문서 개요": "Document overview",
 "시뮬레이터": "Simulator",
 "디지털 뷰어": "Digital viewer",
 "3D 책자": "3D book",
