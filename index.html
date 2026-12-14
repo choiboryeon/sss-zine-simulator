@@ -258,7 +258,8 @@ body.flatm #view{display:none}
 .tx{font-size:var(--fs);line-height:var(--lh);hyphens:var(--hyph,auto);-webkit-hyphens:var(--hyph,auto)}
 .tx{hyphenate-limit-chars:6 3 3;-webkit-hyphenate-limit-before:3;-webkit-hyphenate-limit-after:3}   /* 여섯 글자 넘는 낱말만, 앞뒤로 세 글자씩은 남기고 끊습니다 */
 .tx.en{font-family:var(--F-en)}
-.tx.g2,.tx.ko.g2{font-family:var(--F-g2)}   /* 유령2 발표 원고: HY울릉도B, 장평과 자간은 서체 기본값. 한국어판(.tx.ko)의 본문 서체보다 앞서도록 .tx.ko.g2도 적음 */
+.tx.g2,.tx.ko.g2{font-family:var(--F-g2l)}   /* 유령2 발표 원고: 바탕은 HY울릉도L, 장평과 자간은 서체 기본값. 한국어판(.tx.ko)의 본문 서체보다 앞서도록 .tx.ko.g2도 적음 */
+.tx.g2 b,.pcap.g2 b{font-family:var(--F-g2);font-weight:700;font-synthesis-weight:none;font-synthesis:none}   /* 말로 읽을 때 힘을 주는 구절만 HY울릉도B. 한 굵기뿐인 서체를 가짜로 더 굵히지 않습니다 */
 /* HY울릉도는 웹 폰트로 싣지 않고 보는 컴퓨터에 설치된 것을 씁니다. 파일마다 내부 이름이 달라(L은 한글 이름이 깨져 있음) 영문 이름으로도 찾습니다 */
 @font-face{font-family:'HY울릉도B';src:local('HY울릉도B'),local('HYwulB')}
 @font-face{font-family:'HY울릉도E';src:local('HY울릉도E'),local('H2wulE')}
@@ -376,7 +377,7 @@ body.flatm #view{display:none}
 .tx .sfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5mm 4mm;margin:calc(var(--lh) * .8em) 0 calc(var(--lh) * 1em);break-inside:avoid}
 .tx .sfg figure{margin:0;break-inside:avoid}
 .pcap.lt{color:#3b3530;text-shadow:none}
-.pcap.g2{font-family:var(--F-g2)}   /* 유령2 원고의 사진 설명도 HY울릉도 */
+.pcap.g2{font-family:var(--F-g2l)}   /* 유령2 원고의 사진 설명도 HY울릉도(얇은 체) */
 .pcap{position:absolute;left:7mm;right:7mm;bottom:6mm;color:#fff;font:6.5pt/1.4 var(--F-ko);text-shadow:0 0 2px rgba(0,0,0,.7),0 0 6px rgba(0,0,0,.5);text-align:left}
 .tx .phf .phb{border:.3mm dashed #8a8178;display:flex;align-items:center;justify-content:center;color:#8a8178;font-size:.8em;background:repeating-linear-gradient(135deg,transparent 0 3mm,rgba(0,0,0,.03) 3mm 3.6mm)}
 .tx .sfg img{display:block;width:100%;height:auto}
@@ -573,7 +574,10 @@ body.flatm #view{display:none}
         <label class="fld"><span>영문 제목 <i class="warn" id="fHdW"></i></span><input id="fHd" type="text" list="fontList" autocomplete="off" spellcheck="false"></label>
         <label class="fld"><span>한글 제목 <i class="warn" id="fHdKoW"></i></span><input id="fHdKo" type="text" list="fontList" autocomplete="off" spellcheck="false"></label>
       </div>
-      <label class="fld"><span>유령2 발표 원고 <i class="warn" id="fG2W"></i></span><input id="fG2" type="text" list="fontList" autocomplete="off" spellcheck="false"></label>
+      <div class="row2">
+        <label class="fld"><span>유령2 원고 바탕(얇은 체) <i class="warn" id="fG2LW"></i></span><input id="fG2L" type="text" list="fontList" autocomplete="off" spellcheck="false"></label>
+        <label class="fld"><span>유령2 원고 강조(굵은 체) <i class="warn" id="fG2W"></i></span><input id="fG2" type="text" list="fontList" autocomplete="off" spellcheck="false"></label>
+      </div>
       <datalist id="fontList"></datalist>
       <label class="chk"><input id="koLat" type="checkbox"> 한국어 본문 속 로마자는 영문 본문 서체로</label>
       <label class="fld"><span>글자 <b class="num" id="fsV"></b>pt</span><input id="fs" type="range" min="7.5" max="12" step="0.25"></label>
@@ -739,8 +743,8 @@ function applySize(){
   PW = s[2]||Math.max(60,Math.min(320,+ST.cw||148)); PH = s[3]||Math.max(60,Math.min(420,+ST.ch||210));
   document.documentElement.style.setProperty('--pw',PW+'mm'); document.documentElement.style.setProperty('--ph',PH+'mm');
 }
-const DEF = {dgFill:'#141210', dgOn:'#ffffff', dgInk:'#141210', dgM:6, dgS:1, notes:'page', opPage:'page', foPos:'top', coloPos:'front',size:'urb',cw:115,ch:175,lang:'en',cover:'self',paper:'m100',cal:0.11,ccal:0.26,fs:9.5,lh:1.72,mt:15,mb:15,mi:15,mo:12,tv:23, cred:true, photoSpread:true, bind:'perfect', parts:true, gut:4,start:'page',
-  fEn:'IM Fell DW Pica', fKo:'Nanum Myeongjo', fHd:'IM Fell French Canon', fHdKo:'Nanum Myeongjo', fG2:'HY울릉도B', koLat:false, kolh:0.08, fn:0.78, h2s:1.16, ttl:2, fo:8, rhs:6.5, ind:1.5, align:'justify', hyph:true,
+const DEF = {dgFill:'#141210', dgOn:'#ffffff', dgInk:'#141210', dgM:6, dgS:1, notes:'page', opPage:'page', foPos:'top', coloPos:'front',size:'urb',cw:115,ch:175,lang:'en',cover:'self',paper:'m100',cal:0.11,ccal:0.26,fs:9.5,lh:1.72,mt:15,mb:15,mi:15,mo:12,tv:24, cred:true, photoSpread:true, bind:'perfect', parts:true, gut:4,start:'page',
+  fEn:'IM Fell DW Pica', fKo:'Nanum Myeongjo', fHd:'IM Fell French Canon', fHdKo:'Nanum Myeongjo', fG2:'HY울릉도B', fG2L:'HY울릉도L', koLat:false, kolh:0.08, fn:0.78, h2s:1.16, ttl:2, fo:8, rhs:6.5, ind:1.5, align:'justify', hyph:true,
   order:['pref','hangsi','ghost2','agnes','anikin','aditya','boryeon','rohit','arc'],
   on:{pref:true,hangsi:true,ghost2:true,agnes:false,anikin:true,aditya:true,boryeon:true,rohit:true,arc:true},
   agnesN:4, artPct:10, artSrc:'works', cov1:'cv_wrap_ink', cov4:'cv_back', anikin:'quarter', figs:true, supp:false, toc:true, bios:true, colo:false, guides:false, creep:true, view:'3d', mode:'sim', ft:2, fz:'fit', fdark:true, fat:0, at:0, turn:0, ax:22, ay:-18, zoom:1, focus:'c'};
@@ -748,7 +752,7 @@ let ST = load();
 /* 예전 설정: 판형만 바꾸고 여백은 A5 그대로였다면 한 번 판형에 맞춥니다 */
 if(ST._fit){ delete ST._fit; if(['mt','mb','mi','mo'].every(k=>ST[k]===DEF[k])) fitMargins(); }
 const KEY='sss-a5-sim-2';
-function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ if(!(s.tv>=2)){ ['fs','lh','mt','mb','mi','mo'].forEach(k=>delete s[k]); s.tv=2; } if(!(s.tv>=3)){ delete s.anikin; delete s.artSrc; s.tv=3; } if(!(s.tv>=4)){ s.bind='perfect'; s.tv=4; } if(!(s.tv>=5)){ s.on={...(s.on||{}),agnes:false}; s.tv=5; } if(!(s.tv>=6)){ s.lang='both'; s.tv=6; } if(!(s.tv>=7)){ s.lang='en'; s.tv=7; } if(!(s.tv>=8)){ s._fit=1; s.tv=8; } if(!(s.tv>=9)){ s.notes='page'; s.opPage='page'; s.foPos='top'; s.coloPos='front'; s.tv=9; } if(!(s.tv>=10)){ s.artSrc='avlive'; s.tv=10; } if(!(s.tv>=11)){ s.photoSpread=true; s.tv=11; } if(!(s.tv>=12)){ s.cred=true; s.tv=12; } if(!(s.tv>=13)){ if(s.size==='a5'){ s.size='urb'; s.cw=115; s.ch=175; s._fit=1; } s.tv=13; } if(!(s.tv>=14)){ s.artSrc='mix'; s.tv=14; } if(!(s.tv>=15)){ s.order=['pref',...(s.order||[]).filter(x=>x!=='pref')]; s.colo=false; s.tv=15; } if(!(s.tv>=16)){ s.artSrc='works'; s.cov1='cv_front'; s.cov4='cv_back'; s.tv=16; } if(!(s.tv>=17)){ Object.assign(s,{mt:15,mb:15,mi:15,mo:12}); s.tv=17; } if(!(s.tv>=18)){ s.cov1='cv_wrap'; s.tv=18; } if(!(s.tv>=19)){ if(!s.fG2||s.fG2==='HY울릉도B') s.fG2='동그라미재단B'; s.tv=19; } if(!(s.tv>=20)){ s.cov1='cv_wrap_blue'; s.tv=20; } if(!(s.tv>=21)){ s.fG2='HY울릉도B'; s.tv=21; } if(!(s.tv>=22)){ s.cov1='cv_wrap_ink'; s.tv=22; } if(!(s.tv>=23)){ if(s.fKo==='Gowun Batang') s.fKo='Nanum Myeongjo'; if(s.fHdKo==='Song Myung') s.fHdKo='Nanum Myeongjo'; s.tv=23; } const o={...DEF,...s,on:{...DEF.on,...(s.on||{})}}; o.order=o.order.filter(id=>DEF.order.includes(id)); DEF.order.forEach(id=>{ if(!o.order.includes(id)) o.order.push(id); }); return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); }
+function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ if(!(s.tv>=2)){ ['fs','lh','mt','mb','mi','mo'].forEach(k=>delete s[k]); s.tv=2; } if(!(s.tv>=3)){ delete s.anikin; delete s.artSrc; s.tv=3; } if(!(s.tv>=4)){ s.bind='perfect'; s.tv=4; } if(!(s.tv>=5)){ s.on={...(s.on||{}),agnes:false}; s.tv=5; } if(!(s.tv>=6)){ s.lang='both'; s.tv=6; } if(!(s.tv>=7)){ s.lang='en'; s.tv=7; } if(!(s.tv>=8)){ s._fit=1; s.tv=8; } if(!(s.tv>=9)){ s.notes='page'; s.opPage='page'; s.foPos='top'; s.coloPos='front'; s.tv=9; } if(!(s.tv>=10)){ s.artSrc='avlive'; s.tv=10; } if(!(s.tv>=11)){ s.photoSpread=true; s.tv=11; } if(!(s.tv>=12)){ s.cred=true; s.tv=12; } if(!(s.tv>=13)){ if(s.size==='a5'){ s.size='urb'; s.cw=115; s.ch=175; s._fit=1; } s.tv=13; } if(!(s.tv>=14)){ s.artSrc='mix'; s.tv=14; } if(!(s.tv>=15)){ s.order=['pref',...(s.order||[]).filter(x=>x!=='pref')]; s.colo=false; s.tv=15; } if(!(s.tv>=16)){ s.artSrc='works'; s.cov1='cv_front'; s.cov4='cv_back'; s.tv=16; } if(!(s.tv>=17)){ Object.assign(s,{mt:15,mb:15,mi:15,mo:12}); s.tv=17; } if(!(s.tv>=18)){ s.cov1='cv_wrap'; s.tv=18; } if(!(s.tv>=19)){ if(!s.fG2||s.fG2==='HY울릉도B') s.fG2='동그라미재단B'; s.tv=19; } if(!(s.tv>=20)){ s.cov1='cv_wrap_blue'; s.tv=20; } if(!(s.tv>=21)){ s.fG2='HY울릉도B'; s.tv=21; } if(!(s.tv>=22)){ s.cov1='cv_wrap_ink'; s.tv=22; } if(!(s.tv>=23)){ if(s.fKo==='Gowun Batang') s.fKo='Nanum Myeongjo'; if(s.fHdKo==='Song Myung') s.fHdKo='Nanum Myeongjo'; s.tv=23; } if(!(s.tv>=24)){ s.fG2L='HY울릉도L'; s.tv=24; } const o={...DEF,...s,on:{...DEF.on,...(s.on||{})}}; o.order=o.order.filter(id=>DEF.order.includes(id)); DEF.order.forEach(id=>{ if(!o.order.includes(id)) o.order.push(id); }); return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(ST)); }catch(e){} }
 const P = Object.fromEntries(D.pieces.map(p=>[p.id,p]));
 const L = o => o ? (o[ST.lang] ?? o.ko ?? '') : '';
@@ -1245,7 +1249,7 @@ function polFit(lang,bw,bh,inner,fam){
 function dgHTML(kind,lang,bw,bh){ if(!DG) return ''; return kind==='flow' ? dgFlow(lang,bw,bh) : dgPolicy(lang,bw,bh); }
 
 /* ---------- 글꼴 ---------- */
-const FONTKEYS=['fEn','fKo','fHd','fHdKo','fG2','koLat','kolh','fn','h2s','ttl','fo','rhs','ind','align','hyph','fs','lh'];
+const FONTKEYS=['fEn','fKo','fHd','fHdKo','fG2','fG2L','koLat','kolh','fn','h2s','ttl','fo','rhs','ind','align','hyph','fs','lh'];
 /* Google Fonts에서 불러올 수 있는 서체와 그 굵기, 기울임 묶음. 처음부터 읽어 둔 넷은 비워 둡니다 */
 const FONTS={
   'HY울릉도B':['설치 서체',null],'HY울릉도E':['설치 서체',null],'HY울릉도L':['설치 서체',null],
@@ -1269,17 +1273,18 @@ const FPRE={
   gara:{fEn:'EB Garamond',fKo:'Nanum Myeongjo',fHd:'EB Garamond',fHdKo:'Nanum Myeongjo',koLat:false,fs:9.5,lh:1.5,kolh:0.1,fn:0.8,h2s:1.16,ttl:2,ind:1.5,align:'justify'},
   caslon:{fEn:'Libre Caslon Text',fKo:'Noto Serif KR',fHd:'Libre Caslon Text',fHdKo:'Noto Serif KR',koLat:false,fs:9,lh:1.55,kolh:0.1,fn:0.8,h2s:1.12,ttl:1.9,ind:1.5,align:'justify'}
 };
-/* 컴퓨터마다 같은 서체가 다른 이름으로 설치되므로 알려진 이름을 함께 찾습니다 */
-const G2ALIAS={'동그라미재단B':['동그라미재단B','동그라미재단 B','DonggeuramiB','Donggeurami B','Dongramijaedan B'],'HY울릉도B':['HY울릉도B','HYwulB','HYUlleungdoB'],'HY울릉도E':['HY울릉도E','H2wulE'],'HY울릉도L':['HY울릉도L','H2wulL','HY뿯뢪떵L']};
+/* 컴퓨터마다 같은 서체가 다른 이름으로 설치되므로 알려진 이름을 함께 찾습니다. HY울릉도L은 옛 완성형 문자표만 든 파일(H2wulL)이 많아 브라우저에서 한글이 네모로 나오므로, 유니코드 문자표를 더한 파일의 이름(HYwulL)만 찾습니다 */
+const G2ALIAS={'동그라미재단B':['동그라미재단B','동그라미재단 B','DonggeuramiB','Donggeurami B','Dongramijaedan B'],'HY울릉도B':['HY울릉도B','HYwulB','HYUlleungdoB'],'HY울릉도E':['HY울릉도E','H2wulE'],'HY울릉도L':['HY울릉도L','HYwulL','HYwulL-Unicode']};
 const q=n=>'"'+String(n||'').replace(/["\\]/g,'')+'"';
 function fontStacks(){
   const en=q(ST.fEn||DEF.fEn), ko=q(ST.fKo||DEF.fKo), hd=q(ST.fHd||DEF.fHd), hk=q(ST.fHdKo||DEF.fHdKo);
-  const g=ST.fG2||DEF.fG2, g2=(G2ALIAS[g]||[g]).map(q).join(',')+',"Noto Sans KR",'+ko+',sans-serif';   /* 없으면 Noto Sans KR */
-  return { g2, en:`${en},${ko},Georgia,serif`, ko: ST.koLat ? `${en},${ko},serif` : `${ko},serif`, hd:`${hd},${hk},Georgia,serif`, num:`${en},Georgia,serif` };
+  const stk=g=>(G2ALIAS[g]||[g]).map(q).join(',')+',"Noto Sans KR",'+ko+',sans-serif';   /* 없으면 Noto Sans KR(400과 700) */
+  const g2=stk(ST.fG2||DEF.fG2), g2l=stk(ST.fG2L||DEF.fG2L);
+  return { g2, g2l, en:`${en},${ko},Georgia,serif`, ko: ST.koLat ? `${en},${ko},serif` : `${ko},serif`, hd:`${hd},${hk},Georgia,serif`, num:`${en},Georgia,serif` };
 }
 function applyFontVars(){
   const r=document.documentElement.style, f=fontStacks();
-  r.setProperty('--F-en',f.en); r.setProperty('--F-ko',f.ko); r.setProperty('--F-g2',f.g2); r.setProperty('--F-hd',f.hd); r.setProperty('--F-num',f.num);
+  r.setProperty('--F-en',f.en); r.setProperty('--F-ko',f.ko); r.setProperty('--F-g2',f.g2); r.setProperty('--F-g2l',f.g2l); r.setProperty('--F-hd',f.hd); r.setProperty('--F-num',f.num);
   r.setProperty('--kolh',+ST.kolh||0); r.setProperty('--fn',(+ST.fn||.78)+'em'); r.setProperty('--fnr',+ST.fn||.78);
   r.setProperty('--h2s',(+ST.h2s||1.16)+'em'); r.setProperty('--ttls',(+ST.ttl||2)+'em');
   r.setProperty('--fos',(+ST.fo||8)+'pt'); r.setProperty('--rhs',(+ST.rhs||6.5)+'pt');
@@ -1294,14 +1299,14 @@ function ensureFont(name){
   return new Promise(res=>{ l.onload=l.onerror=()=>res(); document.head.append(l); setTimeout(res,5000); })
     .then(()=>Promise.race([Promise.all([document.fonts.load(`10pt ${q(name)}`,'Aa가'),document.fonts.load(`italic 10pt ${q(name)}`,'Aa')]),new Promise(r=>setTimeout(r,5000))])).catch(()=>{});
 }
-async function ensureFonts(){ await Promise.all([ST.fEn,ST.fKo,ST.fHd,ST.fHdKo,ST.fG2,'Noto Sans KR'].map(ensureFont).concat((G2ALIAS[ST.fG2]||[]).map(n=>document.fonts.load(`10pt ${q(n)}`,'가A').catch(()=>{})))); }
+async function ensureFonts(){ await Promise.all([ST.fEn,ST.fKo,ST.fHd,ST.fHdKo,ST.fG2,ST.fG2L,'Noto Sans KR'].map(ensureFont).concat([ST.fG2,ST.fG2L].flatMap(g=>G2ALIAS[g]||[]).map(n=>document.fonts.load(`10pt ${q(n)}`,'가A').catch(()=>{})))); }
 /* 서체가 실제로 있는지: 대체 글꼴 두 가지와 너비가 모두 같으면 없는 것으로 봅니다 */
 function fontAvail(name){
   if(!name) return false;
   const c=fontAvail.c||(fontAvail.c=document.createElement('canvas').getContext('2d')), t='Hamburgefonstiv 0123 가나다라';
   return ['monospace','serif'].some(fb=>{ c.font=`40px ${fb}`; const a=c.measureText(t).width; c.font=`40px ${q(name)},${fb}`; return Math.abs(c.measureText(t).width-a)>0.5; });
 }
-function fontWarn(){ [['fEn'],['fKo'],['fHd'],['fHdKo'],['fG2']].forEach(([k])=>{ const w=$('#'+k+'W'); if(w) w.textContent = (k==='fG2'&&G2ALIAS[ST.fG2] ? G2ALIAS[ST.fG2].some(fontAvail) : fontAvail(ST[k])) ? '' : '찾지 못함'; }); }
+function fontWarn(){ [['fEn'],['fKo'],['fHd'],['fHdKo'],['fG2'],['fG2L']].forEach(([k])=>{ const w=$('#'+k+'W'); if(w) w.textContent = (/^fG2/.test(k)&&G2ALIAS[ST[k]] ? G2ALIAS[ST[k]].some(fontAvail) : fontAvail(ST[k])) ? '' : '찾지 못함'; }); }
 /* 불러온 폰트 파일은 이 브라우저에 보관해 다음에 열 때도 씁니다 */
 const FDB={ open(){ return new Promise((res,rej)=>{ try{ const r=indexedDB.open('sss-sim-fonts',1); r.onupgradeneeded=()=>r.result.createObjectStore('f'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }catch(e){ rej(e); } }); },
   async put(k,v){ try{ const d=await this.open(); await new Promise(r=>{ const t=d.transaction('f','readwrite'); t.objectStore('f').put(v,k); t.oncomplete=t.onerror=()=>r(); }); }catch(e){} },
@@ -2723,7 +2728,7 @@ function syncControls(){
   applySize(); sizePick();
   const ps=$('#paper'); if(!ps.options.length) ps.innerHTML=PAPERS.map(p=>`<option value="${p[0]}">${p[1]}${p[2]?` (약 ${p[2]}mm)`:''}</option>`).join('');
   ps.value=ST.paper;
-  ['cal','ccal','fs','lh','mt','mb','mi','mo','fEn','fKo','fHd','fHdKo','fG2','kolh','fn','h2s','ttl','fo','rhs','ind','align'].forEach(k=>{ $('#'+k).value=ST[k]; });
+  ['cal','ccal','fs','lh','mt','mb','mi','mo','fEn','fKo','fHd','fHdKo','fG2','fG2L','kolh','fn','h2s','ttl','fo','rhs','ind','align'].forEach(k=>{ $('#'+k).value=ST[k]; });
   ['dgFill','dgOn','dgInk','dgS'].forEach(k=>{ $('#'+k).value=ST[k]; });
   { const m=Object.entries(DGPRE).find(([,v])=>Object.entries(v).every(([k,x])=>String(ST[k]).toLowerCase()===x)); $('#dgPre').value=m?m[0]:''; }
   $('#koLat').checked=!!ST.koLat; $('#hyph').checked=!!ST.hyph;
@@ -2862,7 +2867,7 @@ document.addEventListener('change',e=>{
   else if(['dgFill','dgOn','dgInk'].includes(id)){ ST[id]=t.value; changed(); }
   else if(id==='dgS'){ const v=parseFloat(t.value); ST[id]=isFinite(v)?Math.max(+t.min,Math.min(+t.max,v)):DEF[id]; changed(); }
   else if(id==='fpre'){ const v=FPRE[t.value]; if(v){ Object.assign(ST,v); fontsChanged(); } }
-  else if(['fEn','fKo','fHd','fHdKo','fG2'].includes(id)){ ST[id]=t.value.trim().replace(/^["']|["']$/g,'')||DEF[id]; fontsChanged(); }
+  else if(['fEn','fKo','fHd','fHdKo','fG2','fG2L'].includes(id)){ ST[id]=t.value.trim().replace(/^["']|["']$/g,'')||DEF[id]; fontsChanged(); }
   else if(id==='koLat'||id==='hyph'){ ST[id]=t.checked; fontsChanged(); }
   else if(id==='align'){ ST.align=t.value; fontsChanged(); }
   else if(['kolh','fn','h2s','ttl','fo','rhs','ind'].includes(id)){ const v=parseFloat(t.value); ST[id]=isFinite(v)?Math.max(+t.min,Math.min(+t.max,v)):DEF[id]; fontsChanged(); }
@@ -2982,7 +2987,7 @@ const UI_EN = {
 "한글 본문": "Korean text",
 "영문 제목": "Latin titles",
 "한글 제목": "Korean titles",
-"유령2 발표 원고": "ghost2 talk script",
+"유령2 발표 원고": "ghost2 talk script", "유령2 원고 바탕(얇은 체)": "ghost2 script, body (light)", "유령2 원고 강조(굵은 체)": "ghost2 script, emphasis (bold)",
 "한국어 본문 속 로마자는 영문 본문 서체로": "Set Latin letters in Korean text in the Latin text face",
 "글자": "Size",
 "행간": "Leading",
