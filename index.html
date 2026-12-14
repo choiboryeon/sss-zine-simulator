@@ -1273,8 +1273,8 @@ const FPRE={
   gara:{fEn:'EB Garamond',fKo:'Nanum Myeongjo',fHd:'EB Garamond',fHdKo:'Nanum Myeongjo',koLat:false,fs:9.5,lh:1.5,kolh:0.1,fn:0.8,h2s:1.16,ttl:2,ind:1.5,align:'justify'},
   caslon:{fEn:'Libre Caslon Text',fKo:'Noto Serif KR',fHd:'Libre Caslon Text',fHdKo:'Noto Serif KR',koLat:false,fs:9,lh:1.55,kolh:0.1,fn:0.8,h2s:1.12,ttl:1.9,ind:1.5,align:'justify'}
 };
-/* 컴퓨터마다 같은 서체가 다른 이름으로 설치되므로 알려진 이름을 함께 찾습니다. HY울릉도L은 옛 완성형 문자표만 든 파일(H2wulL)이 많아 브라우저에서 한글이 네모로 나오므로, 유니코드 문자표를 더한 파일의 이름(HYwulL)만 찾습니다 */
-const G2ALIAS={'동그라미재단B':['동그라미재단B','동그라미재단 B','DonggeuramiB','Donggeurami B','Dongramijaedan B'],'HY울릉도B':['HY울릉도B','HYwulB','HYUlleungdoB'],'HY울릉도E':['HY울릉도E','H2wulE'],'HY울릉도L':['HY울릉도L','HYwulL','HYwulL-Unicode']};
+/* 컴퓨터마다 같은 서체가 다른 이름으로 설치되므로 알려진 이름을 함께 찾습니다. HY울릉도L은 옛 완성형 문자표만 든 파일(H2wulL)이 많아 브라우저에서 한글이 네모로 나오므로, 유니코드 문자표를 더한 사본의 이름(HYwulL Unicode)만 찾습니다. 'HY울릉도L'이라는 이름은 깨진 파일과 겹쳐 쓰지 않습니다 */
+const G2ALIAS={'동그라미재단B':['동그라미재단B','동그라미재단 B','DonggeuramiB','Donggeurami B','Dongramijaedan B'],'HY울릉도B':['HY울릉도B','HYwulB','HYUlleungdoB'],'HY울릉도E':['HY울릉도E','H2wulE'],'HY울릉도L':['HYwulL Unicode','HYwulLUnicode']};
 const q=n=>'"'+String(n||'').replace(/["\\]/g,'')+'"';
 function fontStacks(){
   const en=q(ST.fEn||DEF.fEn), ko=q(ST.fKo||DEF.fKo), hd=q(ST.fHd||DEF.fHd), hk=q(ST.fHdKo||DEF.fHdKo);
