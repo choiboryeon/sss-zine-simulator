@@ -74,6 +74,11 @@ h1,h2,h3,p{margin:0}
 .chk{display:flex;gap:8px;align-items:baseline;font-size:13px;cursor:pointer}
 .chk input{accent-color:var(--ink);margin:0;transform:translateY(2px)}
 .hint{font-size:11.5px;color:var(--ink-2);line-height:1.5}
+.pdfprog{display:flex;flex-direction:column;gap:4px;font-size:12px}
+.pdfprog[hidden]{display:none}
+.pdfprog progress{width:100%;height:8px;accent-color:var(--ink)}
+.pdfprog .pdfrow{display:flex;justify-content:space-between;gap:8px;color:var(--ink-2)}
+.pdfprog button{align-self:flex-start;border:1px solid var(--rule);background:none;border-radius:2px;padding:2px 8px;cursor:pointer;font-size:12px}
 .szbtn{display:flex;align-items:center;gap:8px;width:100%;border:1px solid var(--rule);background:var(--sheet);color:var(--sheet-ink);padding:5px 8px;border-radius:2px;cursor:pointer;font-size:13px;text-align:left}
 .szbtn b{font-weight:400;flex:1;min-width:0}
 .szbtn .car{font-size:11px;transition:transform .15s}
@@ -638,7 +643,9 @@ body.flatm #view{display:none}
       <div class="seg" role="group" aria-label="PDF로 내보내기">
         <button id="pdf-inner" data-pdf="inner">본문 PDF</button>
         <button id="pdf-cover" data-pdf="cover">표지 PDF</button>
+        <button id="pdf-all" data-pdf="all">표지+본문 PDF</button>
       </div>
+      <div id="pdfProg" class="pdfprog" hidden><progress id="pdfBar" max="1" value="0"></progress><div class="pdfrow"><span id="pdfMsg"></span><span id="pdfEta"></span></div><button type="button" id="pdfStop">멈추기</button></div>
       <label class="fld"><span>해상도</span><select id="pdfDpi"><option value="300">300dpi (인쇄용)</option><option value="200">200dpi</option><option value="150">150dpi (교정용, 가벼움)</option></select></label>
       <p class="hint" data-en="A PDF the size of the format plus 3mm bleed on every side downloads straight away. Each page is baked into an image, so the text cannot be selected. For a PDF with live text, open the &lt;button type=&quot;button&quot; class=&quot;lnk&quot; data-print=&quot;inner&quot;&gt;text&lt;/button&gt; or &lt;button type=&quot;button&quot; class=&quot;lnk&quot; data-print=&quot;cover&quot;&gt;cover&lt;/button&gt; in the print dialog and choose &#x27;Save as PDF&#x27;.">설정한 판형에 사방 도련 3mm를 더한 크기의 PDF를 바로 내려받습니다. 쪽마다 이미지로 굽기 때문에 글자는 선택되지 않습니다. 글자가 살아 있는 PDF가 필요하면 <button type="button" class="lnk" data-print="inner">본문</button>, <button type="button" class="lnk" data-print="cover">표지</button>를 인쇄 창에서 'PDF로 저장'하세요.</p>
       <p class="hint" id="pdfHint"></p>
@@ -1611,7 +1618,7 @@ function buildPrint(kind){
 function pdfName(kind){
   const sz=(SIZES.find(x=>x[0]===ST.size)||[0,'custom'])[1].replace(/\s+/g,'');
   const ed={both:'합본',en:'영어',ko:'한국어'}[ST.lang]||ST.lang;
-  return kind==='inner' ? `SSS_본문_${ed}_${sz}_${BOOK.pages.length}p` : `SSS_표지_${ed}_${sz}_책등${calc().spine.toFixed(1)}mm`;
+  return kind==='inner' ? `SSS_본문_${ed}_${sz}_${BOOK.pages.length}p` : kind==='all' ? `SSS_표지+본문_${ed}_${sz}_${BOOK.pages.length+4}p` : `SSS_표지_${ed}_${sz}_책등${calc().spine.toFixed(1)}mm`;
 }
 /* 웹 글꼴은 쓰이는 글자 묶음만 그때그때 받아 오므로, 인쇄할 쪽을 다 깐 뒤 글꼴이 다 들어올 때까지 기다립니다 */
 async function fontsSettled(){ for(let i=0;i<3;i++){ await document.fonts.ready; await new Promise(r=>setTimeout(r,250)); } }
@@ -1670,38 +1677,63 @@ async function saveFile(name,blob){
     if(dl){ await dl.save({filename:name,data:blob}); return true; } }catch(e){ if(e && e.code==='declined') return false; }
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.append(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },60000); return true;
 }
-let EXPORTING=false;
+let EXPORTING=false, PDFSTOP=false;
+/* 진행 막대: 버튼 바로 아래에 몇 쪽째인지, 남은 시간이 대략 얼마인지 보여 줍니다 */
+const prog={
+  t0:0,
+  show(){ const b=$('#pdfProg'); if(b) b.hidden=false; this.t0=performance.now(); this.set(0,1,'글꼴 준비 중'); },
+  hide(){ const b=$('#pdfProg'); if(b) b.hidden=true; },
+  set(done,total,msg){ const bar=$('#pdfBar'), m=$('#pdfMsg'), e=$('#pdfEta'), st=$('#status');
+    if(bar){ bar.max=total; bar.value=done; }
+    if(m) m.textContent=msg; if(st) st.textContent=msg;
+    if(e){ const el=(performance.now()-this.t0)/1000, left=done>2&&done<total ? el/done*(total-done) : 0;
+      e.textContent = left>0 ? (left>=90?`남은 시간 약 ${Math.round(left/60)}분`:`남은 시간 약 ${Math.max(5,Math.round(left/5)*5)}초`) : ''; } }
+};
+/* kind: inner(본문), cover(표지 펼침 두 면), all(표1·표2·본문·표3·표4를 한 쪽씩 차례대로) */
 async function exportPDF(kind){
-  if(EXPORTING) return; if(kind==='cover' && !BOOK.cover) return;
-  EXPORTING=true; const st=$('#status'), btns=$$('[data-pdf]'); btns.forEach(b=>b.disabled=true);
+  if(EXPORTING) return; if(kind!=='inner' && !BOOK.cover) return;
+  EXPORTING=true; PDFSTOP=false; const btns=$$('[data-pdf]'); btns.forEach(b=>b.disabled=true); prog.show();
+  await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));   /* 막대가 먼저 그려지게 */
   const dpi=+(($('#pdfDpi')||{}).value||300), pxmm=dpi/25.4, B=BLEED, out=[];
   const mk=(wmm,hmm)=>{ const cv=document.createElement('canvas'); cv.width=Math.round(wmm*pxmm); cv.height=Math.round(hmm*pxmm); const c=cv.getContext('2d'); c.fillStyle='#fff'; c.fillRect(0,0,cv.width,cv.height); return {cv,c,wmm,hmm}; };
   const place=async(S,pg,idx,x,clip)=>{ if(!pg) return; const r=await bakePage(pg,idx,Math.round(PW*pxmm)); if(r.bw) await drawBleed(S.c,pxmm,r.bw,pg,x,clip); else if(r.fill){ S.c.fillStyle=r.fill; S.c.fillRect(clip[0]*pxmm,0,(clip[1]-clip[0])*pxmm,S.cv.height); } S.c.drawImage(r.cv,x*pxmm,B*pxmm,PW*pxmm,PH*pxmm); };
+  const push=async S=>out.push({wmm:S.wmm,hmm:S.hmm,pw:S.cv.width,ph:S.cv.height,jpeg:await toJpeg(S.cv)});
+  /* 표지 두 면(바깥: 표4·책등·표1, 안쪽: 표2·표3)을 도련까지 펼친 시트로 */
+  const coverSheets=async()=>{
+    const sp=PERF()?calc().spine:0, C=BOOK.cover, W=2*PW+sp+2*B;
+    const O=mk(W,PH+2*B), ww=WRAP();
+    if(ww){ const g=wrapGeom(ww), im=await artSource(ww); O.c.fillStyle=ww.bg; O.c.fillRect(0,0,O.cv.width,O.cv.height); if(im) O.c.drawImage(im,(B+g.ix)*pxmm,(B+g.iy)*pxmm,g.iw*pxmm,g.ih*pxmm);
+      if(sp>0){ const sa=spineArt(sp,PH,pxmm,'none'); O.c.drawImage(sa,(B+PW)*pxmm,B*pxmm,sp*pxmm,PH*pxmm); } }
+    else { await place(O,C[3],null,B,[0,B+PW]); await place(O,C[0],null,B+PW+sp,[B+PW+sp,W]); }
+    if(sp>0 && !ww){ O.c.fillStyle=coverBg(); O.c.fillRect((B+PW)*pxmm,0,sp*pxmm,O.cv.height); const sa=spineArt(sp,PH,pxmm); O.c.drawImage(sa,(B+PW)*pxmm,B*pxmm,sp*pxmm,PH*pxmm); }
+    const I=mk(W,PH+2*B); await place(I,C[1],null,B,[0,B+PW]); await place(I,C[2],null,B+PW+sp,[B+PW+sp,W]);
+    return {O,I,W};
+  };
+  /* 펼친 표지 시트에서 한 쪽(도련 포함)을 잘라 냅니다. left: 왼쪽 쪽이면 true */
+  const slice=(S,left)=>{ const T=mk(PW+2*B,PH+2*B), x=left?0:S.cv.width-T.cv.width; T.c.drawImage(S.cv,x,0,T.cv.width,T.cv.height,0,0,T.cv.width,T.cv.height); return T; };
   try{
     await fontsSettled();
-    if(kind==='inner'){
-      const P=BOOK.pages;
-      for(let i=0;i<P.length;i++){ if(st) st.textContent=`PDF 만드는 중 ${i+1}/${P.length}쪽`;
-        const S=mk(PW+2*B,PH+2*B); await place(S,P[i],i+1,B,[0,PW+2*B]);
-        out.push({wmm:S.wmm,hmm:S.hmm,pw:S.cv.width,ph:S.cv.height,jpeg:await toJpeg(S.cv)}); }
-    } else {
-      const sp=PERF()?calc().spine:0, C=BOOK.cover, W=2*PW+sp+2*B;
-      if(st) st.textContent='표지 PDF 만드는 중';
-      const O=mk(W,PH+2*B), ww=WRAP();
-      if(ww){ const g=wrapGeom(ww), im=await artSource(ww); O.c.fillStyle=ww.bg; O.c.fillRect(0,0,O.cv.width,O.cv.height); if(im) O.c.drawImage(im,(B+g.ix)*pxmm,(B+g.iy)*pxmm,g.iw*pxmm,g.ih*pxmm);
-        if(sp>0){ const sa=spineArt(sp,PH,pxmm,'none'); O.c.drawImage(sa,(B+PW)*pxmm,B*pxmm,sp*pxmm,PH*pxmm); } }
-      else { await place(O,C[3],null,B,[0,B+PW]); await place(O,C[0],null,B+PW+sp,[B+PW+sp,W]); }
-      if(sp>0 && !ww){ O.c.fillStyle=coverBg(); O.c.fillRect((B+PW)*pxmm,0,sp*pxmm,O.cv.height); const sa=spineArt(sp,PH,pxmm); O.c.drawImage(sa,(B+PW)*pxmm,B*pxmm,sp*pxmm,PH*pxmm); }
-      out.push({wmm:W,hmm:PH+2*B,pw:O.cv.width,ph:O.cv.height,jpeg:await toJpeg(O.cv)});
-      const I=mk(W,PH+2*B); await place(I,C[1],null,B,[0,B+PW]); await place(I,C[2],null,B+PW+sp,[B+PW+sp,W]);
-      out.push({wmm:W,hmm:PH+2*B,pw:I.cv.width,ph:I.cv.height,jpeg:await toJpeg(I.cv)});
+    const P=BOOK.pages, total = kind==='inner' ? P.length : kind==='cover' ? 2 : P.length+4;
+    let done=0; const step=msg=>prog.set(done,total,msg);
+    let CS=null;
+    if(kind!=='inner'){ step('표지 만드는 중'); CS=await coverSheets(); }
+    if(kind==='cover'){ await push(CS.O); done++; await push(CS.I); done++; }
+    if(kind==='all'){ await push(slice(CS.O,false)); await push(slice(CS.I,true)); done+=2; }   /* 표1, 표2 */
+    if(kind!=='cover'){
+      for(let i=0;i<P.length;i++){ if(PDFSTOP) throw {stop:1}; step(`PDF 만드는 중 ${i+1}/${P.length}쪽`);
+        const S=mk(PW+2*B,PH+2*B); await place(S,P[i],i+1,B,[0,PW+2*B]); await push(S); done++; }
     }
+    if(kind==='all'){ await push(slice(CS.I,false)); await push(slice(CS.O,true)); done+=2; }   /* 표3, 표4 */
     RHOST.innerHTML='';
-    if(st) st.textContent='PDF 묶는 중';
+    prog.set(total,total,'PDF 묶는 중'); await new Promise(r=>setTimeout(r,30));
     const blob=pdfBlob(out), ok=await saveFile(pdfName(kind)+`_${dpi}dpi.pdf`,blob);
-    if(st) st.textContent= ok ? `PDF ${(blob.size/1048576).toFixed(0)}MB 내려받기를 넘겼습니다` : '내려받기를 취소했습니다';
-  }catch(e){ console.error(e); if(st) st.textContent='PDF를 만들지 못했습니다: '+(e&&e.message||e); }
-  finally{ EXPORTING=false; btns.forEach(b=>b.disabled=false); window.__pdfLast=out.length; }
+    prog.set(total,total, ok ? `PDF ${(blob.size/1048576).toFixed(0)}MB 내려받기를 넘겼습니다` : '내려받기를 취소했습니다');
+    setTimeout(()=>{ if(!EXPORTING) prog.hide(); },6000);
+  }catch(e){ RHOST.innerHTML='';
+    if(e&&e.stop){ prog.set(0,1,'내보내기를 멈췄습니다'); }
+    else { console.error(e); prog.set(0,1,'PDF를 만들지 못했습니다: '+(e&&e.message||e)); }
+    setTimeout(()=>{ if(!EXPORTING) prog.hide(); },6000); }
+  finally{ EXPORTING=false; btns.forEach(b=>b.disabled=false); pdfHint(); window.__pdfLast=out.length; }
 }
 /* 내보내기 전에 남은 자리 표시를 알려 줍니다 */
 function pdfHint(){
@@ -1711,7 +1743,7 @@ function pdfHint(){
   if(k.cover) left.push('표지 그림'); if(k.cover4) left.push('뒤표지'); if(k.score) left.push(`스코어 ${k.score}쪽`);
   if(k.art && !worksMode()) left.push(`간지 ${k.art}쪽`);
   const sb=BOOK.pages.reduce((a,p)=>a+(p.frag?p.frag.querySelectorAll('.sbox').length:0),0); if(sb) left.push(`소리 자리 ${sb}곳`);
-  $('#pdf-cover').disabled=!BOOK.cover;
+  $('#pdf-cover').disabled=!BOOK.cover||EXPORTING; $('#pdf-all').disabled=!BOOK.cover||EXPORTING; $('#pdf-inner').disabled=EXPORTING;
   el.innerHTML = `본문 ${PW+2*B} x ${PH+2*B}mm, ${c.N}쪽. `+(BOOK.cover?`표지 ${(2*PW+(PERF()?c.spine:0)+2*B).toFixed(1)} x ${PH+2*B}mm, 2쪽. `:'')
     + `도련 3mm 포함. 인쇄 창에서 대상은 'PDF로 저장', 여백은 '없음', 배경 그래픽은 켜 주세요.`
     + (left.length?`<br>아직 자리 표시로 남은 곳: ${left.join(', ')}.`:'')
@@ -2794,6 +2826,7 @@ document.addEventListener('click',e=>{
   else if(t.id==='fDark'){ ST.fdark=!ST.fdark; save(); renderFlat(ST.fat); }
   else if(t.dataset.mv){ const i=ST.order.indexOf(t.dataset.id), j=i+(+t.dataset.mv); [ST.order[i],ST.order[j]]=[ST.order[j],ST.order[i]]; changed(); const b=$(`[data-id="${t.dataset.id}"][data-mv="${t.dataset.mv}"]`); if(b&&!b.disabled) b.focus(); }
   else if(t.dataset.pdf){ exportPDF(t.dataset.pdf); }
+  else if(t.id==='pdfStop'){ PDFSTOP=true; }
   else if(t.dataset.print){ printPDF(t.dataset.print); }
   else if(t.id==='reset'){ const v=ST.view; ST=JSON.parse(JSON.stringify(DEF)); delete ST._fit; ST.view=v; changed(); }   /* 기본 여백: 위 15, 아래 15, 안쪽 15, 바깥 12mm */
 });
@@ -2991,6 +3024,11 @@ const UI_EN = {
 "PDF로 내보내기": "Export PDF",
 "본문 PDF": "Text PDF",
 "표지 PDF": "Cover PDF",
+"표지+본문 PDF": "Cover + text PDF",
+"멈추기": "Stop",
+"글꼴 준비 중": "Preparing fonts",
+"표지 만드는 중": "Making cover",
+"내보내기를 멈췄습니다": "Export stopped",
 "해상도": "Resolution",
 "300dpi (인쇄용)": "300dpi (for print)",
 "150dpi (교정용, 가벼움)": "150dpi (proofs, lighter)",
@@ -3119,6 +3157,8 @@ const UI_RX = [
  [/^재단 (.+)$/, 'trim $1'],
  [/^도련 포함 (.+)$/, 'with bleed $1'],
  [/^PDF 만드는 중 (\d+)\/(\d+)쪽$/, 'Making PDF, page $1 of $2'],
+ [/^남은 시간 약 (\d+)분$/, 'About $1 min left'],
+ [/^남은 시간 약 (\d+)초$/, 'About $1 s left'],
  [/^PDF (\d+)MB 내려받기를 넘겼습니다$/, 'Handed over the $1MB PDF for download'],
  [/^본문 (\S+) x (\S+)mm, (\d+)쪽\.$/, 'Text $1 x $2mm, $3 pages.'],
  [/^표지 (\S+) x (\S+)mm, 2쪽\.$/, 'Cover $1 x $2mm, 2 pages.'],
