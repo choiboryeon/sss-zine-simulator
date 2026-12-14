@@ -94,7 +94,6 @@ window.DATA.hires={
 "arc/launch_3874": "img/launch_3874.jpg",
 "arc/launch_6925": "img/launch_6925.jpg",
 "arc/launch_9976": "img/launch_9976.jpg",
-"arc/launch_12773": "img/launch_12773.jpg",
 "arc/busan_2087": "img/busan_2087.jpg",
 "arc/gv_both": "img/gv_both.jpg",
 "arc/busan_3399": "img/busan_3399.jpg",
