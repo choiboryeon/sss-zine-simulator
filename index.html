@@ -286,7 +286,7 @@ body.flatm #view{display:none}
 /* 글 제목 쪽: 제목만 따로 한 쪽에 둡니다 */
 .opp{display:flex;flex-direction:column}
 .fr.opp .op{padding-top:calc(var(--ph) * .22);margin:0}
-.tx .op-mk{display:block;height:15mm;width:auto;margin:0 0 7mm}   /* 제목 쪽 새 울대 도식: 이름 줄 위에 작게 */
+.tx .op-mk{display:block;height:15mm;width:auto;margin:0 auto 7mm}   /* 제목 쪽 새 울대 도식: 이름 줄 위에 작게, 가운데 */
 .fr.opp .op-mk{margin-top:-22mm}   /* 따로 선 제목 쪽에서는 위 여백 안쪽으로 올려 제목 자리를 그대로 둡니다 */
 .fr.opp .op-t{font-size:calc(var(--ttls,2em) * 1.15)}
 .fr.opp .op-meta{margin-top:1.4em;font-size:.86em;line-height:1.45;color:#57504a;text-indent:0;text-align:left;max-width:80%}   /* 발표 제목 쪽의 출처 설명 */
@@ -325,6 +325,7 @@ body.flatm #view{display:none}
 .pg.r .fnb{left:var(--mi);right:var(--mo)}
 .pg.v .fnb{left:var(--mo);right:var(--mi)}
 .fnb,#FB{font-size:calc(var(--fs) * var(--fnr,.78));line-height:1.45}
+#FB.ko{line-height:calc(var(--lh) + var(--kolh,.08))}   /* 쪽 아래 각주 상자는 한국어에서 .tx.ko의 행간을 따르므로, 높이를 잴 때도 같게(어긋나면 본문이 각주 선에 붙습니다) */
 .fnb .fr0,#FB .fr0{width:100%;border-top:.15mm solid #8a8178;margin-bottom:.55em}
 .fnb p,#FB p{text-align:left}
 .fnb p,#FB p{margin:0 0 .25em;padding-left:1.6em;text-indent:-1.6em;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
@@ -800,7 +801,7 @@ function bodyBlocks(arr, notes){   /* notes: 측면 각주를 모을 객체. 없
     if(b.img && /^hangsi_fig\/(flow|policy)_/.test(b.img) && D.dg){ const k=b.img.match(/(flow|policy)/)[1];
       out.push({k:'full',kind:'dg',dg:k,lang:ST.lang,defer:1,label:k==='flow'?'도판: 아포페니아 연산 흐름':'도판: 회계정책'}); continue; }
     if(b.img){ const f=D.figs[b.img]; if(!f) continue; const lg=b.legend&&D.figs[b.legend];
-      out.push({k:'fig',float:1,src:f.src,w:f.w,h:f.h,key:b.img,cap:(b.cap?inl(b.cap):'')+(lg?`<img class="lg" alt="" data-fig="${b.legend}" src="${lg.src}">`:'')}); continue; }
+      out.push({k:'fig',float:1,src:f.src,w:f.w,h:f.h,key:b.img,fw:b.fw,cap:(b.cap?inl(b.cap):'')+(lg?`<img class="lg" alt="" data-fig="${b.legend}" src="${lg.src}">`:'')}); continue; }
   }
   /* 글 끝 각주 목록은 본문에 이어 쓰지 않고 새 쪽에서 시작합니다(제목 '주'가 있으면 제목부터) */
   { const ni=out.findIndex(o=>o.k==='notes'); if(ni>0){ const at = /^h[234]$/.test(out[ni-1].k) ? ni-1 : ni; if(at>0) out.splice(at,0,{k:'pb',nb:1}); } }
@@ -844,7 +845,7 @@ function paperBlocks(){
 function opener(id){
   const p=P[id];
   const mk=(D.marks||{})[id];   /* 글마다 다른 새 울대 도식(웹진의 글머리 표식) */
-  return {k:'op',html:`${mk?`<img class="op-mk" src="${mk.src}" alt="" style="aspect-ratio:${mk.w}/${mk.h}">`:''}<p class="op-by">${L(p.name)}</p><h1 class="op-t">${L(p.title)}</h1>`,keep:1};
+  return {k:'op',html:`${mk?`<img class="op-mk" data-mk="${id}" src="${mk.src}" alt="" style="aspect-ratio:${mk.w}/${mk.h}">`:''}<p class="op-by">${L(p.name)}</p><h1 class="op-t">${L(p.title)}</h1>`,keep:1};
 }
 let ART=[]; let NOTES={};
 /* 박지수 작업. spread는 두 쪽에 걸쳐 펼침면으로, single은 한 쪽에 놓습니다 */
@@ -870,6 +871,7 @@ const artList = () => ST.artSrc==='works' ? ARTSETS.works : [];
 /* 스펙트로그램도 3D 쪽 그림에 바로 쓸 수 있게 미리 풀어 둡니다 */
 const SNDIMG = Object.fromEntries(Object.entries(D.snd||{}).map(([k,g])=>{ const i=new Image(); i.src=g.src; return [k,i]; }));
 /* 3D 쪽 그림을 그릴 때 바로 쓸 수 있게 미리 풀어 둡니다 */
+const MKIMG = Object.fromEntries(Object.entries(D.marks||{}).map(([k,w])=>{ const i=new Image(); i.src=w.src; return [k,i]; }));   /* 제목 쪽 새 울대 도식 */
 const LOGOIMG = Object.fromEntries(Object.entries(D.logos||{}).map(([k,w])=>{ const i=new Image(); i.src=w.src; return [k,i]; }));
 const ARTIMG = Object.fromEntries(ALLART.map(w=>{ const i=new Image(); i.src=w.src; return [w.id,i]; }));
 const worksMode = () => ST.artSrc!=='pct' && artList().length>0;
@@ -989,7 +991,7 @@ function make(b){
     case 'fn': e=document.createElement('p'); e.className='note-fn flush'; e.style.cssText='font-size:var(--fn,.78em);line-height:1.55;text-align:left;'+(b.cls?'margin-top:1.2em;padding-top:.5em;border-top:.2mm solid #b5ada3':''); e.innerHTML=b.html; break;
     case 'sbox': e=document.createElement('div'); e.className='sbox'; e.style.height=(b.n>2?Math.ceil(b.n/2)*18:24)+'mm'; e.textContent=b.html; break;
     case 'bio': e=document.createElement('p'); e.className='bio'; e.innerHTML=b.html; break;
-    case 'fig': e=document.createElement('figure'); e.innerHTML=`<img alt="" width="${b.w}" height="${b.h}"${b.key?` data-fig="${b.key}"`:''} src="${b.src}">${b.cap?`<figcaption>${b.cap}</figcaption>`:''}`; break;
+    case 'fig': e=document.createElement('figure'); e.innerHTML=`<img alt="" width="${b.w}" height="${b.h}"${b.key?` data-fig="${b.key}"`:''}${b.fw?` style="width:${(b.fw*100).toFixed(1)}%"`:''} src="${b.src}">${b.cap?`<figcaption>${b.cap}</figcaption>`:''}`; break;
     case 'tbl': e=document.createElement('figure'); e.className='tb'; e.innerHTML=b.html; break;
     case 'sfg': e=document.createElement('div'); e.className='sfg'; e.innerHTML=b.html; break;
     case 'phf': e=document.createElement('figure'); e.className='phf'; e.innerHTML=`<div class="phb" style="aspect-ratio:${(1/b.r).toFixed(3)}"><span>도판 자리</span></div><figcaption>${b.html}</figcaption>`; break;
@@ -1052,7 +1054,7 @@ function fnUpdate(){
   if(key===FNKEY) return; FNKEY=key;
   if(!ns.length){ M.style.paddingBottom=''; return; }
   const FB=$('#FB'); FB.className='tx '+(M.lang||TL()); FB.innerHTML=fnHTML(ns,FNMAP);
-  M.style.paddingBottom=(FB.offsetHeight+lineH()*0.6)+'px';
+  M.style.paddingBottom=(FB.offsetHeight+lineH()*0.8)+'px';   /* 본문과 각주 선 사이 */
 }
 function fnHTML(ns,map){ return '<div class="fr0"></div>'+ns.map(n=>`<p><b>${n}.</b>${map[n]}</p>`).join(''); }
 /* 조판 규칙(판형, 글자 크기, 분량과 상관없이 늘 적용)
@@ -1253,7 +1255,7 @@ const FONTKEYS=['fEn','fKo','fHd','fHdKo','fG2','fG2L','koLat','kolh','fn','h2s'
 /* Google Fonts에서 불러올 수 있는 서체와 그 굵기, 기울임 묶음. 처음부터 읽어 둔 넷은 비워 둡니다 */
 const FONTS={
   'HY울릉도B':['설치 서체',null],'HY울릉도E':['설치 서체',null],'HY울릉도L':['설치 서체',null],
-  'IM Fell DW Pica':['영문 세리프',null],'IM Fell French Canon':['영문 세리프',null],
+  'IM Fell DW Pica':['영문 세리프',null],'Instrument Serif':['영문 세리프(표지 제목)','ital@0;1'],'IM Fell French Canon':['영문 세리프',null],
   'EB Garamond':['영문 세리프','ital,wght@0,400;0,700;1,400'],'Cormorant Garamond':['영문 세리프','ital,wght@0,400;0,700;1,400'],
   'Libre Caslon Text':['영문 세리프','ital,wght@0,400;0,700;1,400'],'Libre Baskerville':['영문 세리프','ital,wght@0,400;0,700;1,400'],
   'Crimson Pro':['영문 세리프','ital,wght@0,400;0,700;1,400'],'Source Serif 4':['영문 세리프','ital,wght@0,400;0,700;1,400'],
@@ -1299,7 +1301,7 @@ function ensureFont(name){
   return new Promise(res=>{ l.onload=l.onerror=()=>res(); document.head.append(l); setTimeout(res,5000); })
     .then(()=>Promise.race([Promise.all([document.fonts.load(`10pt ${q(name)}`,'Aa가'),document.fonts.load(`italic 10pt ${q(name)}`,'Aa')]),new Promise(r=>setTimeout(r,5000))])).catch(()=>{});
 }
-async function ensureFonts(){ await Promise.all([ST.fEn,ST.fKo,ST.fHd,ST.fHdKo,ST.fG2,ST.fG2L,'Noto Sans KR'].map(ensureFont).concat([ST.fG2,ST.fG2L].flatMap(g=>G2ALIAS[g]||[]).map(n=>document.fonts.load(`10pt ${q(n)}`,'가A').catch(()=>{})))); }
+async function ensureFonts(){ await Promise.all([ST.fEn,ST.fKo,ST.fHd,ST.fHdKo,ST.fG2,ST.fG2L,'Noto Sans KR','Instrument Serif'].map(ensureFont).concat([ST.fG2,ST.fG2L].flatMap(g=>G2ALIAS[g]||[]).map(n=>document.fonts.load(`10pt ${q(n)}`,'가A').catch(()=>{})))); }
 /* 서체가 실제로 있는지: 대체 글꼴 두 가지와 너비가 모두 같으면 없는 것으로 봅니다 */
 function fontAvail(name){
   if(!name) return false;
@@ -1532,11 +1534,47 @@ const COV4 = () => WRAP() || ARTMAP[ST.cov4];
 /* 표4 왼쪽 마름질선을 원점으로 한 그림의 자리(mm). 도련까지 덮도록 맞춥니다 */
 function wrapGeom(w){ const sp=PERF()?calc().spine:0, Wt=2*PW+sp, B=BLEED, k=Math.max((Wt+2*B)/w.w,(PH+2*B)/w.h), iw=w.w*k, ih=w.h*k;
   return {sp, Wt, iw, ih, ix:(Wt-iw)/2, iy:(PH-ih)/2}; }
-function coverImg(id, front){
-  const w=ARTMAP[id], k=Math.max(PW/w.w, PH/w.h), dark=coverDark(w.bg);
-  let iw=w.w*k, ih=w.h*k, x=(PW-iw)/2, y=(PH-ih)/2;
+/* 표지 그림이 쪽(재단) 안에 놓이는 자리(mm). 감싸는 그림은 표4, 책등, 표1에 걸쳐 한 장으로 */
+function coverGeom(w, front){
+  const k=Math.max(PW/w.w, PH/w.h); let iw=w.w*k, ih=w.h*k, x=(PW-iw)/2, y=(PH-ih)/2;
   if(w.wrap){ const g=wrapGeom(w); iw=g.iw; ih=g.ih; y=g.iy; x = front ? g.ix-(PW+g.sp) : g.ix; }
-  return `<div class="full cover art" style="background:${w.bg}"><img src="${w.src}" data-art="${w.id}" alt="" style="left:${x.toFixed(2)}mm;top:${y.toFixed(2)}mm;width:${iw.toFixed(2)}mm;height:${ih.toFixed(2)}mm"></div>`;   /* SSS 로고는 책등에만 */
+  return {x,y,iw,ih};
+}
+function coverImg(id, front){
+  const w=ARTMAP[id], {x,y,iw,ih}=coverGeom(w,front), t=front?coverTitleURL(w):'';
+  return `<div class="full cover art" style="background:${w.bg}"><img src="${w.src}" data-art="${w.id}" alt="" style="left:${x.toFixed(2)}mm;top:${y.toFixed(2)}mm;width:${iw.toFixed(2)}mm;height:${ih.toFixed(2)}mm">${t?`<img class="cvt" src="${t}" alt="System for Subsonic Skills" style="left:0;top:0;width:${PW}mm;height:${PH}mm">`:''}</div>`;
+}
+/* 표지 제목: WESS+ 포스터(SSS_카드뉴스_통합.ai)와 같은 Instrument Serif, 괄호 없이 세 줄.
+   글자가 드로잉의 검은 선과 겹치는 곳은 흰색, 나머지는 드로잉 색(w.ink). 어두운 바탕 표지에서는 흰색 */
+const CT={font:'"Instrument Serif"', lines:['System for','Subsonic','Skills'], side:12, bottom:20, lead:0.9};
+const ctReady = () => [...document.fonts].some(f=>/Instrument Serif/.test(f.family) && f.style==='normal' && f.status==='loaded');
+/* T: 글자만 그린 캔버스. art(ctx)는 같은 크기 캔버스에 같은 자리로 그림을 그립니다. 그림이 없으면 한 가지 색 */
+function knockText(T, w, art){
+  const W=T.width, H=T.height, o=document.createElement('canvas'); o.width=W; o.height=H; const oc=o.getContext('2d');
+  if(w && coverDark(w.bg)){ oc.drawImage(T,0,0); oc.globalCompositeOperation='source-in'; oc.fillStyle='#ffffff'; oc.fillRect(0,0,W,H); return o; }
+  const td=T.getContext('2d').getImageData(0,0,W,H).data;
+  let kd=null; if(art){ const K=document.createElement('canvas'); K.width=W; K.height=H; const kc=K.getContext('2d',{willReadFrequently:true}); kc.fillStyle=(w&&w.bg)||'#fff'; kc.fillRect(0,0,W,H); try{ art(kc); kd=kc.getImageData(0,0,W,H).data; }catch(e){ kd=null; } }
+  const od=oc.createImageData(W,H), Dd=od.data, [ir,ig,ib]=hexRgb((w&&w.ink)||'#141210');
+  for(let i=3;i<td.length;i+=4){ const a=td[i]; if(!a) continue;
+    let m=0; if(kd){ const L=.299*kd[i-3]+.587*kd[i-2]+.114*kd[i-1]; m = L<=90 ? 1 : L>=140 ? 0 : (140-L)/50; }   /* 검은 선일수록 흰색 쪽으로 */
+    Dd[i-3]=ir+(255-ir)*m; Dd[i-2]=ig+(255-ig)*m; Dd[i-1]=ib+(255-ib)*m; Dd[i]=a; }
+  oc.putImageData(od,0,0); return o;
+}
+/* 표1 크기(재단) 캔버스에 제목. pxmm: mm당 픽셀, im: 그 자리에 깔린 그림 */
+function coverTitle(w, pxmm, im){
+  const W=Math.round(PW*pxmm), H=Math.round(PH*pxmm), T=document.createElement('canvas'); T.width=W; T.height=H; const c=T.getContext('2d',{willReadFrequently:true});
+  c.font=`100px ${CT.font}`; const wm=Math.max(...CT.lines.map(t=>c.measureText(t).width)), fs=100*(PW-2*CT.side)*pxmm/wm;
+  c.font=`${fs}px ${CT.font}`; c.textAlign='center'; c.textBaseline='alphabetic'; c.fillStyle='#000';
+  const base=H-CT.bottom*pxmm, n=CT.lines.length; CT.lines.forEach((t,i)=>c.fillText(t,W/2,base-(n-1-i)*fs*CT.lead));
+  const g=coverGeom(w,true); return knockText(T, w, im ? k=>k.drawImage(im,g.x*pxmm,g.y*pxmm,g.iw*pxmm,g.ih*pxmm) : null);
+}
+const CTCACHE=new Map(); let CTWAIT=false;
+function coverTitleURL(w){
+  if(!ctReady()){ if(!CTWAIT){ CTWAIT=true; ensureFont('Instrument Serif').then(()=>document.fonts.load(`40px ${CT.font}`)).then(()=>{ CTWAIT=false; if(ctReady()) draw(); }); } return ''; }
+  const im=ARTIMG[w.id]; if(!(im&&im.complete&&im.naturalWidth)){ if(im) im.addEventListener('load',()=>draw(),{once:true}); return ''; }
+  const key=[w.id,PW,PH,PERF()?calc().spine:0].join('|');
+  if(!CTCACHE.has(key)) CTCACHE.set(key, coverTitle(w,12,im).toDataURL('image/png'));
+  return CTCACHE.get(key);
 }
 const hexRgb = h => ((h||'#fff').match(/[0-9a-f]{2}/gi)||['ff','ff','ff']).map(x=>parseInt(x,16));
 const FADE = 0.3;   /* 맞닿은 쪽 그라데이션 너비(쪽 너비 비율) */
@@ -1720,7 +1758,8 @@ async function exportPDF(kind){
     const sp=PERF()?calc().spine:0, C=BOOK.cover, W=2*PW+sp+2*B;
     const O=mk(W,PH+2*B), ww=WRAP();
     if(ww){ const g=wrapGeom(ww), im=await artSource(ww); O.c.fillStyle=ww.bg; O.c.fillRect(0,0,O.cv.width,O.cv.height); if(im) O.c.drawImage(im,(B+g.ix)*pxmm,(B+g.iy)*pxmm,g.iw*pxmm,g.ih*pxmm);
-      if(sp>0){ const sa=spineArt(sp,PH,pxmm,'none'); O.c.drawImage(sa,(B+PW)*pxmm,B*pxmm,sp*pxmm,PH*pxmm); } }
+      if(sp>0){ const sa=spineArt(sp,PH,pxmm,'none'); O.c.drawImage(sa,(B+PW)*pxmm,B*pxmm,sp*pxmm,PH*pxmm); }
+      if(ctReady()) O.c.drawImage(coverTitle(ww,pxmm,im),(B+PW+sp)*pxmm,B*pxmm); }
     else { await place(O,C[3],null,B,[0,B+PW]); await place(O,C[0],null,B+PW+sp,[B+PW+sp,W]); }
     if(sp>0 && !ww){ O.c.fillStyle=coverBg(); O.c.fillRect((B+PW)*pxmm,0,sp*pxmm,O.cv.height); const sa=spineArt(sp,PH,pxmm); O.c.drawImage(sa,(B+PW)*pxmm,B*pxmm,sp*pxmm,PH*pxmm); }
     const I=mk(W,PH+2*B); await place(I,C[1],null,B,[0,B+PW]); await place(I,C[2],null,B+PW+sp,[B+PW+sp,W]);
@@ -2026,16 +2065,15 @@ function spineArt(sp, h, s, bg){
   const bare = bg==='none'; bg = bare ? coverBg() : (bg || coverBg());   /* 'none': 그림 없이 로고와 제목만(PDF에서 감싸는 그림 위에 얹을 때) */
   const W=Math.max(2,Math.round(sp*s)), H=Math.round(h*s), cv=document.createElement('canvas'); cv.width=W; cv.height=H;
   const c=cv.getContext('2d'); if(!bare){ c.fillStyle=bg; c.fillRect(0,0,W,H); }
-  const ww=WRAP(); if(ww && !bare){ const g=wrapGeom(ww), u=h/PH, im=ARTIMG[ww.id]; if(im && im.complete && im.naturalWidth) c.drawImage(im,(g.ix-PW)*u*s,g.iy*u*s,g.iw*u*s,g.ih*u*s); }
-  const top=14*s, L=Math.min(h*0.26, sp*0.7*1300/535)*s, lh=L*535/1300;
-  if(MARKIMG.complete && MARKIMG.naturalWidth && L>2){
-    const t=document.createElement('canvas'); t.width=Math.round(L); t.height=Math.max(1,Math.round(lh)); const tc=t.getContext('2d');
-    tc.drawImage(MARKIMG,0,0,t.width,t.height); tc.globalCompositeOperation='source-in'; tc.fillStyle=(ww&&ww.logo) || (coverDark(bg)?'#ffffff':'#141210'); tc.fillRect(0,0,t.width,t.height);   /* 푸른 표지에서 로고는 웹사이트 사운드 스니펫의 노란색 */
-    c.save(); c.translate(W/2, top+L/2); c.rotate(Math.PI/2); c.drawImage(t,-L/2,-lh/2,L,lh); c.restore();
-  }
-  const fs=Math.min(2.6, sp*0.32)*s;
-  if(fs>=4){ c.save(); c.translate(W/2, top+L+7*s); c.rotate(Math.PI/2); c.fillStyle=coverDark(bg)?'#ffffff':'#141210'; c.textBaseline='middle';
-    c.font=`${fs}px ${fontStacks().hd}`; c.fillText('System for Subsonic Skills',0,0); c.restore(); }
+  const ww=WRAP(), u=h/PH, g=ww&&wrapGeom(ww), imA=ww&&ARTIMG[ww.id], artOk=imA&&imA.complete&&imA.naturalWidth;
+  const drawArt = artOk ? k=>k.drawImage(imA,(g.ix-PW)*u*s,g.iy*u*s,g.iw*u*s,g.ih*u*s) : null;
+  if(drawArt && !bare) drawArt(c);
+  /* 로고 없이 제목만. 표지 제목과 같은 Instrument Serif, 검은 선 위는 흰색 */
+  const fs=Math.min(5, sp*0.42)*u*s;
+  if(fs>=4){ const T=document.createElement('canvas'); T.width=W; T.height=H; const tc=T.getContext('2d',{willReadFrequently:true});
+    tc.translate(W/2, 14*u*s); tc.rotate(Math.PI/2); tc.fillStyle='#000'; tc.textBaseline='middle';
+    tc.font=`${fs}px ${CT.font},${fontStacks().hd}`; tc.fillText('System for Subsonic Skills',0,0);
+    c.drawImage(knockText(T, ww||ARTMAP[ST.cov1]||null, drawArt),0,0); }
   return cv;
 }
 /* 무선: 표지 한 장을 펼친 모습. 바깥면은 표4 | 책등 | 표1, 안쪽면은 표2 | 책등 | 표3 */
@@ -2361,7 +2399,7 @@ function rasterPage(x,opts={}){
       if(pl && lst && lst!=='none'){ const n=(pl.tagName==='OL'?(pl.start||1):1)+[...pl.children].filter(x=>x.tagName==='LI').indexOf(e), size=parseFloat(cs.fontSize)*Z, lh=(parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.4)*Z;
         c.save(); c.font=`${cs.fontStyle} ${cs.fontWeight} ${size}px ${cs.fontFamily}`; c.fillStyle='#141210'; c.textAlign='right'; c.textBaseline='alphabetic';
         c.fillText(pl.tagName==='OL'?n+'.':'•', r.x-size*0.45, r.y+lh/2+size*0.36); c.restore(); } }
-    if(e.tagName==='IMG'){ const im=e.dataset.top ? TOPIMG[e.dataset.top] : e.dataset.art ? ARTIMG[e.dataset.art] : e.dataset.snd ? SNDIMG[e.dataset.snd] : e.dataset.logo ? LOGOIMG[e.dataset.logo] : e; if(im && im.complete && im.naturalWidth){ try{ c.drawImage(im,r.x,r.y,r.w,r.h); }catch(_){} } }
+    if(e.tagName==='IMG'){ const im=e.dataset.top ? TOPIMG[e.dataset.top] : e.dataset.art ? ARTIMG[e.dataset.art] : e.dataset.snd ? SNDIMG[e.dataset.snd] : e.dataset.logo ? LOGOIMG[e.dataset.logo] : e.dataset.mk ? MKIMG[e.dataset.mk] : e; if(im && im.complete && im.naturalWidth){ try{ c.drawImage(im,r.x,r.y,r.w,r.h); }catch(_){} } }
     [['Top',r.x,r.y,r.x+r.w,r.y],['Bottom',r.x,r.y+r.h,r.x+r.w,r.y+r.h],['Left',r.x,r.y,r.x,r.y+r.h],['Right',r.x+r.w,r.y,r.x+r.w,r.y+r.h]].forEach(([s,x1,y1,x2,y2])=>{
       const w=parseFloat(cs['border'+s+'Width']); const st=cs['border'+s+'Style']; if(!w||st==='none'||st==='hidden') return;
       c.strokeStyle=cs['border'+s+'Color']; c.lineWidth=w*Z; c.setLineDash(st==='dashed'?[w*3,w*2]:st==='dotted'?[w,w*1.6]:[]);
