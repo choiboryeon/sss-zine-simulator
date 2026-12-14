@@ -834,7 +834,10 @@ let ART=[]; let NOTES={};
 /* 간지는 박지수 작업만 씁니다(컬러 드로잉과 파피루스 작업을 번갈아). AV 라이브 이미지는 프로젝트 아카이브의 《7》(공간 힘) 섹션에만 놓습니다. 표지는 박지수 작업을 안쪽만 잘라 확대한 것 */
 /* 박지수 간지의 투명한 배경은 웹진(웹사이트)의 파란색으로 채웁니다 */
 const ZINE_BLUE='#304396';
-const ARTSETS = { works:(D.art||[]).map(w=>({...w,pbg:ZINE_BLUE})), avlive:(D.avlive||[]), cover:(D.cover||[]) };
+/* 박지수 파피루스 작업(p_)은 간지에 쓰지 않고 《아홉 개의 숲》 기록에 사진처럼 놓습니다. 오려 낸 그림은 투명한 채로 종이 위에 여백을 두고, 나무 바탕 사진은 쪽을 채웁니다 */
+const isPap = w => /^p_/.test(w.id);
+const PAPIRUS = (D.art||[]).filter(isPap).map(w=>({...w,photo:1}));
+const ARTSETS = { works:(D.art||[]).filter(w=>!isPap(w)).map(w=>({...w,pbg:ZINE_BLUE})), avlive:(D.avlive||[]), cover:(D.cover||[]) };
 /* 아카이브 사진(전시 전경, 2bpencil 기록)은 펼침면 두 쪽을 여백 없이 채웁니다 */
 /* 유령2 발표 이미지 가운데 원본 이미지(page 표시)는 한 쪽을 여백 없이 채우고, 오려 낸 그림과 화면 캡처는 본문 속 도판으로 둡니다 */
 /* 발표 도판(bc_)과 아디탸 슬라이드(as7/)도 같습니다. 다만 넓은 도판(spread 표시)은 펼침면에 여백을 두고 종이 바탕에 놓습니다 */
@@ -842,7 +845,7 @@ const PHOTOS = Object.entries(D.figs||{}).filter(([k,f])=>/^(arc|as7)\//.test(k)
   ({id:k,src:f.src,w:f.w,h:f.h,mode:f.page?'single':'spread',bleed:f.spread?0:1,bg:f.bg||(f.spread?'#fcfbf8':'#111'),photo:1}));
 /* 《아홉 개의 숲》 탐험 사진: 아카이브 사진처럼 가로는 펼침면 두 쪽을, 세로는 한 쪽을 도련까지 채웁니다 */
 const FOREST = (D.forest||[]).map(f=>({...f,photo:1}));
-const ALLART = [...ARTSETS.works, ...ARTSETS.avlive, ...ARTSETS.cover, ...PHOTOS, ...FOREST];
+const ALLART = [...ARTSETS.works, ...ARTSETS.avlive, ...ARTSETS.cover, ...PHOTOS, ...FOREST, ...PAPIRUS];
 const ARTMAP = Object.fromEntries(ALLART.map(w=>[w.id,w]));
 /* 섞기: 표지에 쓰지 않은 AV 라이브 이미지 사이에 박지수 작업을 고르게 끼워 넣습니다 */
 const noCov = L => L.filter(w=>w.id!==ST.cov1 && w.id!==ST.cov4);
