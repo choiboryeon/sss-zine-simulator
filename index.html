@@ -833,7 +833,7 @@ const ARTSETS = { works:(D.art||[]).map(w=>({...w,pbg:ZINE_BLUE})), avlive:(D.av
 /* 발표 도판(bc_)과 아디탸 슬라이드(as7/)도 같습니다. 다만 넓은 도판(spread 표시)은 펼침면에 여백을 두고 종이 바탕에 놓습니다 */
 const PHOTOS = Object.entries(D.figs||{}).filter(([k,f])=>/^(arc|as7)\//.test(k) && (/^(arc\/(g2i|bc)_|as7\/)/.test(k) ? (f.page||f.spread) : f.w>f.h)).map(([k,f])=>
   ({id:k,src:f.src,w:f.w,h:f.h,mode:f.page?'single':'spread',bleed:f.spread?0:1,bg:f.bg||(f.spread?'#fcfbf8':'#111'),photo:1}));
-/* 《아홉 개의 숲》 탐험 사진: 아카이브에서 격자 쪽(kind 'grid')으로 여러 장씩 모아 놓습니다 */
+/* 《아홉 개의 숲》 탐험 사진: 아카이브 사진처럼 가로는 펼침면 두 쪽을, 세로는 한 쪽을 도련까지 채웁니다 */
 const FOREST = (D.forest||[]).map(f=>({...f,photo:1}));
 const ALLART = [...ARTSETS.works, ...ARTSETS.avlive, ...ARTSETS.cover, ...PHOTOS, ...FOREST];
 const ARTMAP = Object.fromEntries(ALLART.map(w=>[w.id,w]));
@@ -848,21 +848,6 @@ const ARTIMG = Object.fromEntries(ALLART.map(w=>{ const i=new Image(); i.src=w.s
 const worksMode = () => ST.artSrc!=='pct' && artList().length>0;
 /* 작업을 글 사이에 차례로 나눠 넣습니다. 작업이 간격보다 적으면 앞에서부터 채웁니다 */
 function worksPlan(gaps){ const L=artList(), a=Array.from({length:gaps},()=>[]); L.forEach((w,i)=>{ if(gaps) a[Math.floor(i*gaps/L.length)].push(w.id); }); return a; }   /* 글 사이 간지 쪽수. ART[g]는 g번째 글 뒤 */
-/* 사진 격자 쪽: 사진 비율을 지키며 줄마다 너비를 꽉 채우고(줄 높이는 쪽 높이의 약 1/3.4), 쪽에 들어가는 만큼 줄을 쌓습니다. 단위 mm */
-function gridPages(ids, cap, label){
-  const m=Math.max(ST.mi,ST.mo), W=PW-2*m, H=PH-ST.mt-ST.mb, g=2.5, th=H/3.4, ar=id=>ARTMAP[id].w/ARTMAP[id].h;
-  const hOf=r=>(W-g*(r.length-1))/r.reduce((a,id)=>a+ar(id),0), rows=[]; let row=[];
-  ids.filter(id=>ARTMAP[id]).forEach(id=>{ const h0=row.length?hOf(row):Infinity, h1=hOf([...row,id]);
-    if(h1<=th){ if(row.length && Math.abs(h0-th)<Math.abs(h1-th)){ rows.push({ids:row,h:h0}); row=[id]; } else { rows.push({ids:[...row,id],h:h1}); row=[]; } }
-    else row.push(id); });
-  if(row.length) rows.push({ids:row,h:Math.min(th,hOf(row)),last:1});
-  const pages=[]; let cur=[], y=0;
-  rows.forEach(r=>{ if(cur.length && y+r.h>H+.01){ pages.push(cur); cur=[]; y=0; } cur.push({...r,y}); y+=r.h+g; });
-  if(cur.length) pages.push(cur);
-  return pages.map((rs,i)=>{ const cells=[];
-    rs.forEach(r=>{ let x=m; r.ids.forEach(id=>{ const w=r.h*ar(id); cells.push({id,x,y:ST.mt+r.y,w,h:r.h}); x+=w+g; }); });
-    return {k:'full',kind:'grid',cells,cap:i===0?cap:'',label:`${label} ${i+1}`}; });
-}
 function sections(){
   const ko = ST.lang==='ko', S=[]; NOTES={};
   if(ST.toc){
@@ -908,9 +893,6 @@ function sections(){
             /* 발표 원고는 제목(과 출처 설명)을 따로 한 쪽에 세우고 원고는 다음 쪽에서 시작합니다 */
             const top=[]; if(src[0]&&src[0].h3){ top.push({k:'full',kind:'talkop',lang:lg,op:{h3:src[0].h3,meta:src[1]&&src[1].meta||''},label:'발표 제목'}); src=src.slice(src[1]&&src[1].meta?2:1); }
             S.push({id,start:top.length?'recto':'page',blocks:top.concat(bodyBlocks(src)),lang:lg,nk:`${id}:${ci}:${lg}`,rh:rhOf(c,lg),cls:c.tk?undefined:'g2',tk:(c.tk&&lg===L0[0])?c.tk:undefined}); } }
-        else if(c.grid){ const lg=L0[0]; ST.lang=lg;   /* 탐험 사진 격자: 한 번만 넣고 캡션은 첫 쪽에 */
-          const cp=c.cap?(both?`${c.cap.ko} / ${c.cap.en}`:(c.cap[lg]||c.cap.ko)):'';
-          S.push({id,start:'page',blocks:gridPages(c.grid,cp,'탐험 사진'),lang:lg,nk:`${id}:${ci}`,rh:rhOf(c,lg)}); }
         else if(c.i){ const lg=L0[0]; ST.lang=lg;
           const cap=x=>!x?'':both?`${x.ko} / ${x.en}`:(x[lg]||x.ko);
           S.push({id,start:'page',blocks:bodyBlocks(c.i.map(b=>({...b,cap:cap(b.cap)}))),lang:lg,nk:`${id}:${ci}`,rh:rhOf(c,lg)}); }
@@ -1381,7 +1363,7 @@ function paginate(){
       if(b.k==='full' && b.defer){
         const grp = b.spread ? [0,1].map(h=>({kind:'art',sec:sec.id,cls:sec.cls,label:b.label,work:b.work,half:h,cap:h===0?b.cap:''})) : [{kind:b.kind,sec:sec.id,cls:sec.cls,label:b.label,dg:b.dg,lang:b.lang,work:b.work,cap:b.cap}];
         pendFull.push(grp); if(!cur) flushPend(false); continue; }
-      if(b.k==='full'){ close(); flushDef(sec); push({kind:b.kind,sec:sec.id,label:b.label,work:b.work,half:b.half,pid:b.pid,lang:b.lang,part:b.part,op:b.op,cells:b.cells,cap:b.kind==='grid'?b.cap:undefined}); continue; }
+      if(b.k==='full'){ close(); flushDef(sec); push({kind:b.kind,sec:sec.id,label:b.label,work:b.work,half:b.half,pid:b.pid,lang:b.lang,part:b.part,op:b.op}); continue; }
       if(!cur){ open(sec); if(firstPage){ cur.first=true; firstPage=false; } }
       let node=make(b), guard=0; if(b.keep || /\bmeta\b/.test(b.cls||'')) node.dataset.keep='1';
       while(guard++<4000){
@@ -1738,9 +1720,6 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
   } else if(pg.kind==='art' && pg.work){
     { const aw=ARTMAP[pg.work], pb=aw&&(aw.bleed?aw.bg:aw.pbg); h+=`<div class="full art"${pb?` style="background:${pb}"`:''}>${artImg(pg)}${pg.fade?`<div class="fade" style="${pg.fade.side==='r'?'right':'left'}:0;width:${(FADE*100).toFixed(1)}%;background:${fadeCss(pg.fade)}"></div>`:''}</div>`;
       if(pg.cap) h+=`<div class="pcap keepc${aw&&!coverDark(pb||'#fcfbf8')?' lt':''}${pg.cls==='g2'?' g2':''}">${pg.cap}</div>`; }   /* 밝은 바탕에서는 캡션을 잉크색으로 */
-  } else if(pg.kind==='grid'){
-    h+=`<div class="full art">${(pg.cells||[]).map(c=>{ const w=ARTMAP[c.id]; return w?`<img src="${w.src}" data-art="${w.id}" alt="" style="left:${c.x.toFixed(2)}mm;top:${c.y.toFixed(2)}mm;width:${c.w.toFixed(2)}mm;height:${c.h.toFixed(2)}mm">`:''; }).join('')}</div>`;
-    if(pg.cap) h+=`<div class="pcap keepc lt">${pg.cap}</div>`;
   } else if(pg.kind==='art' && worksMode()){   /* 간지 여백: 박지수 간지와 같은 파란 바탕 */
     h+=`<div class="full art" style="background:${ZINE_BLUE}"></div>`;
   } else if(pg.kind==='art'){
