@@ -165,7 +165,7 @@ body.flatm #view{display:none}
 .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
 #status{font-size:12px;color:var(--ink-2);margin-left:auto}
 .alert{font-size:12.5px;color:var(--warn);border-left:2px solid var(--warn);padding-left:8px}
-.view{background:var(--desk);flex:1;padding-block:22px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.view{background:var(--desk);flex:1;padding-block:16px 22px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 @media (min-width:861px){.view{padding-left:22px}}
 
 /* 펼침면 */
@@ -1953,6 +1953,8 @@ function calc(){
 
 /* ---------- 화면 ---------- */
 const V=$('#view');
+/* 요소 윗선부터 창 아래 끝까지 남은 높이(위쪽 띠가 얇아진 만큼 뷰어가 커집니다) */
+const fillH = (el, pad) => window.innerHeight - (el.getBoundingClientRect().top + window.scrollY) - pad;
 function renderStats(){
   pdfHint();
   const c=calc(), ko=ST.lang==='ko';
@@ -1997,7 +1999,7 @@ function renderSpread(){
      <div class="stage"><div class="scaler" id="sc"></div></div>${ST.guides?'<div class="legend"><span><i style="border:1px dashed var(--guide)"></i>본문</span><span><i style="border:1px dotted #c0392b"></i>안전선</span><span><i style="background:var(--bleed)"></i>도련</span></div>':''}`;
   const sp=spreadEl(pair), sc=$('#sc'); sc.append(sp);
   const w=(2*PW+6)*MM, h=(PH+6)*MM;
-  const avail=V.clientWidth - 2*16, availH=Math.max(320, window.innerHeight - 260);
+  const avail=V.clientWidth - 2*16, availH=Math.max(320, fillH(sc, ST.guides?52:22));
   const s=Math.min(avail/w, availH/h, 1.2);
   sp.style.transform=`scale(${s})`; sc.style.width=w*s+'px'; sc.style.height=h*s+'px';
   $('#prev').onclick=()=>{ ST.at--; save(); renderSpread(); };
@@ -2517,7 +2519,7 @@ function render3D(){
       <span id="texst" style="font-size:12px;color:var(--ink-2);margin-left:auto"></span></div>
     <div class="scene" id="scene"></div>`;
   const host=$('#scene');
-  const W0=host.clientWidth, H0=Math.max(360,Math.min(window.innerHeight-250,820));
+  const W0=host.clientWidth, H0=Math.max(360, fillH(host, 22));   /* 화면 아래 끝까지 채웁니다 */
   host.style.height=H0+'px';
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); renderer.setSize(W0,H0);
