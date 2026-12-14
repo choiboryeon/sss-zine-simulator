@@ -256,6 +256,7 @@ body.flatm #view{display:none}
 
 /* 본문 조판 */
 .tx{font-size:var(--fs);line-height:var(--lh);hyphens:var(--hyph,auto);-webkit-hyphens:var(--hyph,auto)}
+.tx{hyphenate-limit-chars:6 3 3;-webkit-hyphenate-limit-before:3;-webkit-hyphenate-limit-after:3}   /* 여섯 글자 넘는 낱말만, 앞뒤로 세 글자씩은 남기고 끊습니다 */
 .tx.en{font-family:var(--F-en)}
 .tx.g2,.tx.ko.g2{font-family:var(--F-g2)}   /* 유령2 발표 원고: HY울릉도B, 장평과 자간은 서체 기본값. 한국어판(.tx.ko)의 본문 서체보다 앞서도록 .tx.ko.g2도 적음 */
 /* HY울릉도는 웹 폰트로 싣지 않고 보는 컴퓨터에 설치된 것을 씁니다. 파일마다 내부 이름이 달라(L은 한글 이름이 깨져 있음) 영문 이름으로도 찾습니다 */
@@ -361,6 +362,7 @@ body.flatm #view{display:none}
 .tx figure{margin:calc(var(--lh) * 1em) 0;break-inside:avoid}
 .tx figure img{display:block;width:100%;height:auto;margin:0 auto;mix-blend-mode:multiply}
 .tx figcaption{font-size:.76em;line-height:1.5;margin-top:.45em;text-align:left;color:#3b3530}
+.tx figcaption,.pcap,.tx .nh{hyphens:manual;-webkit-hyphens:manual}   /* 왼끝 맞춤 캡션과 인용 저자 이름은 하이픈으로 끊지 않습니다 */
 .tx figure.tb{font-size:.95em}
 .tx figure img.lg{width:60%;margin:.4em 0 0;mix-blend-mode:multiply}
 .tx .quote{margin:calc(var(--lh) * 1em) 0 calc(var(--lh) * 1em) 0;padding-left:1em;border-left:.6pt solid currentColor;font-size:.92em}   /* 인용구: 문단 앞에 세로선 */
@@ -992,7 +994,17 @@ function make(b){
     default: e=document.createElement('div'); e.innerHTML=b.html;
   }
   $$('a',e).forEach(a=>{a.removeAttribute('href');});
+  typoFix(e);
   return e;
+}
+/* 줄바꿈 다듬기: 각주 번호가 앞 글자와 떨어져 다음 줄 첫머리로 가지 않게 하고,
+   본문 인용의 저자 이름(○○ et al.), DOI, 웹 주소는 하이픈으로 끊지 않습니다 */
+function typoFix(e){
+  e.querySelectorAll('sup').forEach(s=>{ const p=s.previousSibling; if(p && p.nodeType===3 && /\S$/.test(p.data)) p.data+='\u2060'; });
+  const tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT), hits=[];
+  const RX=/[A-Z][a-zà-ÿ]{4,}(?= et al)|\b10\.\d{4,9}\/[^\s<]+|https?:\/\/[^\s<]+|\bwww\.[^\s<]+/g;   /* 인용 저자 이름, DOI, 주소 */
+  for(let t=tw.nextNode();t;t=tw.nextNode()){ RX.lastIndex=0; if(RX.test(t.data) && !t.parentElement.closest('.nh')) hits.push(t); }
+  hits.forEach(t=>{ const f=document.createElement('span'); f.innerHTML=t.data.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(RX,'<span class="nh">$&</span>'); t.replaceWith(...f.childNodes); });
 }
 /* 2부 제목 쪽 아래의 작은 차례: 아카이브의 행사와 그 안의 발표 */
 function arcTocHTML(){
@@ -1567,13 +1579,13 @@ function credHTML(){
   const ids=ST.order.filter(id=>ST.on[id] && P[id] && P[id].bio);
   const T={
     ko:{h:'크레딧', p:'SSS(System for Subsonic Skills)<br>아음속 기량을 위한 시스템',
-      rows:[['기획 총괄, 사운드 디자인','최보련'],['호기심 에이전트 개발','아디탸 슈클라'],['아트워크','박지수'],['제작 및 설치','최주원'],['영상 기록 및 실시간 송출','2bpencil'],['영상 편집','박재형'],['마스터링 및 녹취','vegetable wife'],['장소','Wess+(서울), 공간 힘(부산)'],['웹사이트','systemforsubsonicskills.com']],
-      f:'단편영화 〈7〉', frows:[['감독','주민경'],['가은 역 배우','김가은'],['PD','오예슬'],['타입 디자인','전수빈'],['음악','최보련, 아디탸 슈클라']],
+      rows:[['기획 총괄, 사운드 디자인','최보련'],['호기심 에이전트 개발','아디탸 슈클라'],['아트웍(사진과 회화)','박지수'],['제작 및 설치','최주원'],['영상 기록 및 실시간 송출','2bpencil'],['영상 편집','박재형'],['마스터링 및 녹취','vegetable wife'],['장소','Wess+(서울), 공간 힘(부산)'],['웹사이트','systemforsubsonicskills.com']],
+      f:'단편영화 〈7〉', frows:[['감독','주민경'],['가은 역 배우','김가은'],['PD','오예슬'],['타입 디자인','전수빈'],['음악','최보련, 아디탸 슈클라'],['영상 편집','박재형'],['마스터링','vegetable wife']],
       z:'SSS 진 Vol.1', zrows:[['필자',ids.map(id=>P[id].plain.ko).join(', ')],['디자인','최보련'],['발행처','System for Subsonic Skills'],['발행일','2026.12.15']],
       sup:'이 책과 SSS 프로젝트는 예술경영지원센터 아트코리아랩의 2026 AI 창제작 프로젝트 지원사업으로 만들어졌습니다.', logo:'예술경영지원센터, 아트코리아랩 로고 자리'},
     en:{h:'Credits', p:'SSS (System for Subsonic Skills)',
-      rows:[['Concept and sound design','Boryeon Choi'],['Curiosity agent development','Aditya Shukla'],['Artwork','Jisu Park'],['Fabrication and installation','Joowon Choi'],['Video documentation and live streaming','2bpencil'],['Video editing','Jaehyung Park'],['Mastering and recording','vegetable wife'],['Venues','Wess+ (Seoul), Gonggan Him (Busan)'],['Website','systemforsubsonicskills.com']],
-      f:'Short film <i>7</i>', frows:[['Director','Minkyeong Joo'],['Cast (Gaeun)','Gaeun Kim'],['Producer','Yeseul Oh'],['Type design','Subin Jeon'],['Music','Boryeon Choi, Aditya Shukla']],
+      rows:[['Concept and sound design','Boryeon Choi'],['Curiosity agent development','Aditya Shukla'],['Artwork (photography and painting)','Jisu Park'],['Fabrication and installation','Joowon Choi'],['Video documentation and live streaming','2bpencil'],['Video editing','Jaehyung Park'],['Mastering and recording','vegetable wife'],['Venues','Wess+ (Seoul), Gonggan Him (Busan)'],['Website','systemforsubsonicskills.com']],
+      f:'Short film <i>7</i>', frows:[['Director','Minkyeong Joo'],['Cast (Gaeun)','Gaeun Kim'],['Producer','Yeseul Oh'],['Type design','Subin Jeon'],['Music','Boryeon Choi, Aditya Shukla'],['Video editing','Jaehyung Park'],['Mastering','vegetable wife']],
       z:'SSS Zine Vol. 1', zrows:[['Contributors',ids.map(id=>P[id].plain.en).join(', ')],['Design','Boryeon Choi'],['Publisher','System for Subsonic Skills'],['Published','15 December 2026']],
       sup:'This book and the SSS project were supported by the 2026 Arts Korea Lab AI Creative Production Project Support Program of the Korea Arts Management Service.', logo:'Logo area: Korea Arts Management Service, Arts Korea Lab'}
   };
@@ -2992,7 +3004,7 @@ const UI_EN = {
 "불러온 파일": "Loaded files",
 "순서": "Order",
 "간지": "Interleaves",
-"박지수 작업": "Jisoo Park works",
+"박지수 작업": "Jisu Park works",
 "비율로 자리만": "Placeholders by ratio",
 "간지 %": "Interleaves %",
 "스코어 쪽수": "Score pages",
@@ -3130,7 +3142,7 @@ const UI_EN = {
 "앞부분": "Front matter",
 "뒷부분": "Back matter",
 "부 제목": "Part title",
-"박지수 간지": "Jisoo Park interleaves",
+"박지수 간지": "Jisu Park interleaves",
 "이 펼침면 보기": "Show this spread",
 "밀림": "Creep"
 };
@@ -3165,7 +3177,7 @@ const UI_RX = [
  [/^아직 자리 표시로 남은 곳: (.+)\.$/, (m,a)=>`Still placeholders: ${a.split(', ').map(uiW).join(', ')}.`],
  [/^무선 제본은 등 쪽이 다 펼쳐지지 않습니다\. 안쪽 여백 18mm 이상을 권합니다 \(지금 (.+)\)$/, 'Perfect binding does not open fully at the spine. An inner margin of 18mm or more is recommended (now $1)'],
  [/^책등이 (.+)로 얇아 무선 제본이 어려울 수 있습니다$/, 'At $1 the spine may be too thin for perfect binding'],
- [/^(박지수|AV 라이브): (.+) \((.+)\)$/, (m,a,b,c)=>`${a==='박지수'?'Jisoo Park':'AV live'}: ${uiW(b)} (${uiW(c)})`],
+ [/^(박지수|AV 라이브): (.+) \((.+)\)$/, (m,a,b,c)=>`${a==='박지수'?'Jisu Park':'AV live'}: ${uiW(b)} (${uiW(c)})`],
  [/^간지 (\d+) (.+?) (왼쪽|오른쪽)$/, (m,a,b,c)=>`Interleaf ${a} ${b} ${c==='왼쪽'?'left':'right'}`],
  [/^간지 (\d+) 여백$/, 'Interleaf $1 margin'],
  [/^간지 (\d+)-(\d+)$/, 'Interleaf $1-$2'],
@@ -3175,7 +3187,7 @@ const UI_RX = [
  [/^불러옴: (.+)\. 위 칸에 이 이름을 적으면 씁니다\.$/, 'Loaded: $1. Type this name in a field above to use it.'],
  [/^SSS 제1호$/, 'SSS No. 1']
 ];
-const UI_TOK = [["박지수 잉크 드로잉", "Jisoo Park ink drawing"], ["박지수 작업", "Jisoo Park work"], ["박지수 컬러", "Jisoo Park colour"], ["박지수 파피루스 디테일", "Jisoo Park papyrus detail"], ["박지수 파피루스", "Jisoo Park papyrus"], ["박지수", "Jisoo Park"], ["AV 라이브", "AV live"], ["파피루스 디테일", "Papyrus detail"], ["파피루스", "Papyrus"], ["컬러", "Colour"], ["상단", "top"], ["하단", "bottom"], ["전체", "whole"], ["(부분)", "(detail)"], ["가로로 돌려 ", "turned sideways, "], ["표4, 책등, 표1을 감싸기", "wrapping cover 4, spine and cover 1"], ["표1, 책등, 표4을 감싸기", "wrapping cover 1, spine and cover 4"], ["앞표지 확대", "front cover, enlarged"], ["뒤표지 확대", "back cover, enlarged"], [", 푸른색", ", blue"], ["한시간총서", "Hansigan series"], ["하프레터", "Half Letter"], ["US 레터", "US Letter"], ["A5 (국판)", "A5 (Gukpan)"], ["신국판", "Singukpan"], ["크라운판", "Crown"], ["46배판", "4x6 double"], ["4x6판", "4x6"], ["정사각", "Square"], ["표1", "Cover 1"], ["표2", "Cover 2"], ["표3", "Cover 3"], ["표4", "Cover 4"]];
+const UI_TOK = [["박지수 잉크 드로잉", "Jisu Park ink drawing"], ["박지수 작업", "Jisu Park work"], ["박지수 컬러", "Jisu Park colour"], ["박지수 파피루스 디테일", "Jisu Park papyrus detail"], ["박지수 파피루스", "Jisu Park papyrus"], ["박지수", "Jisu Park"], ["AV 라이브", "AV live"], ["파피루스 디테일", "Papyrus detail"], ["파피루스", "Papyrus"], ["컬러", "Colour"], ["상단", "top"], ["하단", "bottom"], ["전체", "whole"], ["(부분)", "(detail)"], ["가로로 돌려 ", "turned sideways, "], ["표4, 책등, 표1을 감싸기", "wrapping cover 4, spine and cover 1"], ["표1, 책등, 표4을 감싸기", "wrapping cover 1, spine and cover 4"], ["앞표지 확대", "front cover, enlarged"], ["뒤표지 확대", "back cover, enlarged"], [", 푸른색", ", blue"], ["한시간총서", "Hansigan series"], ["하프레터", "Half Letter"], ["US 레터", "US Letter"], ["A5 (국판)", "A5 (Gukpan)"], ["신국판", "Singukpan"], ["크라운판", "Crown"], ["46배판", "4x6 double"], ["4x6판", "4x6"], ["정사각", "Square"], ["표1", "Cover 1"], ["표2", "Cover 2"], ["표3", "Cover 3"], ["표4", "Cover 4"]];
 function uiT(s){
   const k=s.trim(); if(!k || !/[가-힣]/.test(k)) return null;
   let v=UI_EN[k];
