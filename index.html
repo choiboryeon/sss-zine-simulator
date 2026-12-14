@@ -759,6 +759,7 @@ function bodyBlocks(arr, notes){   /* notes: 측면 각주를 모을 객체. 없
     if(b.gap){ out.push({k:'p',html:inl(b.gap),cls:'gap'}); after=false; continue; }
     if(b.pb){ out.push({k:'pb'}); after=true; continue; }
     if(b.ph){ out.push({k:'phf',float:1,html:esc(b.ph),r:b.r||.6}); continue; }
+    if(b.img && b.top && D.figs[b.img]){ out.push({k:'tops',fig:b.img}); continue; }   /* 펼침면 위쪽 띠 그림(본문은 그 아래로 이어짐) */
     if(b.img && ST.photoSpread && ARTMAP[b.img] && (ARTMAP[b.img].photo || ARTMAP[b.img].bleed)){
       const w=ARTMAP[b.img]; out.push({k:'full',kind:'art',defer:1,work:w.id,spread:w.mode==='spread',cap:b.cap?inl(b.cap):'',label:'사진'}); continue; }
     if(b.img && !D.figs[b.img] && ARTMAP[b.img]){ const w=ARTMAP[b.img]; out.push({k:'fig',float:1,src:w.src,w:w.w,h:w.h,key:w.id,cap:b.cap?inl(b.cap):''}); continue; }
@@ -848,6 +849,11 @@ const ARTIMG = Object.fromEntries(ALLART.map(w=>{ const i=new Image(); i.src=w.s
 const worksMode = () => ST.artSrc!=='pct' && artList().length>0;
 /* 작업을 글 사이에 차례로 나눠 넣습니다. 작업이 간격보다 적으면 앞에서부터 채웁니다 */
 function worksPlan(gaps){ const L=artList(), a=Array.from({length:gaps},()=>[]); L.forEach((w,i)=>{ if(gaps) a[Math.floor(i*gaps/L.length)].push(w.id); }); return a; }   /* 글 사이 간지 쪽수. ART[g]는 g번째 글 뒤 */
+/* 펼침면 위쪽 띠 그림: 두 쪽의 바깥 여백 사이 너비로, 판면 위 끝에 맞춥니다. 판면 높이의 60%를 넘으면 줄여 가운데에 둡니다.
+   bm은 본문 틀 위에 비워 둘 높이(그림 + 5mm를 줄 높이의 배수로 올림) */
+function topsGeom(fig){ const f=D.figs[fig], H=PH-ST.mt-ST.mb; let w=2*PW-2*ST.mo, h=w*f.h/f.w;
+  if(h>H*.6){ h=H*.6; w=h*f.w/f.h; } const lh=lineH()/MM, bm=Math.ceil((h+5)/lh)*lh;
+  return {x:(2*PW-w)/2, y:ST.mt, w, h, bm}; }
 function sections(){
   const ko = ST.lang==='ko', S=[]; NOTES={};
   if(ST.toc){
@@ -1287,7 +1293,8 @@ function paginate(){
   const push = pg => pages.push(pg);
   if(self){ push({kind:'cover',sec:'front',label:'표1'}); push({kind:'blank',sec:'front',label:'표2'}); }
   let cur=null, deferred=[];
-  const open = sec => { M.innerHTML=''; FNKEY='~'; FNMAP = ST.notes==='page' ? (NOTES[sec.nk]||null) : null; fnUpdate(); const lg=sec.lang||TL(); M.className='fr tx '+lg+(sec.cls?' '+sec.cls:''); M.lang=lg; NC.className='nc tx '+lg; cur={kind:'text',sec:sec.id,nk:sec.nk||sec.id,rh:sec.rh,first:false,lang:lg,cls:sec.cls};
+  const open = sec => { M.innerHTML=''; M.style.paddingTop=''; FNKEY='~'; FNMAP = ST.notes==='page' ? (NOTES[sec.nk]||null) : null; fnUpdate(); const lg=sec.lang||TL(); M.className='fr tx '+lg+(sec.cls?' '+sec.cls:''); M.lang=lg; NC.className='nc tx '+lg; cur={kind:'text',sec:sec.id,nk:sec.nk||sec.id,rh:sec.rh,first:false,lang:lg,cls:sec.cls};
+    if(TOPS && (TOPS.half===1 || nextIdx()%2===0)){ const t=topsGeom(TOPS.fig); M.style.paddingTop=t.bm+'mm'; cur.top={...t,fig:TOPS.fig,half:TOPS.half}; if(TOPS.half===1) TOPS=null; else TOPS.half=1; }
     cur.tpn=TPN; SHORT = SHORTSET && SHORTSET.has(TPN) ? SHORTSET.get(TPN) : 0; TPN++;
     while(deferred.length){ const n=deferred[0]; M.append(n); if(over()){ if(M.childElementCount===1){ shrink(n); deferred.shift(); } else { n.remove(); break; } } else deferred.shift(); }
     cur.carried=carryN.length; while(carryN.length) M.append(carryN.shift());
@@ -1309,7 +1316,7 @@ function paginate(){
   let pendFull=[];
   /* 미뤄 둔 전면 쪽을 넣습니다. 펼침 사진은 왼쪽 쪽에서 시작해야 하므로, 오른쪽 차례면 다음 본문 쪽을 먼저 채웁니다 */
   /* 본문 쪽이 닫히면 쌓인 사진을 넣습니다. 사진이 제 글 가까이 남도록 한꺼번에 넣습니다 */
-  let HOLD=false, NBNEXT=false;   /* HOLD: 각주가 시작되면 사진과 간지 쪽을 본문과 각주 사이에 넣지 않고 글이 다 끝난 뒤에 넣습니다 */
+  let HOLD=false, NBNEXT=false, TOPS=null;   /* TOPS: 다음 펼침면 위쪽에 걸칠 그림({fig, half}) */   /* HOLD: 각주가 시작되면 사진과 간지 쪽을 본문과 각주 사이에 넣지 않고 글이 다 끝난 뒤에 넣습니다 */
   const flushPend = (force, max=Infinity) => { if(HOLD && !force) return; let n=0; while(pendFull.length && n<max){ const g=pendFull[0];
       if(g.length===2 && nextIdx()%2===1){ const j=pendFull.findIndex(x=>x.length===1); if(j>0){ pendFull.splice(j,1)[0].forEach(x=>push(x)); n++; continue; } if(!force) return;
         /* 그래도 빈 쪽이 생기면: 바로 앞의 한 쪽 사진(행사 설명 맞은편 사진)이 펼침면 사진이면 두 쪽으로 펼치고, 낱장 그림이면 맞은편을 그 그림의 바탕색으로 채웁니다 */
@@ -1362,8 +1369,9 @@ function paginate(){
     if(sec.start==='verso' && nextIdx()%2===1) push({kind:'blank',sec:sec.id,label:'왼쪽 시작 맞춤'});
     if(sec.tk && TKS[sec.tk]==null) TKS[sec.tk]=nextIdx();
     const runBlocks = () => {
-    let firstPage=true; HOLD=false; NBNEXT=false;
+    let firstPage=true; HOLD=false; NBNEXT=false; TOPS=null;
     for(const b of sec.blocks){
+      if(b.k==='tops'){ TOPS={fig:b.fig,half:0}; continue; }
       if(b.k==='pb'){ if(b.nb) HOLD=true; close(); flushDef(sec); if(b.nb) NBNEXT=true; continue; }
       if(b.k==='full' && b.defer){
         const grp = b.spread ? [0,1].map(h=>({kind:'art',sec:sec.id,cls:sec.cls,label:b.label,work:b.work,half:h,cap:h===0?b.cap:''})) : [{kind:b.kind,sec:sec.id,cls:sec.cls,label:b.label,dg:b.dg,lang:b.lang,work:b.work,cap:b.cap}];
@@ -1391,6 +1399,7 @@ function paginate(){
       }
     }
     if(carryN.length && !cur) open(sec);
+    if(TOPS && TOPS.half===1){ close(); const t=topsGeom(TOPS.fig); push({kind:'text',sec:sec.id,nk:sec.nk||sec.id,rh:sec.rh,lang:sec.lang||TL(),cls:sec.cls,top:{...t,fig:TOPS.fig,half:1},frag:document.createDocumentFragment()}); TOPS=null; }
     close(true); flushDef(sec); HOLD=false; flushPend(true);
     };
     /* 규칙 4: 글의 마지막 쪽이 너무 짧으면, 가까운 펼침면부터 앞 쪽들을 한 줄씩 짧게 잡아 다시 흘립니다 */
@@ -1694,7 +1703,8 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
   let h='';
   if(pg.kind==='text'){
     if(!pg.first && pg.rh) h+=`<div class="rh">${esc(right?pg.rh[1]:pg.rh[0])}</div>`;
-    h+=`<div class="fr tx ${pg.lang||TL()}${pg.cls?' '+pg.cls:''}" lang="${pg.lang||TL()}"></div>`;
+    if(pg.top){ const t=pg.top, f=D.figs[t.fig]; h+=`<div class="full art"><img src="${f.src}" data-fig="${t.fig}" alt="" style="left:${(t.x-(t.half===1?PW:0)).toFixed(2)}mm;top:${t.y.toFixed(2)}mm;width:${t.w.toFixed(2)}mm;height:${t.h.toFixed(2)}mm"></div>`; }
+    h+=`<div class="fr tx ${pg.lang||TL()}${pg.cls?' '+pg.cls:''}" lang="${pg.lang||TL()}"${pg.top?` style="padding-top:${pg.top.bm.toFixed(2)}mm"`:''}></div>`;
     if(idx!=null) h+=`<div class="fo">${idx}</div>`;
     if(pg.fn) h+=`<div class="fnb tx ${pg.lang||TL()}" lang="${pg.lang||TL()}">${pg.fn}</div>`;
   } else if(pg.kind==='dg'){
