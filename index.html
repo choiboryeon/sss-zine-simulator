@@ -668,6 +668,12 @@ body.flatm #view{display:none}
 
     <div class="grp">
       <h2>인쇄 파일</h2>
+      <p class="side-lbl">글자 살린 PDF · 인쇄 창에서 'PDF로 저장'</p>
+      <div class="seg" role="group" aria-label="글자 살린 PDF">
+        <button type="button" data-print="inner">본문</button>
+        <button type="button" data-print="cover">표지</button>
+      </div>
+      <p class="side-lbl">이미지 PDF · 바로 내려받기</p>
       <div class="seg" role="group" aria-label="PDF로 내보내기">
         <button id="pdf-inner" data-pdf="inner">본문 PDF</button>
         <button id="pdf-cover" data-pdf="cover">표지 PDF</button>
@@ -675,7 +681,7 @@ body.flatm #view{display:none}
       </div>
       <div id="pdfProg" class="pdfprog" hidden><progress id="pdfBar" max="1" value="0"></progress><div class="pdfrow"><span id="pdfMsg"></span><span id="pdfEta"></span></div><button type="button" id="pdfStop">멈추기</button></div>
       <label class="fld"><span>해상도</span><select id="pdfDpi"><option value="300">300dpi (인쇄용)</option><option value="200">200dpi</option><option value="150">150dpi (교정용, 가벼움)</option></select></label>
-      <p class="hint" data-en="A PDF the size of the format plus 3mm bleed on every side downloads straight away. Each page is baked into an image, so the text cannot be selected. For a PDF with live text, open the &lt;button type=&quot;button&quot; class=&quot;lnk&quot; data-print=&quot;inner&quot;&gt;text&lt;/button&gt; or &lt;button type=&quot;button&quot; class=&quot;lnk&quot; data-print=&quot;cover&quot;&gt;cover&lt;/button&gt; in the print dialog and choose &#x27;Save as PDF&#x27;.">설정한 판형에 사방 도련 3mm를 더한 크기의 PDF를 바로 내려받습니다. 쪽마다 이미지로 굽기 때문에 글자는 선택되지 않습니다. 글자가 살아 있는 PDF가 필요하면 <button type="button" class="lnk" data-print="inner">본문</button>, <button type="button" class="lnk" data-print="cover">표지</button>를 인쇄 창에서 'PDF로 저장'하세요.</p>
+      <p class="hint" data-en="Text PDF: the print dialog opens; choose ‘Save as PDF’ as the destination. The fonts go into the file, so the text can be selected and searched. Image PDF: downloads straight away, with each page baked into an image, so the text cannot be selected. Both are the format size plus 3mm bleed on every side.">글자 살린 PDF: 인쇄 창이 열리면 대상을 'PDF로 저장'으로 고르세요. 서체가 파일에 들어가 글자를 선택하고 검색할 수 있습니다. 이미지 PDF: 바로 내려받으며, 쪽마다 이미지로 굽기 때문에 글자는 선택되지 않습니다. 둘 다 판형에 사방 도련 3mm를 더한 크기입니다.</p>
       <p class="hint" id="pdfHint"></p>
     </div>
     <div class="ovw" role="group" aria-label="문서 개요"><div class="stats" id="stats"></div></div>
@@ -3124,7 +3130,10 @@ const UI_EN = {
 "기본값으로": "Reset to defaults",
 "인쇄 파일": "Print files",
 "PDF로 내보내기": "Export PDF",
-"본문 PDF": "Text PDF",
+"본문 PDF": "Inside pages PDF",
+"글자 살린 PDF · 인쇄 창에서 'PDF로 저장'": "Text PDF · ‘Save as PDF’ in the print dialog",
+"이미지 PDF · 바로 내려받기": "Image PDF · direct download",
+"글자 살린 PDF": "Text PDF",
 "표지 PDF": "Cover PDF",
 "표지+본문 PDF": "Cover + text PDF",
 "멈추기": "Stop",
