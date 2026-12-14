@@ -1546,7 +1546,13 @@ function coverImg(id, front){
 }
 /* 표지 제목: WESS+ 포스터(SSS_카드뉴스_통합.ai)와 같은 Instrument Serif, 괄호 없이 세 줄.
    글자가 드로잉의 검은 선과 겹치는 곳은 흰색, 나머지는 드로잉 색(w.ink). 어두운 바탕 표지에서는 흰색 */
-const CT={font:'"Instrument Serif"', lines:['System for','Subsonic','Skills'], side:12, bottom:20, lead:0.9};
+/* 줄마다 포스터에서 잰 값(Subsonic 글자 크기를 1로): k 글자 크기, hs 가로 비율, b 기준선 위치.
+   System for는 포스터보다 조금 작게(0.80→0.70), 자간 ls(em)는 모든 줄을 좁혀 날씬하게.
+   width: 가장 넓은 줄이 차지할 표1 너비 비율. 묶음 전체를 표1 가운데(가로·세로)에 둡니다 */
+const CT={font:'"Instrument Serif"', width:0.56, ls:-0.015, lines:[
+  {t:'System for', k:0.70, hs:0.74,  b:0},
+  {t:'Subsonic',   k:1,    hs:0.69,  b:0.80},
+  {t:'Skills',     k:0.907,hs:0.765, b:1.542}]};
 const ctReady = () => [...document.fonts].some(f=>/Instrument Serif/.test(f.family) && f.style==='normal' && f.status==='loaded');
 /* T: 글자만 그린 캔버스. art(ctx)는 같은 크기 캔버스에 같은 자리로 그림을 그립니다. 그림이 없으면 한 가지 색 */
 function knockText(T, w, art){
@@ -1563,9 +1569,15 @@ function knockText(T, w, art){
 /* 표1 크기(재단) 캔버스에 제목. pxmm: mm당 픽셀, im: 그 자리에 깔린 그림 */
 function coverTitle(w, pxmm, im){
   const W=Math.round(PW*pxmm), H=Math.round(PH*pxmm), T=document.createElement('canvas'); T.width=W; T.height=H; const c=T.getContext('2d',{willReadFrequently:true});
-  c.font=`100px ${CT.font}`; const wm=Math.max(...CT.lines.map(t=>c.measureText(t).width)), fs=100*(PW-2*CT.side)*pxmm/wm;
-  c.font=`${fs}px ${CT.font}`; c.textAlign='center'; c.textBaseline='alphabetic'; c.fillStyle='#000';
-  const base=H-CT.bottom*pxmm, n=CT.lines.length; CT.lines.forEach((t,i)=>c.fillText(t,W/2,base-(n-1-i)*fs*CT.lead));
+  c.textAlign='left'; c.textBaseline='alphabetic'; c.fillStyle='#000';
+  /* 100px 기준으로 줄마다 글자 자리(자간 포함)와 너비를 잰 뒤, 가장 넓은 줄이 PW*width가 되게 키웁니다 */
+  const M=CT.lines.map(L=>{ c.font=`${100*L.k}px ${CT.font}`; const ls=CT.ls*100*L.k, ch=[...L.t];
+    const xs=ch.map((_,i)=>c.measureText(ch.slice(0,i).join('')).width + i*ls), w=(c.measureText(L.t).width + (ch.length-1)*ls)*L.hs;
+    return {L, ch, xs, w, asc:c.measureText(L.t).actualBoundingBoxAscent}; });
+  const f=(PW*CT.width*pxmm)/Math.max(...M.map(m=>m.w)), last=CT.lines[CT.lines.length-1].b*100*f;
+  const top=-M[0].asc*f, y0=H/2-(top+last)/2;     /* 첫 줄 글자 윗선부터 마지막 기준선까지를 세로 가운데로 */
+  M.forEach(m=>{ c.save(); c.translate(W/2-m.w*f/2, y0+m.L.b*100*f); c.scale(m.L.hs*f,f); c.font=`${100*m.L.k}px ${CT.font}`;
+    m.ch.forEach((g,i)=>c.fillText(g,m.xs[i],0)); c.restore(); });
   const g=coverGeom(w,true); return knockText(T, w, im ? k=>k.drawImage(im,g.x*pxmm,g.y*pxmm,g.iw*pxmm,g.ih*pxmm) : null);
 }
 const CTCACHE=new Map(); let CTWAIT=false;
@@ -1758,7 +1770,6 @@ async function exportPDF(kind){
     const sp=PERF()?calc().spine:0, C=BOOK.cover, W=2*PW+sp+2*B;
     const O=mk(W,PH+2*B), ww=WRAP();
     if(ww){ const g=wrapGeom(ww), im=await artSource(ww); O.c.fillStyle=ww.bg; O.c.fillRect(0,0,O.cv.width,O.cv.height); if(im) O.c.drawImage(im,(B+g.ix)*pxmm,(B+g.iy)*pxmm,g.iw*pxmm,g.ih*pxmm);
-      if(sp>0){ const sa=spineArt(sp,PH,pxmm,'none'); O.c.drawImage(sa,(B+PW)*pxmm,B*pxmm,sp*pxmm,PH*pxmm); }
       if(ctReady()) O.c.drawImage(coverTitle(ww,pxmm,im),(B+PW+sp)*pxmm,B*pxmm); }
     else { await place(O,C[3],null,B,[0,B+PW]); await place(O,C[0],null,B+PW+sp,[B+PW+sp,W]); }
     if(sp>0 && !ww){ O.c.fillStyle=coverBg(); O.c.fillRect((B+PW)*pxmm,0,sp*pxmm,O.cv.height); const sa=spineArt(sp,PH,pxmm); O.c.drawImage(sa,(B+PW)*pxmm,B*pxmm,sp*pxmm,PH*pxmm); }
@@ -2059,21 +2070,14 @@ function pressEl(pair, shift){
   if(shift) e.insertAdjacentHTML('beforeend',`<span class="shiftlbl" style="left:8mm">${ST.creep?'보정 적용':'보정 필요'} ${shift.toFixed(2)}mm</span>`);
   return e;
 }
-/* 무선 책등 그림: SSS 로고와 제목을 위에서 아래로 읽히게 세웁니다. 글자의 윗쪽이 앞표지(오른쪽)를 봅니다.
-   sp, h는 mm, s는 mm당 픽셀 */
+/* 무선 책등 그림: 감싸는 표지 그림의 책등 부분만(글자 없음). sp, h는 mm, s는 mm당 픽셀 */
 function spineArt(sp, h, s, bg){
-  const bare = bg==='none'; bg = bare ? coverBg() : (bg || coverBg());   /* 'none': 그림 없이 로고와 제목만(PDF에서 감싸는 그림 위에 얹을 때) */
+  const bare = bg==='none'; bg = bare ? coverBg() : (bg || coverBg());   /* 'none': 아무것도 그리지 않음(PDF에서는 감싸는 그림을 바로 깝니다) */
   const W=Math.max(2,Math.round(sp*s)), H=Math.round(h*s), cv=document.createElement('canvas'); cv.width=W; cv.height=H;
   const c=cv.getContext('2d'); if(!bare){ c.fillStyle=bg; c.fillRect(0,0,W,H); }
   const ww=WRAP(), u=h/PH, g=ww&&wrapGeom(ww), imA=ww&&ARTIMG[ww.id], artOk=imA&&imA.complete&&imA.naturalWidth;
   const drawArt = artOk ? k=>k.drawImage(imA,(g.ix-PW)*u*s,g.iy*u*s,g.iw*u*s,g.ih*u*s) : null;
-  if(drawArt && !bare) drawArt(c);
-  /* 로고 없이 제목만. 표지 제목과 같은 Instrument Serif, 검은 선 위는 흰색 */
-  const fs=Math.min(5, sp*0.42)*u*s;
-  if(fs>=4){ const T=document.createElement('canvas'); T.width=W; T.height=H; const tc=T.getContext('2d',{willReadFrequently:true});
-    tc.translate(W/2, 14*u*s); tc.rotate(Math.PI/2); tc.fillStyle='#000'; tc.textBaseline='middle';
-    tc.font=`${fs}px ${CT.font},${fontStacks().hd}`; tc.fillText('System for Subsonic Skills',0,0);
-    c.drawImage(knockText(T, ww||ARTMAP[ST.cov1]||null, drawArt),0,0); }
+  if(drawArt && !bare) drawArt(c);   /* 책등에는 글자 없음 */
   return cv;
 }
 /* 무선: 표지 한 장을 펼친 모습. 바깥면은 표4 | 책등 | 표1, 안쪽면은 표2 | 책등 | 표3 */
