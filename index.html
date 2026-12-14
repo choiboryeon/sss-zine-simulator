@@ -371,6 +371,10 @@ body.flatm #view{display:none}
 .tx dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.1em 1em;margin:.6em 0;font-size:.92em}
 .tx dl dt{color:#57504a}
 .tx dl dd{margin:0}
+.tx .talks{font-size:.88em;line-height:1.6}
+.tx .talks h4{margin:1.4em 0 .2em}
+.tx .talks h4:first-child{margin-top:0}
+.tx .talks p{text-indent:0;margin:0}
 .tx dl.cr{grid-template-columns:minmax(0,.42fr) minmax(0,.58fr);gap:.25em 1em;margin-top:calc(var(--lh) * 1em);font-size:.86em;break-inside:avoid}
 .tx dl.cr dt.ch{grid-column:1/-1;font-style:italic;color:inherit;margin-bottom:.3em}
 .tx pre{font-family:ui-monospace,Menlo,monospace;font-size:.68em;line-height:1.5;white-space:pre-wrap;margin:.6em 0;text-align:left}
@@ -409,6 +413,9 @@ body.flatm #view{display:none}
 .tx .bio{text-indent:0;text-align:left;margin-bottom:calc(var(--lh) * 1em)}
 .tx .bio.end{margin-top:calc(var(--lh) * 2em);padding-top:calc(var(--lh) * .5em);border-top:.2mm solid #b5ada3;font-size:.92em}
 .tx.nc{font-size:calc(var(--fs) * var(--fnr,.78));line-height:1.45}
+/* 유령2 발표 원고의 편집자 각주: 얇은 HY울릉도L로, 다른 각주보다 한 단계 작게 */
+.tx.nc.g2,.fnb.g2,#FB.g2{font-family:var(--F-g2l);font-size:calc(var(--fs) * var(--fnr,.78) * .86)}
+.tx.g2 .note-fn{font-family:var(--F-g2l);font-size:calc(var(--fn,.78em) * .86) !important}
 .tx .bio b{font-weight:400;font-family:var(--F-hd);font-size:1.08em;display:block}
 #meas{position:absolute;left:-10000px;top:0;visibility:hidden}
 
@@ -812,6 +819,7 @@ function bodyBlocks(arr, notes){   /* notes: 측면 각주를 모을 객체. 없
     if(b.sndgrid){ out.push(sfg(b.sndgrid)); continue; }
     if(b.sndnote){ out.push({k:'p',cls:'flush sndn',html:inl(b.sndnote)}); after=true; continue; }
     if(b.h4){ out.push({k:'h4',html:b.h4,keep:1}); after=true; continue; }
+    if(b.talks){ out.push({k:'pb'}); out.push({k:'talks',html:b.talks.map(x=>`<h4>${x.h}</h4><p>${inl(x.p)}</p>`).join('')}); after=true; continue; }   /* 발표별 소개: 새 쪽에 작은 글씨로 한 덩어리 */
     if(b.q){ out.push({k:'quote',html:b.q.map(x=>`<p>${inl(x)}</p>`).join('')+(b.src?`<cite>${b.src}</cite>`:'')}); after=true; continue; }
     if(b.table){ const T=b.table; out.push({k:'tbl',float:1,html:`<table${T.nw1?' class="nw1"':''}>${T.head?`<thead><tr>${T.head.map(c=>`<th>${inl(c)}</th>`).join('')}</tr></thead>`:''}<tbody>${T.rows.map(r=>`<tr>${r.map(c=>`<td>${inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`}); continue; }
     if(b.img && /^hangsi_fig\/(flow|policy)_/.test(b.img) && D.dg){ const k=b.img.match(/(flow|policy)/)[1];
@@ -924,7 +932,7 @@ function sections(){
        이미지 묶음은 한 번만 넣고 캡션은 그 판의 언어로(합본은 두 언어를 함께) 답니다. 묶음마다 새 쪽에서 시작합니다 */
     if(P[id].body && P[id].body.chunks){
       const p=P[id], opp=ST.opPage!=='none', both=BOTH(), L0=both?['ko','en']:[ST.lang]; let opened=true, tkDone={};   /* 2부 제목 쪽이 있으므로 아카이브 자체의 제목 쪽은 두지 않습니다 */
-      const EV=p.events||[], lastT={}, rhOf=(c,lg)=>[strip(L(p.plain)), c.ev&&EV[c.ev-1] ? strip(EV[c.ev-1][lg]||EV[c.ev-1].ko) : strip(L(p.plain))];
+      const EV=p.events||[], lastT={}, rhOf=(c,lg)=>[strip(L(p.plain)), c.ev&&EV[c.ev-1] ? strip(EV[c.ev-1][lg]||EV[c.ev-1].ko).replace(/[《》]/g,'') : strip(L(p.plain))];   /* 옆 날개의 행사 이름은 겹화살괄호 없이 */
       p.body.chunks.forEach((c,ci)=>{
         if(c.t){ for(const lg of L0){ ST.lang=lg; const bl=[];
             if(!opened){ if(opp){ bl.push({k:'full',kind:'opener',pid:id,lang:lg,label:`${NAME(id)} 제목`}); if(ST.opPage==='blank') bl.push({k:'full',kind:'blank',label:'제목 쪽 뒷면'}); } else bl.push(opener(id)); }
@@ -1016,6 +1024,7 @@ function make(b){
     case 'tbl': e=document.createElement('figure'); e.className='tb'; e.innerHTML=b.html; break;
     case 'sfg': e=document.createElement('div'); e.className='sfg'; e.innerHTML=b.html; break;
     case 'phf': e=document.createElement('figure'); e.className='phf'; e.innerHTML=`<div class="phb" style="aspect-ratio:${(1/b.r).toFixed(3)}"><span>도판 자리</span></div><figcaption>${b.html}</figcaption>`; break;
+    case 'talks': e=document.createElement('div'); e.className='talks'; e.innerHTML=b.html; break;
     case 'quote': e=document.createElement('blockquote'); e.className='quote'; e.innerHTML=b.html; break;
     case 'toc': e=document.createElement('div'); e.innerHTML=tocHTML(); break;
     default: e=document.createElement('div'); e.innerHTML=b.html;
@@ -1074,7 +1083,7 @@ function fnUpdate(){
   const ns=[...M.querySelectorAll('sup.nref')].map(r=>r.dataset.n).filter((n,i,a)=>FNMAP[n]&&a.indexOf(n)===i), key=ns.join(',');
   if(key===FNKEY) return; FNKEY=key;
   if(!ns.length){ M.style.paddingBottom=''; return; }
-  const FB=$('#FB'); FB.className='tx '+(M.lang||TL()); FB.innerHTML=fnHTML(ns,FNMAP);
+  const FB=$('#FB'); FB.className='tx '+(M.lang||TL())+(M.classList.contains('g2')?' g2':''); FB.innerHTML=fnHTML(ns,FNMAP);
   M.style.paddingBottom=(FB.offsetHeight+lineH()*0.8)+'px';   /* 본문과 각주 선 사이 */
 }
 function fnHTML(ns,map){ return '<div class="fr0"></div>'+ns.map(n=>`<p><b>${n}.</b>${map[n]}</p>`).join(''); }
@@ -1358,7 +1367,7 @@ function paginate(){
   const push = pg => pages.push(pg);
   if(self){ push({kind:'cover',sec:'front',label:'표1'}); push({kind:'blank',sec:'front',label:'표2'}); }
   let cur=null, deferred=[];
-  const open = sec => { M.innerHTML=''; M.style.paddingTop=''; FNKEY='~'; FNMAP = ST.notes==='page' ? (NOTES[sec.nk]||null) : null; fnUpdate(); const lg=sec.lang||TL(); M.className='fr tx '+lg+(sec.cls?' '+sec.cls:''); M.lang=lg; NC.className='nc tx '+lg; cur={kind:'text',sec:sec.id,nk:sec.nk||sec.id,rh:sec.rh,first:false,lang:lg,cls:sec.cls};
+  const open = sec => { M.innerHTML=''; M.style.paddingTop=''; FNKEY='~'; FNMAP = ST.notes==='page' ? (NOTES[sec.nk]||null) : null; fnUpdate(); const lg=sec.lang||TL(); M.className='fr tx '+lg+(sec.cls?' '+sec.cls:''); M.lang=lg; NC.className='nc tx '+lg+(sec.cls==='g2'?' g2':''); cur={kind:'text',sec:sec.id,nk:sec.nk||sec.id,rh:sec.rh,first:false,lang:lg,cls:sec.cls};
     if(TOPS && (TOPS.half===1 || nextIdx()%2===0)){ const t=topsGeom(TOPS.fig); M.style.paddingTop=t.bm+'mm'; cur.top={...t,fig:TOPS.fig,half:TOPS.half}; if(TOPS.half===1) TOPS=null; else TOPS.half=1; TOPD.push(...deferred); deferred=[]; }
     else if(TOPD.length){ deferred.unshift(...TOPD); TOPD=[]; }
     cur.tpn=TPN; SHORT = SHORTSET && SHORTSET.has(TPN) ? SHORTSET.get(TPN) : 0; TPN++;
@@ -1869,7 +1878,7 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
     if(pg.top){ const t=pg.top, f=D.figs[t.fig]; h+=`<div class="full art"><img src="${f.src}" data-fig="${t.fig}" data-top="${t.fig}" alt="" style="left:${(t.x-(t.half===1?PW:0)).toFixed(2)}mm;top:${t.y.toFixed(2)}mm;width:${t.w.toFixed(2)}mm;height:${t.h.toFixed(2)}mm"></div>`; }
     h+=`<div class="fr tx ${pg.lang||TL()}${pg.cls?' '+pg.cls:''}" lang="${pg.lang||TL()}"${pg.top?` style="padding-top:${pg.top.bm.toFixed(2)}mm"`:''}></div>`;
     if(idx!=null) h+=`<div class="fo">${idx}</div>`;
-    if(pg.fn) h+=`<div class="fnb tx ${pg.lang||TL()}" lang="${pg.lang||TL()}">${pg.fn}</div>`;
+    if(pg.fn) h+=`<div class="fnb tx ${pg.lang||TL()}${pg.cls==='g2'?' g2':''}" lang="${pg.lang||TL()}">${pg.fn}</div>`;
   } else if(pg.kind==='dg'){
     /* 도판은 본문과 같은 판면(위아래, 안쪽, 바깥 여백) 안에 맞춥니다 */
     const g=marg(), L=right?g.mi:g.mo, Rr=right?g.mo:g.mi, T0=g.mt, w=PW-L-Rr, hh=PH-g.mt-g.mb;
@@ -1913,7 +1922,7 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
   h+=`<div class="gd"><div class="mg"></div><div class="sf"></div><div class="tag">${esc(pg.label|| (idx!=null? idx+'쪽':''))}</div></div>`;
   e.innerHTML=h;
   if(pg.frag){ $('.fr',e).append(pg.frag.cloneNode(true)); }
-  if(pg.notes && pg.notes.length){ const nc=document.createElement('div'); nc.className='nc tx '+(pg.lang||TL()); nc.lang=pg.lang||TL();
+  if(pg.notes && pg.notes.length){ const nc=document.createElement('div'); nc.className='nc tx '+(pg.lang||TL())+(pg.cls==='g2'?' g2':''); nc.lang=pg.lang||TL();
     nc.innerHTML=pg.notes.map(x=>`<div class="sn" style="top:${x.y.toFixed(2)}mm"><b>${esc(x.n)}</b>${x.html}</div>`).join(''); e.append(nc); }
   return e;
 }
