@@ -790,7 +790,7 @@ function bodyBlocks(arr, notes){   /* notes: 측면 각주를 모을 객체. 없
     if(b.ph){ out.push({k:'phf',float:1,html:esc(b.ph),r:b.r||.6}); continue; }
     if(b.img && b.top && D.figs[b.img]){ out.push({k:'tops',fig:b.img}); continue; }   /* 펼침면 위쪽 띠 그림(본문은 그 아래로 이어짐) */
     if(b.img && ST.photoSpread && ARTMAP[b.img] && (ARTMAP[b.img].photo || ARTMAP[b.img].bleed)){
-      const w=ARTMAP[b.img]; out.push({k:'full',kind:'art',defer:1,work:w.id,spread:w.mode==='spread',cap:b.cap?inl(b.cap):'',label:'사진'}); continue; }
+      const w=ARTMAP[b.img]; out.push({k:'full',kind:'art',defer:1,work:w.id,spread:w.mode==='spread',cap:b.cap?inl(b.cap):'',alone:b.alone?1:0,label:'사진'}); continue; }   /* alone: 다른 펼침면의 쪽 맞춤에 끌려가지 않고 제자리에 둡니다 */
     if(b.img && !D.figs[b.img] && ARTMAP[b.img]){ const w=ARTMAP[b.img]; out.push({k:'fig',float:1,src:w.src,w:w.w,h:w.h,key:w.id,cap:b.cap?inl(b.cap):''}); continue; }
     if(b.dl && b.cr){ out.push({k:'dl',cls:'cr',nobrk:1,html:(b.head?`<dt class="ch">${b.head}</dt>`:'')+b.dl.map(([t,d])=>`<dt>${t}</dt><dd>${inl(d)}</dd>`).join('')}); continue; }
     if(b.dl){ out.push({k:'dl',html:b.dl.map(([t,d])=>`<dt>${t}</dt><dd>${inl(d)}</dd>`).join('')}); continue; }
@@ -938,7 +938,8 @@ function sections(){
             const top=[]; if(src[0]&&src[0].h3){ const t=src[0].h3, mt=src[1]&&src[1].meta||'';
               if(c.inl){   /* c.inl: 제목 쪽 없이 큰 제목부 바로 아래 원고. c.pre: 그 앞(왼쪽 쪽)에 박지수 작업 한 쪽 */
                 const k=t.indexOf(', '), by=k>0?t.slice(0,k):'', ti=(k>0?t.slice(k+2):t).replace(/^[〈《]|[〉》]$/g,'').replace(/<\/?i>/g,'');
-                if(c.pre && ARTMAP[c.pre] && lg===L0[0]) top.push({k:'full',kind:'art',work:c.pre,half:-1,label:`간지 ${ARTMAP[c.pre].title}`});
+                const pw=c.pre && lg===L0[0] && ARTMAP[c.pre];
+                if(pw) top.push(pw.mode==='spread' ? {k:'full',kind:'art',defer:1,now:1,spread:true,work:pw.id,cap:'',label:'간지'} : {k:'full',kind:'art',work:pw.id,half:-1,label:`간지 ${pw.title||pw.id}`});
                 top.push({k:'op',cls:'evh top',keep:1,html:`${by?`<p class="op-by">${by}</p>`:''}<h1 class="op-t">${ti}</h1>${mt?`<p class="op-meta">${inl(mt)}</p>`:''}`}); }
               else top.push({k:'full',kind:'talkop',lang:lg,op:{h3:t,meta:mt},label:'발표 제목'});
               src=src.slice(src[1]&&src[1].meta?2:1); }
@@ -1373,11 +1374,11 @@ function paginate(){
   /* 본문 쪽이 닫히면 쌓인 사진을 넣습니다. 사진이 제 글 가까이 남도록 한꺼번에 넣습니다 */
   let HOLD=false, NBNEXT=false, TOPS=null, TOPD=[];   /* TOPD: 띠 그림 펼침면에 오지 않게 미뤄 둔 도판 */   /* TOPS: 다음 펼침면 위쪽에 걸칠 그림({fig, half}) */   /* HOLD: 각주가 시작되면 사진과 간지 쪽을 본문과 각주 사이에 넣지 않고 글이 다 끝난 뒤에 넣습니다 */
   const flushPend = (force, max=Infinity) => { if(HOLD && !force) return; let n=0; while(pendFull.length && n<max){ const g=pendFull[0];
-      if(g.length===2 && nextIdx()%2===1){ const j=pendFull.findIndex(x=>x.length===1); if(j>0){ pendFull.splice(j,1)[0].forEach(x=>push(x)); n++; continue; } if(!force) return;
+      if(g.length===2 && nextIdx()%2===1){ const j=pendFull.findIndex(x=>x.length===1 && !x[0].alone); if(j>0){ pendFull.splice(j,1)[0].forEach(x=>push(x)); n++; continue; } if(!force) return;
         /* 그래도 빈 쪽이 생기면: 바로 앞의 한 쪽 사진(행사 설명 맞은편 사진)이 펼침면 사진이면 두 쪽으로 펼치고, 낱장 그림이면 맞은편을 그 그림의 바탕색으로 채웁니다 */
         const last=pages[pages.length-1], lw=last&&last.kind==='art'&&last.work&&!(last.half>=0)&&ARTMAP[last.work];
         if(lw && lw.mode==='spread'){ last.half=0; push({...last,half:1,cap:'',label:last.label}); }
-        else if(lw && lw.photo){ pages.pop(); pendFull.shift(); g.forEach(x=>push(x)); push(last); n++; continue; }   /* 사진이면 바탕색 빈 쪽 대신 앞의 한 쪽 사진을 펼침면 뒤로 돌립니다 */
+        else if(lw && lw.photo && !last.alone){ pages.pop(); pendFull.shift(); g.forEach(x=>push(x)); push(last); n++; continue; }   /* 사진이면 바탕색 빈 쪽 대신 앞의 한 쪽 사진을 펼침면 뒤로 돌립니다 */
         else if(lw && lw.bleed && lw.bg) push({kind:'fill',sec:g[0].sec,bg:lw.bg,label:'바탕색 쪽'});
         else push({kind:'blank',sec:g[0].sec,label:'빈 쪽'}); }   /* 펼침면이 오른쪽에서 시작하게 되면 한 쪽짜리 사진을 앞당기고, 없을 때만 빈 쪽 */
       pendFull.shift(); g.forEach(x=>push(x)); n++; } };
@@ -1436,8 +1437,8 @@ function paginate(){
       if(b.k==='tops'){ TOPS={fig:b.fig,half:0}; continue; }
       if(b.k==='pb'){ if(b.nb) HOLD=true; close(); flushDef(sec); if(b.nb) NBNEXT=true; continue; }
       if(b.k==='full' && b.defer){
-        const grp = b.spread ? [0,1].map(h=>({kind:'art',sec:sec.id,cls:sec.cls,label:b.label,work:b.work,half:h,cap:h===0?b.cap:''})) : [{kind:b.kind,sec:sec.id,cls:sec.cls,label:b.label,dg:b.dg,lang:b.lang,work:b.work,cap:b.cap}];
-        pendFull.push(grp); if(!cur) flushPend(false); continue; }
+        const grp = b.spread ? [0,1].map(h=>({kind:'art',sec:sec.id,cls:sec.cls,label:b.label,work:b.work,half:h,cap:h===0?b.cap:''})) : [{kind:b.kind,sec:sec.id,cls:sec.cls,label:b.label,dg:b.dg,lang:b.lang,work:b.work,cap:b.cap,alone:b.alone}];
+        pendFull.push(grp); if(b.now) flushPend(true); else if(!cur) flushPend(false); continue; }   /* now: 본문보다 먼저(간지) */
       if(b.k==='full'){ close(); flushDef(sec); push({kind:b.kind,sec:sec.id,label:b.label,work:b.work,half:b.half,pid:b.pid,lang:b.lang,part:b.part,op:b.op}); continue; }
       if(!cur){ open(sec); if(firstPage){ cur.first=true; firstPage=false; } }
       let node=make(b), guard=0; if(b.keep || /\bmeta\b/.test(b.cls||'')) node.dataset.keep='1';

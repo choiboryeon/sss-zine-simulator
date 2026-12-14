@@ -18,5 +18,7 @@ window.DATA.forest = [
 {"id": "fo/1060", "src": "img/forest/1060.webp", "w": 1650, "h": 2200, "mode": "single", "bleed": 1, "bg": "#96684f"},
 {"id": "fo/1068", "src": "img/forest/1068.webp", "w": 2200, "h": 1650, "mode": "spread", "bleed": 1, "bg": "#7e5640"},
 {"id": "fo/1078", "src": "img/forest/1078.webp", "w": 2200, "h": 1650, "mode": "spread", "bleed": 1, "bg": "#98898c"},
-{"id": "fo/1085", "src": "img/forest/1085.webp", "w": 2200, "h": 1650, "mode": "spread", "bleed": 1, "bg": "#858486"}
+{"id": "fo/1085", "src": "img/forest/1085.webp", "w": 2200, "h": 1650, "mode": "spread", "bleed": 1, "bg": "#858486"},
+/* 박지수 bubble 작업(color/bubble/09.jpg)을 펼침면 비율로 가운데를 자른 것. 유령2 토크 앞 간지 */
+{"id": "bb/09", "src": "img/bubble/09.webp", "w": 2200, "h": 1650, "mode": "spread", "bleed": 1, "bg": "#4c6286"}
 ];
