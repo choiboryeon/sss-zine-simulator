@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IM+Fell+DW+Pica:ital@0;1&family=IM+Fell+French+Canon:ital@0;1&family=Song+Myung&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=IM+Fell+DW+Pica:ital@0;1&family=IM+Fell+French+Canon:ital@0;1&family=Song+Myung&display=swap">
 <style>
 /* 레이아웃: 왼쪽에 설정 열, 오른쪽에 작업대(펼침면, 전체 쪽, 인쇄 대지, 접지 단면). 색과 글꼴은 SSS 웹진의 토큰을 그대로 씁니다. */
 :root{
@@ -182,7 +182,7 @@ body.flatm #view{display:none}
 .legend i{display:inline-block;width:14px;height:10px;margin-right:5px;vertical-align:-1px}
 
 /* 인쇄된 쪽. 종이는 화면 테마와 상관없이 종이 색입니다 */
-:root{--F-en:"IM Fell DW Pica","Gowun Batang",Georgia,serif;--F-ko:"Gowun Batang","AppleMyungjo","Batang",serif;--F-hd:"IM Fell French Canon","Song Myung",Georgia,serif;--F-num:"IM Fell DW Pica",Georgia,serif}
+:root{--F-en:"IM Fell DW Pica","Nanum Myeongjo",Georgia,serif;--F-ko:"Nanum Myeongjo","AppleMyungjo","Batang",serif;--F-hd:"IM Fell French Canon","Nanum Myeongjo",Georgia,serif;--F-num:"IM Fell DW Pica",Georgia,serif}
 .pg{width:var(--pw);height:var(--ph);position:relative;background:var(--sheet);color:var(--sheet-ink);overflow:hidden;
   --mt:15mm;--mb:15mm;--mi:15mm;--mo:12mm;--fs:9.5pt;--lh:1.72;--nw:0mm;--ng:0mm;--hx:18mm}
 .fr{position:absolute;top:var(--mt);bottom:var(--mb);overflow:hidden}
@@ -550,7 +550,7 @@ body.flatm #view{display:none}
       <h2>글꼴과 크기</h2>
       <label class="fld"><span>프리셋</span><select id="fpre">
         <option value="">직접 설정</option>
-        <option value="base">기본: IM Fell, 고운바탕</option>
+        <option value="base">기본: IM Fell, 나눔명조</option>
         <option value="sans">산세리프 촘촘하게: Inter, Noto Sans KR 9/13pt</option>
         <option value="plex">IBM Plex Sans, IBM Plex Sans KR 9pt</option>
         <option value="gara">EB Garamond, 나눔명조 9.5pt</option>
@@ -727,8 +727,8 @@ function applySize(){
   PW = s[2]||Math.max(60,Math.min(320,+ST.cw||148)); PH = s[3]||Math.max(60,Math.min(420,+ST.ch||210));
   document.documentElement.style.setProperty('--pw',PW+'mm'); document.documentElement.style.setProperty('--ph',PH+'mm');
 }
-const DEF = {dgFill:'#141210', dgOn:'#ffffff', dgInk:'#141210', dgM:6, dgS:1, notes:'page', opPage:'page', foPos:'top', coloPos:'front',size:'urb',cw:115,ch:175,lang:'en',cover:'self',paper:'m100',cal:0.11,ccal:0.26,fs:9.5,lh:1.72,mt:15,mb:15,mi:15,mo:12,tv:22, cred:true, photoSpread:true, bind:'perfect', parts:true, gut:4,start:'page',
-  fEn:'IM Fell DW Pica', fKo:'Gowun Batang', fHd:'IM Fell French Canon', fHdKo:'Song Myung', fG2:'HY울릉도B', koLat:false, kolh:0.08, fn:0.78, h2s:1.16, ttl:2, fo:8, rhs:6.5, ind:1.5, align:'justify', hyph:true,
+const DEF = {dgFill:'#141210', dgOn:'#ffffff', dgInk:'#141210', dgM:6, dgS:1, notes:'page', opPage:'page', foPos:'top', coloPos:'front',size:'urb',cw:115,ch:175,lang:'en',cover:'self',paper:'m100',cal:0.11,ccal:0.26,fs:9.5,lh:1.72,mt:15,mb:15,mi:15,mo:12,tv:23, cred:true, photoSpread:true, bind:'perfect', parts:true, gut:4,start:'page',
+  fEn:'IM Fell DW Pica', fKo:'Nanum Myeongjo', fHd:'IM Fell French Canon', fHdKo:'Nanum Myeongjo', fG2:'HY울릉도B', koLat:false, kolh:0.08, fn:0.78, h2s:1.16, ttl:2, fo:8, rhs:6.5, ind:1.5, align:'justify', hyph:true,
   order:['pref','hangsi','ghost2','agnes','anikin','aditya','boryeon','rohit','arc'],
   on:{pref:true,hangsi:true,ghost2:true,agnes:false,anikin:true,aditya:true,boryeon:true,rohit:true,arc:true},
   agnesN:4, artPct:10, artSrc:'works', cov1:'cv_wrap_ink', cov4:'cv_back', anikin:'quarter', figs:true, supp:false, toc:true, bios:true, colo:false, guides:false, creep:true, view:'3d', mode:'sim', ft:2, fz:'fit', fdark:true, fat:0, at:0, turn:0, ax:22, ay:-18, zoom:1, focus:'c'};
@@ -736,7 +736,7 @@ let ST = load();
 /* 예전 설정: 판형만 바꾸고 여백은 A5 그대로였다면 한 번 판형에 맞춥니다 */
 if(ST._fit){ delete ST._fit; if(['mt','mb','mi','mo'].every(k=>ST[k]===DEF[k])) fitMargins(); }
 const KEY='sss-a5-sim-2';
-function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ if(!(s.tv>=2)){ ['fs','lh','mt','mb','mi','mo'].forEach(k=>delete s[k]); s.tv=2; } if(!(s.tv>=3)){ delete s.anikin; delete s.artSrc; s.tv=3; } if(!(s.tv>=4)){ s.bind='perfect'; s.tv=4; } if(!(s.tv>=5)){ s.on={...(s.on||{}),agnes:false}; s.tv=5; } if(!(s.tv>=6)){ s.lang='both'; s.tv=6; } if(!(s.tv>=7)){ s.lang='en'; s.tv=7; } if(!(s.tv>=8)){ s._fit=1; s.tv=8; } if(!(s.tv>=9)){ s.notes='page'; s.opPage='page'; s.foPos='top'; s.coloPos='front'; s.tv=9; } if(!(s.tv>=10)){ s.artSrc='avlive'; s.tv=10; } if(!(s.tv>=11)){ s.photoSpread=true; s.tv=11; } if(!(s.tv>=12)){ s.cred=true; s.tv=12; } if(!(s.tv>=13)){ if(s.size==='a5'){ s.size='urb'; s.cw=115; s.ch=175; s._fit=1; } s.tv=13; } if(!(s.tv>=14)){ s.artSrc='mix'; s.tv=14; } if(!(s.tv>=15)){ s.order=['pref',...(s.order||[]).filter(x=>x!=='pref')]; s.colo=false; s.tv=15; } if(!(s.tv>=16)){ s.artSrc='works'; s.cov1='cv_front'; s.cov4='cv_back'; s.tv=16; } if(!(s.tv>=17)){ Object.assign(s,{mt:15,mb:15,mi:15,mo:12}); s.tv=17; } if(!(s.tv>=18)){ s.cov1='cv_wrap'; s.tv=18; } if(!(s.tv>=19)){ if(!s.fG2||s.fG2==='HY울릉도B') s.fG2='동그라미재단B'; s.tv=19; } if(!(s.tv>=20)){ s.cov1='cv_wrap_blue'; s.tv=20; } if(!(s.tv>=21)){ s.fG2='HY울릉도B'; s.tv=21; } if(!(s.tv>=22)){ s.cov1='cv_wrap_ink'; s.tv=22; } const o={...DEF,...s,on:{...DEF.on,...(s.on||{})}}; o.order=o.order.filter(id=>DEF.order.includes(id)); DEF.order.forEach(id=>{ if(!o.order.includes(id)) o.order.push(id); }); return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); }
+function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ if(!(s.tv>=2)){ ['fs','lh','mt','mb','mi','mo'].forEach(k=>delete s[k]); s.tv=2; } if(!(s.tv>=3)){ delete s.anikin; delete s.artSrc; s.tv=3; } if(!(s.tv>=4)){ s.bind='perfect'; s.tv=4; } if(!(s.tv>=5)){ s.on={...(s.on||{}),agnes:false}; s.tv=5; } if(!(s.tv>=6)){ s.lang='both'; s.tv=6; } if(!(s.tv>=7)){ s.lang='en'; s.tv=7; } if(!(s.tv>=8)){ s._fit=1; s.tv=8; } if(!(s.tv>=9)){ s.notes='page'; s.opPage='page'; s.foPos='top'; s.coloPos='front'; s.tv=9; } if(!(s.tv>=10)){ s.artSrc='avlive'; s.tv=10; } if(!(s.tv>=11)){ s.photoSpread=true; s.tv=11; } if(!(s.tv>=12)){ s.cred=true; s.tv=12; } if(!(s.tv>=13)){ if(s.size==='a5'){ s.size='urb'; s.cw=115; s.ch=175; s._fit=1; } s.tv=13; } if(!(s.tv>=14)){ s.artSrc='mix'; s.tv=14; } if(!(s.tv>=15)){ s.order=['pref',...(s.order||[]).filter(x=>x!=='pref')]; s.colo=false; s.tv=15; } if(!(s.tv>=16)){ s.artSrc='works'; s.cov1='cv_front'; s.cov4='cv_back'; s.tv=16; } if(!(s.tv>=17)){ Object.assign(s,{mt:15,mb:15,mi:15,mo:12}); s.tv=17; } if(!(s.tv>=18)){ s.cov1='cv_wrap'; s.tv=18; } if(!(s.tv>=19)){ if(!s.fG2||s.fG2==='HY울릉도B') s.fG2='동그라미재단B'; s.tv=19; } if(!(s.tv>=20)){ s.cov1='cv_wrap_blue'; s.tv=20; } if(!(s.tv>=21)){ s.fG2='HY울릉도B'; s.tv=21; } if(!(s.tv>=22)){ s.cov1='cv_wrap_ink'; s.tv=22; } if(!(s.tv>=23)){ if(s.fKo==='Gowun Batang') s.fKo='Nanum Myeongjo'; if(s.fHdKo==='Song Myung') s.fHdKo='Nanum Myeongjo'; s.tv=23; } const o={...DEF,...s,on:{...DEF.on,...(s.on||{})}}; o.order=o.order.filter(id=>DEF.order.includes(id)); DEF.order.forEach(id=>{ if(!o.order.includes(id)) o.order.push(id); }); return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(ST)); }catch(e){} }
 const P = Object.fromEntries(D.pieces.map(p=>[p.id,p]));
 const L = o => o ? (o[ST.lang] ?? o.ko ?? '') : '';
@@ -887,7 +887,7 @@ function sections(){
   ids.forEach((id,gi)=>{
     const langs = P[id].onlyLang ? [P[id].onlyLang] : langs0;
     if(id==='arc' && parts) biosSec();
-    if(gi>0 && worksMode() && ART[gi-1] && ART[gi-1].length) S.push({id:'art',start:'art',gap:gi-1,works:ART[gi-1],blocks:[]});
+    if(gi>0 && worksMode() && ART[gi-1] && ART[gi-1].length) S.push({id:'art',start:'art',gap:gi-1,works:[...ART[gi-1]],blocks:[]});
     else if(gi>0 && !worksMode() && ART[gi-1]>0) S.push({id:'art',start:'art',gap:gi-1,n:ART[gi-1],blocks:Array.from({length:ART[gi-1]},(_,i)=>({k:'full',kind:'art',label:`간지 ${gi}-${i+1}`}))});
     if(parts && !p1 && !P[id].preface){ S.push(partPage(1)); p1=true; }
     if(id==='arc' && parts) S.push(partPage(2));
@@ -1236,7 +1236,7 @@ const FONTS={
   'Gowun Dodum':['한글 고딕',''],'Black Han Sans':['한글 고딕',''],'Nanum Gothic':['한글 고딕','wght@400;700'],'Noto Sans KR':['한글 고딕','wght@400;700'],'IBM Plex Sans KR':['한글 고딕','wght@400;700']
 };
 const FPRE={
-  base:{fEn:'IM Fell DW Pica',fKo:'Gowun Batang',fHd:'IM Fell French Canon',fHdKo:'Song Myung',koLat:false,fs:9.5,lh:1.72,kolh:0.08,fn:0.78,h2s:1.16,ttl:2,ind:1.5,align:'justify'},
+  base:{fEn:'IM Fell DW Pica',fKo:'Nanum Myeongjo',fHd:'IM Fell French Canon',fHdKo:'Nanum Myeongjo',koLat:false,fs:9.5,lh:1.72,kolh:0.08,fn:0.78,h2s:1.16,ttl:2,ind:1.5,align:'justify'},
   sans:{fEn:'Inter',fKo:'Noto Sans KR',fHd:'Inter',fHdKo:'Noto Sans KR',koLat:true,fs:9,lh:1.42,kolh:0.12,fn:0.8,h2s:1.1,ttl:1.8,ind:1.2,align:'justify'},
   plex:{fEn:'IBM Plex Sans',fKo:'IBM Plex Sans KR',fHd:'IBM Plex Sans',fHdKo:'IBM Plex Sans KR',koLat:true,fs:9,lh:1.5,kolh:0.1,fn:0.8,h2s:1.1,ttl:1.8,ind:1.2,align:'justify'},
   gara:{fEn:'EB Garamond',fKo:'Nanum Myeongjo',fHd:'EB Garamond',fHdKo:'Nanum Myeongjo',koLat:false,fs:9.5,lh:1.5,kolh:0.1,fn:0.8,h2s:1.16,ttl:2,ind:1.5,align:'justify'},
@@ -1333,6 +1333,7 @@ function paginate(){
         /* 그래도 빈 쪽이 생기면: 바로 앞의 한 쪽 사진(행사 설명 맞은편 사진)이 펼침면 사진이면 두 쪽으로 펼치고, 낱장 그림이면 맞은편을 그 그림의 바탕색으로 채웁니다 */
         const last=pages[pages.length-1], lw=last&&last.kind==='art'&&last.work&&!(last.half>=0)&&ARTMAP[last.work];
         if(lw && lw.mode==='spread'){ last.half=0; push({...last,half:1,cap:'',label:last.label}); }
+        else if(lw && lw.photo){ pages.pop(); pendFull.shift(); g.forEach(x=>push(x)); push(last); n++; continue; }   /* 사진이면 바탕색 빈 쪽 대신 앞의 한 쪽 사진을 펼침면 뒤로 돌립니다 */
         else if(lw && lw.bleed && lw.bg) push({kind:'fill',sec:g[0].sec,bg:lw.bg,label:'바탕색 쪽'});
         else push({kind:'blank',sec:g[0].sec,label:'빈 쪽'}); }   /* 펼침면이 오른쪽에서 시작하게 되면 한 쪽짜리 사진을 앞당기고, 없을 때만 빈 쪽 */
       pendFull.shift(); g.forEach(x=>push(x)); n++; } };
@@ -1353,20 +1354,26 @@ function paginate(){
     if(sec.start==='art' && sec.works){
       /* 펼침면 작업은 왼쪽 쪽(짝수)에서 시작해야 하므로, 필요하면 앞에 흰 쪽을 하나 둡니다 */
       const bl=[]; let idx=nextIdx();
+      /* 빈 여백 쪽을 두지 않습니다. 쪽 차례가 맞지 않으면 이웃 간지의 한 쪽짜리 작업을 당겨 오거나 넘겨서 맞춥니다 */
+      const nextGap=secs.slice(si+1).find(x=>x.start==='art'&&x.works);
+      const isOne = id => ARTMAP[id].mode!=='spread';
+      const borrow = () => { const k=nextGap?nextGap.works.findIndex(isOne):-1; return k<0?null:nextGap.works.splice(k,1)[0]; };
+      const one = wid => { bl.push({k:'full',kind:'art',work:wid,half:-1,label:`간지 ${sec.gap+1} ${ARTMAP[wid].title}`}); idx++; };
+      const pad = () => { bl.push({k:'full',kind:'blank',label:`간지 ${sec.gap+1} 쪽 맞춤`}); idx++; };   /* 당겨 올 작업도 없을 때만 흰 쪽 */
       /* 흰 쪽이 덜 생기게, 오른쪽 차례에는 한 쪽짜리를, 왼쪽 차례에는 펼침면을 먼저 놓습니다 */
       const rest=[...sec.works];
-      while(rest.length){ const want = idx%2===1 ? 'single' : 'spread'; let j=rest.findIndex(id=>(ARTMAP[id].mode==='spread'?'spread':'single')===want); if(j<0) j=0;
-        const wid=rest.splice(j,1)[0], w=ARTMAP[wid];
-        if(w.mode==='spread'){
-          if(idx%2===1){ bl.push({k:'full',kind:'art',label:`간지 ${sec.gap+1} 여백`}); idx++; }
+      while(rest.length){ const want = idx%2===1 ? 'single' : 'spread'; let j=rest.findIndex(id=>(isOne(id)?'single':'spread')===want); if(j<0) j=0;
+        const wid=rest[j], w=ARTMAP[wid];
+        if(!isOne(wid)){
+          if(idx%2===1){ const b=borrow(); if(b) one(b); else pad(); }
+          rest.splice(j,1);
           bl.push({k:'full',kind:'art',work:wid,half:0,label:`간지 ${sec.gap+1} ${w.title} 왼쪽`}); bl.push({k:'full',kind:'art',work:wid,half:1,label:`간지 ${sec.gap+1} ${w.title} 오른쪽`}); idx+=2;
-        } else {
-          /* 한 쪽짜리가 마지막 간지로 왼쪽에 오면 다음 제목 쪽이 오른쪽이 되므로, 앞에 파란 여백을 두어 작업을 오른쪽에 놓습니다 */
-          bl.push({k:'full',kind:'art',work:wid,half:-1,label:`간지 ${sec.gap+1} ${w.title}`}); idx++; }
+        } else { rest.splice(j,1); one(wid); }
       }
-      /* 간지 다음 제목 쪽이 오른쪽에 오도록: 다음 쪽이 왼쪽이면 마지막 한 쪽짜리 작업 앞에(없으면 끝에) 파란 여백을 하나 둡니다 */
-      if(ST.opPage!=='none' && idx%2===0){ const sp={k:'full',kind:'art',label:`간지 ${sec.gap+1} 여백`}, li=bl.length-1;
-        if(li>=0 && bl[li].half===-1) bl.splice(li,0,sp); else bl.push(sp); idx++; }
+      /* 간지 다음 제목 쪽이 오른쪽에 오도록: 다음 쪽이 왼쪽이면 마지막 한 쪽짜리를 다음 간지로 넘기거나, 다음 간지의 한 쪽짜리를 하나 당겨 옵니다 */
+      if(ST.opPage!=='none' && idx%2===0){ const li=bl.length-1;
+        if(nextGap && li>=0 && bl[li].half===-1){ nextGap.works.unshift(bl.pop().work); idx--; }
+        else { const b=borrow(); if(b) one(b); else pad(); } }
       sec.blocks=bl; artUsed+=bl.length;
     } else if(sec.start==='art'){
       /* 간지 다음 글이 오른쪽에서 시작해야 하면 간지 쪽수를 하나 늘리거나 줄여 빈 쪽을 만들지 않습니다 */
@@ -2839,7 +2846,7 @@ let rz=0; window.addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout
   $('#status').textContent='글꼴을 불러오는 중';
   try{
     await Promise.race([
-      Promise.all(['10pt "IM Fell DW Pica"','italic 10pt "IM Fell DW Pica"','10pt "IM Fell French Canon"','10pt "Gowun Batang"','10pt "Song Myung"'].map(f=>document.fonts.load(f,'Aa가'))),
+      Promise.all(['10pt "IM Fell DW Pica"','italic 10pt "IM Fell DW Pica"','10pt "IM Fell French Canon"','10pt "Nanum Myeongjo"','bold 10pt "Nanum Myeongjo"'].map(f=>document.fonts.load(f,'Aa가'))),
       new Promise(r=>setTimeout(r,4000))
     ]);
   }catch(e){}
@@ -2914,7 +2921,7 @@ const UI_EN = {
 "글 크기 배율": "Text scale",
 "글꼴과 크기": "Fonts and sizes",
 "프리셋": "Preset",
-"기본: IM Fell, 고운바탕": "Default: IM Fell, Gowun Batang",
+"기본: IM Fell, 나눔명조": "Default: IM Fell, Nanum Myeongjo",
 "산세리프 촘촘하게: Inter, Noto Sans KR 9/13pt": "Compact sans: Inter, Noto Sans KR 9/13pt",
 "EB Garamond, 나눔명조 9.5pt": "EB Garamond, Nanum Myeongjo 9.5pt",
 "영문 본문": "Latin text",
