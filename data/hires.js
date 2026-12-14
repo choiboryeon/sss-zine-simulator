@@ -123,10 +123,13 @@ window.DATA.hires={
 "arc/bc_06b": "img/bc_06b.jpg",
 "arc/bc_06c": "img/bc_06c.jpg",
 "arc/bc_06d": "img/bc_06d.jpg",
-"arc/bc_07a": "img/bc_07a.png",
 "arc/bc_07b": "img/bc_07b.png",
+"arc/bc_07b_en": "img/bc_07b_en.png",
 "arc/bc_08": "img/bc_08.png",
+"arc/bc_08_en": "img/bc_08_en.png",
 "arc/bc_09a": "img/bc_09a.png",
+"arc/bc_09a_en": "img/bc_09a_en.png",
 "arc/bc_09b": "img/bc_09b.png",
+"arc/bc_09b_en": "img/bc_09b_en.png",
 "arc/bc_10": "img/bc_10.png"
 };
