@@ -18,7 +18,7 @@ window.PROOF.push(
 {id:'P1-09', piece:'hangsi', find:'bills it \\$399.29', repl:'bills it $399.29'},
 {id:'P1-11', piece:'hangsi', find:'so it hears harmonies in the noise', repl:'so it hears harmonics in the noise'},
 /* P1-13: 여는 작은따옴표 → ‘ … ’ (바르트 『증언의 믿음』과 아니킨 논문. 아니킨은 D.paper라 piece:'paper') */
-{id:'P1-13a', piece:'arc', path:'body.chunks.11.f.en', re:true, find:"(^|[\\s(\\[—–>])'([^'<>]{1,40})'", repl:'$1‘$2’', n:9},
+{id:'P1-13a', piece:'arc', path:'body.chunks.11.f.en', re:true, find:"(^|[\\s(\\[—–>])'([^'<>]{1,40})'", repl:'$1‘$2’', n:5},
 {id:'P1-13b', piece:'paper', re:true, find:"(^|[\\s(\\[—–>])'([^'<>]{1,40})'", repl:'$1‘$2’', n:8},
 
 /* ── P2 ── */
@@ -56,6 +56,5 @@ window.PROOF.push(
 {id:'P2-34', piece:'arc', find:'as a whole, but means instead the techniques and perspectives for', repl:'as a whole, but instead, it really just surveys the techniques and perspectives for'},
 {id:'P2-35', piece:'arc', find:'the whole process of doing it again as part of the film', repl:'the whole process of doing it again, as part of the film'},
 {id:'P2-37', piece:'arc', find:'such as a peak: the cue score was made', repl:'such as a peak, the cue score was made'},
-{id:'P2-38', piece:'arc', find:'both appear on these times.', repl:'both appear at those times.'},
 {id:'P2-39', piece:'arc', find:'combining its knowledge with the LLM', repl:'combining their knowledge with the LLM'}
 );

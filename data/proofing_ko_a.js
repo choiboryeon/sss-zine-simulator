@@ -12,7 +12,7 @@ window.PROOF.push(
 {id:'K-P1-02f', lang:'ko', piece:'arc', path:'body.chunks.11.f.ko', re:true, find:'"(?![^<]*>)', repl:'”', n:5},
 /* K-P1-13: 여는 작은따옴표. 『증언의 믿음』 한국어 본문의 '…'(영문 ‘allusive sonification’ ‘atoms’ ‘heard’ ‘appearing’ 등의 대응부)와
    아니킨 논문 한국어판 참고문헌(영문 그대로 실린 'dist' 'annoying' 'leaked') */
-{id:'K-P1-13a', lang:'ko', piece:'arc', path:'body.chunks.11.f.ko', re:true, find:"(^|[\\s(\\[—–>])'([^'<>]{1,40})'", repl:'$1‘$2’', n:10},
+{id:'K-P1-13a', lang:'ko', piece:'arc', path:'body.chunks.11.f.ko', re:true, find:"(^|[\\s(\\[—–>])'([^'<>]{1,40})'", repl:'$1‘$2’', n:6},
 {id:'K-P1-13b', lang:'ko', piece:'paper', re:true, find:"'(dist|annoying|leaked)'", repl:'‘$1’', n:8},   /* ko, ko_short, ko_quarter 참고문헌 */
 
 /* ── P2 ── */
