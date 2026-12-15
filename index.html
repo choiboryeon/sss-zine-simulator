@@ -305,6 +305,9 @@ body.flatm #view{display:none}
 /* 제목 쪽(부 제목, 글 제목, 행사·발표 제목)은 가로 가운데. 글자의 첫 줄을 쪽 높이의 위쪽 1/3 지점에 맞춥니다 */
 .fr.opp{justify-content:flex-start;box-sizing:border-box;padding-top:calc(var(--ph) / 3 - var(--mt))}
 .fr.opp .op{padding-top:0;margin:0;text-align:center}
+/* 안쪽 여백이 더 넓어 판면의 가운데는 종이의 가운데에서 벗어납니다. 제목 쪽은 종이 한가운데에 맞춥니다 */
+.fr.opp>*{position:relative;left:calc((var(--mi) - var(--mo)) / 2)}
+.pg.r .fr.opp>*{left:calc((var(--mo) - var(--mi)) / 2)}
 .fr.opp .op-by,.fr.opp .op-t{text-align:center;margin-left:auto;margin-right:auto}
 .tx .op-mk{display:block;height:15mm;width:auto;margin:0 auto 7mm}   /* 제목 쪽 새 울대 도식: 이름 줄 위에 작게, 가운데 */
 .fr.opp .op-mk{margin-top:-22mm}   /* 도식(높이 15 + 사이 7mm)은 1/3 지점 위에 올려, 그림이 있든 없든 글자 자리가 같습니다 */
