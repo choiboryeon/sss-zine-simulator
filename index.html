@@ -977,9 +977,9 @@ const PAPIRUS = (D.art||[]).filter(isPap).map(w=>({...w,photo:1}));
 const ARTSETS = { works:(D.art||[]).filter(w=>!isPap(w)).map(w=>({...w,pbg:ZINE_BLUE})), avlive:(D.avlive||[]), cover:(D.cover||[]) };
 /* 아카이브 사진(전시 전경, 2bpencil 기록)은 펼침면 두 쪽을 여백 없이 채웁니다 */
 /* 유령2 발표 이미지 가운데 원본 이미지(page 표시)는 한 쪽을 여백 없이 채우고, 오려 낸 그림과 화면 캡처는 본문 속 도판으로 둡니다 */
-/* 발표 도판(bc_)과 아디탸 슬라이드(as7/)도 같습니다. 다만 넓은 도판(spread 표시)은 펼침면에 여백을 두고 종이 바탕에 놓습니다 */
+/* 발표 도판(bc_)과 아디탸 슬라이드(as7/)도 같습니다. 다만 넓은 도판(spread 표시)은 펼침면에 여백을 두고 종이 바탕에 놓습니다. full 표시가 있으면 도련까지 채웁니다(cue score에 AV 라이브 그림을 가산합성한 그림 8) */
 const PHOTOS = Object.entries(D.figs||{}).filter(([k,f])=>/^(arc|as7)\//.test(k) && (/^(arc\/(g2i|bc)_|as7\/)/.test(k) ? (f.page||f.spread) : f.w>f.h)).map(([k,f])=>
-  ({id:k,src:f.src,w:f.w,h:f.h,mode:f.page?'single':'spread',bleed:f.spread?0:1,mfit:f.mfit?1:0,bg:f.bg||(f.spread?'#fcfbf8':'#111'),photo:1}));
+  ({id:k,src:f.src,w:f.w,h:f.h,mode:f.page?'single':'spread',bleed:f.spread&&!f.full?0:1,mfit:f.mfit?1:0,bg:f.bg||(f.spread?'#fcfbf8':'#111'),photo:1}));
 /* 《아홉 개의 숲》 탐험 사진: 아카이브 사진처럼 가로는 펼침면 두 쪽을, 세로는 한 쪽을 도련까지 채웁니다 */
 const FOREST = (D.forest||[]).map(f=>({...f,photo:1}));
 const ALLART = [...ARTSETS.works, ...ARTSETS.avlive, ...ARTSETS.cover, ...PHOTOS, ...FOREST, ...PAPIRUS];
@@ -1809,12 +1809,12 @@ function credHTML(){
     ko:{h:'크레딧', p:'SSS(System for Subsonic Skills)<br>아음속 기량을 위한 시스템',
       rows:[['기획 총괄, 사운드 디자인','최보련'],['호기심 에이전트 개발','아디탸 슈클라'],['아트웍(사진과 회화)','박지수'],['제작 및 설치','최주원'],['영상 기록 및 실시간 송출','<a href="https://2bpencil.online" target="_blank" rel="noopener">2bpencil.online</a>'],['영상 편집','박재형'],['마스터링 및 녹취','vegetable wife'],['장소','Wess+(서울), 공간 힘(부산)'],['웹사이트','<a href="https://systemforsubsonicskills.com" target="_blank" rel="noopener">systemforsubsonicskills.com</a>']],
       f:'〈7〉', frows:[['감독','주민경'],['가은 역 배우','김가은'],['PD','오예슬'],['타입 디자인','전수빈'],['음악','최보련, 아디탸 슈클라']],
-      z:'SSS 진 Vol.1', zrows:[['필자',ids.map(id=>P[id].plain.ko).join(', ')],['디자인','최보련'],['발행처','System for Subsonic Skills'],['발행일','2026.12.15']],
+      z:'SSS 진 Vol.1', zrows:[['필자',ids.map(id=>P[id].plain.ko).join(', ')]],
       sup:'이 책과 SSS 프로젝트는 예술경영지원센터 아트코리아랩의 2026 AI 창제작 프로젝트 지원사업으로 만들어졌습니다.', logo:'예술경영지원센터, 아트코리아랩 로고 자리'},
     en:{h:'Credits', p:'SSS (System for Subsonic Skills)',
       rows:[['Concept and sound design',BCHOI()],['Curiosity agent development','Aditya Shukla'],['Artwork (photography and painting)',KRN('Park','Jisu')],['Fabrication and installation',KRN('Choi','Joowon')],['Video documentation and live streaming','<a href="https://2bpencil.online" target="_blank" rel="noopener">2bpencil.online</a>'],['Video editing',KRN('Park','Jaehyung')],['Mastering and recording','vegetable wife'],['Venues','Wess+ (Seoul), Space Heem (Busan)'],['Website','<a href="https://systemforsubsonicskills.com" target="_blank" rel="noopener">systemforsubsonicskills.com</a>']],
       f:'<i>7</i>', frows:[['Director',KRN('Joo','Minkyeong')],['Cast (Gaeun)',KRN('Kim','Gaeun')],['Producer',KRN('Oh','Yeseul')],['Type design',KRN('Jeon','Subin')],['Music',BCHOI()+', Aditya Shukla']],
-      z:'SSS Zine Vol. 1', zrows:[['Contributors',ids.map(id=>P[id].plain.en).join(', ')],['Design',BCHOI()],['Publisher','System for Subsonic Skills'],['Published','15 December 2026']],
+      z:'SSS Zine Vol. 1', zrows:[['Contributors',ids.map(id=>P[id].plain.en).join(', ')]],
       sup:'This book and the SSS project were supported by the 2026 Arts Korea Lab AI Creative Production Project Support Program of the Korea Arts Management Service.', logo:'Logo area: Korea Arts Management Service, Arts Korea Lab'}
   };
   const dl=r=>`<dl>${r.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
