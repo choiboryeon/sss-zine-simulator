@@ -96,5 +96,7 @@ window.PROOF.push(
   {id:'P5-69', piece:'arc', path:'body.chunks.11.f.en.7', find:'as sound, and as both', repl:'as sound and as both'},
   {id:'P5-70', piece:'arc', path:'body.chunks.11.f.en.13', find:'builds a virtual physical model from the data that sounds', repl:'builds from the data a virtual physical model that sounds'},
   {id:'P5-81', piece:'arc', path:'body.chunks.12.f.en.18', find:'I realized that these notes', repl:'I realize that these notes'},
-  {id:'P5-82', piece:'arc', path:'body.chunks.12.f.en.33', find:'as a sweep, a sweep is a technique where your pick glides to create notes very fast, is', repl:'as a sweep (a sweep is a technique where your pick glides to create notes very fast) is'}
+  {id:'P5-82', piece:'arc', path:'body.chunks.12.f.en.33', find:'as a sweep, a sweep is a technique where your pick glides to create notes very fast, is', repl:'as a sweep (a sweep is a technique where your pick glides to create notes very fast) is'},
+  /* 목록 밖: 소설 속 개념 &lt;Plan&gt;(꺾쇠) → ‘Plan’ (한글판 ‘계획’과 같게) */
+  {id:'E-X-01', piece:'hangsi', path:'body.en.2', find:'&lt;Plan&gt;', repl:'‘Plan’'}
 );
