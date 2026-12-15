@@ -1707,10 +1707,6 @@ window.DATA = {
      "Synthezoids mimicking their language, with no indication of human origin, may be a strategic way to scout a location for first contact. <a href=\"https://www.instagram.com/reel/DcVcM_wM9q_/?rpxt=dWtsenhlNjRodDcw\" target=\"_blank\" rel=\"noopener\">Call SEHT</a>."
     ]
    },
-   "sndNote": {
-    "ko": "소리는 글에 적힌 조건대로 합성한 것입니다. 포먼트의 주파수와 관이 열리는 순서, 훑는 범위와 길이만 글에서 가져왔습니다. 녹음이 아닙니다. <i>오디오 시뮬레이션은 최보련이 제작하였습니다.</i>",
-    "en": "The sounds are synthesized from the conditions the text describes. Only the formant frequencies, the order in which the tubes open, and the range and length of each sweep come from the text. They are not recordings. <i>Audio simulations by Choi Boryeon.</i>"
-   },
    "role": {
     "ko": "글, 소리",
     "en": "Text and sound"
