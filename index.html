@@ -369,6 +369,7 @@ body.flatm #view{display:none}
 .tx .op.evh{padding-top:0;margin-top:calc(var(--lh) * 3em);margin-bottom:calc(var(--lh) * 1.5em)}   /* 설명 첫머리의 행사 제목부 */
 .tx .op.evh.top{margin-top:0;padding-top:calc(var(--ph) * .06)}   /* 쪽 첫머리의 발표 제목부 */
 .tx .op.evh .op-t{font-size:calc(var(--ttls,2em) * 1.15);margin-top:.35em}
+.tx .op-t sup.nref{font-size:.5em;font-weight:400;line-height:0;margin-left:.12em}   /* 제목에 거는 각주 표시 */
 .tx .op.evh .op-meta{margin-top:.9em;font-size:.86em;line-height:1.45;color:#57504a;text-indent:0;text-align:left}
 .tx .op-r{font-size:.78em;color:#57504a;margin-top:.8em;text-indent:0;text-align:left}
 .tx .note{font-size:.8em;line-height:1.55;color:#4a443e;border-top:.2mm solid #b5ada3;border-bottom:.2mm solid #b5ada3;padding:.5em 0;margin-bottom:1.2em}
@@ -1052,11 +1053,14 @@ function sections(){
                 const k=t.indexOf(', '), by=k>0?t.slice(0,k):'', ti=(k>0?t.slice(k+2):t).replace(/^[〈《]|[〉》]$/g,'').replace(/<\/?i>/g,'');
                 const pw=c.pre && lg===L0[0] && ARTMAP[c.pre];
                 if(pw) top.push(pw.mode==='spread' ? {k:'full',kind:'art',defer:1,now:1,spread:true,work:pw.id,cap:'',label:'간지'} : {k:'full',kind:'art',work:pw.id,half:-1,label:`간지 ${pw.title||pw.id}`});
-                top.push({k:'op',cls:'evh top',keep:1,html:`${by?`<p class="op-by">${KN(by)}</p>`:''}<h1 class="op-t">${ti}</h1>${mt?`<p class="op-meta">${inl(mt)}</p>`:''}`}); }
+                top.push({k:'op',cls:'evh top',keep:1,html:`${by?`<p class="op-by">${KN(by)}</p>`:''}<h1 class="op-t">${ti}${c.note&&c.note[lg]?`<sup class="nref" data-n="*">*</sup>`:''}</h1>${mt?`<p class="op-meta">${inl(mt)}</p>`:''}`}); }   /* c.note: 글 전체에 대한 편집자 각주. 제목의 *에 걸려 첫 쪽 아래에 놓입니다 */
               else top.push({k:'full',kind:'talkop',lang:lg,op:{h3:t,meta:mt},label:'발표 제목'});
               src=src.slice(src[1]&&src[1].meta?2:1); }
             /* 편집자 각주(c.fn): 원고의 각주처럼 쪽 아래나 측면에, 또는 끝에 모읍니다 */
             const side=ST.notes!=='foot', nmap=c.fn&&side?(NOTES[`${id}:${ci}:${lg}`]={}):null; let ft=c.fn?(c.fn[lg]||[]).slice():[];
+            /* HY울릉도는 둥근 아포스트로피가 전각 폭이라 벌어집니다. 영문 원고에서는 곧은 것으로 */
+            if(c.inl && lg==='en'){ const q=t=>typeof t==='string'?t.replace(/(\w)’(?=\w)/g,"$1'"):t; ft=ft.map(q); src=src.map(b=>typeof b==='string'?q(b):b&&b.cap?{...b,cap:q(b.cap)}:b); }
+            if(c.note&&c.note[lg]){ if(nmap) nmap['*']=c.note[lg]; else ft.unshift('<sup>*</sup> '+c.note[lg]); }
             if(nmap) ft=ft.filter(x=>{ const m=x.match(/^<sup>(\d+)<\/sup>\s*([\s\S]*)$/); if(m){ nmap[m[1]]=m[2]; return false; } return true; });
             const fb=ft.map((x,i)=>({k:'fn',html:x,cls:(i===0&&!side)?'h':''}));
             S.push({id,start:c.inl?'page':top.length?'recto':'page',blocks:top.concat(bodyBlocks(src,nmap),fb),lang:lg,nk:`${id}:${ci}:${lg}`,rh:rhOf(c,lg),cls:c.tk?undefined:'g2',tk:(c.tk&&lg===L0[0])?c.tk:undefined}); } }
@@ -1188,7 +1192,7 @@ function fnUpdate(){
   const FB=$('#FB'); FB.className='tx '+(M.lang||TL())+(M.classList.contains('g2')?' g2':''); FB.innerHTML=fnHTML(ns,FNMAP);
   M.style.paddingBottom=(FB.offsetHeight+lineH()*0.8)+'px';   /* 본문과 각주 선 사이 */
 }
-function fnHTML(ns,map){ return '<div class="fr0"></div>'+ns.map(n=>`<p><b>${n}.</b>${map[n]}</p>`).join(''); }
+function fnHTML(ns,map){ return '<div class="fr0"></div>'+ns.map(n=>`<p><b>${n==='*'?n:n+'.'}</b>${map[n]}</p>`).join(''); }
 /* 조판 규칙(판형, 글자 크기, 분량과 상관없이 늘 적용)
    1. 제목은 홀로 쪽 끝에 남지 않는다: 쪽을 닫을 때 끝에 남은 제목과 출처 줄은 다음 쪽으로 넘긴다
    2. 문단이 쪽을 넘어가면 앞 쪽에도 다음 쪽에도 두 줄 이상 남긴다
