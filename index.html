@@ -909,7 +909,7 @@ function bodyBlocks(arr, notes){   /* notes: 측면 각주를 모을 객체. 없
     if(b.ph){ out.push({k:'phf',float:1,html:esc(b.ph),r:b.r||.6}); continue; }
     if(b.img && b.top && D.figs[b.img]){ out.push({k:'tops',fig:b.img}); continue; }   /* 펼침면 위쪽 띠 그림(본문은 그 아래로 이어짐) */
     if(b.img && ST.photoSpread && ARTMAP[b.img] && (ARTMAP[b.img].photo || ARTMAP[b.img].bleed)){
-      const w=ARTMAP[b.img]; out.push({k:'full',kind:'art',defer:1,work:w.id,spread:w.mode==='spread',cap:b.cap?inl(b.cap):'',alone:b.alone?1:0,label:'사진'}); continue; }   /* alone: 다른 펼침면의 쪽 맞춤에 끌려가지 않고 제자리에 둡니다 */
+      const w=ARTMAP[b.img]; out.push({k:'full',kind:'art',defer:1,work:w.id,spread:w.mode==='spread',cap:b.cap?inl(b.cap):'',alone:b.alone?1:0,end:b.end?1:0,label:'사진'}); continue; }   /* alone: 다른 펼침면의 쪽 맞춤에 끌려가지 않고 제자리에 둡니다 */
     if(b.img && !D.figs[b.img] && ARTMAP[b.img]){ const w=ARTMAP[b.img]; out.push({k:'fig',float:1,src:w.src,w:w.w,h:w.h,key:w.id,cap:b.cap?inl(b.cap):''}); continue; }
     /* 발표자 한 명이 한 쪽: 세로 사진, 아래 여백에 발표 제목과 개요 */
     if(b.spk){ const f=D.figs[b.spk]; if(out.length) out.push({k:'pb'}); out.push({k:'spk',html:`<img alt="" data-fig="${b.spk}" src="${f.src}" style="aspect-ratio:${f.w}/${f.h}"><div class="talks"><h4>${b.st}</h4><p>${inl(b.sp)}</p></div>`}); after=true; continue; }
@@ -1585,9 +1585,9 @@ function paginate(){
     let firstPage=true; HOLD=false; NBNEXT=false; TOPS=null; TOPD=[];
     for(const b of sec.blocks){
       if(b.k==='tops'){ TOPS={fig:b.fig,half:0}; continue; }
-      if(b.k==='pb'){ if(b.nb) HOLD=true; close(); flushDef(sec); if(b.nb) NBNEXT=true; continue; }
+      if(b.k==='pb'){ const endFig=b.nb && pendFull.some(g=>g[0].end); if(b.nb && !endFig) HOLD=true; close(); flushDef(sec); if(endFig){ flushPend(false); HOLD=true; } if(b.nb) NBNEXT=true; continue; }   /* end: 글을 맺는 그림. 각주 앞, 글이 끝난 바로 다음 쪽에 둡니다 */
       if(b.k==='full' && b.defer){
-        const grp = b.spread ? [0,1].map(h=>({kind:'art',sec:sec.id,cls:sec.cls,label:b.label,work:b.work,half:h,cap:h===0?b.cap:''})) : [{kind:b.kind,sec:sec.id,cls:sec.cls,label:b.label,dg:b.dg,lang:b.lang,work:b.work,cap:b.cap,alone:b.alone}];
+        const grp = b.spread ? [0,1].map(h=>({kind:'art',sec:sec.id,cls:sec.cls,label:b.label,work:b.work,half:h,cap:h===0?b.cap:''})) : [{kind:b.kind,sec:sec.id,cls:sec.cls,label:b.label,dg:b.dg,lang:b.lang,work:b.work,cap:b.cap,alone:b.alone,end:b.end}];
         pendFull.push(grp); if(b.now) flushPend(true); else if(!cur) flushPend(false); continue; }   /* now: 본문보다 먼저(간지) */
       if(b.k==='full'){ close(); flushDef(sec); push({kind:b.kind,sec:sec.id,label:b.label,work:b.work,half:b.half,pid:b.pid,lang:b.lang,part:b.part,op:b.op}); continue; }
       if(!cur){ open(sec); if(firstPage){ cur.first=!!sec.toc||!!(P[sec.id]&&P[sec.id].preface); firstPage=false; }   /* 옆 날개 제목은 차례와 서문 첫 쪽(제목이 바로 그 쪽에 있음)만 빼고 모든 본문 쪽에 */ }
