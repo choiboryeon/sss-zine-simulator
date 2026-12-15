@@ -225,7 +225,7 @@ body.flatm #view{display:none}
 .full{position:absolute;inset:0}
 .full.art{overflow:hidden}
 .full.art img{position:absolute;max-width:none}
-.full.art img[data-art^="p_"]{filter:drop-shadow(.7mm .9mm .4mm rgba(45,35,25,.34))}   /* 박지수 파피루스(투명 배경 PNG): 흰 쪽에서 뜨지 않도록 우측 하단으로 옅은 그림자 */
+.full.art img[data-art^="p_"]{filter:drop-shadow(.7mm .9mm .4mm rgba(45,35,25,.28))}   /* 박지수 파피루스(투명 배경 PNG): 흰 쪽에서 뜨지 않도록 우측 하단으로 옅은 그림자 */
 .full.art .fade{position:absolute;top:0;bottom:0;pointer-events:none}   /* 맞닿은 두 그림 쪽의 바탕색을 안쪽에서 섞음 */
 .ph{position:absolute;inset:12mm;border:.35mm dashed #8a8178;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2mm;text-align:center;font:8.5pt/1.5 var(--F-ko);color:#6c645b;
   background:repeating-linear-gradient(135deg,transparent 0 3mm,rgba(0,0,0,.035) 3mm 3.6mm)}
@@ -2531,7 +2531,7 @@ function rasterPage(x,opts={}){
       if(pl && lst && lst!=='none'){ const n=(pl.tagName==='OL'?(pl.start||1):1)+[...pl.children].filter(x=>x.tagName==='LI').indexOf(e), size=parseFloat(cs.fontSize)*Z, lh=(parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.4)*Z;
         c.save(); c.font=`${cs.fontStyle} ${cs.fontWeight} ${size}px ${cs.fontFamily}`; c.fillStyle='#141210'; c.textAlign='right'; c.textBaseline='alphabetic';
         c.fillText(pl.tagName==='OL'?n+'.':'•', r.x-size*0.45, r.y+lh/2+size*0.36); c.restore(); } }
-    if(e.tagName==='IMG'){ const im=e.dataset.top ? TOPIMG[e.dataset.top] : e.dataset.art ? ARTIMG[e.dataset.art] : e.dataset.snd ? SNDIMG[e.dataset.snd] : e.dataset.logo ? LOGOIMG[e.dataset.logo] : e.dataset.mk ? MKIMG[e.dataset.mk] : e.dataset.ct ? (CTCACHE.get(e.dataset.ct)||{}).cv : e; if(im && (im.tagName==='CANVAS' || (im.complete && im.naturalWidth))){ try{ const pap=e.dataset.art && /^p_/.test(e.dataset.art); if(pap){ c.save(); const mm=96/25.4*Z; c.shadowColor='rgba(45,35,25,.34)'; c.shadowOffsetX=.7*mm; c.shadowOffsetY=.9*mm; c.shadowBlur=.4*mm; } c.drawImage(im,r.x,r.y,r.w,r.h); if(pap) c.restore(); }catch(_){} } }
+    if(e.tagName==='IMG'){ const im=e.dataset.top ? TOPIMG[e.dataset.top] : e.dataset.art ? ARTIMG[e.dataset.art] : e.dataset.snd ? SNDIMG[e.dataset.snd] : e.dataset.logo ? LOGOIMG[e.dataset.logo] : e.dataset.mk ? MKIMG[e.dataset.mk] : e.dataset.ct ? (CTCACHE.get(e.dataset.ct)||{}).cv : e; if(im && (im.tagName==='CANVAS' || (im.complete && im.naturalWidth))){ try{ const pap=e.dataset.art && /^p_/.test(e.dataset.art); if(pap){ c.save(); const mm=96/25.4*Z; c.shadowColor='rgba(45,35,25,.28)'; c.shadowOffsetX=.7*mm; c.shadowOffsetY=.9*mm; c.shadowBlur=.4*mm; } c.drawImage(im,r.x,r.y,r.w,r.h); if(pap) c.restore(); }catch(_){} } }
     [['Top',r.x,r.y,r.x+r.w,r.y],['Bottom',r.x,r.y+r.h,r.x+r.w,r.y+r.h],['Left',r.x,r.y,r.x,r.y+r.h],['Right',r.x+r.w,r.y,r.x+r.w,r.y+r.h]].forEach(([s,x1,y1,x2,y2])=>{
       const w=parseFloat(cs['border'+s+'Width']); const st=cs['border'+s+'Style']; if(!w||st==='none'||st==='hidden') return;
       c.strokeStyle=cs['border'+s+'Color']; c.lineWidth=w*Z; c.setLineDash(st==='dashed'?[w*3,w*2]:st==='dotted'?[w,w*1.6]:[]);
