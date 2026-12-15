@@ -399,6 +399,7 @@ body.flatm #view{display:none}
 .tx .sfg figure{margin:0;break-inside:avoid}
 .pcap.lt{color:#3b3530;text-shadow:none}
 .pcap.g2{font-family:var(--F-g2l)}
+.tx .sym{font-family:"STIX Two Math","STIXGeneral",var(--F-en)}   /* 본문 글꼴에 없는 수학 기호(∝ 등): 세리프 수학 글꼴로 (영문 교정 P5-11) */
 .tx.g2 .op-t,.tx.ko.g2 .op-t,.tx.en.g2 .op-t{font-family:var(--F-g2);font-weight:700;font-synthesis:none}   /* 유령2 발표 제목도 HY울릉도B로 통일 */   /* 유령2 원고의 사진 설명도 HY울릉도(얇은 체) */
 .pcap{position:absolute;left:7mm;right:7mm;bottom:6mm;color:#fff;font:6.5pt/1.4 var(--F-ko);text-shadow:0 0 2px rgba(0,0,0,.7),0 0 6px rgba(0,0,0,.5);text-align:left}
 .tx .phf .phb{border:.3mm dashed #8a8178;display:flex;align-items:center;justify-content:center;color:#8a8178;font-size:.8em;background:repeating-linear-gradient(135deg,transparent 0 3mm,rgba(0,0,0,.03) 3mm 3.6mm)}
@@ -508,6 +509,10 @@ body.flatm #view{display:none}
         <button id="lang-en" data-lang="en">English</button>
         <button id="lang-ko" data-lang="ko">한국어</button>
         <button id="lang-both" data-lang="both">한영 합본</button>
+      </div>
+      <div class="seg" role="group" aria-label="영문 교정">
+        <button type="button" data-proof="before">영문 교정 전</button>
+        <button type="button" data-proof="after">영문 교정 후</button>
       </div>
       <div class="seg" role="group" aria-label="제본">
         <button id="bind-perfect" data-bind="perfect">무선 제본</button>
@@ -739,9 +744,56 @@ body.flatm #view{display:none}
 <script src="data/hires.js"></script>
 <script src="data/archive_aditya.js"></script>
 <script src="data/marks.js"></script>
+<!-- 영문판 교정(SSS proofing - manual verification.docx). 교정 전/후는 설정 칸에서 고르며, 원본 데이터는 그대로 둡니다 -->
+<script>window.PROOF=[];</script>
+<script src="data/proofing_a.js"></script>
+<script src="data/proofing_b.js"></script>
 <script>
 const MM = 96/25.4;
 const D = window.DATA;
+/* ── 교정 전/후 ─────────────────────────────────────────────
+   data/proofing_*.js 의 항목을 '교정 후'일 때만 원본 데이터에 덮어씁니다. 원본 데이터 파일은 고치지 않습니다.
+   항목: {id, piece, find, repl, n=1, path?, re?, flags?, op?}
+   - piece: D.pieces의 id('paper'는 아니킨 논문 본문 D.paper). path가 없으면 그 글의 영문 갈래(키가 en, en_*, *_en)에 든 모든 문자열에서 찾습니다.
+   - path: 'body.en.12'처럼 점으로 이은 경로(그 아래 모든 문자열).
+   - n: 바꿀 횟수. 실제로 찾은 횟수가 다르면 그 항목은 적용하지 않고 PROOF_LOG에 남깁니다. '*'이면 1회 이상 모두.
+   - re: true면 find를 정규식으로(flags 기본 'g').
+   - op:'insert': path가 가리키는 배열의 at 번째(또는 after 문자열이 든 항목 다음)에 value를 넣습니다.
+   PROOF_ON은 코드 쪽 교정(줄 끝 하이픈 등)도 켜고 끕니다. 교정 전에는 지금까지와 똑같이 조판됩니다. */
+const PROOF_KEY='sss-proof';
+const PROOF_ON = (()=>{ try{ return localStorage.getItem(PROOF_KEY)!=='before'; }catch(e){ return true; } })();
+const PROOF_LOG=[];
+(function applyProof(){
+  if(!PROOF_ON) return;
+  const isEn = k => k==='en' || /^en_/.test(k) || /_en$/.test(k);
+  const get = (o,path) => path ? path.split('.').reduce((a,k)=>a==null?a:a[k], o) : o;
+  const visit = (node, inEn, fn, holder, key) => {
+    if(typeof node==='string'){ if(inEn){ const r=fn(node); if(r!==node) holder[key]=r; } return; }
+    if(Array.isArray(node)) node.forEach((v,i)=>visit(v,inEn,fn,node,i));
+    else if(node && typeof node==='object') for(const k of Object.keys(node)) visit(node[k], inEn||isEn(k), fn, node, k);
+  };
+  for(const e of (window.PROOF||[])){
+    const piece= e.piece==='paper' ? D.paper : (D.pieces||[]).find(p=>p.id===e.piece);   /* 'paper': 아니킨 논문 본문(D.paper의 en, en_short, en_quarter) */
+    if(!piece){ PROOF_LOG.push({id:e.id, ok:false, why:'no piece '+e.piece}); continue; }
+    if(e.op==='insert'){
+      const arr=get(piece,e.path); if(!Array.isArray(arr)){ PROOF_LOG.push({id:e.id, ok:false, why:'path is not an array: '+e.path}); continue; }
+      const at = e.at!=null ? e.at : (e.after!=null ? arr.findIndex(x=>JSON.stringify(x).includes(e.after))+1 : 0);
+      if(at<=0 && e.at==null){ PROOF_LOG.push({id:e.id, ok:false, why:'after not found'}); continue; }
+      arr.splice(at,0,e.value); PROOF_LOG.push({id:e.id, ok:true, n:1}); continue; }
+    const root = e.path ? get(piece,e.path) : piece, inEn = !!e.path;
+    if(root==null){ PROOF_LOG.push({id:e.id, ok:false, why:'no path '+e.path}); continue; }
+    const mk = () => e.re ? new RegExp(e.find, e.flags||'g') : null;
+    let count=0;
+    const box={v:root};
+    visit(root, inEn, str=>{ if(e.re){ const m=str.match(mk()); count+=m?m.length:0; } else { let i=-1; while((i=str.indexOf(e.find,i+1))>=0) count++; } return str; }, box, 'v');
+    const want=e.n==null?1:e.n;
+    if(count===0 || (want!=='*' && count!==want)){ PROOF_LOG.push({id:e.id, ok:false, why:`found ${count}, expected ${want}`}); continue; }
+    visit(root, inEn, str=> e.re ? str.replace(mk(), e.repl) : str.split(e.find).join(e.repl), box, 'v');
+    if(typeof root==='string'){ const parts=e.path.split('.'), last=parts.pop(); get(piece,parts.join('.'))[last]=box.v; }
+    PROOF_LOG.push({id:e.id, ok:true, n:count});
+  }
+  const bad=PROOF_LOG.filter(x=>!x.ok); if(bad.length) console.warn('[proof] not applied:', bad);
+})();
 document.documentElement.style.setProperty('--mark', `url("${D.mark}")`);
 const $ = (s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -806,10 +858,11 @@ function bodyBlocks(arr, notes){   /* notes: 측면 각주를 모을 객체. 없
   if(notes){ arr=(arr||[]).filter((b,i,a)=>{ if(b&&b.ol){ b.ol.forEach((x,j)=>notes[j+1]=x); return false; } if(b&&b.h&&a[i+1]&&a[i+1].ol) return false; return true; }); }
   const mk = h => notes ? h.replace(/<sup>(\d+)<\/sup>/g,(m,n)=>notes[n]?`<sup class="nref" data-n="${n}">${n}</sup>`:m) : h;
   const inl0=inl; const inl1 = s => mk(inl0(s));
+  const hk = h => ST.lang==='ko' || (PROOF_ON && ST.lang==='en') ? mk(h) : h;   /* 한국어판은 늘, 영문판은 교정 후에: 제목에 달린 각주 번호(VKHNC 3·14·21·23)도 쪽 아래·측면 각주로 모읍니다. 교정 전에는 예전처럼 번호만 찍힙니다 */
   for(const b of arr||[]){ const inl=inl1;
     if(typeof b==='string'){ out.push({k:'p',html:inl(b),cls:after?'first':''}); after=false; continue; }
-    if(b.h){ out.push({k:'h2',html:b.h,keep:1}); after=true; continue; }
-    if(b.h3){ out.push({k:'h3',html:b.h3,keep:1}); after=true; continue; }
+    if(b.h){ out.push({k:'h2',html:hk(b.h),keep:1}); after=true; continue; }
+    if(b.h3){ out.push({k:'h3',html:hk(b.h3),keep:1}); after=true; continue; }
     if(b.meta){ out.push({k:'p',cls:'meta flush',html:inl(b.meta)}); after=true; continue; }
     if(b.verse){ b.verse.forEach((v,i)=>out.push({k:'p',html:inl(v),cls:'verse'+(i===0?' start':'')})); after=false; continue; }
     if(b.gap){ out.push({k:'p',html:inl(b.gap),cls:'gap'}); after=false; continue; }
@@ -828,7 +881,7 @@ function bodyBlocks(arr, notes){   /* notes: 측면 각주를 모을 객체. 없
     if(b.sndpair){ out.push(sfg(b.sndpair)); continue; }
     if(b.sndgrid){ out.push(sfg(b.sndgrid)); continue; }
     if(b.sndnote){ out.push({k:'p',cls:'flush sndn',html:inl(b.sndnote)}); after=true; continue; }
-    if(b.h4){ out.push({k:'h4',html:b.h4,keep:1}); after=true; continue; }
+    if(b.h4){ out.push({k:'h4',html:hk(b.h4),keep:1}); after=true; continue; }
     if(b.talks){ b.talks.forEach(x=>out.push({k:'talks',html:`<h4>${x.h}</h4><p>${inl(x.p)}</p>`})); after=true; continue; }   /* 발표별 소개: 발간회 설명 바로 아래에 작은 글씨로. 발표 하나가 한 덩어리라 남는 자리만큼 이 쪽에 들어가고 나머지는 다음 쪽으로 이어집니다 */
     if(b.q){ out.push({k:'quote',html:b.q.map(x=>`<p>${inl(x)}</p>`).join('')+(b.src?`<cite>${b.src}</cite>`:'')}); after=true; continue; }
     if(b.table){ const T=b.table; out.push({k:'tbl',float:1,html:`<table${T.nw1?' class="nw1"':''}>${T.head?`<thead><tr>${T.head.map(c=>`<th>${inl(c)}</th>`).join('')}</tr></thead>`:''}<tbody>${T.rows.map(r=>`<tr>${r.map(c=>`<td>${inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`}); continue; }
@@ -1123,7 +1176,7 @@ function lineStarts(el){
   M.append(el); const out=[], r=document.createRange(), w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT), lh=lineH()*0.6;
   let n, top=null;
   while((n=w.nextNode())){ const s=n.data;
-    for(let i=0;i<s.length;i++){ if(/\s/.test(s[i])) continue; r.setStart(n,i); r.setEnd(n,i+1); const q=r.getClientRects(); if(!q.length) continue; const t=q[0].top;
+    for(let i=0;i<s.length;i++){ if(/\s/.test(s[i])) continue; r.setStart(n,i); r.setEnd(n,i+1); const q=r.getClientRects(); if(!q.length) continue; const t=(PROOF_ON?q[q.length-1]:q[0]).top;   /* 교정 후: 하이픈으로 끊긴 다음 줄 첫 글자는 상자가 둘(앞 줄 끝의 하이픈, 이 글자)이라 마지막 것을 씁니다. 첫 것을 쓰면 한 글자 늦게 잘려 carr-/ier가 됩니다 */
       if(top===null) top=t; else if(t>top+lh){ out.push(latinBack(el,{n,o:i})); top=t; } else if(t<top) top=t; } }
   el.remove(); return out;
 }
@@ -1148,6 +1201,7 @@ function split(el){
     let k=best-1; while(k>=0 && hOf(rest(k)) < lineH()*1.7) k--;
     if(k<0) return null; best=k; a=upTo(el,pos[best]); h=hOf(a); }
   if(h < lineH()*1.7 && M.childElementCount>0) return null;           /* 외톨이 첫 줄은 다음 쪽으로 */
+  if(PROOF_ON && el.classList.contains('bio') && hOf(rest(best)) < lineH()*2.7 && M.childElementCount>0) return null;   /* 교정 후: 필자 소개의 끝 두 줄만 새 쪽으로 넘어가면 소개 전체를 다음 쪽으로 (아니킨) */
   let cut=pos[best];
   /* 영어 낱말이 하이픈 자리에서 갈렸으면: 조각에 하이픈을 붙여도 줄 수가 같고 쪽에 들어가면 그 자리에서 자릅니다 */
   if(cut.mid){ const a2=upTo(el,cut.mid), tw=document.createTreeWalker(a2,NodeFilter.SHOW_TEXT); let t,last=null; while((t=tw.nextNode())) last=t;
@@ -1679,9 +1733,11 @@ function artImg(pg){
   return `<img src="${w.src}" data-art="${w.id}" alt="" style="left:${x.toFixed(2)}mm;top:${y.toFixed(2)}mm;width:${iw.toFixed(2)}mm;height:${ih.toFixed(2)}mm">`;
 }
 /* 판권면. 합본은 한국어와 영어를 위아래로 */
+/* P3-02(영문 교정): 교정 후에는 영문 이름 순서를 'Choi Boryeon'으로 */
+const BCHOI = () => PROOF_ON ? 'Choi Boryeon' : 'Boryeon Choi';
 const COLO = {
   ko:[['발행일','2026.12.15'],['발행처','System for Subsonic Skills'],['디자인','최보련']],
-  en:[['Published','2026.12.15'],['Publisher','System for Subsonic Skills'],['Design','Boryeon Choi']]
+  en:[['Published','2026.12.15'],['Publisher','System for Subsonic Skills'],['Design',BCHOI()]]
 };
 /* 사업 크레딧: 책의 마지막 쪽. 홍보 문안과 판권 정보에서 확인한 것만 적습니다 */
 function credHTML(){
@@ -1693,9 +1749,9 @@ function credHTML(){
       z:'SSS 진 Vol.1', zrows:[['필자',ids.map(id=>P[id].plain.ko).join(', ')],['디자인','최보련'],['발행처','System for Subsonic Skills'],['발행일','2026.12.15']],
       sup:'이 책과 SSS 프로젝트는 예술경영지원센터 아트코리아랩의 2026 AI 창제작 프로젝트 지원사업으로 만들어졌습니다.', logo:'예술경영지원센터, 아트코리아랩 로고 자리'},
     en:{h:'Credits', p:'SSS (System for Subsonic Skills)',
-      rows:[['Concept and sound design','Boryeon Choi'],['Curiosity agent development','Aditya Shukla'],['Artwork (photography and painting)','Jisu Park'],['Fabrication and installation','Joowon Choi'],['Video documentation and live streaming','2bpencil'],['Video editing','Jaehyung Park'],['Mastering and recording','vegetable wife'],['Venues','Wess+ (Seoul), Gonggan Him (Busan)'],['Website','systemforsubsonicskills.com']],
-      f:'Short film <i>7</i>', frows:[['Director','Minkyeong Joo'],['Cast (Gaeun)','Gaeun Kim'],['Producer','Yeseul Oh'],['Type design','Subin Jeon'],['Music','Boryeon Choi, Aditya Shukla'],['Video editing','Jaehyung Park']],
-      z:'SSS Zine Vol. 1', zrows:[['Contributors',ids.map(id=>P[id].plain.en).join(', ')],['Design','Boryeon Choi'],['Publisher','System for Subsonic Skills'],['Published','15 December 2026']],
+      rows:[['Concept and sound design',BCHOI()],['Curiosity agent development','Aditya Shukla'],['Artwork (photography and painting)','Jisu Park'],['Fabrication and installation','Joowon Choi'],['Video documentation and live streaming','2bpencil'],['Video editing','Jaehyung Park'],['Mastering and recording','vegetable wife'],['Venues','Wess+ (Seoul), Gonggan Him (Busan)'],['Website','systemforsubsonicskills.com']],
+      f:'Short film <i>7</i>', frows:[['Director','Minkyeong Joo'],['Cast (Gaeun)','Gaeun Kim'],['Producer','Yeseul Oh'],['Type design','Subin Jeon'],['Music',BCHOI()+', Aditya Shukla'],['Video editing','Jaehyung Park']],
+      z:'SSS Zine Vol. 1', zrows:[['Contributors',ids.map(id=>P[id].plain.en).join(', ')],['Design',BCHOI()],['Publisher','System for Subsonic Skills'],['Published','15 December 2026']],
       sup:'This book and the SSS project were supported by the 2026 Arts Korea Lab AI Creative Production Project Support Program of the Korea Arts Management Service.', logo:'Logo area: Korea Arts Management Service, Arts Korea Lab'}
   };
   const dl=r=>`<dl>${r.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
@@ -2817,6 +2873,7 @@ function turnTo(n){ if(GL&&GL.turnTo) GL.turnTo(n); }
 /* ---------- 설정 패널 ---------- */
 function syncControls(){
   $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===ST.lang));
+  $$('[data-proof]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.proof==='after')===PROOF_ON));
   $$('[data-bind]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bind===ST.bind));
   $$('[data-cover]').forEach(b=>{ b.setAttribute('aria-pressed',PERF()?b.dataset.cover==='plus':b.dataset.cover===ST.cover); b.disabled=PERF(); });
   $('#gutF').style.display=PERF()?'':'none'; $('#gut').value=ST.gut; $('#creep').disabled=PERF();
@@ -2930,6 +2987,7 @@ document.addEventListener('click',e=>{
   if(t.id==='fReset'){ FONTKEYS.forEach(k=>{ ST[k]=DEF[k]; }); fontsChanged(); return; }
   if(t.dataset.size){ ST.size=t.dataset.size; fitMargins(); ST.at=0; ST.turn=0; $('#sizePick').hidden=true; $('#sizeBtn').setAttribute('aria-expanded','false'); changed(); return; }
   if(t.dataset.lang){ ST.lang=t.dataset.lang; changed(); }
+  else if(t.dataset.proof){ const on=t.dataset.proof==='after'; if(on!==PROOF_ON){ try{ localStorage.setItem(PROOF_KEY,on?'after':'before'); }catch(_){} location.reload(); } }   /* 교정 전/후는 원본 데이터를 다시 읽어야 하므로 새로 불러옵니다 */
   else if(t.dataset.notes){ ST.notes=t.dataset.notes; changed(); }
   else if(t.dataset.cover){ ST.cover=t.dataset.cover; ST.at=0; changed(); }
   else if(t.dataset.bind){ ST.bind=t.dataset.bind; ST.at=0; ST.turn=0; changed(); }
@@ -3159,6 +3217,9 @@ const UI_EN = {
 "도련 3mm 포함. 인쇄 창에서 대상은 'PDF로 저장', 여백은 '없음', 배경 그래픽은 켜 주세요.": "Includes 3mm bleed. In the print dialog choose 'Save as PDF', margins 'None', and turn on background graphics.",
 "Claude 안에서 인쇄 창이 뜨지 않으면 GitHub Pages 주소에서 여세요.": "If the print dialog does not open inside Claude, open the GitHub Pages address.",
 "보기 방식": "View mode",
+"영문 교정": "English proofing",
+"영문 교정 전": "Before proofing",
+"영문 교정 후": "After proofing",
 "문서 개요": "Document overview",
 "시뮬레이터": "Simulator",
 "디지털 뷰어": "Digital viewer",
