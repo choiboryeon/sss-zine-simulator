@@ -7,7 +7,7 @@ window.PROOF.push(
   /* 이름 순서: Choi Boryeon (주석: Order should be "Choi Boryeon") */
   {id:'P3-02a', piece:'pref', find:'Boryeon Choi', repl:'Choi Boryeon', n:2},
   {id:'P3-02b', piece:'boryeon', find:'Boryeon Choi', repl:'Choi Boryeon', n:3},
-  {id:'P3-02c', piece:'arc', find:'Boryeon Choi', repl:'Choi Boryeon', n:6},
+  {id:'P3-02c', piece:'arc', find:'Boryeon Choi', repl:'Choi Boryeon', n:7},
   /* 문서 밖 항목: 다른 한국 이름도 성, 이름 순서로, 공간 힘은 Space Heem */
   {id:'E-X-02a', piece:'arc', find:'Minkyeong Joo', repl:'Joo Minkyeong', n:3},
   {id:'E-X-02b', piece:'arc', find:'Jisu Park', repl:'Park Jisu', n:1},
