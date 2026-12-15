@@ -873,7 +873,7 @@ window.DATA = {
    },
    "bio": {
     "ko": "속상하고 저열한 마음의 힘을 모아 사회 전복을 꿈꾸는 글을 쓰고 있다. 〈<a href=\"https://bearandhall.pages.dev/\" target=\"_blank\" rel=\"noopener\">곰과회당</a>〉, 잡지 『<a href=\"https://bearandhall.pages.dev/monthly\" target=\"_blank\" rel=\"noopener\">월간 보수</a>』를 기획하였다. 디지몬 비평 동호회를 운영 중이다.",
-    "en": "Writes texts that dream of overturning society, gathering the strength of an upset and base heart. Planned <a href=\"https://bearandhall.pages.dev/\" target=\"_blank\" rel=\"noopener\">Bear and Hall</a> and the magazine <i><a href=\"https://bearandhall.pages.dev/monthly\" target=\"_blank\" rel=\"noopener\">Wolgan Bosu</a></i>. Runs a Digimon criticism club."
+    "en": "Writes texts that dream of overturning society, gathering the strength of an upset and base heart. Planned <a href=\"https://bearandhall.pages.dev/\" target=\"_blank\" rel=\"noopener\">Bear and Hall</a> and the magazine <i><a href=\"https://bearandhall.pages.dev/monthly\" target=\"_blank\" rel=\"noopener\">Monthly Conservative</a></i>. Runs a Digimon criticism club."
    },
    "body": {
     "ko": [

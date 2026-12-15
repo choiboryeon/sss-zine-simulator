@@ -384,6 +384,8 @@ body.flatm #view{display:none}
 .tx .talks{font-size:.88em;line-height:1.6}
 .tx .talks h4{margin:1.4em 0 .2em}
 .tx .talks h4:first-child{margin-top:0}
+.tx .spk img{display:block;width:100%;height:auto}
+.tx .spk .talks{margin-top:5mm}
 .tx .talks+.talks{margin-top:1.1em}
 .tx p+.talks{margin-top:1.6em}
 .tx .talks p{text-indent:0;margin:0}
@@ -753,6 +755,7 @@ body.flatm #view{display:none}
 <script src="data/hires.js"></script>
 <script src="data/archive_aditya.js"></script>
 <script src="data/marks.js"></script>
+<script src="data/talks.js"></script>
 <!-- 영문판 교정(SSS proofing - manual verification.docx). 교정 전/후는 설정 칸에서 고르며, 원본 데이터는 그대로 둡니다 -->
 <script>window.PROOF=[];</script>
 <script src="data/proofing_a.js"></script>
@@ -886,6 +889,8 @@ function bodyBlocks(arr, notes){   /* notes: 측면 각주를 모을 객체. 없
     if(b.img && ST.photoSpread && ARTMAP[b.img] && (ARTMAP[b.img].photo || ARTMAP[b.img].bleed)){
       const w=ARTMAP[b.img]; out.push({k:'full',kind:'art',defer:1,work:w.id,spread:w.mode==='spread',cap:b.cap?inl(b.cap):'',alone:b.alone?1:0,label:'사진'}); continue; }   /* alone: 다른 펼침면의 쪽 맞춤에 끌려가지 않고 제자리에 둡니다 */
     if(b.img && !D.figs[b.img] && ARTMAP[b.img]){ const w=ARTMAP[b.img]; out.push({k:'fig',float:1,src:w.src,w:w.w,h:w.h,key:w.id,cap:b.cap?inl(b.cap):''}); continue; }
+    /* 발표자 한 명이 한 쪽: 세로 사진, 아래 여백에 발표 제목과 개요 */
+    if(b.spk){ const f=D.figs[b.spk]; if(out.length) out.push({k:'pb'}); out.push({k:'spk',html:`<img alt="" data-fig="${b.spk}" src="${f.src}" style="aspect-ratio:${f.w}/${f.h}"><div class="talks"><h4>${b.st}</h4><p>${inl(b.sp)}</p></div>`}); after=true; continue; }
     if(b.dl && b.cr){ out.push({k:'dl',cls:'cr',nobrk:1,html:(b.head?`<dt class="ch">${b.head}</dt>`:'')+b.dl.map(([t,d])=>`<dt>${t}</dt><dd>${inl(d)}</dd>`).join('')}); continue; }
     if(b.dl){ out.push({k:'dl',html:b.dl.map(([t,d])=>`<dt>${t}</dt><dd>${inl(d)}</dd>`).join('')}); continue; }
     if(b.f){ out.push({k:'pre',html:b.f.replace(/<br\s*\/?>/gi,'\n')}); continue; }   /* 원고의 수식은 <br>로 줄을 나누고 &nbsp;로 맞춥니다 */
@@ -1109,6 +1114,7 @@ function make(b){
     case 'tbl': e=document.createElement('figure'); e.className='tb'; e.innerHTML=b.html; break;
     case 'sfg': e=document.createElement('div'); e.className='sfg'; e.innerHTML=b.html; break;
     case 'phf': e=document.createElement('figure'); e.className='phf'; e.innerHTML=`<div class="phb" style="aspect-ratio:${(1/b.r).toFixed(3)}"><span>도판 자리</span></div><figcaption>${b.html}</figcaption>`; break;
+    case 'spk': e=document.createElement('div'); e.className='spk'; e.innerHTML=b.html; break;
     case 'talks': e=document.createElement('div'); e.className='talks'; e.innerHTML=b.html; break;
     case 'quote': e=document.createElement('blockquote'); e.className='quote'; e.innerHTML=b.html; break;
     case 'toc': e=document.createElement('div'); e.innerHTML=tocHTML(); break;
