@@ -246,7 +246,7 @@ body.flatm #view{display:none}
 .cred-in.two dl{grid-template-columns:minmax(0,.42fr) minmax(0,.58fr);gap:.6mm 2mm}
 .cred-in.two dd{margin-bottom:0}
 .cred-in .logo.img{border:0;height:auto;padding:0;justify-content:flex-start}
-.cred-in .logo.img img{width:100%;max-width:62mm;height:auto;display:block}
+.cred-in .logo.img img{width:100%;max-width:82mm;height:auto;display:block}
 .cred-in h3{margin:0 0 2.5mm;font:400 1.5em/1.2 var(--F-hd)}
 .cred-in .cb.ko{font-family:var(--F-ko)} .cred-in .cb.en{font-family:var(--F-en)}
 .cred-in .cp{margin:1.8mm 0 .8mm;font-weight:700}
@@ -292,12 +292,12 @@ body.flatm #view{display:none}
 .tx > :first-child{margin-top:0}
 /* 글 제목 쪽: 제목만 따로 한 쪽에 둡니다 */
 .opp{display:flex;flex-direction:column}
-/* 제목 쪽(부 제목, 글 제목, 행사·발표 제목)은 가로세로 모두 가운데 */
-.fr.opp{justify-content:center}
+/* 제목 쪽(부 제목, 글 제목, 행사·발표 제목)은 가로 가운데. 글자의 첫 줄을 쪽 높이의 위쪽 1/3 지점에 맞춥니다 */
+.fr.opp{justify-content:flex-start;box-sizing:border-box;padding-top:calc(var(--ph) / 3 - var(--mt))}
 .fr.opp .op{padding-top:0;margin:0;text-align:center}
 .fr.opp .op-by,.fr.opp .op-t{text-align:center;margin-left:auto;margin-right:auto}
 .tx .op-mk{display:block;height:15mm;width:auto;margin:0 auto 7mm}   /* 제목 쪽 새 울대 도식: 이름 줄 위에 작게, 가운데 */
-.fr.opp .op-mk{margin-top:0}
+.fr.opp .op-mk{margin-top:-22mm}   /* 도식(높이 15 + 사이 7mm)은 1/3 지점 위에 올려, 그림이 있든 없든 글자 자리가 같습니다 */
 .fr.opp .op-t{font-size:calc(var(--ttls,2em) * 1.15)}
 .fr.opp .op-meta{margin-top:1.4em;font-size:.86em;line-height:1.45;color:#57504a;text-indent:0;text-align:center;max-width:80%;margin-left:auto;margin-right:auto}   /* 발표 제목 쪽의 출처 설명 */
 /* 박항시 도판: 한 쪽을 채우는 도판. 글꼴은 책의 글꼴, 색은 설정에서 */
@@ -937,10 +937,12 @@ function paperBlocks(){
 /* 외국 필자 이름은 한국어판에서도 영문을 함께 적습니다: '로힛 차오지(Rohit Chaoji)'. 필자명 자리(제목 쪽, 필자 소개, 발표 제목 쪽)에만 씁니다 */
 const NAME_EN = {'아디탸 슈클라':'Aditya Shukla','로힛 차오지':'Rohit Chaoji','안드레이 아니킨':'Andrey Anikin','아그네스 흐비즈달렉':'Agnes Hvizdalek'};
 const KN = s => (s||'').replace(new RegExp('(?:'+Object.keys(NAME_EN).join('|')+')(?!\\s*\\()','g'), m=>`${m}(${NAME_EN[m]})`);
+/* 아카이브 차례 쪽의 새 울대 도식: 이 호에 싣지 않은 글(agnes)의 그림을 씁니다 */
+if(D.marks && D.marks.agnes && !D.marks.arc) D.marks.arc=D.marks.agnes;
+const mkImg = id => { const m=(D.marks||{})[id]; return m?`<img class="op-mk" data-mk="${id}" src="${m.src}" alt="" style="aspect-ratio:${m.w}/${m.h}">`:''; };
 function opener(id){
   const p=P[id];
-  const mk=(D.marks||{})[id];   /* 글마다 다른 새 울대 도식(웹진의 글머리 표식) */
-  return {k:'op',html:`${mk?`<img class="op-mk" data-mk="${id}" src="${mk.src}" alt="" style="aspect-ratio:${mk.w}/${mk.h}">`:''}<p class="op-by">${KN(L(p.name))}</p><h1 class="op-t">${L(p.title)}</h1>`,keep:1};
+  return {k:'op',html:`${mkImg(id)}<p class="op-by">${KN(L(p.name))}</p><h1 class="op-t">${L(p.title)}</h1>`,keep:1};
 }
 let ART=[]; let NOTES={};
 /* 박지수 작업. spread는 두 쪽에 걸쳐 펼침면으로, single은 한 쪽에 놓습니다 */
@@ -1740,6 +1742,8 @@ function artImg(pg){
 /* 판권면. 합본은 한국어와 영어를 위아래로 */
 /* P3-02(영문 교정): 교정 후에는 영문 이름 순서를 'Choi Boryeon'으로 */
 const BCHOI = () => PROOF_ON ? 'Choi Boryeon' : 'Boryeon Choi';
+/* 한국 이름의 영문은 모두 성, 이름 순서로(E-X-02) */
+const KRN = (fam,giv) => PROOF_ON ? fam+' '+giv : giv+' '+fam;
 const COLO = {
   ko:[['발행일','2026.12.15'],['발행처','System for Subsonic Skills'],['디자인','최보련']],
   en:[['Published','2026.12.15'],['Publisher','System for Subsonic Skills'],['Design',BCHOI()]]
@@ -1754,8 +1758,8 @@ function credHTML(){
       z:'SSS 진 Vol.1', zrows:[['필자',ids.map(id=>P[id].plain.ko).join(', ')],['디자인','최보련'],['발행처','System for Subsonic Skills'],['발행일','2026.12.15']],
       sup:'이 책과 SSS 프로젝트는 예술경영지원센터 아트코리아랩의 2026 AI 창제작 프로젝트 지원사업으로 만들어졌습니다.', logo:'예술경영지원센터, 아트코리아랩 로고 자리'},
     en:{h:'Credits', p:'SSS (System for Subsonic Skills)',
-      rows:[['Concept and sound design',BCHOI()],['Curiosity agent development','Aditya Shukla'],['Artwork (photography and painting)','Jisu Park'],['Fabrication and installation','Joowon Choi'],['Video documentation and live streaming','2bpencil'],['Video editing','Jaehyung Park'],['Mastering and recording','vegetable wife'],['Venues','Wess+ (Seoul), Gonggan Him (Busan)'],['Website','systemforsubsonicskills.com']],
-      f:'<i>7</i>', frows:[['Director','Minkyeong Joo'],['Cast (Gaeun)','Gaeun Kim'],['Producer','Yeseul Oh'],['Type design','Subin Jeon'],['Music',BCHOI()+', Aditya Shukla']],
+      rows:[['Concept and sound design',BCHOI()],['Curiosity agent development','Aditya Shukla'],['Artwork (photography and painting)',KRN('Park','Jisu')],['Fabrication and installation',KRN('Choi','Joowon')],['Video documentation and live streaming','2bpencil'],['Video editing',KRN('Park','Jaehyung')],['Mastering and recording','vegetable wife'],['Venues','Wess+ (Seoul), Space Heem (Busan)'],['Website','systemforsubsonicskills.com']],
+      f:'<i>7</i>', frows:[['Director',KRN('Joo','Minkyeong')],['Cast (Gaeun)',KRN('Kim','Gaeun')],['Producer',KRN('Oh','Yeseul')],['Type design',KRN('Jeon','Subin')],['Music',BCHOI()+', Aditya Shukla']],
       z:'SSS Zine Vol. 1', zrows:[['Contributors',ids.map(id=>P[id].plain.en).join(', ')],['Design',BCHOI()],['Publisher','System for Subsonic Skills'],['Published','15 December 2026']],
       sup:'This book and the SSS project were supported by the 2026 Arts Korea Lab AI Creative Production Project Support Program of the Korea Arts Management Service.', logo:'Logo area: Korea Arts Management Service, Arts Korea Lab'}
   };
@@ -1763,7 +1767,7 @@ function credHTML(){
   const one=lg=>{ const t=T[lg]; return `<div class="cb ${lg}" lang="${lg}"><h3>${t.h}</h3><p class="cp">${t.p}</p>${dl(t.rows)}<p class="cp">${t.z}</p>${dl(t.zrows)}${t.f?`<p class="cp">${t.f}</p>${dl(t.frows)}`:''}<p class="sup">${t.sup}</p></div>`; };
   const L2 = ST.lang==='both' ? ['ko','en'] : [ST.lang==='ko'?'ko':'en'];
   const lg0=L2[0], LG=(D.logos||{})[lg0==='en'?'en':'ko'];
-  const logo = LG ? `<div class="logo img"><img src="${LG.src}" data-logo="${lg0==='en'?'en':'ko'}" alt="${lg0==='en'?'Arts Korea Lab, Korea Arts Management Service':'아트코리아랩, 예술경영지원센터'}"></div>` : `<div class="logo"><span>${T[lg0].logo}</span></div>`;
+  const logo = LG ? `<div class="logo img"><img src="${LG.src}" data-logo="${lg0==='en'?'en':'ko'}" alt="${lg0==='en'?'Arts Korea Lab, Korea Arts Management Service, Space Heem, Miirae Core':'아트코리아랩, 예술경영지원센터, 공간 힘, 미래코어'}"></div>` : `<div class="logo"><span>${T[lg0].logo}</span></div>`;
   return `<div class="cred-in${L2.length>1?' two':''}"><div class="cols">${L2.map(one).join('')}</div>${logo}</div>`;
 }
 function coloHTML(){
@@ -1963,7 +1967,7 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
     h+=`<div class="dgw" style="left:${bx}mm;top:${by}mm;width:${bw}mm;height:${bh}mm">${dgHTML(pg.dg,pg.lang||TL(),bw,bh)}</div>`;
   } else if(pg.kind==='part'){
     const T=PARTS[pg.part]||PARTS[1], lg=TL(), t=BOTH()?`${T.en}<br>${T.ko}`:T[lg]||T.en;
-    h+=`<div class="fr tx ${lg} opp" lang="${lg}"><div class="op"><p class="op-by">${pg.part===1?'I':'II'}</p><h1 class="op-t">${t}</h1></div>${pg.part===2?arcTocHTML():''}</div>`;
+    h+=`<div class="fr tx ${lg} opp" lang="${lg}"><div class="op">${pg.part===2?mkImg('arc'):''}<p class="op-by">${pg.part===1?'I':'II'}</p><h1 class="op-t">${t}</h1></div>${pg.part===2?arcTocHTML():''}</div>`;
   } else if(pg.kind==='fill'){   /* 맞은편 그림의 바탕색으로 채운 쪽 */
     h+=`<div class="full" style="background:${pg.bg}"></div>`;
   } else if(pg.kind==='talkop'){   /* 발표 제목 쪽: '이름, 〈제목〉'을 나눠 진 원고의 제목 쪽처럼 세웁니다 */
@@ -3141,7 +3145,7 @@ const UI_EN = {
 "바깥 위 (머리글과 함께)": "Outer top (with running head)",
 "바깥 아래": "Outer bottom",
 "등 여유 mm (무선, 안쪽 여백에 더함)": "Spine allowance mm (perfect bound, added to inner margin)",
-"박항시 도판 (한 쪽 전체)": "Hangsi Park diagrams (full page)",
+"박항시 도판 (한 쪽 전체)": "Park Hangsi diagrams (full page)",
 "색 묶음": "Colour set",
 "직접 설정": "Custom",
 "흑백": "Black and white",
@@ -3181,7 +3185,7 @@ const UI_EN = {
 "불러온 파일": "Loaded files",
 "순서": "Order",
 "간지": "Interleaves",
-"박지수 작업": "Jisu Park works",
+"박지수 작업": "Park Jisu works",
 "비율로 자리만": "Placeholders by ratio",
 "간지 %": "Interleaves %",
 "스코어 쪽수": "Score pages",
@@ -3326,7 +3330,7 @@ const UI_EN = {
 "앞부분": "Front matter",
 "뒷부분": "Back matter",
 "부 제목": "Part title",
-"박지수 간지": "Jisu Park interleaves",
+"박지수 간지": "Park Jisu interleaves",
 "이 펼침면 보기": "Show this spread",
 "밀림": "Creep"
 };
@@ -3361,7 +3365,7 @@ const UI_RX = [
  [/^아직 자리 표시로 남은 곳: (.+)\.$/, (m,a)=>`Still placeholders: ${a.split(', ').map(uiW).join(', ')}.`],
  [/^무선 제본은 등 쪽이 다 펼쳐지지 않습니다\. 안쪽 여백 18mm 이상을 권합니다 \(지금 (.+)\)$/, 'Perfect binding does not open fully at the spine. An inner margin of 18mm or more is recommended (now $1)'],
  [/^책등이 (.+)로 얇아 무선 제본이 어려울 수 있습니다$/, 'At $1 the spine may be too thin for perfect binding'],
- [/^(박지수|AV 라이브): (.+) \((.+)\)$/, (m,a,b,c)=>`${a==='박지수'?'Jisu Park':'AV live'}: ${uiW(b)} (${uiW(c)})`],
+ [/^(박지수|AV 라이브): (.+) \((.+)\)$/, (m,a,b,c)=>`${a==='박지수'?'Park Jisu':'AV live'}: ${uiW(b)} (${uiW(c)})`],
  [/^간지 (\d+) (.+?) (왼쪽|오른쪽)$/, (m,a,b,c)=>`Interleaf ${a} ${b} ${c==='왼쪽'?'left':'right'}`],
  [/^간지 (\d+) 여백$/, 'Interleaf $1 margin'],
  [/^간지 (\d+)-(\d+)$/, 'Interleaf $1-$2'],
@@ -3371,7 +3375,7 @@ const UI_RX = [
  [/^불러옴: (.+)\. 위 칸에 이 이름을 적으면 씁니다\.$/, 'Loaded: $1. Type this name in a field above to use it.'],
  [/^SSS 제1호$/, 'SSS No. 1']
 ];
-const UI_TOK = [["박지수 잉크 드로잉", "Jisu Park ink drawing"], ["박지수 작업", "Jisu Park work"], ["박지수 컬러", "Jisu Park colour"], ["박지수 파피루스 디테일", "Jisu Park papyrus detail"], ["박지수 파피루스", "Jisu Park papyrus"], ["박지수", "Jisu Park"], ["AV 라이브", "AV live"], ["파피루스 디테일", "Papyrus detail"], ["파피루스", "Papyrus"], ["컬러", "Colour"], ["상단", "top"], ["하단", "bottom"], ["전체", "whole"], ["(부분)", "(detail)"], ["가로로 돌려 ", "turned sideways, "], ["표4, 책등, 표1을 감싸기", "wrapping cover 4, spine and cover 1"], ["표1, 책등, 표4을 감싸기", "wrapping cover 1, spine and cover 4"], ["앞표지 확대", "front cover, enlarged"], ["뒤표지 확대", "back cover, enlarged"], [", 푸른색", ", blue"], ["한시간총서", "Hansigan series"], ["하프레터", "Half Letter"], ["US 레터", "US Letter"], ["A5 (국판)", "A5 (Gukpan)"], ["신국판", "Singukpan"], ["크라운판", "Crown"], ["46배판", "4x6 double"], ["4x6판", "4x6"], ["정사각", "Square"], ["표1", "Cover 1"], ["표2", "Cover 2"], ["표3", "Cover 3"], ["표4", "Cover 4"]];
+const UI_TOK = [["박지수 잉크 드로잉", "Park Jisu ink drawing"], ["박지수 작업", "Park Jisu work"], ["박지수 컬러", "Park Jisu colour"], ["박지수 파피루스 디테일", "Park Jisu papyrus detail"], ["박지수 파피루스", "Park Jisu papyrus"], ["박지수", "Park Jisu"], ["AV 라이브", "AV live"], ["파피루스 디테일", "Papyrus detail"], ["파피루스", "Papyrus"], ["컬러", "Colour"], ["상단", "top"], ["하단", "bottom"], ["전체", "whole"], ["(부분)", "(detail)"], ["가로로 돌려 ", "turned sideways, "], ["표4, 책등, 표1을 감싸기", "wrapping cover 4, spine and cover 1"], ["표1, 책등, 표4을 감싸기", "wrapping cover 1, spine and cover 4"], ["앞표지 확대", "front cover, enlarged"], ["뒤표지 확대", "back cover, enlarged"], [", 푸른색", ", blue"], ["한시간총서", "Hansigan series"], ["하프레터", "Half Letter"], ["US 레터", "US Letter"], ["A5 (국판)", "A5 (Gukpan)"], ["신국판", "Singukpan"], ["크라운판", "Crown"], ["46배판", "4x6 double"], ["4x6판", "4x6"], ["정사각", "Square"], ["표1", "Cover 1"], ["표2", "Cover 2"], ["표3", "Cover 3"], ["표4", "Cover 4"]];
 function uiT(s){
   const k=s.trim(); if(!k || !/[가-힣]/.test(k)) return null;
   let v=UI_EN[k];
