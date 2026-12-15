@@ -237,7 +237,9 @@ body.flatm #view{display:none}
 /* 판권면: 아래쪽 여백 위에 작게 */
 .colo-in{position:absolute;left:var(--mo);right:var(--mi);bottom:var(--mb);display:flex;flex-direction:column;gap:5mm;color:#141210}
 .pg.r .colo-in{left:var(--mi);right:var(--mo)}
-.colo dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:1.2mm 5mm;margin:0;font-size:7.5pt;line-height:1.4}
+.colo dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.5mm 5mm;margin:0}
+.colo .cl{display:flex;flex-direction:column;gap:3.6mm;font-size:7.5pt;line-height:1.5;max-width:78mm}
+.colo .cl p{margin:0;text-indent:0;text-align:left;text-wrap:pretty}
 .cred-in{position:absolute;left:var(--mo);right:var(--mi);top:var(--mt);bottom:var(--mb);display:flex;flex-direction:column;gap:4mm;font-size:6.6pt;line-height:1.4;color:#2b2622}
 .pg.r .cred-in{left:var(--mi);right:var(--mo)}
 .cred-in .cols{display:flex;flex-direction:column;gap:3.5mm}
@@ -254,8 +256,8 @@ body.flatm #view{display:none}
 .cred-in dt{color:#6c645b} .cred-in dd{margin:0}
 .cred-in .sup{margin:2.5mm 0 0}
 .cred-in .logo{margin-top:auto;height:14mm;border:.3mm dashed #8a8178;display:flex;align-items:center;justify-content:center;color:#8a8178;text-align:center;padding:0 3mm}
-.colo dl.ko{font-family:var(--F-ko)}
-.colo dl.en{font-family:var(--F-en)}
+.colo .cl.ko{word-break:keep-all;font-family:var(--F-ko)}
+.colo .cl.en{font-family:var(--F-en)}
 .colo dt{color:#57504a}
 .colo dd{margin:0}
 .ttl{position:absolute;inset:0}
@@ -290,6 +292,11 @@ body.flatm #view{display:none}
 .tx h2{font-family:var(--F-hd);font-size:var(--h2s,1.16em);line-height:1.35;margin:calc(var(--lh) * 2em) 0 calc(var(--lh) * .5em)}
 .tx h3{font-family:var(--F-hd);font-style:italic;font-size:1em;line-height:inherit;margin:calc(var(--lh) * 1em) 0 0}
 .tx h4{font-style:italic;font-size:1em;line-height:inherit;margin:calc(var(--lh) * 1em) 0 0}
+/* 진 글의 소제목: 굵은 이탤릭, 본문과 조금 띄움(한국어는 이탤릭 서체가 없어 기울임) */
+.tx .sh{font-style:italic;font-weight:700}
+.tx h2.sh{margin-top:calc(var(--lh) * 1.72em);margin-bottom:calc(var(--lh) * .75em)}   /* 위아래 합은 그대로 두고 본문 쪽을 넓힙니다 */
+.tx h3.sh,.tx h4.sh{margin-top:calc(var(--lh) * .8em);margin-bottom:calc(var(--lh) * .3em)}
+.tx > .sh:first-child{margin-top:0}
 .tx > :first-child{margin-top:0}
 /* 글 제목 쪽: 제목만 따로 한 쪽에 둡니다 */
 .opp{display:flex;flex-direction:column}
@@ -302,6 +309,7 @@ body.flatm #view{display:none}
 .fr.opp .op-t{font-size:calc(var(--ttls,2em) * 1.15)}
 .fr.opp .op-meta{margin-top:1.4em;font-size:.86em;line-height:1.45;color:#57504a;text-indent:0;text-align:center;max-width:80%;margin-left:auto;margin-right:auto}   /* 발표 제목 쪽의 출처 설명 */
 /* 박항시 도판: 한 쪽을 채우는 도판. 글꼴은 책의 글꼴, 색은 설정에서 */
+.dgt{position:absolute;margin:0;text-align:center;line-height:1.12;text-wrap:balance}
 .dgw{position:absolute;display:flex;align-items:center;justify-content:center}
 .dg{position:relative;flex:none}
 .dg svg.dgs{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -412,6 +420,7 @@ body.flatm #view{display:none}
 .tx .toc .t{line-height:1.35;hyphens:manual;-webkit-hyphens:manual}
 .tx .toc .tp{grid-column:1;margin-top:.6em;letter-spacing:.04em}
 .tx .toc .tp + .n{margin-top:.6em}
+.tx .toc .ek{margin-left:.55em;color:#57504a;font-size:.88em}
 .tx .toc .t i{display:block;font-style:normal;color:#57504a;font-size:.88em}
 .tx .toc .n{font-family:var(--F-num);font-variant-numeric:tabular-nums}
 .fr.opp .arc-toc{margin:calc(var(--lh) * 2.5em) auto 0;font-size:.86em;gap:.55em 1.2em}   /* 2부 제목 쪽의 아카이브 차례 */
@@ -834,16 +843,16 @@ function applySize(){
   PW = s[2]||Math.max(60,Math.min(320,+ST.cw||148)); PH = s[3]||Math.max(60,Math.min(420,+ST.ch||210));
   document.documentElement.style.setProperty('--pw',PW+'mm'); document.documentElement.style.setProperty('--ph',PH+'mm');
 }
-const DEF = {dgFill:'#141210', dgOn:'#ffffff', dgInk:'#141210', dgM:6, dgS:1, notes:'page', opPage:'page', foPos:'top', coloPos:'front',size:'urb',cw:115,ch:175,lang:'en',cover:'self',paper:'m100',cal:0.11,ccal:0.26,fs:9.5,lh:1.72,mt:15,mb:15,mi:15,mo:12,tv:24, cred:true, photoSpread:true, bind:'perfect', parts:true, gut:4,start:'page',
+const DEF = {dgFill:'#141210', dgOn:'#ffffff', dgInk:'#141210', dgM:6, dgS:1, notes:'page', opPage:'page', foPos:'top', coloPos:'front',size:'urb',cw:115,ch:175,lang:'en',cover:'self',paper:'m100',cal:0.11,ccal:0.26,fs:9.5,lh:1.72,mt:15,mb:15,mi:15,mo:12,tv:25, cred:true, photoSpread:true, bind:'perfect', parts:true, gut:4,start:'page',
   fEn:'IM Fell DW Pica', fKo:'Nanum Myeongjo', fHd:'IM Fell French Canon', fHdKo:'Nanum Myeongjo', fG2:'HY울릉도B', fG2L:'HY울릉도L', koLat:false, kolh:0.08, fn:0.78, h2s:1.16, ttl:2, fo:8, rhs:6.5, ind:1.5, align:'justify', hyph:true,
   order:['pref','hangsi','ghost2','agnes','anikin','aditya','boryeon','rohit','arc'],
   on:{pref:true,hangsi:true,ghost2:true,agnes:false,anikin:true,aditya:true,boryeon:true,rohit:true,arc:true},
-  agnesN:4, artPct:10, artSrc:'works', cov1:'cv_wrap_ink', cov4:'cv_back', anikin:'quarter', figs:true, supp:false, toc:true, bios:true, colo:false, guides:false, creep:true, view:'3d', mode:'sim', ft:2, fz:'fit', fdark:true, fat:0, at:0, turn:0, ax:22, ay:-18, zoom:1, focus:'c'};
+  agnesN:4, artPct:10, artSrc:'works', cov1:'cv_wrap_ink', cov4:'cv_back', anikin:'quarter', figs:true, supp:false, toc:true, bios:true, colo:true, guides:false, creep:true, view:'3d', mode:'sim', ft:2, fz:'fit', fdark:true, fat:0, at:0, turn:0, ax:22, ay:-18, zoom:1, focus:'c'};
 let ST = load();
 /* 예전 설정: 판형만 바꾸고 여백은 A5 그대로였다면 한 번 판형에 맞춥니다 */
 if(ST._fit){ delete ST._fit; if(['mt','mb','mi','mo'].every(k=>ST[k]===DEF[k])) fitMargins(); }
 const KEY='sss-a5-sim-2';
-function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ if(!(s.tv>=2)){ ['fs','lh','mt','mb','mi','mo'].forEach(k=>delete s[k]); s.tv=2; } if(!(s.tv>=3)){ delete s.anikin; delete s.artSrc; s.tv=3; } if(!(s.tv>=4)){ s.bind='perfect'; s.tv=4; } if(!(s.tv>=5)){ s.on={...(s.on||{}),agnes:false}; s.tv=5; } if(!(s.tv>=6)){ s.lang='both'; s.tv=6; } if(!(s.tv>=7)){ s.lang='en'; s.tv=7; } if(!(s.tv>=8)){ s._fit=1; s.tv=8; } if(!(s.tv>=9)){ s.notes='page'; s.opPage='page'; s.foPos='top'; s.coloPos='front'; s.tv=9; } if(!(s.tv>=10)){ s.artSrc='avlive'; s.tv=10; } if(!(s.tv>=11)){ s.photoSpread=true; s.tv=11; } if(!(s.tv>=12)){ s.cred=true; s.tv=12; } if(!(s.tv>=13)){ if(s.size==='a5'){ s.size='urb'; s.cw=115; s.ch=175; s._fit=1; } s.tv=13; } if(!(s.tv>=14)){ s.artSrc='mix'; s.tv=14; } if(!(s.tv>=15)){ s.order=['pref',...(s.order||[]).filter(x=>x!=='pref')]; s.colo=false; s.tv=15; } if(!(s.tv>=16)){ s.artSrc='works'; s.cov1='cv_front'; s.cov4='cv_back'; s.tv=16; } if(!(s.tv>=17)){ Object.assign(s,{mt:15,mb:15,mi:15,mo:12}); s.tv=17; } if(!(s.tv>=18)){ s.cov1='cv_wrap'; s.tv=18; } if(!(s.tv>=19)){ if(!s.fG2||s.fG2==='HY울릉도B') s.fG2='동그라미재단B'; s.tv=19; } if(!(s.tv>=20)){ s.cov1='cv_wrap_blue'; s.tv=20; } if(!(s.tv>=21)){ s.fG2='HY울릉도B'; s.tv=21; } if(!(s.tv>=22)){ s.cov1='cv_wrap_ink'; s.tv=22; } if(!(s.tv>=23)){ if(s.fKo==='Gowun Batang') s.fKo='Nanum Myeongjo'; if(s.fHdKo==='Song Myung') s.fHdKo='Nanum Myeongjo'; s.tv=23; } if(!(s.tv>=24)){ s.fG2L='HY울릉도L'; s.tv=24; } const o={...DEF,...s,on:{...DEF.on,...(s.on||{})}}; o.order=o.order.filter(id=>DEF.order.includes(id)); DEF.order.forEach(id=>{ if(!o.order.includes(id)) o.order.push(id); }); return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); }
+function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ if(!(s.tv>=2)){ ['fs','lh','mt','mb','mi','mo'].forEach(k=>delete s[k]); s.tv=2; } if(!(s.tv>=3)){ delete s.anikin; delete s.artSrc; s.tv=3; } if(!(s.tv>=4)){ s.bind='perfect'; s.tv=4; } if(!(s.tv>=5)){ s.on={...(s.on||{}),agnes:false}; s.tv=5; } if(!(s.tv>=6)){ s.lang='both'; s.tv=6; } if(!(s.tv>=7)){ s.lang='en'; s.tv=7; } if(!(s.tv>=8)){ s._fit=1; s.tv=8; } if(!(s.tv>=9)){ s.notes='page'; s.opPage='page'; s.foPos='top'; s.coloPos='front'; s.tv=9; } if(!(s.tv>=10)){ s.artSrc='avlive'; s.tv=10; } if(!(s.tv>=11)){ s.photoSpread=true; s.tv=11; } if(!(s.tv>=12)){ s.cred=true; s.tv=12; } if(!(s.tv>=13)){ if(s.size==='a5'){ s.size='urb'; s.cw=115; s.ch=175; s._fit=1; } s.tv=13; } if(!(s.tv>=14)){ s.artSrc='mix'; s.tv=14; } if(!(s.tv>=15)){ s.order=['pref',...(s.order||[]).filter(x=>x!=='pref')]; s.colo=false; s.tv=15; } if(!(s.tv>=16)){ s.artSrc='works'; s.cov1='cv_front'; s.cov4='cv_back'; s.tv=16; } if(!(s.tv>=17)){ Object.assign(s,{mt:15,mb:15,mi:15,mo:12}); s.tv=17; } if(!(s.tv>=18)){ s.cov1='cv_wrap'; s.tv=18; } if(!(s.tv>=19)){ if(!s.fG2||s.fG2==='HY울릉도B') s.fG2='동그라미재단B'; s.tv=19; } if(!(s.tv>=20)){ s.cov1='cv_wrap_blue'; s.tv=20; } if(!(s.tv>=21)){ s.fG2='HY울릉도B'; s.tv=21; } if(!(s.tv>=22)){ s.cov1='cv_wrap_ink'; s.tv=22; } if(!(s.tv>=23)){ if(s.fKo==='Gowun Batang') s.fKo='Nanum Myeongjo'; if(s.fHdKo==='Song Myung') s.fHdKo='Nanum Myeongjo'; s.tv=23; } if(!(s.tv>=24)){ s.fG2L='HY울릉도L'; s.tv=24; } if(!(s.tv>=25)){ s.colo=true; s.coloPos='front'; s.tv=25; } const o={...DEF,...s,on:{...DEF.on,...(s.on||{})}}; o.order=o.order.filter(id=>DEF.order.includes(id)); DEF.order.forEach(id=>{ if(!o.order.includes(id)) o.order.push(id); }); return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(ST)); }catch(e){} }
 const P = Object.fromEntries(D.pieces.map(p=>[p.id,p]));
 const L = o => o ? (o[ST.lang] ?? o.ko ?? '') : '';
@@ -1072,6 +1081,7 @@ function sections(){
     if(ST.bios && p.bio) blocks.push({k:'bio',cls:'end',html:`<b>${KN(L(p.plain))}</b>${L(p.bio)}`});   /* 필자 소개: 글 맨 끝(후주 뒤) */
     const lang = id==='anikin' && ST.anikin==='quarter' && !D.paper[lg+'_quarter'] ? 'ko' : lg;
     const PL = lg==='ko'?'서문':'Preface';
+    blocks.forEach(b=>{ if(/^h[234]$/.test(b.k)) b.sh=1; });
     S.push({id,start:p.preface?'verso':opp?'recto':ST.start,blocks,lang,nk:id+':'+lg,rh:p.preface?[PL,PL]:[strip(L(p.plain)),strip(L(p.title))],opp:opp&&!p.preface,fit:p.preface?2:0});   /* 모든 글의 제목 쪽은 오른쪽에 둡니다. 앞의 간지 쪽수로 짝을 맞춰 흰 쪽이 덜 생기게 합니다 */
     }
     ST.lang=keep;
@@ -1084,7 +1094,7 @@ function make(b){
   let e;
   switch(b.k){
     case 'p': e=document.createElement('p'); if(b.cls) e.className=b.cls; e.innerHTML=b.html; break;
-    case 'h2': case 'h3': case 'h4': e=document.createElement(b.k); e.innerHTML=b.html; break;
+    case 'h2': case 'h3': case 'h4': e=document.createElement(b.k); if(b.sh) e.className='sh'; e.innerHTML=b.html; break;
     case 'op': e=document.createElement('div'); e.className='op'+(b.cls?' '+b.cls:''); e.innerHTML=b.html; break;
     case 'note': e=document.createElement('div'); e.className='note'; e.innerHTML=b.html; break;
     case 'dl': e=document.createElement('dl'); if(b.cls) e.className=b.cls; e.innerHTML=b.html; break;
@@ -1120,12 +1130,14 @@ function typoFix(e){
   hits.forEach(t=>{ const f=document.createElement('span'); f.innerHTML=t.data.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(RX,'<span class="nh">$&</span>'); t.replaceWith(...f.childNodes); });
 }
 /* 2부 제목 쪽 아래의 작은 차례: 아카이브의 행사와 그 안의 발표 */
+/* 차례의 행사 이름 옆에 적는 종류 */
+const EVK = e => { const ko=e.sko.split(' 및 ')[0], en=e.sen.split(' and ')[0]; return `<span class="ek">${BOTH()?`${en} / ${ko}`:ST.lang==='ko'?ko:en}</span>`; };
 function arcTocHTML(){
   const a=P.arc; if(!a||!a.events||!ST.on.arc) return '';
   const ko=ST.lang==='ko', st=(BOOK&&BOOK.startOf)||{}, n=k=>st[k]??'';
   let h='<div class="toc arc-toc">';
   a.events.forEach((e,k)=>{ const nm=BOTH()?`${strip(e.en)} / ${e.ko}`:ko?e.ko:strip(e.en), sb=BOTH()?`${e.sen} / ${e.sko}`:ko?e.sko:e.sen;
-    h+=`<div class="t">${nm}</div><div class="n">${n('arc'+(k+1))}</div>`;
+    h+=`<div class="t">${nm}${EVK(e)}</div><div class="n">${n('arc'+(k+1))}</div>`;
     (e.subs||[]).forEach(u=>{ const un=BOTH()?`${strip(u.en)} / ${u.ko}`:ko?u.ko:strip(u.en), us=BOTH()?`${u.sen} / ${u.sko}`:ko?u.sko:u.sen;
       h+=`<div class="t">${un}</div><div class="n">${n(u.tk)}</div>`; }); });
   return h+'</div>';
@@ -1139,9 +1151,9 @@ function tocHTML(){
     if(p.preface){ h+=`<div class="t">${BOTH()?'Preface / 서문':ko?'서문':'Preface'}</div><div class="n" data-toc="${id}">00</div>`; continue; }   /* 서문은 필자와 제목 없이 '서문'으로만 */
     else if(parts && !p1){ h+=pt(1); p1=true; }
     if(id==='arc' && parts) h+=pt(2);
-    /* 아카이브는 행사 셋을 차례에 따로 올립니다. 행사 종류(전시, 발간회 등) 줄은 두지 않습니다 */
+    /* 아카이브는 행사 셋을 차례에 따로 올리고, 이름 옆에 종류(전시, 발간회, 상영)를 적습니다 */
     if(p.events){ p.events.forEach((e,k)=>{ const nm=BOTH()?`${strip(e.en)} / ${e.ko}`:ko?e.ko:strip(e.en), sb=BOTH()?`${e.sen} / ${e.sko}`:ko?e.sko:e.sen;
-      h+=`<div class="t">${nm}</div><div class="n" data-toc="arc${k+1}">00</div>`;
+      h+=`<div class="t">${nm}${EVK(e)}</div><div class="n" data-toc="arc${k+1}">00</div>`;
       /* 행사 안의 발표도 독립된 세션이므로 들여쓰지 않고 같은 크기로 나란히 둡니다 */
       (e.subs||[]).forEach(u=>{ const un=BOTH()?`${strip(u.en)} / ${u.ko}`:ko?u.ko:strip(u.en), us=BOTH()?`${u.sen} / ${u.sko}`:ko?u.sko:u.sen;
         h+=`<div class="t">${un}</div><div class="n" data-toc="${u.tk}">00</div>`; }); }); continue; }
@@ -1299,6 +1311,7 @@ function dgFlow(lang,bw,bh){
   g+='</g>';
   let lab='';
   for(const n of N){
+    if(n.k==='T') continue;   /* 제목은 도판 위에 크게 따로 놓습니다(dgTitle) */
     const cx=n.x+n.w/2, cy=n.y+n.h/2;
     if(n.k==='r'){ g+=`<line x1="${n.x}" y1="${n.y}" x2="${n.x+n.w}" y2="${n.y+n.h}" stroke="${C.ink}" stroke-width="1.76" opacity=".7"/>`; continue; }
     if(n.k==='p'||!n.t) { if(n.k==='f') g+=`<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="4" fill="${C.fill}"/>`; continue; }
@@ -1340,7 +1353,7 @@ function dgPolicy(lang,bw,bh){
   const item=([t,d,e])=>`<div class="pi"><span class="tag keepc">${esc(t)}</span><div><p>${esc(d)}</p><p class="eff">→ ${esc(e)}</p></div></div>`;
   const sec=([h,parts])=>`<div><div class="psh keepc">${esc(h)}</div>${parts.map(([sub,items])=>`<h4>${esc(sub)}</h4>${items.map(item).join('')}`).join('')}</div>`;
   const col=([h,items])=>`<div class="pc0"><div class="pch keepc">${esc(h)}</div><ul>${items.map(([k,v])=>`<li><span class="tag keepc" style="min-width:1.3em">${k}</span><span>${v}</span></li>`).join('')}</ul></div>`;
-  const inner=`<p class="pt">${esc(T.title)}</p><div class="pk"><div class="pkh keepc">${esc(T.knobs)}</div><div class="pkc">${T.cols.map(col).join('<span class="ar">→</span>')}</div><p class="po">${T.outside}</p></div>
+  const inner=`<div class="pk"><div class="pkh keepc">${esc(T.knobs)}</div><div class="pkc">${T.cols.map(col).join('<span class="ar">→</span>')}</div><p class="po">${T.outside}</p></div>
     <div class="pg2"><div class="pcol">${T.left.map(sec).join('')}</div><div class="pcol">${T.right.map(sec).join('')}</div></div><p class="pf">${esc(T.foot)}</p>`;
   const fam = lang==='ko' ? f.ko : f.en;
   const fs = polFit(lang,bw,bh,inner,fam);
@@ -1355,6 +1368,11 @@ function polFit(lang,bw,bh,inner,fam){
   for(let i=0;i<14;i++){ const m=(lo+hi)/2; t.style.fontSize=m+'mm'; if(t.scrollHeight<=bh*pxmm*0.95 && t.scrollWidth<=bw*pxmm+1) lo=m; else hi=m; }
   t.remove(); const v=lo*Math.min(1,+ST.dgS||1); POLFIT.set(key,v); return v;
 }
+/* 도판 제목: 두 도판이 같은 크기와 자리. 마지막 줄의 아랫선을 도판 첫머리(y0) 위 DGTG mm에 맞춥니다 */
+const DGTS=6.4, DGTG=8.5, DGBODY=158;
+function dgTitle(kind,lang,x,w,y0){ if(!DG) return '';
+  const t = kind==='flow' ? (dgNodes(lang).find(n=>n.k==='T')||{}).t||'' : (DG.POL[lang]||DG.POL.en).title;
+  return `<p class="dgt" style="left:${x}mm;width:${w}mm;bottom:${(PH-y0+DGTG).toFixed(2)}mm;font-size:${(DGTS*Math.min(1,+ST.dgS||1)).toFixed(2)}mm;font-family:${fontStacks().hd.replace(/"/g,"'")};color:${dgCol().ink}">${esc(t)}</p>`; }
 function dgHTML(kind,lang,bw,bh){ if(!DG) return ''; return kind==='flow' ? dgFlow(lang,bw,bh) : dgPolicy(lang,bw,bh); }
 
 /* ---------- 글꼴 ---------- */
@@ -1537,7 +1555,7 @@ function paginate(){
         const grp = b.spread ? [0,1].map(h=>({kind:'art',sec:sec.id,cls:sec.cls,label:b.label,work:b.work,half:h,cap:h===0?b.cap:''})) : [{kind:b.kind,sec:sec.id,cls:sec.cls,label:b.label,dg:b.dg,lang:b.lang,work:b.work,cap:b.cap,alone:b.alone}];
         pendFull.push(grp); if(b.now) flushPend(true); else if(!cur) flushPend(false); continue; }   /* now: 본문보다 먼저(간지) */
       if(b.k==='full'){ close(); flushDef(sec); push({kind:b.kind,sec:sec.id,label:b.label,work:b.work,half:b.half,pid:b.pid,lang:b.lang,part:b.part,op:b.op}); continue; }
-      if(!cur){ open(sec); if(firstPage){ cur.first=true; firstPage=false; } }
+      if(!cur){ open(sec); if(firstPage){ cur.first=!!sec.toc||!!(P[sec.id]&&P[sec.id].preface); firstPage=false; }   /* 옆 날개 제목은 차례와 서문 첫 쪽(제목이 바로 그 쪽에 있음)만 빼고 모든 본문 쪽에 */ }
       let node=make(b), guard=0; if(b.keep || /\bmeta\b/.test(b.cls||'')) node.dataset.keep='1';
       if(b.float && cur.top){ TOPD.push(node); continue; }
       while(guard++<4000){
@@ -1748,9 +1766,18 @@ function artImg(pg){
 const BCHOI = () => PROOF_ON ? 'Choi Boryeon' : 'Boryeon Choi';
 /* 한국 이름의 영문은 모두 성, 이름 순서로(E-X-02) */
 const KRN = (fam,giv) => PROOF_ON ? fam+' '+giv : giv+' '+fam;
+/* 판권면(표제지 뒷면, 2쪽): 책 이름, 발행 정보, 저작권. 앤드레이 아니킨의 글만 CC BY 4.0으로 먼저 발표된 글이라 따로 밝힙니다 */
 const COLO = {
-  ko:[['발행일','2026.12.15'],['발행처','System for Subsonic Skills'],['디자인','최보련']],
-  en:[['Published','2026.12.15'],['Publisher','System for Subsonic Skills'],['Design',BCHOI()]]
+  ko:{t:'SSS 진 Vol.1', s:'아음속 기량을 위한 시스템',
+    rows:[['발행일','2026년 12월 15일'],['발행처','System for Subsonic Skills'],['디자인','최보련']],
+    ps:['ⓒ 2026 System for Subsonic Skills<br>글의 저작권은 각 필자에게, 작품과 사진의 저작권은 각 작가에게 있습니다.',
+      ()=>ST.on.anikin?'안드레이 아니킨의 글은 『바이오어쿠스틱스(Bioacoustics)』 34권 6호(2025)에 CC&nbsp;BY&nbsp;4.0으로 발표된 논문을 줄여 옮긴 것입니다.':'',
+      '따로 밝힌 경우를 빼고, 이 책의 내용을 쓰려면 저작권자의 허락을 받아야 합니다.','systemforsubsonicskills.com']},
+  en:{t:'SSS Zine Vol. 1', s:'System for Subsonic Skills',
+    rows:[['Published','15 December 2026'],['Publisher','System for Subsonic Skills'],['Design',BCHOI()]],
+    ps:['© 2026 System for Subsonic Skills<br>Texts © their authors. Artworks and photographs © their artists.',
+      ()=>ST.on.anikin?'Andrey Anikin’s text is abridged from an article published in <i>Bioacoustics</i> 34(6), 2025, under the Creative Commons Attribution License (CC&nbsp;BY&nbsp;4.0).':'',
+      'All rights reserved. Except where otherwise noted, no part of this book may be reproduced without permission from the rights holders.','systemforsubsonicskills.com']}
 };
 /* 사업 크레딧: 책의 마지막 쪽. 홍보 문안과 판권 정보에서 확인한 것만 적습니다 */
 function credHTML(){
@@ -1775,7 +1802,7 @@ function credHTML(){
   return `<div class="cred-in${L2.length>1?' two':''}"><div class="cols">${L2.map(one).join('')}</div>${logo}</div>`;
 }
 function coloHTML(){
-  const one = lg => `<dl class="${lg}">${COLO[lg].map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+  const one = lg => { const c=COLO[lg]; return `<div class="cl ${lg}" lang="${lg}"><p>${c.t}<br>${c.s}</p><dl>${c.rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>${c.ps.map(x=>typeof x==='function'?x():x).filter(Boolean).map(x=>`<p>${x}</p>`).join('')}</div>`; };
   return `<div class="colo-in">${ST.lang==='both' ? one('ko')+one('en') : one(ST.lang==='ko'?'ko':'en')}</div>`;
 }
 /* ---------- 인쇄 파일 ----------
@@ -1968,7 +1995,9 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
     const g=marg(), L=right?g.mi:g.mo, Rr=right?g.mo:g.mi, T0=g.mt, w=PW-L-Rr, hh=PH-g.mt-g.mb;
     /* 회계정책 도판도 연산 흐름 도판이 실제로 차지하는 크기(같은 비율로 맞춘 상자)에 맞춰 두 도판의 크기를 같게 합니다 */
     const k=DG?Math.min(w/DG.FW, hh/DG.FH):1, bw=DG?DG.FW*k:w, bh=DG?DG.FH*k:hh, bx=L+(w-bw)/2, by=T0+(hh-bh)/2;
-    h+=`<div class="dgw" style="left:${bx}mm;top:${by}mm;width:${bw}mm;height:${bh}mm">${dgHTML(pg.dg,pg.lang||TL(),bw,bh)}</div>`;
+    const hd=DGBODY*k, pol=pg.dg!=='flow';   /* 회계정책은 제목 몫을 뺀 자리에 표만 */
+    h+=dgTitle(pg.dg,pg.lang||TL(),L,w,by+hd);
+    h+=`<div class="dgw" style="left:${bx}mm;top:${pol?by+hd:by}mm;width:${bw}mm;height:${pol?bh-hd:bh}mm">${dgHTML(pg.dg,pg.lang||TL(),bw,pol?bh-hd:bh)}</div>`;
   } else if(pg.kind==='part'){
     const T=PARTS[pg.part]||PARTS[1], lg=TL(), t=BOTH()?`${T.en}<br>${T.ko}`:T[lg]||T.en;
     h+=`<div class="fr tx ${lg} opp" lang="${lg}"><div class="op"><p class="op-by">${pg.part===1?'I':'II'}</p><h1 class="op-t">${t}</h1></div>${pg.part===2?arcTocHTML():''}</div>`;
@@ -2935,8 +2964,16 @@ function syncControls(){
   });
 }
 let timer=0;
+/* 한글 웹폰트는 글자 묶음별로 늦게 받아집니다. 책에 쓰인 글자를 모두 받은 뒤 한 번 더 쪽을 나눠, 처음 열 때와 나중의 쪽수가 같게 합니다 */
+let FONTKEY='';
+async function settleFonts(){
+  if(!document.fonts||!BOOK) return; const f=fontStacks(), key=[ST.lang,f.en,f.ko,f.hd].join('|'); if(key===FONTKEY) return; FONTKEY=key;
+  const tx=[...new Set(BOOK.pages.map(p=>p.frag?p.frag.textContent:'').join(''))].join(''), n=()=>[...document.fonts].filter(x=>x.status==='loaded').length, a=n();
+  await Promise.all([f.en,f.ko,f.hd,f.g2,f.g2l].filter(Boolean).flatMap(s=>['400','700','italic 400'].map(w=>document.fonts.load(`${w} 16px ${s}`,tx).catch(()=>{}))));
+  if(FONTKEY===key && n()>a) changed();
+}
 function changed(re=true){ save(); syncControls(); if(re){ clearTimeout(timer); $('#status').textContent='쪽을 다시 나누는 중'; timer=setTimeout(rebuild,180); } else draw(); }
-function rebuild(){ applySize(); BOOKVER++; TEXCACHE.clear(); build(); $('#status').textContent=''; draw(); }
+function rebuild(){ applySize(); BOOKVER++; TEXCACHE.clear(); build(); $('#status').textContent=''; draw(); settleFonts(); }
 function draw(){
   const flat=ST.mode==='flat'; $('#flat').hidden=!flat; document.body.classList.toggle('flatm',flat);
   $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===ST.mode));
