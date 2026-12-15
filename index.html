@@ -256,13 +256,14 @@ body.flatm #view{display:none}
 .cred-in dt{color:#6c645b} .cred-in dd{margin:0}
 .cred-in .sup{margin:2.5mm 0 0}
 .cred-in .logo{margin-top:auto;height:14mm;border:.3mm dashed #8a8178;display:flex;align-items:center;justify-content:center;color:#8a8178;text-align:center;padding:0 3mm}
-.colo .cl.ko{word-break:keep-all;font-family:var(--F-ko)}
-.colo .cl.en{font-family:var(--F-en)}
+.colo .cl,.ttl{font-family:"Noto Sans","Noto Sans KR",sans-serif}   /* 표제지와 판권면만 Noto Sans */
+.colo .cl.ko{word-break:keep-all}
 .colo dt{color:#57504a}
 .colo dd{margin:0}
 .ttl{position:absolute;inset:0}
 .ttl .ttl-mk{position:absolute;left:50%;bottom:var(--mb);width:17mm;height:auto;transform:translateX(-50%)}   /* 표제지 아래 SSS 로고 */
-.ttl small{position:absolute;left:0;right:0;text-align:center;font-family:var(--F-ko);font-size:9pt;color:#57504a}
+.ttl small{position:absolute;left:0;right:0;text-align:center;font-size:8.5pt;color:#57504a}
+.ttl .ttl-t{position:absolute;left:0;right:0;transform:translateY(-50%);text-align:center;font-size:27pt;line-height:1.16;color:#141210}
 
 /* 본문 조판 */
 .tx{font-size:var(--fs);line-height:var(--lh);hyphens:var(--hyph,auto);-webkit-hyphens:var(--hyph,auto)}
@@ -1139,14 +1140,18 @@ function typoFix(e){
 /* 2부 제목 쪽 아래의 작은 차례: 아카이브의 행사와 그 안의 발표 */
 /* 차례의 행사 이름 옆에 적는 종류 */
 const EVK = e => { const ko=e.sko.split(' 및 ')[0], en=e.sen.split(' and ')[0]; return `<span class="ek">${BOTH()?`${en} / ${ko}`:ST.lang==='ko'?ko:en}</span>`; };
+/* 차례의 발표: 진 필자처럼 이름 아래에 발표명을 작게. '이름, 〈발표명〉'에서 나눕니다 */
+function talkTOC(u){
+  const cut=x=>{ const m=String(x).match(/^(.+?),\s*(?:〈|<i>)([\s\S]+?)(?:〉|<\/i>)\s*$/); return m?[m[1],m[2]]:[x,'']; }, e=cut(u.en), k=cut(u.ko), one=BOTH()?null:ST.lang==='ko'?k:e;
+  return one ? one[0]+(one[1]?`<i>${one[1]}</i>`:'') : `${e[0]}<i>${e[1]}</i><i>${k[1]}</i>`;
+}
 function arcTocHTML(){
   const a=P.arc; if(!a||!a.events||!ST.on.arc) return '';
   const ko=ST.lang==='ko', st=(BOOK&&BOOK.startOf)||{}, n=k=>st[k]??'';
   let h='<div class="toc arc-toc">';
   a.events.forEach((e,k)=>{ const nm=BOTH()?`${strip(e.en)} / ${e.ko}`:ko?e.ko:strip(e.en), sb=BOTH()?`${e.sen} / ${e.sko}`:ko?e.sko:e.sen;
     h+=`<div class="t">${nm}${EVK(e)}</div><div class="n">${n('arc'+(k+1))}</div>`;
-    (e.subs||[]).forEach(u=>{ const un=BOTH()?`${strip(u.en)} / ${u.ko}`:ko?u.ko:strip(u.en), us=BOTH()?`${u.sen} / ${u.sko}`:ko?u.sko:u.sen;
-      h+=`<div class="t">${un}</div><div class="n">${n(u.tk)}</div>`; }); });
+    (e.subs||[]).forEach(u=>{ h+=`<div class="t">${talkTOC(u)}</div><div class="n">${n(u.tk)}</div>`; }); });
   return h+'</div>';
 }
 function tocHTML(){
@@ -1161,9 +1166,8 @@ function tocHTML(){
     /* 아카이브는 행사 셋을 차례에 따로 올리고, 이름 옆에 종류(전시, 발간회, 상영)를 적습니다 */
     if(p.events){ p.events.forEach((e,k)=>{ const nm=BOTH()?`${strip(e.en)} / ${e.ko}`:ko?e.ko:strip(e.en), sb=BOTH()?`${e.sen} / ${e.sko}`:ko?e.sko:e.sen;
       h+=`<div class="t">${nm}${EVK(e)}</div><div class="n" data-toc="arc${k+1}">00</div>`;
-      /* 행사 안의 발표도 독립된 세션이므로 들여쓰지 않고 같은 크기로 나란히 둡니다 */
-      (e.subs||[]).forEach(u=>{ const un=BOTH()?`${strip(u.en)} / ${u.ko}`:ko?u.ko:strip(u.en), us=BOTH()?`${u.sen} / ${u.sko}`:ko?u.sko:u.sen;
-        h+=`<div class="t">${un}</div><div class="n" data-toc="${u.tk}">00</div>`; }); }); continue; }
+      /* 행사 안의 발표도 독립된 세션이므로 들여쓰지 않고, 진 필자처럼 이름과 발표명 두 줄로 */
+      (e.subs||[]).forEach(u=>{ h+=`<div class="t">${talkTOC(u)}</div><div class="n" data-toc="${u.tk}">00</div>`; }); }); continue; }
     const tt = BOTH() ? `<i>${p.title.en}</i><i>${p.title.ko}</i>` : `<i>${L(p.title)}</i>`;
     h+=`<div class="t">${strip(BOTH()?p.plain.en:L(p.plain))}${tt}</div><div class="n" data-toc="${id}">00</div>`; }
   return h+'</div>';
@@ -1398,7 +1402,7 @@ const FONTS={
   'Space Grotesk':['영문 산세리프','wght@400;700'],'IBM Plex Mono':['고정폭','ital,wght@0,400;0,700;1,400'],'Space Mono':['고정폭','ital,wght@0,400;0,700;1,400'],
   'Gowun Batang':['한글 명조',null],'Song Myung':['한글 명조',null],'Nanum Myeongjo':['한글 명조','wght@400;700'],
   'Noto Serif KR':['한글 명조','wght@400;700'],'Hahmlet':['한글 명조','wght@400;700'],
-  'Gowun Dodum':['한글 고딕',''],'Black Han Sans':['한글 고딕',''],'Nanum Gothic':['한글 고딕','wght@400;700'],'Noto Sans KR':['한글 고딕','wght@400;700'],'IBM Plex Sans KR':['한글 고딕','wght@400;700']
+  'Gowun Dodum':['한글 고딕',''],'Black Han Sans':['한글 고딕',''],'Nanum Gothic':['한글 고딕','wght@400;700'],'Noto Sans KR':['한글 고딕','wght@400;700'],'Noto Sans':['영문 산세리프','ital,wght@0,400;0,700;1,400'],'IBM Plex Sans KR':['한글 고딕','wght@400;700']
 };
 const FPRE={
   base:{fEn:'IM Fell DW Pica',fKo:'Nanum Myeongjo',fHd:'IM Fell French Canon',fHdKo:'Nanum Myeongjo',koLat:false,fs:9.5,lh:1.72,kolh:0.08,fn:0.78,h2s:1.16,ttl:2,ind:1.5,align:'justify'},
@@ -1433,7 +1437,8 @@ function ensureFont(name){
   return new Promise(res=>{ l.onload=l.onerror=()=>res(); document.head.append(l); setTimeout(res,5000); })
     .then(()=>Promise.race([Promise.all([document.fonts.load(`10pt ${q(name)}`,'Aa가'),document.fonts.load(`italic 10pt ${q(name)}`,'Aa')]),new Promise(r=>setTimeout(r,5000))])).catch(()=>{});
 }
-async function ensureFonts(){ await Promise.all([ST.fEn,ST.fKo,ST.fHd,ST.fHdKo,ST.fG2,ST.fG2L,'Noto Sans KR','Instrument Serif'].map(ensureFont).concat([ST.fG2,ST.fG2L].flatMap(g=>G2ALIAS[g]||[]).map(n=>document.fonts.load(`10pt ${q(n)}`,'가A').catch(()=>{})))); }
+const NOTOTX=()=>[...new Set((JSON.stringify(COLO)+'아음속 기량을 위한 시스템').replace(/<[^>]+>/g,''))].join('');
+async function ensureFonts(){ await Promise.all([ST.fEn,ST.fKo,ST.fHd,ST.fHdKo,ST.fG2,ST.fG2L,'Noto Sans KR','Noto Sans','Instrument Serif'].map(ensureFont).concat([ST.fG2,ST.fG2L].flatMap(g=>G2ALIAS[g]||[]).map(n=>document.fonts.load(`10pt ${q(n)}`,'가A').catch(()=>{})))); await Promise.all(['Noto Sans','Noto Sans KR'].map(n=>document.fonts.load(`10pt ${q(n)}`,NOTOTX()).catch(()=>{}))); }
 /* 서체가 실제로 있는지: 대체 글꼴 두 가지와 너비가 모두 같으면 없는 것으로 봅니다 */
 function fontAvail(name){
   if(!name) return false;
@@ -1714,11 +1719,11 @@ function coverTitle(w, pxmm, im){
     const xs=ch.map((_,i)=>c.measureText(ch.slice(0,i).join('')).width + i*ls), w=(c.measureText(L.t).width + (ch.length-1)*ls)*L.hs;
     return {L, ch, xs, w, asc:c.measureText(L.t).actualBoundingBoxAscent}; });
   const f=(PW*CT.width*pxmm)/Math.max(...M.map(m=>m.w)), last=CT.lines[CT.lines.length-1].b*100*f;
-  const top=-M[0].asc*f, y0=H/2-(top+last)/2-(w&&w.up||0)*pxmm;     /* up: 표제지만 조금 위로(mm) */ /* 첫 줄 글자 윗선부터 마지막 기준선까지를 세로 가운데로 */
+  const top=-M[0].asc*f, y0=H/2-(top+last)/2;   /* 첫 줄 글자 윗선부터 마지막 기준선까지를 세로 가운데로 */
   M.forEach(m=>{ c.save(); c.translate(W/2-m.w*f/2, y0+m.L.b*100*f); c.scale(m.L.hs*f,f); c.font=`${100*m.L.k}px ${CT.font}`;
     m.ch.forEach((g,i)=>c.fillText(g,m.xs[i],0)); c.restore(); });
   const g=im&&coverGeom(w,true), o=knockText(T, w, im ? k=>k.drawImage(im,g.x*pxmm,g.y*pxmm,g.iw*pxmm,g.ih*pxmm) : null);
-  o.bottom=(y0+last)/pxmm; return o;   /* 마지막 기준선(mm) */
+  return o;
 }
 /* CTCACHE: 키 → {url, cv}. 쪽 그림(3D 텍스처, PDF)은 img가 풀리기를 기다리지 않고 cv를 바로 씁니다(data-ct) */
 const CTCACHE=new Map(); let CTWAIT=false;
@@ -1729,13 +1734,6 @@ function coverTitleURL(w){
   const key=ctKey(w);
   if(!CTCACHE.has(key)){ const cv=coverTitle(w,12,im); CTCACHE.set(key,{cv, url:cv.toDataURL('image/png')}); }
   return CTCACHE.get(key).url;
-}
-/* 속표지: 표지와 같은 제목 타이포를 종이 위에 본문 색으로. {src, key, bottom(mm)} */
-function titleType(){
-  if(!ctReady()){ coverTitleURL({}); return null; }
-  const key=['ttl',PW,PH].join('|');
-  if(!CTCACHE.has(key)){ const cv=coverTitle({bg:'#fcfbf8', ink:'#141210', up:PH*.08},12,null); CTCACHE.set(key,{cv, url:cv.toDataURL('image/png')}); }
-  const e=CTCACHE.get(key); return {src:e.url, key, bottom:e.cv.bottom};
 }
 const hexRgb = h => ((h||'#fff').match(/[0-9a-f]{2}/gi)||['ff','ff','ff']).map(x=>parseInt(x,16));
 const FADE = 0.3;   /* 맞닿은 쪽 그라데이션 너비(쪽 너비 비율) */
@@ -1779,18 +1777,16 @@ function artImg(pg){
 const BCHOI = () => PROOF_ON ? 'Choi Boryeon' : 'Boryeon Choi';
 /* 한국 이름의 영문은 모두 성, 이름 순서로(E-X-02) */
 const KRN = (fam,giv) => PROOF_ON ? fam+' '+giv : giv+' '+fam;
-/* 판권면(표제지 뒷면, 2쪽): 책 이름, 발행 정보, 저작권. 앤드레이 아니킨의 글만 CC BY 4.0으로 먼저 발표된 글이라 따로 밝힙니다 */
+/* 판권면(표제지 뒷면, 2쪽): 책 이름, 발행 정보, 저작권, 웹사이트. 안드레이 아니킨 글의 출처와 CC BY 4.0은 그 글 첫머리에 적혀 있습니다 */
 const COLO = {
   ko:{t:'SSS 진 Vol.1', s:'아음속 기량을 위한 시스템',
-    rows:[['발행일','2026년 12월 15일'],['발행처','System for Subsonic Skills'],['디자인','최보련']],
+    rows:[['발행일','2026년 12월 15일'],['발행처','System for Subsonic Skills'],['디자인','최보련'],['표지 그림','박지수']],
     ps:['ⓒ 2026 System for Subsonic Skills<br>글의 저작권은 각 필자에게, 작품과 사진의 저작권은 각 작가에게 있습니다.',
-      ()=>ST.on.anikin?'안드레이 아니킨의 글은 『바이오어쿠스틱스(Bioacoustics)』 34권 6호(2025)에 CC&nbsp;BY&nbsp;4.0으로 발표된 논문을 줄여 옮긴 것입니다.':'',
-      '따로 밝힌 경우를 빼고, 이 책의 내용을 쓰려면 저작권자의 허락을 받아야 합니다.','systemforsubsonicskills.com']},
+      'systemforsubsonicskills.com']},
   en:{t:'SSS Zine Vol. 1', s:'System for Subsonic Skills',
-    rows:[['Published','15 December 2026'],['Publisher','System for Subsonic Skills'],['Design',BCHOI()]],
+    rows:[['Published','15 December 2026'],['Publisher','System for Subsonic Skills'],['Design',BCHOI()],['Cover drawing',KRN('Park','Jisu')]],
     ps:['© 2026 System for Subsonic Skills<br>Texts © their authors. Artworks and photographs © their artists.',
-      ()=>ST.on.anikin?'Andrey Anikin’s text is abridged from an article published in <i>Bioacoustics</i> 34(6), 2025, under the Creative Commons Attribution License (CC&nbsp;BY&nbsp;4.0).':'',
-      'All rights reserved. Except where otherwise noted, no part of this book may be reproduced without permission from the rights holders.','systemforsubsonicskills.com']}
+      'systemforsubsonicskills.com']}
 };
 /* 사업 크레딧: 책의 마지막 쪽. 홍보 문안과 판권 정보에서 확인한 것만 적습니다 */
 function credHTML(){
@@ -2029,8 +2025,8 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
   } else if(pg.kind==='cover4'){
     h+=`<div class="full"><div class="ph"><b>뒤표지 자리</b>소개 문구, 가격, ISBN 등</div></div>`;
   } else if(pg.kind==='title'){
-    { const tt=titleType();   /* 표지와 같은 세 줄 제목을 가운데보다 조금 위에, 아래쪽에는 작은 SSS 로고. 속표지에는 필자 이름을 싣지 않습니다 */
-      h+=`<div class="full ttl">${tt?`<img src="${tt.src}" data-ct="${tt.key}" alt="System for Subsonic Skills" style="position:absolute;left:0;top:0;width:${PW}mm;height:${PH}mm">`:''}${ST.lang!=='en'&&tt?`<small style="top:${(tt.bottom+9).toFixed(2)}mm">아음속 기량을 위한 시스템</small>`:''}<img class="ttl-mk" data-mk="sss" src="${D.mark}" alt="SSS"></div>`; }
+    /* 표지와 같은 세 줄 제목을 가운데보다 조금 위에, 아래쪽에는 작은 SSS 로고. 속표지에는 필자 이름을 싣지 않습니다 */
+    h+=`<div class="full ttl"><div class="ttl-t" style="top:${(PH*.42).toFixed(2)}mm">System for<br>Subsonic<br>Skills</div>${ST.lang!=='en'?`<small style="top:${(PH*.42+25).toFixed(2)}mm">아음속 기량을 위한 시스템</small>`:''}<img class="ttl-mk" data-mk="sss" src="${D.mark}" alt="SSS"></div>`;
   } else if(pg.kind==='art' && pg.work){
     { const aw=ARTMAP[pg.work], pb=aw&&(aw.bleed?aw.bg:aw.pbg); h+=`<div class="full art"${pb?` style="background:${pb}"`:''}>${artImg(pg)}${pg.fade?`<div class="fade" style="${pg.fade.side==='r'?'right':'left'}:0;width:${(FADE*100).toFixed(1)}%;background:${fadeCss(pg.fade)}"></div>`:''}</div>`;
       if(pg.cap) h+=`<div class="pcap keepc${aw&&!coverDark(pb||'#fcfbf8')?' lt':''}${pg.cls==='g2'?' g2':''}"${aw&&aw.mfit?` style="left:${ST.mo}mm;right:${ST.mi}mm;bottom:${ST.mb}mm"`:''}>${pg.cap}</div>`; }   /* mfit 그림의 캡션은 판면 안, 아래 끝에 맞춥니다 */   /* 밝은 바탕에서는 캡션을 잉크색으로 */
