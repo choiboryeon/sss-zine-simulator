@@ -510,9 +510,9 @@ body.flatm #view{display:none}
         <button id="lang-ko" data-lang="ko">한국어</button>
         <button id="lang-both" data-lang="both">한영 합본</button>
       </div>
-      <div class="seg" role="group" aria-label="영문 교정">
-        <button type="button" data-proof="before">영문 교정 전</button>
-        <button type="button" data-proof="after">영문 교정 후</button>
+      <div class="seg" role="group" aria-label="교정">
+        <button type="button" data-proof="before">교정 전</button>
+        <button type="button" data-proof="after">교정 후</button>
       </div>
       <div class="seg" role="group" aria-label="제본">
         <button id="bind-perfect" data-bind="perfect">무선 제본</button>
@@ -748,6 +748,8 @@ body.flatm #view{display:none}
 <script>window.PROOF=[];</script>
 <script src="data/proofing_a.js"></script>
 <script src="data/proofing_b.js"></script>
+<script src="data/proofing_ko_a.js"></script>
+<script src="data/proofing_ko_b.js"></script>
 <script>
 const MM = 96/25.4;
 const D = window.DATA;
@@ -758,6 +760,7 @@ const D = window.DATA;
    - path: 'body.en.12'처럼 점으로 이은 경로(그 아래 모든 문자열).
    - n: 바꿀 횟수. 실제로 찾은 횟수가 다르면 그 항목은 적용하지 않고 PROOF_LOG에 남깁니다. '*'이면 1회 이상 모두.
    - re: true면 find를 정규식으로(flags 기본 'g').
+   - lang: 'ko'면 한국어판 항목(기본 'en'). 한국어판 교정은 data/proofing_ko_*.js
    - op:'insert': path가 가리키는 배열의 at 번째(또는 after 문자열이 든 항목 다음)에 value를 넣습니다.
    PROOF_ON은 코드 쪽 교정(줄 끝 하이픈 등)도 켜고 끕니다. 교정 전에는 지금까지와 똑같이 조판됩니다. */
 const PROOF_KEY='sss-proof';
@@ -765,14 +768,16 @@ const PROOF_ON = (()=>{ try{ return localStorage.getItem(PROOF_KEY)!=='before'; 
 const PROOF_LOG=[];
 (function applyProof(){
   if(!PROOF_ON) return;
-  const isEn = k => k==='en' || /^en_/.test(k) || /_en$/.test(k);
+  const isLang = lg => k => k===lg || new RegExp('^'+lg+'_').test(k) || new RegExp('_'+lg+'$').test(k);
   const get = (o,path) => path ? path.split('.').reduce((a,k)=>a==null?a:a[k], o) : o;
+  let isEn = isLang('en');
   const visit = (node, inEn, fn, holder, key) => {
     if(typeof node==='string'){ if(inEn){ const r=fn(node); if(r!==node) holder[key]=r; } return; }
     if(Array.isArray(node)) node.forEach((v,i)=>visit(v,inEn,fn,node,i));
     else if(node && typeof node==='object') for(const k of Object.keys(node)) visit(node[k], inEn||isEn(k), fn, node, k);
   };
   for(const e of (window.PROOF||[])){
+    isEn = isLang(e.lang||'en');   /* lang:'ko'면 한국어 갈래(ko, ko_*, *_ko)에서 찾습니다 */
     const piece= e.piece==='paper' ? D.paper : (D.pieces||[]).find(p=>p.id===e.piece);   /* 'paper': 아니킨 논문 본문(D.paper의 en, en_short, en_quarter) */
     if(!piece){ PROOF_LOG.push({id:e.id, ok:false, why:'no piece '+e.piece}); continue; }
     if(e.op==='insert'){
@@ -3227,9 +3232,9 @@ const UI_EN = {
 "도련 3mm 포함. 인쇄 창에서 대상은 'PDF로 저장', 여백은 '없음', 배경 그래픽은 켜 주세요.": "Includes 3mm bleed. In the print dialog choose 'Save as PDF', margins 'None', and turn on background graphics.",
 "Claude 안에서 인쇄 창이 뜨지 않으면 GitHub Pages 주소에서 여세요.": "If the print dialog does not open inside Claude, open the GitHub Pages address.",
 "보기 방식": "View mode",
-"영문 교정": "English proofing",
-"영문 교정 전": "Before proofing",
-"영문 교정 후": "After proofing",
+"교정": "Proofing",
+"교정 전": "Before proofing",
+"교정 후": "After proofing",
 "문서 개요": "Document overview",
 "시뮬레이터": "Simulator",
 "디지털 뷰어": "Digital viewer",
