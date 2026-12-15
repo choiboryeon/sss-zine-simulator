@@ -125,8 +125,8 @@ window.DATA.hires={
 "arc/bc_06d": "img/bc_06d.jpg",
 "arc/bc_07b": "img/bc_07b.png",
 "arc/bc_07b_en": "img/bc_07b_en.png",
-"arc/bc_08": "img/bc_08.png",
-"arc/bc_08_en": "img/bc_08_en.png",
+"arc/bc_08": "img/bc_08_add_ko.webp",
+"arc/bc_08_en": "img/bc_08_add_en.webp",
 "arc/bc_09a": "img/bc_09a.png",
 "arc/bc_09b": "img/bc_09b.png",
 "arc/bc_10": "img/bc_10.png"
