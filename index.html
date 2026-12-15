@@ -250,13 +250,14 @@ body.flatm #view{display:none}
 .cred-in .logo.img{border:0;height:auto;padding:0;justify-content:flex-start}
 .cred-in .logo.img img{width:100%;max-width:82mm;height:auto;display:block}
 .cred-in h3{margin:0 0 2.5mm;font:400 1.5em/1.2 var(--F-hd)}
-.cred-in .cb.ko{font-family:var(--F-ko)} .cred-in .cb.en{font-family:var(--F-en)}
+.cred-in,.cred-in h3{font-family:"Noto Sans","Noto Sans KR",sans-serif}   /* 크레딧도 판권면과 같은 Noto Sans */
+.cred-in .cb.ko{word-break:keep-all}
 .cred-in .cp{margin:1.8mm 0 .8mm;font-weight:700}
 .cred-in dl{display:grid;grid-template-columns:minmax(0,.46fr) minmax(0,.54fr);gap:.4mm 3mm;margin:0}
 .cred-in dt{color:#6c645b} .cred-in dd{margin:0}
 .cred-in .sup{margin:2.5mm 0 0}
 .cred-in .logo{margin-top:auto;height:14mm;border:.3mm dashed #8a8178;display:flex;align-items:center;justify-content:center;color:#8a8178;text-align:center;padding:0 3mm}
-.colo .cl{font-family:"Noto Sans","Noto Sans KR",sans-serif}   /* 판권면만 Noto Sans */
+.colo .cl{font-family:"Noto Sans","Noto Sans KR",sans-serif}   /* 판권면과 크레딧만 Noto Sans */
 .colo .cl.ko{word-break:keep-all}
 .colo dt{color:#57504a}
 .colo dd{margin:0}
@@ -1421,7 +1422,7 @@ const FONTS={
   'Space Grotesk':['영문 산세리프','wght@400;700'],'IBM Plex Mono':['고정폭','ital,wght@0,400;0,700;1,400'],'Space Mono':['고정폭','ital,wght@0,400;0,700;1,400'],
   'Gowun Batang':['한글 명조',null],'Song Myung':['한글 명조',null],'Nanum Myeongjo':['한글 명조','wght@400;700'],
   'Noto Serif KR':['한글 명조','wght@400;700'],'Hahmlet':['한글 명조','wght@400;700'],
-  'Gowun Dodum':['한글 고딕',''],'Black Han Sans':['한글 고딕',''],'Nanum Gothic':['한글 고딕','wght@400;700'],'Noto Sans KR':['한글 고딕','wght@400;700'],'Noto Sans':['영문 산세리프','ital,wght@0,400;0,700;1,400'],'IBM Plex Sans KR':['한글 고딕','wght@400;700']
+  'Gowun Dodum':['한글 고딕',''],'Black Han Sans':['한글 고딕',''],'Nanum Gothic':['한글 고딕','wght@400;700'],'Noto Sans KR':['한글 고딕','wght@400;700'],'Noto Sans':['영문 산세리프','ital,wght@0,400;0,700;1,400;1,700'],'IBM Plex Sans KR':['한글 고딕','wght@400;700']
 };
 const FPRE={
   base:{fEn:'IM Fell DW Pica',fKo:'Nanum Myeongjo',fHd:'IM Fell French Canon',fHdKo:'Nanum Myeongjo',koLat:false,fs:9.5,lh:1.72,kolh:0.08,fn:0.78,h2s:1.16,ttl:2,ind:1.5,align:'justify'},
@@ -1456,8 +1457,8 @@ function ensureFont(name){
   return new Promise(res=>{ l.onload=l.onerror=()=>res(); document.head.append(l); setTimeout(res,5000); })
     .then(()=>Promise.race([Promise.all([document.fonts.load(`10pt ${q(name)}`,'Aa가'),document.fonts.load(`italic 10pt ${q(name)}`,'Aa')]),new Promise(r=>setTimeout(r,5000))])).catch(()=>{});
 }
-const NOTOTX=()=>[...new Set(JSON.stringify(COLO).replace(/<[^>]+>/g,''))].join('');
-async function ensureFonts(){ await Promise.all([ST.fEn,ST.fKo,ST.fHd,ST.fHdKo,ST.fG2,ST.fG2L,'Noto Sans KR','Noto Sans','Instrument Serif'].map(ensureFont).concat([ST.fG2,ST.fG2L].flatMap(g=>G2ALIAS[g]||[]).map(n=>document.fonts.load(`10pt ${q(n)}`,'가A').catch(()=>{})))); await Promise.all(['Noto Sans','Noto Sans KR'].map(n=>document.fonts.load(`10pt ${q(n)}`,NOTOTX()).catch(()=>{}))); }
+const NOTOTX=()=>[...new Set((JSON.stringify(COLO)+credHTML().replace(/src="[^"]*"/g,'')).replace(/<[^>]+>/g,''))].join('');
+async function ensureFonts(){ await Promise.all([ST.fEn,ST.fKo,ST.fHd,ST.fHdKo,ST.fG2,ST.fG2L,'Noto Sans KR','Noto Sans','Instrument Serif'].map(ensureFont).concat([ST.fG2,ST.fG2L].flatMap(g=>G2ALIAS[g]||[]).map(n=>document.fonts.load(`10pt ${q(n)}`,'가A').catch(()=>{})))); await Promise.all(['Noto Sans','Noto Sans KR'].flatMap(n=>['','700 ','italic 700 '].map(b=>document.fonts.load(`${b}10pt ${q(n)}`,NOTOTX()).catch(()=>{})))); }
 /* 서체가 실제로 있는지: 대체 글꼴 두 가지와 너비가 모두 같으면 없는 것으로 봅니다 */
 function fontAvail(name){
   if(!name) return false;
@@ -1819,14 +1820,14 @@ function credHTML(){
   const ids=ST.order.filter(id=>ST.on[id] && P[id] && P[id].bio);
   const T={
     ko:{h:'크레딧', p:'SSS(System for Subsonic Skills)<br>아음속 기량을 위한 시스템',
-      rows:[['기획 총괄, 사운드 디자인','최보련'],['호기심 에이전트 개발','아디탸 슈클라'],['아트웍(사진과 회화)','박지수'],['제작 및 설치','최주원'],['영상 기록 및 실시간 송출','<a href="https://2bpencil.online" target="_blank" rel="noopener">2bpencil.online</a>'],['영상 편집','박재형'],['마스터링 및 녹취','vegetable wife'],['장소','Wess+(서울), 공간 힘(부산)'],['웹사이트','<a href="https://systemforsubsonicskills.com" target="_blank" rel="noopener">systemforsubsonicskills.com</a>']],
-      f:'〈7〉', frows:[['감독','주민경'],['가은 역 배우','김가은'],['PD','오예슬'],['타입 디자인','전수빈'],['음악','최보련, 아디탸 슈클라']],
-      z:'SSS 진 Vol.1', zrows:[['필자',ids.map(id=>P[id].plain.ko).join(', ')]],
+      rows:[['기획 총괄, 사운드 디자인','최보련'],['호기심 에이전트 개발','아디탸 슈클라'],['아트웍(사진과 회화)','박지수'],['제작 및 설치','최주원'],['영상 기록 및 실시간 송출','<a href="https://2bpencil.online" target="_blank" rel="noopener">2bpencil.online</a>'],['영상 편집','박재형'],['마스터링 및 녹취','vegetable wife'],['장소','Wess+(서울), 공간 힘(부산)'],['웹사이트','<a href="https://systemforsubsonicskills.com" target="_blank" rel="noopener">systemforsubsonicskills.com</a>']],
+      f:'〈7〉', frows:[['감독','주민경'],['가은 역 배우','김가은'],['PD','오예슬'],['타입 디자인','전수빈'],['음악','최보련, 아디탸 슈클라']],
+      z:'SSS 진 Vol.1', zrows:[['필자',ids.map(id=>P[id].plain.ko.replace(/ /g,'\u00a0')).join(', ')]],
       sup:'이 책과 SSS 프로젝트는 예술경영지원센터 아트코리아랩의 2026 AI 창제작 프로젝트 지원사업으로 만들어졌습니다.', logo:'예술경영지원센터, 아트코리아랩 로고 자리'},
     en:{h:'Credits', p:'SSS (System for Subsonic Skills)',
-      rows:[['Concept and sound design',BCHOI()],['Curiosity agent development','Aditya Shukla'],['Artwork (photography and painting)',KRN('Park','Jisu')],['Fabrication and installation',KRN('Choi','Joowon')],['Video documentation and live streaming','<a href="https://2bpencil.online" target="_blank" rel="noopener">2bpencil.online</a>'],['Video editing',KRN('Park','Jaehyung')],['Mastering and recording','vegetable wife'],['Venues','Wess+ (Seoul), Space Heem (Busan)'],['Website','<a href="https://systemforsubsonicskills.com" target="_blank" rel="noopener">systemforsubsonicskills.com</a>']],
-      f:'<i>7</i>', frows:[['Director',KRN('Joo','Minkyeong')],['Cast (Gaeun)',KRN('Kim','Gaeun')],['Producer',KRN('Oh','Yeseul')],['Type design',KRN('Jeon','Subin')],['Music',BCHOI()+', Aditya Shukla']],
-      z:'SSS Zine Vol. 1', zrows:[['Contributors',ids.map(id=>P[id].plain.en).join(', ')]],
+      rows:[['Concept and sound design',BCHOI()],['Curiosity agent development','Aditya Shukla'],['Artwork (photography and painting)',KRN('Park','Jisu')],['Fabrication and installation',KRN('Choi','Joowon')],['Video documentation and live streaming','<a href="https://2bpencil.online" target="_blank" rel="noopener">2bpencil.online</a>'],['Video editing',KRN('Park','Jaehyung')],['Mastering and recording','vegetable wife'],['Venues','Wess+ (Seoul), Space Heem (Busan)'],['Website','<a href="https://systemforsubsonicskills.com" target="_blank" rel="noopener">systemforsubsonicskills.com</a>']],
+      f:'<i>7</i>', frows:[['Director',KRN('Joo','Minkyeong')],['Cast (Gaeun)',KRN('Kim','Gaeun')],['Producer',KRN('Oh','Yeseul')],['Type design',KRN('Jeon','Subin')],['Music',BCHOI()+', Aditya Shukla']],
+      z:'SSS Zine Vol. 1', zrows:[['Contributors',ids.map(id=>P[id].plain.en.replace(/ /g,'\u00a0')).join(', ')]],
       sup:'This book and the SSS project were supported by the 2026 Arts Korea Lab AI Creative Production Project Support Program of the Korea Arts Management Service.', logo:'Logo area: Korea Arts Management Service, Arts Korea Lab'}
   };
   const dl=r=>`<dl>${r.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
