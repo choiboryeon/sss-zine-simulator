@@ -447,7 +447,7 @@ body.flatm #view{display:none}
 .tx .toc .t i{display:block;font-style:normal;color:#57504a;font-size:.88em}
 .tx .toc .n{font-family:var(--F-num);font-variant-numeric:tabular-nums;line-height:1.35}   /* 이름 줄과 같은 줄 높이: 쪽 번호가 한 줄짜리 항목의 간격을 벌리지 않게 */
 .tx .toc .ev{margin-top:-.3em}   /* 2부의 항목은 조금 더 촘촘하게 */
-.fr.opp .arc-toc{margin:calc(var(--lh) * 2.5em) auto 0;font-size:.86em;gap:.55em 1.2em}   /* 2부 제목 쪽의 아카이브 차례 */
+.fr.opp .arc-toc{max-width:calc(100% - var(--mi) + var(--mo));margin:calc(var(--lh) * 2.5em) auto 0;font-size:.86em;gap:.55em 1.2em}   /* 2부 제목 쪽의 아카이브 차례 */
 .tx .bio{text-indent:0;text-align:left;margin-bottom:calc(var(--lh) * 1em)}
 .tx .bio.end{margin-top:calc(var(--lh) * 2em);padding-top:calc(var(--lh) * .5em);border-top:.2mm solid #b5ada3;font-size:.92em}
 .tx.nc{font-size:calc(var(--fs) * var(--fnr,.78));line-height:1.45}
