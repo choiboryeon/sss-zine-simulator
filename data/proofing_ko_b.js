@@ -32,4 +32,17 @@ window.PROOF.push(
   {id:'K-P5-39', lang:'ko', piece:'boryeon', path:'body.ko.28.ol.9', find:'Proc. R. Soc. B 289: 20220429.', repl:'Proc. R. Soc. B 289: 20220429, 2022.'},
   /* 편집자 각주 4와 어긋남: 고아는 폴레트뿐 */
   /* K-P5-62는 유령2 발표 원문이라 적용하지 않음(확인 필요): '폐허 속에서 고아 아이들이,' */
+/* ── 목록 밖: 한글판에서만 찾은 오류 ── */
+{id:'K-X-01', lang:'ko', piece:'arc', path:'body.chunks.6.f.ko.40', find:'활용하고 관찰하고 활용하기 위한', repl:'활용하고 관찰하기 위한'},   /* '활용' 중복 (영문: using and observing) */
+{id:'K-X-02', lang:'ko', piece:'boryeon', find:'영화 &lt;쥬라기 파크&gt;', repl:'영화 〈쥬라기 공원〉', n:2},   /* 영화 제목: 꺾쇠 → 〈〉, 국내 개봉 제목 */
+{id:'K-X-03', lang:'ko', piece:'boryeon', find:'혹은,‘낮게우는', repl:'혹은, ‘낮게 우는'},   /* 띄어쓰기 */
+{id:'K-X-04a', lang:'ko', piece:'boryeon', find:'radiolab(2022), Frailmales', repl:'〈Radiolab〉(2022), “Frailmales”'},   /* 주 5: 팟캐스트 〈〉, 에피소드 “ ” (영문 주 5와 같게) */
+{id:'K-X-04b', lang:'ko', piece:'boryeon', find:'”, Current Biology 25(21)', repl:'”, <i>Current Biology</i> 25(21)'},   /* 주 4 학술지명 기울임 */
+{id:'K-X-04c', lang:'ko', piece:'boryeon', find:' Proc. R. Soc. B 289', repl:' <i>Proc. R. Soc. B</i> 289'},   /* 주 10 학술지명 기울임 */
+{id:'K-X-05a', lang:'ko', piece:'hangsi', path:'body.ko.2', find:'[푸코의 진자]', repl:'『푸코의 진자』'},   /* 책 제목: 대괄호 → 『』 */
+{id:'K-X-05b', lang:'ko', piece:'hangsi', path:'body.ko.2', find:'&lt;계획&gt;', repl:'‘계획’'},   /* 작품 제목이 아닌 소설 속 개념이라 작은따옴표 */
+{id:'K-X-05c', lang:'ko', piece:'hangsi', path:'body.ko.128', find:'[우주의 신비]', repl:'『우주의 신비』'},
+{id:'K-X-05d', lang:'ko', piece:'hangsi', path:'body.ko.129', find:'[신천문학Astronomia Nova]', repl:'『신천문학Astronomia Nova』'},
+{id:'K-X-05e', lang:'ko', piece:'hangsi', path:'body.ko.141', find:'[세계의 조화]', repl:'『세계의 조화』'},
+{id:'K-X-06', lang:'ko', piece:'hangsi', path:'body.ko.138', find:'다이얼: 12kHz', repl:'다이얼: 12 kHz'}   /* 다른 자리처럼 띄어 씀 */
 );
