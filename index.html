@@ -399,6 +399,7 @@ body.flatm #view{display:none}
 .tx .sfg figure{margin:0;break-inside:avoid}
 .pcap.lt{color:#3b3530;text-shadow:none}
 .pcap.g2{font-family:var(--F-g2l)}
+.tx .sym{font-family:"STIX Two Math","STIXGeneral",var(--F-en)}   /* 본문 글꼴에 없는 수학 기호(∝ 등): 세리프 수학 글꼴로 (영문 교정 P5-11) */
 .tx.g2 .op-t,.tx.ko.g2 .op-t,.tx.en.g2 .op-t{font-family:var(--F-g2);font-weight:700;font-synthesis:none}   /* 유령2 발표 제목도 HY울릉도B로 통일 */   /* 유령2 원고의 사진 설명도 HY울릉도(얇은 체) */
 .pcap{position:absolute;left:7mm;right:7mm;bottom:6mm;color:#fff;font:6.5pt/1.4 var(--F-ko);text-shadow:0 0 2px rgba(0,0,0,.7),0 0 6px rgba(0,0,0,.5);text-align:left}
 .tx .phf .phb{border:.3mm dashed #8a8178;display:flex;align-items:center;justify-content:center;color:#8a8178;font-size:.8em;background:repeating-linear-gradient(135deg,transparent 0 3mm,rgba(0,0,0,.03) 3mm 3.6mm)}
@@ -857,7 +858,7 @@ function bodyBlocks(arr, notes){   /* notes: 측면 각주를 모을 객체. 없
   if(notes){ arr=(arr||[]).filter((b,i,a)=>{ if(b&&b.ol){ b.ol.forEach((x,j)=>notes[j+1]=x); return false; } if(b&&b.h&&a[i+1]&&a[i+1].ol) return false; return true; }); }
   const mk = h => notes ? h.replace(/<sup>(\d+)<\/sup>/g,(m,n)=>notes[n]?`<sup class="nref" data-n="${n}">${n}</sup>`:m) : h;
   const inl0=inl; const inl1 = s => mk(inl0(s));
-  const hk = h => PROOF_ON && ST.lang==='en' ? mk(h) : h;   /* 교정 후(영문): 제목에 달린 각주 번호(VKHNC 3·14·21·23)도 쪽 아래·측면 각주로 모읍니다. 교정 전에는 예전처럼 번호만 찍힙니다 */
+  const hk = h => ST.lang==='ko' || (PROOF_ON && ST.lang==='en') ? mk(h) : h;   /* 한국어판은 늘, 영문판은 교정 후에: 제목에 달린 각주 번호(VKHNC 3·14·21·23)도 쪽 아래·측면 각주로 모읍니다. 교정 전에는 예전처럼 번호만 찍힙니다 */
   for(const b of arr||[]){ const inl=inl1;
     if(typeof b==='string'){ out.push({k:'p',html:inl(b),cls:after?'first':''}); after=false; continue; }
     if(b.h){ out.push({k:'h2',html:hk(b.h),keep:1}); after=true; continue; }
@@ -1200,6 +1201,7 @@ function split(el){
     let k=best-1; while(k>=0 && hOf(rest(k)) < lineH()*1.7) k--;
     if(k<0) return null; best=k; a=upTo(el,pos[best]); h=hOf(a); }
   if(h < lineH()*1.7 && M.childElementCount>0) return null;           /* 외톨이 첫 줄은 다음 쪽으로 */
+  if(PROOF_ON && el.classList.contains('bio') && hOf(rest(best)) < lineH()*2.7 && M.childElementCount>0) return null;   /* 교정 후: 필자 소개의 끝 두 줄만 새 쪽으로 넘어가면 소개 전체를 다음 쪽으로 (아니킨) */
   let cut=pos[best];
   /* 영어 낱말이 하이픈 자리에서 갈렸으면: 조각에 하이픈을 붙여도 줄 수가 같고 쪽에 들어가면 그 자리에서 자릅니다 */
   if(cut.mid){ const a2=upTo(el,cut.mid), tw=document.createTreeWalker(a2,NodeFilter.SHOW_TEXT); let t,last=null; while((t=tw.nextNode())) last=t;

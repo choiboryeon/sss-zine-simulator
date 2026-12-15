@@ -1,5 +1,7 @@
 /* 영문 교정 B: P3 · P4 · P5 (SSS proofing - manual verification.docx). 항목 형식은 index.html의 applyProof 설명 참조 */
 window.PROOF.push(
+  /* P5-11: ∝는 IM Fell에 없어 다른 글꼴로 대신 찍힙니다. 기호만 STIX(수학 기호가 있는 세리프)로 맞춥니다. 스타일은 index.html의 .sym */
+  {id:'P5-11', piece:'hangsi', find:'∝', repl:'<span class="sym">∝</span>', n:'*'},
   /* ── P3 · Consistency ── */
   {id:'P3-01', piece:'pref', path:'body.en.4', find:'sub-sonic skills', repl:'subsonic skills'},
   /* 이름 순서: Choi Boryeon (주석: Order should be "Choi Boryeon") */
@@ -7,7 +9,7 @@ window.PROOF.push(
   {id:'P3-02b', piece:'boryeon', find:'Boryeon Choi', repl:'Choi Boryeon', n:3},
   {id:'P3-02c', piece:'arc', find:'Boryeon Choi', repl:'Choi Boryeon', n:8},
   {id:'P3-03', piece:'hangsi', path:'body.en.2', find:'an order for roses', repl:'a delivery note for roses'},
-  {id:'P3-04', piece:'hangsi', path:'body.en.73', find:'we saw in the [Dial] paragraph', repl:'we saw in "The Dial"'},
+  {id:'P3-04', piece:'hangsi', path:'body.en.73', find:'we saw in the [Dial] paragraph', repl:'we saw in “The Dial”'},
   {id:'P3-11', piece:'aditya', path:'body.en.0', find:'species in Star Trek', repl:'species in <i>Star Trek</i>'},
   {id:'P3-13a', piece:'aditya', path:'body.en.17', find:'Its arm mouths', repl:'Its armouths'},
   {id:'P3-13b', piece:'aditya', find:'arm-mouth', repl:'armouth', n:4},
