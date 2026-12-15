@@ -369,6 +369,18 @@ body.flatm #view{display:none}
 .tx .op.evh{padding-top:0;margin-top:calc(var(--lh) * 3em);margin-bottom:calc(var(--lh) * 1.5em)}   /* 설명 첫머리의 행사 제목부 */
 .tx .op.evh.top{margin-top:0;padding-top:calc(var(--ph) * .06)}   /* 쪽 첫머리의 발표 제목부 */
 .tx .op.evh .op-t{font-size:calc(var(--ttls,2em) * 1.15);margin-top:.35em}
+/* 발간회 소개: 제목, 설명, 발표 개요 네 편을 한 쪽에 */
+.tx .op.evh.one{margin-top:0;padding-top:0;margin-bottom:calc(var(--lh) * .8em)}
+.tx .op.evh.one .op-t{margin-top:0}
+.tx .op.evh.one .op-meta{margin-top:.6em}
+.tx .op.evh.one~.talks{font-size:.82em;line-height:1.55}
+.tx.en .op.evh.one~.talks{font-size:.8em;line-height:1.4}
+.tx .op.evh.one~.talks h4{margin:0 0 .1em}
+.tx .op.evh.one~p+.talks{margin-top:1.3em}
+.tx .op.evh.one~.talks+.talks{margin-top:.9em}
+.tx.en .op.evh.one~.talks+.talks{margin-top:.65em}
+.tx.en .op.evh.one{margin-bottom:calc(var(--lh) * .6em)}
+.tx.en .op.evh.one~p+.talks{margin-top:1.1em}
 .tx .op-t sup.nref{font-size:.5em;font-weight:400;line-height:0;margin-left:.12em}   /* 제목에 거는 각주 표시 */
 .tx .op.evh .op-meta{margin-top:.9em;font-size:.86em;line-height:1.45;color:#57504a;text-indent:0;text-align:left}
 .tx .op-r{font-size:.78em;color:#57504a;margin-top:.8em;text-indent:0;text-align:left}
@@ -978,7 +990,7 @@ const ARTSETS = { works:(D.art||[]).filter(w=>!isPap(w)).map(w=>({...w,pbg:ZINE_
 /* 아카이브 사진(전시 전경, 2bpencil 기록)은 펼침면 두 쪽을 여백 없이 채웁니다 */
 /* 유령2 발표 이미지 가운데 원본 이미지(page 표시)는 한 쪽을 여백 없이 채우고, 오려 낸 그림과 화면 캡처는 본문 속 도판으로 둡니다 */
 /* 발표 도판(bc_)과 아디탸 슬라이드(as7/)도 같습니다. 다만 넓은 도판(spread 표시)은 펼침면에 여백을 두고 종이 바탕에 놓습니다. full 표시가 있으면 도련까지 채웁니다(cue score에 AV 라이브 그림을 가산합성한 그림 8) */
-const PHOTOS = Object.entries(D.figs||{}).filter(([k,f])=>/^(arc|as7)\//.test(k) && (/^(arc\/(g2i|bc)_|as7\/)/.test(k) ? (f.page||f.spread) : f.w>f.h)).map(([k,f])=>
+const PHOTOS = Object.entries(D.figs||{}).filter(([k,f])=>/^(arc|as7)\//.test(k) && (/^(arc\/(g2i|bc|talk)_|as7\/)/.test(k) ? (f.page||f.spread) : f.w>f.h)).map(([k,f])=>
   ({id:k,src:f.src,w:f.w,h:f.h,mode:f.page?'single':'spread',bleed:f.spread&&!f.full?0:1,mfit:f.mfit?1:0,bg:f.bg||(f.spread?'#fcfbf8':'#111'),photo:1}));
 /* 《아홉 개의 숲》 탐험 사진: 아카이브 사진처럼 가로는 펼침면 두 쪽을, 세로는 한 쪽을 도련까지 채웁니다 */
 const FOREST = (D.forest||[]).map(f=>({...f,photo:1}));
@@ -1035,7 +1047,7 @@ function sections(){
             let src=c.t[lg]||[], evop=null;
             if(c.ev && src[0] && src[0].h && EV[c.ev-1]){ const e=EV[c.ev-1], by=lg==='ko'?e.sko:e.sen, mt=src[1]&&src[1].meta||'', m2=mt.startsWith(by+', ')?mt.slice(by.length+2):mt;
               /* c.inl: 제목 쪽을 따로 세우지 않고 설명 첫머리에 제목부(종류, 큰 제목, 일시와 장소)를 붙입니다 */
-              if(c.inl) bl.push({k:'op',cls:'evh',keep:1,html:`<p class="op-by">${by}</p><h1 class="op-t">${src[0].h.replace(/^[〈《]|[〉》]$/g,'').replace(/<\/?i>/g,'')}</h1>${m2?`<p class="op-meta">${inl(m2)}</p>`:''}`});
+              if(c.inl) bl.push({k:'op',cls:'evh'+(c.noby?' one':''),keep:1,html:`${c.noby?'':`<p class="op-by">${by}</p>`}<h1 class="op-t">${src[0].h.replace(/^[〈《]|[〉》]$/g,'').replace(/<\/?i>/g,'')}</h1>${m2?`<p class="op-meta">${inl(m2)}</p>`:''}`});
               else { evop={k:'full',kind:'talkop',lang:lg,op:{by,t:src[0].h,meta:m2},label:'행사 제목'}; bl.push(evop); }
               src=src.slice(src[1]&&src[1].meta?2:1); }
             bl.push(...bodyBlocks(src));
