@@ -408,10 +408,9 @@ body.flatm #view{display:none}
 .tx .sfg figcaption{font-size:.68em;line-height:1.4;margin-top:.35em;text-align:left;color:#3b3530}
 .tx .sbox{margin:.8em 0;height:24mm;border:.3mm dashed #8a8178;display:flex;align-items:center;justify-content:center;font:7.5pt/1.4 var(--F-ko);color:#6c645b;text-align:center;padding:0 3mm}
 .tx .toc-h{font-family:var(--F-hd);font-size:1.6em;margin-bottom:1.2em}
-.tx .toc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.8em 1.2em;text-align:left}
+.tx .toc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.8em 1.2em;text-align:left;align-items:first baseline}
 .tx .toc .t{line-height:1.35;hyphens:manual;-webkit-hyphens:manual}
 .tx .toc .tp{grid-column:1;margin-top:.6em;letter-spacing:.04em}
-.tx .toc .t.sub{padding-left:1.2em;font-size:.94em}
 .tx .toc .tp + .n{margin-top:.6em}
 .tx .toc .t i{display:block;font-style:normal;color:#57504a;font-size:.88em}
 .tx .toc .n{font-family:var(--F-num);font-variant-numeric:tabular-nums}
@@ -1126,7 +1125,7 @@ function arcTocHTML(){
   a.events.forEach((e,k)=>{ const nm=BOTH()?`${strip(e.en)} / ${e.ko}`:ko?e.ko:strip(e.en), sb=BOTH()?`${e.sen} / ${e.sko}`:ko?e.sko:e.sen;
     h+=`<div class="t">${nm}</div><div class="n">${n('arc'+(k+1))}</div>`;
     (e.subs||[]).forEach(u=>{ const un=BOTH()?`${strip(u.en)} / ${u.ko}`:ko?u.ko:strip(u.en), us=BOTH()?`${u.sen} / ${u.sko}`:ko?u.sko:u.sen;
-      h+=`<div class="t sub">${un}</div><div class="n">${n(u.tk)}</div>`; }); });
+      h+=`<div class="t">${un}</div><div class="n">${n(u.tk)}</div>`; }); });
   return h+'</div>';
 }
 function tocHTML(){
@@ -1141,9 +1140,9 @@ function tocHTML(){
     /* 아카이브는 행사 셋을 차례에 따로 올립니다. 행사 종류(전시, 발간회 등) 줄은 두지 않습니다 */
     if(p.events){ p.events.forEach((e,k)=>{ const nm=BOTH()?`${strip(e.en)} / ${e.ko}`:ko?e.ko:strip(e.en), sb=BOTH()?`${e.sen} / ${e.sko}`:ko?e.sko:e.sen;
       h+=`<div class="t">${nm}</div><div class="n" data-toc="arc${k+1}">00</div>`;
-      /* 행사 안의 발표는 그 행사 아래 들여 씁니다 */
+      /* 행사 안의 발표도 독립된 세션이므로 들여쓰지 않고 같은 크기로 나란히 둡니다 */
       (e.subs||[]).forEach(u=>{ const un=BOTH()?`${strip(u.en)} / ${u.ko}`:ko?u.ko:strip(u.en), us=BOTH()?`${u.sen} / ${u.sko}`:ko?u.sko:u.sen;
-        h+=`<div class="t sub">${un}</div><div class="n" data-toc="${u.tk}">00</div>`; }); }); continue; }
+        h+=`<div class="t">${un}</div><div class="n" data-toc="${u.tk}">00</div>`; }); }); continue; }
     const tt = BOTH() ? `<i>${p.title.en}</i><i>${p.title.ko}</i>` : `<i>${L(p.title)}</i>`;
     h+=`<div class="t">${strip(BOTH()?p.plain.en:L(p.plain))}${tt}</div><div class="n" data-toc="${id}">00</div>`; }
   return h+'</div>';
