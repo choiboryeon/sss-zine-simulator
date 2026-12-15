@@ -1883,6 +1883,7 @@ async function exportPDF(kind){
       if(ctReady()) O.c.drawImage(coverTitle(ww,pxmm,im),(B+PW+sp)*pxmm,B*pxmm); }
     else { await place(O,C[3],null,B,[0,B+PW]); await place(O,C[0],null,B+PW+sp,[B+PW+sp,W]); }
     if(sp>0 && !ww){ O.c.fillStyle=coverBg(); O.c.fillRect((B+PW)*pxmm,0,sp*pxmm,O.cv.height); const sa=spineArt(sp,PH,pxmm); O.c.drawImage(sa,(B+PW)*pxmm,B*pxmm,sp*pxmm,PH*pxmm); }
+    else if(sp>0) drawSpineLogo(O.c,(B+PW)*pxmm,B*pxmm,sp,PH,pxmm);   /* 감싸는 그림 위에도 책등 로고 */
     const I=mk(W,PH+2*B); await place(I,C[1],null,B,[0,B+PW]); await place(I,C[2],null,B+PW+sp,[B+PW+sp,W]);
     return {O,I,W};
   };
@@ -2183,14 +2184,23 @@ function pressEl(pair, shift){
   if(shift) e.insertAdjacentHTML('beforeend',`<span class="shiftlbl" style="left:8mm">${ST.creep?'보정 적용':'보정 필요'} ${shift.toFixed(2)}mm</span>`);
   return e;
 }
-/* 무선 책등 그림: 감싸는 표지 그림의 책등 부분만(글자 없음). sp, h는 mm, s는 mm당 픽셀 */
+/* 책등 아래쪽(꼬리)에 SSS 로고를 가로로: 책을 세웠을 때 똑바로 읽히게. 폭은 책등의 72%, 꼬리에서 9mm 위. x, y는 책등 왼쪽 위(픽셀), u는 판형 배율 */
+const SPINE_LOGO = {w:.72, foot:9};
+const SPLOGO=(()=>{ const i=new Image(); i.src=D.mark; return i; })();
+function drawSpineLogo(c, x, y, sp, h, s){
+  const im=SPLOGO; if( !im.complete || !im.naturalWidth || sp<6) return;
+  const u=h/PH, lw=sp*SPINE_LOGO.w, lh=lw*im.naturalHeight/im.naturalWidth;
+  c.drawImage(im, x+(sp-lw)/2*s, y+(h-SPINE_LOGO.foot*u-lh)*s, lw*s, lh*s);
+}
+/* 무선 책등 그림: 감싸는 표지 그림의 책등 부분과 SSS 로고. sp, h는 mm, s는 mm당 픽셀 */
 function spineArt(sp, h, s, bg){
   const bare = bg==='none'; bg = bare ? coverBg() : (bg || coverBg());   /* 'none': 아무것도 그리지 않음(PDF에서는 감싸는 그림을 바로 깝니다) */
   const W=Math.max(2,Math.round(sp*s)), H=Math.round(h*s), cv=document.createElement('canvas'); cv.width=W; cv.height=H;
   const c=cv.getContext('2d'); if(!bare){ c.fillStyle=bg; c.fillRect(0,0,W,H); }
   const ww=WRAP(), u=h/PH, g=ww&&wrapGeom(ww), imA=ww&&ARTIMG[ww.id], artOk=imA&&imA.complete&&imA.naturalWidth;
   const drawArt = artOk ? k=>k.drawImage(imA,(g.ix-PW)*u*s,g.iy*u*s,g.iw*u*s,g.ih*u*s) : null;
-  if(drawArt && !bare) drawArt(c);   /* 책등에는 글자 없음 */
+  if(drawArt && !bare) drawArt(c);
+  drawSpineLogo(c,0,0,sp,h,s);
   return cv;
 }
 /* 무선: 표지 한 장을 펼친 모습. 바깥면은 표4 | 책등 | 표1, 안쪽면은 표2 | 책등 | 표3 */
