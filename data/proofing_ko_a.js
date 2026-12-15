@@ -24,6 +24,6 @@ window.PROOF.push(
 ,{id:'K-P1-13c', lang:'ko', piece:'paper', re:true, find:"(^|[\\s(\\[—–>])'([^'<>]{1,40})'", repl:'$1‘$2’', n:16},
 {id:'K-P1-13d', lang:'ko', piece:'paper', re:true, find:'(^|[\\s(\\[—–>])"', repl:'$1“', n:8},
 {id:'K-P1-13e', lang:'ko', piece:'paper', re:true, find:'"(?![^<]*>)', repl:'”', n:8},
-{id:'K-P1-13f', lang:'ko', piece:'arc', path:'body.chunks.1.t.ko', re:true, find:"(^|[\\s(\\[—–>])'([^'<>]{1,40})'", repl:'$1‘$2’', n:4},
+{id:'K-P1-13f', lang:'ko', piece:'arc', path:'body.chunks.5.t.ko', re:true, find:"(^|[\\s(\\[—–>])'([^'<>]{1,40})'", repl:'$1‘$2’', n:4},
 {id:'K-P1-13g', lang:'ko', piece:'arc', path:'body.chunks.7.t.ko', re:true, find:"(^|[\\s(\\[—–>])'([^'<>]{1,40})'", repl:'$1‘$2’', n:3}
 );
