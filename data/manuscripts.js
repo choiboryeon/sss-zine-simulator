@@ -1047,7 +1047,7 @@ window.DATA = {
       "h": "이름"
      },
      "인간 연구자들은 이 종을 <i>Cranosaurus panoptica</i>라 부르고, 흔히 줄여서 크라노사우르라 한다. 길게 뻗은 목 모양의 부속지와 꼬리 구조, 눈에 띄는 커다란 눈이 용각류를 닮았기 때문이다.",
-     "이 종이 스스로를 부르는 이름은 C♯ 디미니시 3화음(C♯, E, G)을 피아노 2, 3, 4옥타브에서 한꺼번에 누른 소리에 해당한다. 주파수로 말하면 {a1:다음 포먼트들}로 이루어진 복합적인 배음 프로필이다.",
+     "이 종이 스스로를 부르는 이름은 C♯ 감3화음(diminished triad: C♯, E, G)을 피아노 2, 3, 4옥타브에서 한꺼번에 누른 소리에 해당한다. 주파수로 말하면 {a1:다음 포먼트들}로 이루어진 복합적인 배음 프로필이다.",
      {
       "f": "69.30 Hz   82.41 Hz   98.00 Hz   138.59 Hz   164.81 Hz   196.00 Hz   277.18 Hz   329.63 Hz   392.00 Hz"
      },
@@ -1706,10 +1706,6 @@ window.DATA = {
      "First contact in situ is indicated. Radio contact is contraindicated. Do not send radio waves. The Ulvanas will intercept, to our misfortune. Read: we are screaming in the dark forest.",
      "Synthezoids mimicking their language, with no indication of human origin, may be a strategic way to scout a location for first contact. <a href=\"https://www.instagram.com/reel/DcVcM_wM9q_/?rpxt=dWtsenhlNjRodDcw\" target=\"_blank\" rel=\"noopener\">Call SEHT</a>."
     ]
-   },
-   "sndNote": {
-    "ko": "소리는 글에 적힌 조건대로 합성한 것입니다. 포먼트의 주파수와 관이 열리는 순서, 훑는 범위와 길이만 글에서 가져왔습니다. 녹음이 아닙니다. <i>오디오 시뮬레이션은 최보련이 제작하였습니다.</i>",
-    "en": "The sounds are synthesized from the conditions the text describes. Only the formant frequencies, the order in which the tubes open, and the range and length of each sweep come from the text. They are not recordings. <i>Audio simulations by Choi Boryeon.</i>"
    },
    "role": {
     "ko": "글, 소리",
