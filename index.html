@@ -1750,17 +1750,17 @@ function credHTML(){
   const T={
     ko:{h:'크레딧', p:'SSS(System for Subsonic Skills)<br>아음속 기량을 위한 시스템',
       rows:[['기획 총괄, 사운드 디자인','최보련'],['호기심 에이전트 개발','아디탸 슈클라'],['아트웍(사진과 회화)','박지수'],['제작 및 설치','최주원'],['영상 기록 및 실시간 송출','2bpencil'],['영상 편집','박재형'],['마스터링 및 녹취','vegetable wife'],['장소','Wess+(서울), 공간 힘(부산)'],['웹사이트','systemforsubsonicskills.com']],
-      f:'단편영화 〈7〉', frows:[['감독','주민경'],['가은 역 배우','김가은'],['PD','오예슬'],['타입 디자인','전수빈'],['음악','최보련, 아디탸 슈클라'],['영상 편집','박재형']],
+      f:'〈7〉', frows:[['감독','주민경'],['가은 역 배우','김가은'],['PD','오예슬'],['타입 디자인','전수빈'],['음악','최보련, 아디탸 슈클라'],['영상 편집','박재형']],
       z:'SSS 진 Vol.1', zrows:[['필자',ids.map(id=>P[id].plain.ko).join(', ')],['디자인','최보련'],['발행처','System for Subsonic Skills'],['발행일','2026.12.15']],
       sup:'이 책과 SSS 프로젝트는 예술경영지원센터 아트코리아랩의 2026 AI 창제작 프로젝트 지원사업으로 만들어졌습니다.', logo:'예술경영지원센터, 아트코리아랩 로고 자리'},
     en:{h:'Credits', p:'SSS (System for Subsonic Skills)',
       rows:[['Concept and sound design',BCHOI()],['Curiosity agent development','Aditya Shukla'],['Artwork (photography and painting)','Jisu Park'],['Fabrication and installation','Joowon Choi'],['Video documentation and live streaming','2bpencil'],['Video editing','Jaehyung Park'],['Mastering and recording','vegetable wife'],['Venues','Wess+ (Seoul), Gonggan Him (Busan)'],['Website','systemforsubsonicskills.com']],
-      f:'Short film <i>7</i>', frows:[['Director','Minkyeong Joo'],['Cast (Gaeun)','Gaeun Kim'],['Producer','Yeseul Oh'],['Type design','Subin Jeon'],['Music',BCHOI()+', Aditya Shukla'],['Video editing','Jaehyung Park']],
+      f:'<i>7</i>', frows:[['Director','Minkyeong Joo'],['Cast (Gaeun)','Gaeun Kim'],['Producer','Yeseul Oh'],['Type design','Subin Jeon'],['Music',BCHOI()+', Aditya Shukla'],['Video editing','Jaehyung Park']],
       z:'SSS Zine Vol. 1', zrows:[['Contributors',ids.map(id=>P[id].plain.en).join(', ')],['Design',BCHOI()],['Publisher','System for Subsonic Skills'],['Published','15 December 2026']],
       sup:'This book and the SSS project were supported by the 2026 Arts Korea Lab AI Creative Production Project Support Program of the Korea Arts Management Service.', logo:'Logo area: Korea Arts Management Service, Arts Korea Lab'}
   };
   const dl=r=>`<dl>${r.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
-  const one=lg=>{ const t=T[lg]; return `<div class="cb ${lg}" lang="${lg}"><h3>${t.h}</h3><p class="cp">${t.p}</p>${dl(t.rows)}${t.f?`<p class="cp">${t.f}</p>${dl(t.frows)}`:''}<p class="cp">${t.z}</p>${dl(t.zrows)}<p class="sup">${t.sup}</p></div>`; };
+  const one=lg=>{ const t=T[lg]; return `<div class="cb ${lg}" lang="${lg}"><h3>${t.h}</h3><p class="cp">${t.p}</p>${dl(t.rows)}<p class="cp">${t.z}</p>${dl(t.zrows)}${t.f?`<p class="cp">${t.f}</p>${dl(t.frows)}`:''}<p class="sup">${t.sup}</p></div>`; };
   const L2 = ST.lang==='both' ? ['ko','en'] : [ST.lang==='ko'?'ko':'en'];
   const lg0=L2[0], LG=(D.logos||{})[lg0==='en'?'en':'ko'];
   const logo = LG ? `<div class="logo img"><img src="${LG.src}" data-logo="${lg0==='en'?'en':'ko'}" alt="${lg0==='en'?'Arts Korea Lab, Korea Arts Management Service':'아트코리아랩, 예술경영지원센터'}"></div>` : `<div class="logo"><span>${T[lg0].logo}</span></div>`;
