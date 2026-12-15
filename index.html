@@ -1678,7 +1678,7 @@ function coverImg(id, front){
   return `<div class="full cover art" style="background:${w.bg}"><img src="${w.src}" data-art="${w.id}" alt="" style="left:${x.toFixed(2)}mm;top:${y.toFixed(2)}mm;width:${iw.toFixed(2)}mm;height:${ih.toFixed(2)}mm">${t?`<img class="cvt" src="${t}" data-ct="${tk}" alt="System for Subsonic Skills" style="left:0;top:0;width:${PW}mm;height:${PH}mm">`:''}</div>`;
 }
 /* 표지 제목: WESS+ 포스터(SSS_카드뉴스_통합.ai)와 같은 Instrument Serif, 괄호 없이 세 줄.
-   글자가 드로잉의 검은 선과 겹치는 곳은 흰색, 나머지는 드로잉 색(w.ink). 어두운 바탕 표지에서는 흰색 */
+   글자가 드로잉의 검은 선과 겹치는 곳은 드로잉의 종이색, 나머지는 드로잉 색(w.ink). 어두운 바탕 표지에서는 흰색 */
 /* 줄마다 포스터에서 잰 값(Subsonic 글자 크기를 1로): k 글자 크기, hs 가로 비율, b 기준선 위치.
    System for는 포스터보다 조금 작게(0.80→0.70), 자간 ls(em)는 모든 줄을 좁혀 날씬하게.
    width: 가장 넓은 줄이 차지할 표1 너비 비율. 묶음 전체를 표1 가운데(가로·세로)에 둡니다 */
@@ -1687,16 +1687,22 @@ const CT={font:'"Instrument Serif"', width:0.56, ls:-0.015, lines:[
   {t:'Subsonic',   k:1,    hs:0.69,  b:0.80},
   {t:'Skills',     k:0.907,hs:0.765, b:1.542}]};
 const ctReady = () => [...document.fonts].some(f=>/Instrument Serif/.test(f.family) && f.style==='normal' && f.status==='loaded');
+/* 그 자리에 깔린 그림에서 잰 종이색: 밝은 픽셀(선이 아닌 곳)의 중앙값. 종이가 거의 안 보이면 바탕색 */
+function paperRgb(kd, bg){
+  const H=[new Uint32Array(256),new Uint32Array(256),new Uint32Array(256)]; let n=0;
+  for(let i=0;i<kd.length;i+=16){ if(.299*kd[i]+.587*kd[i+1]+.114*kd[i+2]<=165) continue; H[0][kd[i]]++; H[1][kd[i+1]]++; H[2][kd[i+2]]++; n++; }
+  return n<50 ? hexRgb(bg||'#ffffff') : H.map(h=>{ let a=0,v=0; while((a+=h[v])*2<n) v++; return v; });
+}
 /* T: 글자만 그린 캔버스. art(ctx)는 같은 크기 캔버스에 같은 자리로 그림을 그립니다. 그림이 없으면 한 가지 색 */
 function knockText(T, w, art){
   const W=T.width, H=T.height, o=document.createElement('canvas'); o.width=W; o.height=H; const oc=o.getContext('2d');
   if(w && coverDark(w.bg)){ oc.drawImage(T,0,0); oc.globalCompositeOperation='source-in'; oc.fillStyle='#ffffff'; oc.fillRect(0,0,W,H); return o; }
   const td=T.getContext('2d').getImageData(0,0,W,H).data;
   let kd=null; if(art){ const K=document.createElement('canvas'); K.width=W; K.height=H; const kc=K.getContext('2d',{willReadFrequently:true}); kc.fillStyle=(w&&w.bg)||'#fff'; kc.fillRect(0,0,W,H); try{ art(kc); kd=kc.getImageData(0,0,W,H).data; }catch(e){ kd=null; } }
-  const od=oc.createImageData(W,H), Dd=od.data, [ir,ig,ib]=hexRgb((w&&w.ink)||'#141210');
+  const od=oc.createImageData(W,H), Dd=od.data, [ir,ig,ib]=hexRgb((w&&w.ink)||'#141210'), [pr,pg,pb]=kd?paperRgb(kd,w&&w.bg):[255,255,255];
   for(let i=3;i<td.length;i+=4){ const a=td[i]; if(!a) continue;
-    let m=0; if(kd){ const L=.299*kd[i-3]+.587*kd[i-2]+.114*kd[i-1]; m = L<=90 ? 1 : L>=140 ? 0 : (140-L)/50; }   /* 검은 선일수록 흰색 쪽으로 */
-    Dd[i-3]=ir+(255-ir)*m; Dd[i-2]=ig+(255-ig)*m; Dd[i-1]=ib+(255-ib)*m; Dd[i]=a; }
+    let m=0; if(kd){ const L=.299*kd[i-3]+.587*kd[i-2]+.114*kd[i-1]; m = L<=90 ? 1 : L>=140 ? 0 : (140-L)/50; }   /* 검은 선일수록 종이색 쪽으로 */
+    Dd[i-3]=ir+(pr-ir)*m; Dd[i-2]=ig+(pg-ig)*m; Dd[i-1]=ib+(pb-ib)*m; Dd[i]=a; }
   oc.putImageData(od,0,0); return o;
 }
 /* 표1 크기(재단) 캔버스에 제목. pxmm: mm당 픽셀, im: 그 자리에 깔린 그림 */
@@ -2239,7 +2245,11 @@ const SPLOGO=(()=>{ const i=new Image(); i.src=D.mark; return i; })();
 function drawSpineLogo(c, x, y, sp, h, s){
   const im=SPLOGO; if( !im.complete || !im.naturalWidth || sp<6) return;
   const u=h/PH, lw=sp*SPINE_LOGO.w, lh=lw*im.naturalHeight/im.naturalWidth;
-  c.drawImage(im, x+(sp-lw)/2*s, y+(h-SPINE_LOGO.foot*u-lh)*s, lw*s, lh*s);
+  const X=Math.round(x+(sp-lw)/2*s), Y=Math.round(y+(h-SPINE_LOGO.foot*u-lh)*s), W=Math.max(1,Math.round(lw*s)), H=Math.max(1,Math.round(lh*s)), ww=WRAP();
+  if(!ww){ c.drawImage(im,X,Y,W,H); return; }
+  /* 감싸는 그림 위에서는 표지 제목과 같은 방식: 이미 깔린 그림을 읽어 검은 선과 겹치는 곳은 종이색, 나머지는 드로잉 색 */
+  const T=document.createElement('canvas'); T.width=W; T.height=H; const tc=T.getContext('2d',{willReadFrequently:true}); tc.imageSmoothingQuality='high'; tc.drawImage(im,0,0,W,H);
+  c.drawImage(knockText(T,ww,k=>k.drawImage(c.canvas,X,Y,W,H,0,0,W,H)),X,Y);
 }
 /* 무선 책등 그림: 감싸는 표지 그림의 책등 부분과 SSS 로고. sp, h는 mm, s는 mm당 픽셀 */
 function spineArt(sp, h, s, bg){
