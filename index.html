@@ -225,6 +225,7 @@ body.flatm #view{display:none}
 .full{position:absolute;inset:0}
 .full.art{overflow:hidden}
 .full.art img{position:absolute;max-width:none}
+.full.art img[data-art^="p_"]{filter:drop-shadow(.35mm .45mm .6mm rgba(45,35,25,.16))}   /* 박지수 파피루스(투명 배경 PNG): 흰 쪽에서 뜨지 않도록 우측 하단으로 아주 옅은 그림자 */
 .full.art .fade{position:absolute;top:0;bottom:0;pointer-events:none}   /* 맞닿은 두 그림 쪽의 바탕색을 안쪽에서 섞음 */
 .ph{position:absolute;inset:12mm;border:.35mm dashed #8a8178;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2mm;text-align:center;font:8.5pt/1.5 var(--F-ko);color:#6c645b;
   background:repeating-linear-gradient(135deg,transparent 0 3mm,rgba(0,0,0,.035) 3mm 3.6mm)}
@@ -374,6 +375,8 @@ body.flatm #view{display:none}
 .tx .talks{font-size:.88em;line-height:1.6}
 .tx .talks h4{margin:1.4em 0 .2em}
 .tx .talks h4:first-child{margin-top:0}
+.tx .talks+.talks{margin-top:1.1em}
+.tx p+.talks{margin-top:1.6em}
 .tx .talks p{text-indent:0;margin:0}
 .tx dl.cr{grid-template-columns:minmax(0,.42fr) minmax(0,.58fr);gap:.25em 1em;margin-top:calc(var(--lh) * 1em);font-size:.86em;break-inside:avoid}
 .tx dl.cr dt.ch{grid-column:1/-1;font-style:italic;color:inherit;margin-bottom:.3em}
@@ -395,7 +398,8 @@ body.flatm #view{display:none}
 .tx .sfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5mm 4mm;margin:calc(var(--lh) * .8em) 0 calc(var(--lh) * 1em);break-inside:avoid}
 .tx .sfg figure{margin:0;break-inside:avoid}
 .pcap.lt{color:#3b3530;text-shadow:none}
-.pcap.g2{font-family:var(--F-g2l)}   /* 유령2 원고의 사진 설명도 HY울릉도(얇은 체) */
+.pcap.g2{font-family:var(--F-g2l)}
+.tx.g2 .op-t,.tx.ko.g2 .op-t,.tx.en.g2 .op-t{font-family:var(--F-g2);font-weight:700;font-synthesis:none}   /* 유령2 발표 제목도 HY울릉도B로 통일 */   /* 유령2 원고의 사진 설명도 HY울릉도(얇은 체) */
 .pcap{position:absolute;left:7mm;right:7mm;bottom:6mm;color:#fff;font:6.5pt/1.4 var(--F-ko);text-shadow:0 0 2px rgba(0,0,0,.7),0 0 6px rgba(0,0,0,.5);text-align:left}
 .tx .phf .phb{border:.3mm dashed #8a8178;display:flex;align-items:center;justify-content:center;color:#8a8178;font-size:.8em;background:repeating-linear-gradient(135deg,transparent 0 3mm,rgba(0,0,0,.03) 3mm 3.6mm)}
 .tx .sfg img{display:block;width:100%;height:auto}
@@ -825,7 +829,7 @@ function bodyBlocks(arr, notes){   /* notes: 측면 각주를 모을 객체. 없
     if(b.sndgrid){ out.push(sfg(b.sndgrid)); continue; }
     if(b.sndnote){ out.push({k:'p',cls:'flush sndn',html:inl(b.sndnote)}); after=true; continue; }
     if(b.h4){ out.push({k:'h4',html:b.h4,keep:1}); after=true; continue; }
-    if(b.talks){ out.push({k:'pb'}); out.push({k:'talks',html:b.talks.map(x=>`<h4>${x.h}</h4><p>${inl(x.p)}</p>`).join('')}); after=true; continue; }   /* 발표별 소개: 새 쪽에 작은 글씨로 한 덩어리 */
+    if(b.talks){ b.talks.forEach(x=>out.push({k:'talks',html:`<h4>${x.h}</h4><p>${inl(x.p)}</p>`})); after=true; continue; }   /* 발표별 소개: 발간회 설명 바로 아래에 작은 글씨로. 발표 하나가 한 덩어리라 남는 자리만큼 이 쪽에 들어가고 나머지는 다음 쪽으로 이어집니다 */
     if(b.q){ out.push({k:'quote',html:b.q.map(x=>`<p>${inl(x)}</p>`).join('')+(b.src?`<cite>${b.src}</cite>`:'')}); after=true; continue; }
     if(b.table){ const T=b.table; out.push({k:'tbl',float:1,html:`<table${T.nw1?' class="nw1"':''}>${T.head?`<thead><tr>${T.head.map(c=>`<th>${inl(c)}</th>`).join('')}</tr></thead>`:''}<tbody>${T.rows.map(r=>`<tr>${r.map(c=>`<td>${inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`}); continue; }
     if(b.img && /^hangsi_fig\/(flow|policy)_/.test(b.img) && D.dg){ const k=b.img.match(/(flow|policy)/)[1];
@@ -872,10 +876,13 @@ function paperBlocks(){
   }
   return out;
 }
+/* 외국 필자 이름은 한국어판에서도 영문을 함께 적습니다: '로힛 차오지(Rohit Chaoji)'. 필자명 자리(제목 쪽, 필자 소개, 발표 제목 쪽)에만 씁니다 */
+const NAME_EN = {'아디탸 슈클라':'Aditya Shukla','로힛 차오지':'Rohit Chaoji','안드레이 아니킨':'Andrey Anikin','아그네스 흐비즈달렉':'Agnes Hvizdalek'};
+const KN = s => (s||'').replace(new RegExp('(?:'+Object.keys(NAME_EN).join('|')+')(?!\\s*\\()','g'), m=>`${m}(${NAME_EN[m]})`);
 function opener(id){
   const p=P[id];
   const mk=(D.marks||{})[id];   /* 글마다 다른 새 울대 도식(웹진의 글머리 표식) */
-  return {k:'op',html:`${mk?`<img class="op-mk" data-mk="${id}" src="${mk.src}" alt="" style="aspect-ratio:${mk.w}/${mk.h}">`:''}<p class="op-by">${L(p.name)}</p><h1 class="op-t">${L(p.title)}</h1>`,keep:1};
+  return {k:'op',html:`${mk?`<img class="op-mk" data-mk="${id}" src="${mk.src}" alt="" style="aspect-ratio:${mk.w}/${mk.h}">`:''}<p class="op-by">${KN(L(p.name))}</p><h1 class="op-t">${L(p.title)}</h1>`,keep:1};
 }
 let ART=[]; let NOTES={};
 /* 박지수 작업. spread는 두 쪽에 걸쳐 펼침면으로, single은 한 쪽에 놓습니다 */
@@ -964,7 +971,7 @@ function sections(){
                 const k=t.indexOf(', '), by=k>0?t.slice(0,k):'', ti=(k>0?t.slice(k+2):t).replace(/^[〈《]|[〉》]$/g,'').replace(/<\/?i>/g,'');
                 const pw=c.pre && lg===L0[0] && ARTMAP[c.pre];
                 if(pw) top.push(pw.mode==='spread' ? {k:'full',kind:'art',defer:1,now:1,spread:true,work:pw.id,cap:'',label:'간지'} : {k:'full',kind:'art',work:pw.id,half:-1,label:`간지 ${pw.title||pw.id}`});
-                top.push({k:'op',cls:'evh top',keep:1,html:`${by?`<p class="op-by">${by}</p>`:''}<h1 class="op-t">${ti}</h1>${mt?`<p class="op-meta">${inl(mt)}</p>`:''}`}); }
+                top.push({k:'op',cls:'evh top',keep:1,html:`${by?`<p class="op-by">${KN(by)}</p>`:''}<h1 class="op-t">${ti}</h1>${mt?`<p class="op-meta">${inl(mt)}</p>`:''}`}); }
               else top.push({k:'full',kind:'talkop',lang:lg,op:{h3:t,meta:mt},label:'발표 제목'});
               src=src.slice(src[1]&&src[1].meta?2:1); }
             /* 편집자 각주(c.fn): 원고의 각주처럼 쪽 아래나 측면에, 또는 끝에 모읍니다 */
@@ -1000,7 +1007,7 @@ function sections(){
       if(ft.length) ft.forEach((x,i)=>blocks.push({k:'fn',html:x,cls:(i===0&&!side)?'h':''}));
     }
     /* 아니킨 인쇄본이 그 언어로 없으면 한국어 인쇄본을 한국어 조판으로 흘립니다 */
-    if(ST.bios && p.bio) blocks.push({k:'bio',cls:'end',html:`<b>${L(p.plain)}</b>${L(p.bio)}`});   /* 필자 소개: 글 맨 끝(후주 뒤) */
+    if(ST.bios && p.bio) blocks.push({k:'bio',cls:'end',html:`<b>${KN(L(p.plain))}</b>${L(p.bio)}`});   /* 필자 소개: 글 맨 끝(후주 뒤) */
     const lang = id==='anikin' && ST.anikin==='quarter' && !D.paper[lg+'_quarter'] ? 'ko' : lg;
     const PL = lg==='ko'?'서문':'Preface';
     S.push({id,start:p.preface?'verso':opp?'recto':ST.start,blocks,lang,nk:id+':'+lg,rh:p.preface?[PL,PL]:[strip(L(p.plain)),strip(L(p.title))],opp:opp&&!p.preface,fit:p.preface?2:0});   /* 모든 글의 제목 쪽은 오른쪽에 둡니다. 앞의 간지 쪽수로 짝을 맞춰 흰 쪽이 덜 생기게 합니다 */
@@ -1636,9 +1643,10 @@ function titleType(){
 }
 const hexRgb = h => ((h||'#fff').match(/[0-9a-f]{2}/gi)||['ff','ff','ff']).map(x=>parseInt(x,16));
 const FADE = 0.3;   /* 맞닿은 쪽 그라데이션 너비(쪽 너비 비율) */
+const AVIDS = new Set((D.avlive||[]).map(w=>w.id));   /* 섞기는 AV 라이브 간지끼리만. 박지수 그림 등 다른 간지는 가운데를 섞지 않습니다 */
 /* 맞닿은 두 쪽이 모두 도련까지 채운 낱장 그림(사진 제외)이고 바탕색이 다르면, 안쪽 가장자리에서 두 색의 중간색으로 이어지게 표시해 둡니다 */
 function markFades(pages){
-  const one = p => p && p.kind==='art' && p.sec!=='arc' && p.work && !(p.half>=0) && ARTMAP[p.work] && ARTMAP[p.work].bleed && !ARTMAP[p.work].photo && ARTMAP[p.work].mode!=='spread' ? ARTMAP[p.work] : null;   /* 사진(숲 탐험, 파피루스 등)과 아카이브 안의 그림은 섞지 않고 그대로 둡니다 */
+  const one = p => p && p.kind==='art' && p.sec!=='arc' && p.work && !(p.half>=0) && AVIDS.has(p.work) && ARTMAP[p.work] && ARTMAP[p.work].bleed && !ARTMAP[p.work].photo && ARTMAP[p.work].mode!=='spread' ? ARTMAP[p.work] : null;   /* 사진(숲 탐험, 파피루스 등)과 아카이브 안의 그림은 섞지 않고 그대로 둡니다 */
   pages.forEach(p=>{ delete p.fade; });
   for(let i=1;i+1<pages.length;i+=2){   /* 0부터 세어 홀수 칸이 왼쪽 쪽(짝수 쪽), 다음 칸이 맞은편 */
     const a=one(pages[i]), b=one(pages[i+1]); if(!a||!b||a.bg.toLowerCase()===b.bg.toLowerCase()) continue;
@@ -1681,12 +1689,12 @@ function credHTML(){
   const T={
     ko:{h:'크레딧', p:'SSS(System for Subsonic Skills)<br>아음속 기량을 위한 시스템',
       rows:[['기획 총괄, 사운드 디자인','최보련'],['호기심 에이전트 개발','아디탸 슈클라'],['아트웍(사진과 회화)','박지수'],['제작 및 설치','최주원'],['영상 기록 및 실시간 송출','2bpencil'],['영상 편집','박재형'],['마스터링 및 녹취','vegetable wife'],['장소','Wess+(서울), 공간 힘(부산)'],['웹사이트','systemforsubsonicskills.com']],
-      f:'단편영화 〈7〉', frows:[['감독','주민경'],['가은 역 배우','김가은'],['PD','오예슬'],['타입 디자인','전수빈'],['음악','최보련, 아디탸 슈클라'],['영상 편집','박재형'],['마스터링','vegetable wife']],
+      f:'단편영화 〈7〉', frows:[['감독','주민경'],['가은 역 배우','김가은'],['PD','오예슬'],['타입 디자인','전수빈'],['음악','최보련, 아디탸 슈클라'],['영상 편집','박재형']],
       z:'SSS 진 Vol.1', zrows:[['필자',ids.map(id=>P[id].plain.ko).join(', ')],['디자인','최보련'],['발행처','System for Subsonic Skills'],['발행일','2026.12.15']],
       sup:'이 책과 SSS 프로젝트는 예술경영지원센터 아트코리아랩의 2026 AI 창제작 프로젝트 지원사업으로 만들어졌습니다.', logo:'예술경영지원센터, 아트코리아랩 로고 자리'},
     en:{h:'Credits', p:'SSS (System for Subsonic Skills)',
       rows:[['Concept and sound design','Boryeon Choi'],['Curiosity agent development','Aditya Shukla'],['Artwork (photography and painting)','Jisu Park'],['Fabrication and installation','Joowon Choi'],['Video documentation and live streaming','2bpencil'],['Video editing','Jaehyung Park'],['Mastering and recording','vegetable wife'],['Venues','Wess+ (Seoul), Gonggan Him (Busan)'],['Website','systemforsubsonicskills.com']],
-      f:'Short film <i>7</i>', frows:[['Director','Minkyeong Joo'],['Cast (Gaeun)','Gaeun Kim'],['Producer','Yeseul Oh'],['Type design','Subin Jeon'],['Music','Boryeon Choi, Aditya Shukla'],['Video editing','Jaehyung Park'],['Mastering','vegetable wife']],
+      f:'Short film <i>7</i>', frows:[['Director','Minkyeong Joo'],['Cast (Gaeun)','Gaeun Kim'],['Producer','Yeseul Oh'],['Type design','Subin Jeon'],['Music','Boryeon Choi, Aditya Shukla'],['Video editing','Jaehyung Park']],
       z:'SSS Zine Vol. 1', zrows:[['Contributors',ids.map(id=>P[id].plain.en).join(', ')],['Design','Boryeon Choi'],['Publisher','System for Subsonic Skills'],['Published','15 December 2026']],
       sup:'This book and the SSS project were supported by the 2026 Arts Korea Lab AI Creative Production Project Support Program of the Korea Arts Management Service.', logo:'Logo area: Korea Arts Management Service, Arts Korea Lab'}
   };
@@ -1898,7 +1906,7 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
     h+=`<div class="full" style="background:${pg.bg}"></div>`;
   } else if(pg.kind==='talkop'){   /* 발표 제목 쪽: '이름, 〈제목〉'을 나눠 진 원고의 제목 쪽처럼 세웁니다 */
     const lg=pg.lang||TL(), t=pg.op.h3||pg.op.t, k=pg.op.by!=null?-1:t.indexOf(', '), by=pg.op.by!=null?pg.op.by:k>0?t.slice(0,k):'', ti=(k>0?t.slice(k+2):t).replace(/^[〈《]|[〉》]$/g,'').replace(/<\/?i>/g,'');
-    h+=`<div class="fr tx ${lg} opp" lang="${lg}"><div class="op">${by?`<p class="op-by">${by}</p>`:''}<h1 class="op-t">${ti}</h1>${pg.op.meta?`<p class="op-meta">${inl(pg.op.meta)}</p>`:''}</div></div>`;
+    h+=`<div class="fr tx ${lg} opp" lang="${lg}"><div class="op">${by?`<p class="op-by">${KN(by)}</p>`:''}<h1 class="op-t">${ti}</h1>${pg.op.meta?`<p class="op-meta">${inl(pg.op.meta)}</p>`:''}</div></div>`;
   } else if(pg.kind==='opener'){
     const keep=ST.lang; ST.lang=pg.lang||keep; const o=opener(pg.pid); ST.lang=keep;
     h+=`<div class="fr tx ${pg.lang||TL()} opp" lang="${pg.lang||TL()}"><div class="op">${o.html}</div></div>`;
@@ -2452,7 +2460,7 @@ function rasterPage(x,opts={}){
       if(pl && lst && lst!=='none'){ const n=(pl.tagName==='OL'?(pl.start||1):1)+[...pl.children].filter(x=>x.tagName==='LI').indexOf(e), size=parseFloat(cs.fontSize)*Z, lh=(parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.4)*Z;
         c.save(); c.font=`${cs.fontStyle} ${cs.fontWeight} ${size}px ${cs.fontFamily}`; c.fillStyle='#141210'; c.textAlign='right'; c.textBaseline='alphabetic';
         c.fillText(pl.tagName==='OL'?n+'.':'•', r.x-size*0.45, r.y+lh/2+size*0.36); c.restore(); } }
-    if(e.tagName==='IMG'){ const im=e.dataset.top ? TOPIMG[e.dataset.top] : e.dataset.art ? ARTIMG[e.dataset.art] : e.dataset.snd ? SNDIMG[e.dataset.snd] : e.dataset.logo ? LOGOIMG[e.dataset.logo] : e.dataset.mk ? MKIMG[e.dataset.mk] : e.dataset.ct ? (CTCACHE.get(e.dataset.ct)||{}).cv : e; if(im && (im.tagName==='CANVAS' || (im.complete && im.naturalWidth))){ try{ c.drawImage(im,r.x,r.y,r.w,r.h); }catch(_){} } }
+    if(e.tagName==='IMG'){ const im=e.dataset.top ? TOPIMG[e.dataset.top] : e.dataset.art ? ARTIMG[e.dataset.art] : e.dataset.snd ? SNDIMG[e.dataset.snd] : e.dataset.logo ? LOGOIMG[e.dataset.logo] : e.dataset.mk ? MKIMG[e.dataset.mk] : e.dataset.ct ? (CTCACHE.get(e.dataset.ct)||{}).cv : e; if(im && (im.tagName==='CANVAS' || (im.complete && im.naturalWidth))){ try{ const pap=e.dataset.art && /^p_/.test(e.dataset.art); if(pap){ c.save(); const mm=96/25.4*Z; c.shadowColor='rgba(45,35,25,.16)'; c.shadowOffsetX=.35*mm; c.shadowOffsetY=.45*mm; c.shadowBlur=.6*mm; } c.drawImage(im,r.x,r.y,r.w,r.h); if(pap) c.restore(); }catch(_){} } }
     [['Top',r.x,r.y,r.x+r.w,r.y],['Bottom',r.x,r.y+r.h,r.x+r.w,r.y+r.h],['Left',r.x,r.y,r.x,r.y+r.h],['Right',r.x+r.w,r.y,r.x+r.w,r.y+r.h]].forEach(([s,x1,y1,x2,y2])=>{
       const w=parseFloat(cs['border'+s+'Width']); const st=cs['border'+s+'Style']; if(!w||st==='none'||st==='hidden') return;
       c.strokeStyle=cs['border'+s+'Color']; c.lineWidth=w*Z; c.setLineDash(st==='dashed'?[w*3,w*2]:st==='dotted'?[w,w*1.6]:[]);

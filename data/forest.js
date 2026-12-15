@@ -5,7 +5,6 @@ window.DATA.forest = [
 {"id": "fo/0986", "src": "img/forest/0986.webp", "w": 2200, "h": 1650, "mode": "spread", "bleed": 1, "bg": "#958e8a"},
 {"id": "fo/0994", "src": "img/forest/0994.webp", "w": 2200, "h": 1650, "mode": "spread", "bleed": 1, "bg": "#c2af99"},
 {"id": "fo/0995", "src": "img/forest/0995.webp", "w": 2200, "h": 1650, "mode": "spread", "bleed": 1, "bg": "#837f73"},
-{"id": "fo/0999", "src": "img/forest/0999.webp", "w": 2200, "h": 1650, "mode": "spread", "bleed": 1, "bg": "#7f7d7f"},
 {"id": "fo/1011", "src": "img/forest/1011.webp", "w": 1650, "h": 2200, "mode": "single", "bleed": 1, "bg": "#766c64"},
 {"id": "fo/1012", "src": "img/forest/1012.webp", "w": 2200, "h": 1650, "mode": "spread", "bleed": 1, "bg": "#7d746d"},
 {"id": "fo/1015", "src": "img/forest/1015.webp", "w": 1650, "h": 2200, "mode": "single", "bleed": 1, "bg": "#a69897"},
