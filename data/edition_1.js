@@ -40,11 +40,27 @@ window.EDITION_1=[
 {id:'E1-H9a', piece:'hangsi', path:'name.en', find:' <small>/ˈvɑ·kɑŋ·si/</small>', repl:''},
 {id:'E1-H9b', piece:'hangsi', path:'bio.en', find:'VKHNC (/ˈvɑ·kɑŋ·si/)', repl:'VKHNC'},
 
-/* ── 유령2: 발표 이미지 출처. HY울릉도는 둥근 따옴표가 전각 폭이라 벌어지므로 따옴표를 쓰지 않습니다 ── */
-{id:'E1-G7-ko', op:'cap', lang:'ko', piece:'arc', img:'arc/g2i_07', add:'<br>출처: 고양시 일산동구 치매안심센터 마스코트 해마와 파이'},
-{id:'E1-G7-en', op:'cap', piece:'arc', img:'arc/g2i_07', add:'<br>Source: Haema and Pai, mascots of the Ilsandong-gu Dementia Relief Center, Goyang'},
-{id:'E1-G8-ko', op:'cap', lang:'ko', piece:'arc', img:'arc/g2i_08', add:'<br>출처: 위키피디아 Cupio dissolvi 문서, en.wikipedia.org/wiki/Cupio_dissolvi'},
-{id:'E1-G8-en', op:'cap', piece:'arc', img:'arc/g2i_08', add:'<br>Source: Wikipedia, Cupio dissolvi, en.wikipedia.org/wiki/Cupio_dissolvi'},
-{id:'E1-G9-ko', op:'cap', lang:'ko', piece:'arc', img:'arc/g2i_09', add:'<br>출처: 디멘시아뉴스, dementianews.co.kr/news/articleView.html?idxno=3574'},
-{id:'E1-G9-en', op:'cap', piece:'arc', img:'arc/g2i_09', add:'<br>Source: Dementia News, dementianews.co.kr/news/articleView.html?idxno=3574'},
+/* ── 유령2: 발표 이미지 출처. 편집자 각주에 이어 6~8번 각주로 ── */
+/* 그림 설명에는 번호만 달고, 글은 다른 각주처럼 쪽 아래에 놓습니다. 한 쪽을 채우는 사진(7, 8번)의 각주는 마주 보는 본문 쪽 아래로 갑니다(index.html paginate의 XN) */
+{id:'E1-G7-ko', op:'cap', lang:'ko', piece:'arc', img:'arc/g2i_07', add:'<sup>6</sup>'},
+{id:'E1-G7-en', op:'cap', piece:'arc', img:'arc/g2i_07', add:'<sup>6</sup>'},
+{id:'E1-G8-ko', op:'cap', lang:'ko', piece:'arc', img:'arc/g2i_08', add:'<sup>7</sup>'},
+{id:'E1-G8-en', op:'cap', piece:'arc', img:'arc/g2i_08', add:'<sup>7</sup>'},
+{id:'E1-G9-ko', op:'cap', lang:'ko', piece:'arc', img:'arc/g2i_09', add:'<sup>8</sup>'},
+{id:'E1-G9-en', op:'cap', piece:'arc', img:'arc/g2i_09', add:'<sup>8</sup>'},
+{id:'E1-G6n-ko', op:'insert', piece:'arc', path:'body.chunks.6.fn.ko', after:'<sup>5</sup>', value:"<sup>6</sup> 우리 자신의 동료와 소외감. 이미지 출처: 고양시 일산동구 치매안심센터 마스코트 '해마와 파이'."},
+{id:'E1-G7n-ko', op:'insert', piece:'arc', path:'body.chunks.6.fn.ko', after:'<sup>6</sup>', value:"<sup>7</sup> 함께 해산되고 싶은 마음. 쿠피오 디솔비(Cupio dissolvi)는 '나는 해산되기를 바란다'는 뜻의 라틴어 구절로, 신약성경 「빌립보서」 1장 23절에서 왔다. 지상의 삶을 떠나 그리스도와 함께 있고 싶다는 바람을 가리켰으나, 이후 존재를 거부하거나 스스로 소멸하고 싶은 욕망을 뜻하는 말로도 쓰였다. 이미지는 독일 회히슈테트 안 데어 도나우의 존더하임 성 베드로와 바오로 성당 천장화(1756년경)의 일부다. 이미지 출처: <span class=\"nh\">https://en.wikipedia.org/wiki/Cupio_dissolvi</span> (사진: GFreihalter, CC BY-SA 3.0)."},
+{id:'E1-G8n-ko', op:'insert', piece:'arc', path:'body.chunks.6.fn.ko', after:'<sup>7</sup>', value:"<sup>8</sup> 치매기술. 이미지 출처: <span class=\"nh\">https://www.dementianews.co.kr/news/articleView.html?idxno=3574</span>"},
+{id:'E1-G6n-en', op:'insert', piece:'arc', path:'body.chunks.6.fn.en', after:'<sup>5</sup>', value:"<sup>6</sup> Our own colleagues and alienation. Image source: 'Haema and Pai', mascots of the Ilsandong-gu Dementia Relief Center, Goyang."},
+{id:'E1-G7n-en', op:'insert', piece:'arc', path:'body.chunks.6.fn.en', after:'<sup>6</sup>', value:"<sup>7</sup> The wish to be dissolved together. <i>Cupio dissolvi</i>, 'I wish to be dissolved', is a Latin phrase from Philippians 1:23 in the New Testament. It expressed the wish to leave earthly life and be with Christ, and later also came to mean a rejection of existence or a desire for self-destruction. The image shows part of the painted ceiling (c. 1756) of the church of St Peter and Paul in Sonderheim, Höchstädt an der Donau, Germany. Image source: <span class=\"nh\">https://en.wikipedia.org/wiki/Cupio_dissolvi</span> (photo: GFreihalter, CC BY-SA 3.0)."},
+{id:'E1-G8n-en', op:'insert', piece:'arc', path:'body.chunks.6.fn.en', after:'<sup>7</sup>', value:"<sup>8</sup> Dementia technology. Image source: <span class=\"nh\">https://www.dementianews.co.kr/news/articleView.html?idxno=3574</span>"},
+/* 세 각주가 앞에 들어왔으므로 『앨저논에게 꽃을』 편집자 각주는 6번에서 9번으로 */
+{id:'E1-G10a-ko', lang:'ko', piece:'arc', path:'body.chunks.6.f.ko.56', find:'<sup>6</sup>', repl:'<sup>9</sup>'},
+{id:'E1-G10b-ko', lang:'ko', piece:'arc', path:'body.chunks.6.f.ko.57.cap', find:'>6.</b>', repl:'>9.</b>'},
+{id:'E1-G10a-en', piece:'arc', path:'body.chunks.6.f.en.56', find:'<sup>6</sup>', repl:'<sup>9</sup>'},
+{id:'E1-G10b-en', piece:'arc', path:'body.chunks.6.f.en.57.cap', find:'>6.</b>', repl:'>9.</b>'},
+
+/* ── 주민경: 감독 노트를 〈7〉 스틸컷이 끝나는 곳, 부산 행사 사진 앞으로. 묶음 번호가 바뀌므로 맨 끝에 둡니다 ── */
+{id:'E1-7-split', op:'split', piece:'arc', path:'body.chunks', img:'arc/gv_both'},
+{id:'E1-7-move', op:'move', piece:'arc', path:'body.chunks', has:'〈7〉 감독 노트', before:'arc/gv_both'},
 ];
