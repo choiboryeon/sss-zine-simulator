@@ -439,7 +439,7 @@ body.flatm #view{display:none}
 .tx pre.eq{padding-left:3.2em}   /* 수식 들여쓰기(1번 에디션, VKHNC). pre 글자가 본문의 .68배라 본문 약 2.2em */
 .pcap.lt{color:#3b3530;text-shadow:none}
 .pcap.g2{font-family:var(--F-g2l)}
-.pcap.src{right:auto;max-width:calc(100% - 14mm);padding:.9mm 1.4mm;background:#fcfbf8;color:#141210;text-shadow:none}   /* 출처를 적은 전면 사진의 설명: 그림 위에서도 주소가 읽히게 종이색 바탕 */
+.pcap sup{font-size:.68em;line-height:0}
 .tx .sym{font-family:"STIX Two Math","STIXGeneral",var(--F-en)}   /* 본문 글꼴에 없는 수학 기호(∝ 등): 세리프 수학 글꼴로 (영문 교정 P5-11) */
 .tx.g2 .op-t,.tx.ko.g2 .op-t,.tx.en.g2 .op-t{font-family:var(--F-g2);font-weight:700;font-synthesis:none}   /* 유령2 발표 제목도 HY울릉도B로 통일 */   /* 유령2 원고의 사진 설명도 HY울릉도(얇은 체) */
 .pcap{position:absolute;left:7mm;right:7mm;bottom:6mm;color:#fff;font:6.5pt/1.4 var(--F-ko);text-shadow:0 0 2px rgba(0,0,0,.7),0 0 6px rgba(0,0,0,.5);text-align:left}
@@ -856,6 +856,9 @@ const PROOF_LOG=[];
       arr.splice(at,0,e.value); PROOF_LOG.push({id:e.id, ok:true, n:1}); continue; }
     /* mark: has 열쇠가 있는 덩어리마다 key를 value로. cap: 그 언어 갈래에서 img 그림의 설명 끝에 add를 붙임 */
     /* move: path 배열에서 has가 든 항목부터 count개를 before가 든 항목 앞으로 */
+    /* split: path 배열의 이미지 묶음(i)을 img 그림 앞에서 둘로 나눔(사이에 글을 끼울 때) */
+    if(e.op==='split'){ const arr=get(piece,e.path)||[], c=arr.findIndex(x=>x.i&&x.i.some(b=>b.img===e.img)), k=c<0?-1:arr[c].i.findIndex(b=>b.img===e.img); if(k<1){ PROOF_LOG.push({id:e.id, ok:false, why:'not found'}); continue; }
+      arr.splice(c,1,{...arr[c],i:arr[c].i.slice(0,k)},{...arr[c],i:arr[c].i.slice(k)}); PROOF_LOG.push({id:e.id, ok:true, n:1}); continue; }
     if(e.op==='move'){ const arr=get(piece,e.path)||[], at=t=>arr.findIndex(x=>JSON.stringify(x).includes(t)), i=at(e.has); if(i<0||at(e.before)<0){ PROOF_LOG.push({id:e.id, ok:false, why:'not found'}); continue; }
       const cut=arr.splice(i,e.count||1); arr.splice(at(e.before),0,...cut); PROOF_LOG.push({id:e.id, ok:true, n:cut.length}); continue; }
     if(e.op==='mark'||e.op==='cap'){ let k=0; const go=(o,inL)=>{ if(!o||typeof o!=='object') return;
@@ -957,7 +960,9 @@ function bodyBlocks(arr, notes){   /* notes: 측면 각주를 모을 객체. 없
     if(b.ph){ out.push({k:'phf',float:1,html:esc(b.ph),r:b.r||.6}); continue; }
     if(b.img && b.top && D.figs[b.img]){ out.push({k:'tops',fig:b.img}); continue; }   /* 펼침면 위쪽 띠 그림(본문은 그 아래로 이어짐) */
     if(b.img && ST.photoSpread && ARTMAP[b.img] && (ARTMAP[b.img].photo || ARTMAP[b.img].bleed)){
-      const w=ARTMAP[b.img]; out.push({k:'full',kind:'art',defer:1,work:w.id,spread:w.mode==='spread',cap:b.cap?inl(b.cap):'',alone:b.alone?1:0,end:b.end?1:0,label:'사진'}); continue; }   /* alone: 다른 펼침면의 쪽 맞춤에 끌려가지 않고 제자리에 둡니다 */
+      /* 한 쪽을 채우는 사진의 설명에 달린 각주는 사진 위가 아니라 마주 보는 본문 쪽 아래에 놓습니다(paginate의 XN) */
+      const refs = ED1 && notes && b.cap ? [...inl(b.cap).matchAll(/<sup class="nref" data-n="(\d+)">/g)].map(x=>x[1]) : [];
+      const w=ARTMAP[b.img]; out.push({k:'full',kind:'art',defer:1,refs,work:w.id,spread:w.mode==='spread',cap:b.cap?inl(b.cap):'',alone:b.alone?1:0,end:b.end?1:0,label:'사진'}); continue; }   /* alone: 다른 펼침면의 쪽 맞춤에 끌려가지 않고 제자리에 둡니다 */
     if(b.img && !D.figs[b.img] && ARTMAP[b.img]){ const w=ARTMAP[b.img]; out.push({k:'fig',float:1,src:w.src,w:w.w,h:w.h,key:w.id,cap:b.cap?inl(b.cap):''}); continue; }
     /* 발표자 한 명이 한 쪽: 세로 사진, 아래 여백에 발표 제목과 개요 */
     if(b.spk){ const f=D.figs[b.spk]; if(out.length) out.push({k:'pb'}); out.push({k:'spk',html:`<img alt="" data-fig="${b.spk}" src="${f.src}" style="aspect-ratio:${f.w}/${f.h}"><div class="talks"><h4>${b.st}</h4><p>${inl(b.sp)}</p></div>`}); after=true; continue; }
@@ -1248,9 +1253,11 @@ function tocHTML(){
 const M = $('#M');
 /* 쪽 아래 각주: 이 쪽에 걸린 각주 번호를 모아 아래 상자 높이만큼 본문 자리를 줄입니다 */
 let FNMAP=null, FNKEY='';
+let XN=[], XNEXT=[];   /* 마주 보는 전면 사진의 각주 번호: 이 쪽에 놓을 것(XN), 다음 본문 쪽에 놓을 것(XNEXT) */
+const fnRefs = () => { const a=[...M.querySelectorAll('sup.nref')].map(r=>r.dataset.n); return (XN.length ? [...a,...XN].sort((x,y)=>(x==='*'?0:+x)-(y==='*'?0:+y)) : a).filter((n,i,b)=>FNMAP[n]&&b.indexOf(n)===i); };
 function fnUpdate(){
   if(!FNMAP){ if(FNKEY){ FNKEY=''; M.style.paddingBottom=''; } return; }
-  const ns=[...M.querySelectorAll('sup.nref')].map(r=>r.dataset.n).filter((n,i,a)=>FNMAP[n]&&a.indexOf(n)===i), key=ns.join(',');
+  const ns=fnRefs(), key=ns.join(',');
   if(key===FNKEY) return; FNKEY=key;
   if(!ns.length){ M.style.paddingBottom=''; return; }
   const FB=$('#FB'); FB.className='tx '+(M.lang||TL())+(M.classList.contains('g2')?' g2':''); FB.innerHTML=fnHTML(ns,FNMAP);
@@ -1546,7 +1553,7 @@ function paginate(){
   if(self){ push({kind:'cover',sec:'front',label:'표1'}); push({kind:'blank',sec:'front',label:'표2'}); }
   let cur=null, deferred=[];
   let RHOV=null;
-  const open = sec => { M.innerHTML=''; M.style.paddingTop=''; FNKEY='~'; FNMAP = ST.notes==='page' ? (NOTES[sec.nk]||null) : null; fnUpdate(); const lg=sec.lang||TL(); M.className='fr tx '+lg+(sec.cls?' '+sec.cls:''); M.lang=lg; NC.className='nc tx '+lg+(sec.cls==='g2'?' g2':''); cur={kind:'text',sec:sec.id,nk:sec.nk||sec.id,rh:RHOV&&RHOV.nk===(sec.nk||sec.id)?RHOV.rh:sec.rh,first:false,lang:lg,cls:sec.cls};
+  const open = sec => { M.innerHTML=''; M.style.paddingTop=''; FNKEY='~'; FNMAP = ST.notes==='page' ? (NOTES[sec.nk]||null) : null; XN=XNEXT; XNEXT=[]; fnUpdate(); const lg=sec.lang||TL(); M.className='fr tx '+lg+(sec.cls?' '+sec.cls:''); M.lang=lg; NC.className='nc tx '+lg+(sec.cls==='g2'?' g2':''); cur={kind:'text',sec:sec.id,nk:sec.nk||sec.id,rh:RHOV&&RHOV.nk===(sec.nk||sec.id)?RHOV.rh:sec.rh,first:false,lang:lg,cls:sec.cls};
     if(TOPS && (TOPS.half===1 || nextIdx()%2===0)){ const t=topsGeom(TOPS.fig); M.style.paddingTop=t.bm+'mm'; cur.top={...t,fig:TOPS.fig,half:TOPS.half}; if(TOPS.half===1) TOPS=null; else TOPS.half=1; TOPD.push(...deferred); deferred=[]; }
     else if(TOPD.length){ deferred.unshift(...TOPD); TOPD=[]; }
     cur.tpn=TPN; SHORT = SHORTSET && SHORTSET.has(TPN) ? SHORTSET.get(TPN) : 0; TPN++;
@@ -1556,8 +1563,9 @@ function paginate(){
   const NC=$('#NC'); NC.className='nc tx '+TL();
   const placeNotes = () => {
     const map=NOTES[cur.nk]; if(ST.notes!=='side'||!map) return;
-    const refs=[...M.querySelectorAll('sup.nref')]; if(!refs.length) return;
+    const refs=[...M.querySelectorAll('sup.nref')]; if(!refs.length && !XN.length) return;
     const top0=M.getBoundingClientRect().top, H=M.clientHeight, list=[], rg=document.createRange();
+    for(const n of XN){ if(!map[n]) continue; NC.innerHTML=`<div class="sn"><b>${n}</b>${map[n]}</div>`; list.push({n,html:map[n],y:0,h:NC.firstChild.offsetHeight}); }
     for(const r of refs){ const n=r.dataset.n, html=map[n]; if(!html) continue;
       NC.innerHTML=`<div class="sn"><b>${n}</b>${html}</div>`; const h=NC.firstChild.offsetHeight;
       rg.setStartBefore(r); rg.collapse(true); const cr=rg.getBoundingClientRect(); const ly=(cr.height?cr.top:r.getBoundingClientRect().top)-top0;
@@ -1585,7 +1593,7 @@ function paginate(){
     /* 규칙 1: 쪽 끝에 제목(과 바로 딸린 출처 줄)만 남으면 다음 쪽으로 넘깁니다 */
     if(!fin){ const kids=[...M.children]; let t=kids.length; while(t>0 && kids[t-1].dataset.keep) t--; if(t<kids.length && (t>0 || !cur.carried)){ carryN=kids.slice(t); carryN.forEach(k=>k.remove()); } }   /* 넘겨받은 제목만 있는 쪽은 다시 넘기지 않습니다(무한 반복 방지) */
     cur.lines = bottomUsed()/lineH(); placeNotes();
-    if(FNMAP){ const ns=[...M.querySelectorAll('sup.nref')].map(r=>r.dataset.n).filter((n,i,a)=>FNMAP[n]&&a.indexOf(n)===i); if(ns.length) cur.fn=fnHTML(ns,FNMAP); } if(M.childNodes.length){ const f=document.createDocumentFragment(); while(M.firstChild) f.append(M.firstChild); cur.frag=f; f.querySelectorAll('[data-tk]').forEach(n=>{ if(TKS[n.dataset.tk]==null) TKS[n.dataset.tk]=pages.length+1; }); f.querySelectorAll('[data-rh]').forEach(n=>{ cur.rh=JSON.parse(n.dataset.rh); RHOV={nk:cur.nk,rh:cur.rh}; }); push(cur); } cur=null; flushPend(false); };
+    if(FNMAP){ const ns=fnRefs(); if(ns.length) cur.fn=fnHTML(ns,FNMAP); } if(M.childNodes.length){ const f=document.createDocumentFragment(); while(M.firstChild) f.append(M.firstChild); cur.frag=f; f.querySelectorAll('[data-tk]').forEach(n=>{ if(TKS[n.dataset.tk]==null) TKS[n.dataset.tk]=pages.length+1; }); f.querySelectorAll('[data-rh]').forEach(n=>{ cur.rh=JSON.parse(n.dataset.rh); RHOV={nk:cur.nk,rh:cur.rh}; }); push(cur); } cur=null; flushPend(false); };
   const flushDef = sec => { while(deferred.length){ open(sec); close(); } };
   const nextIdx = () => pages.length+1;
   const TKS={};   /* 아카이브의 행사별 시작 쪽(차례용) */
@@ -1630,12 +1638,16 @@ function paginate(){
     if(sec.start==='verso' && nextIdx()%2===1) push({kind:'blank',sec:sec.id,label:'왼쪽 시작 맞춤'});
     if(sec.tk && TKS[sec.tk]==null) TKS[sec.tk]=nextIdx();
     const runBlocks = () => {
-    let firstPage=true; HOLD=false; NBNEXT=false; TOPS=null; TOPD=[];
+    XN=[]; XNEXT=[]; let firstPage=true; HOLD=false; NBNEXT=false; TOPS=null; TOPD=[];
     for(const b of sec.blocks){
       if(b.k==='tops'){ TOPS={fig:b.fig,half:0}; continue; }
       if(b.k==='pb'){ const endFig=b.nb && pendFull.some(g=>g[0].end); if(b.nb && !endFig) HOLD=true; close(); flushDef(sec); if(endFig){ flushPend(false); HOLD=true; } if(b.nb) NBNEXT=true; continue; }   /* end: 글을 맺는 그림. 각주 앞, 글이 끝난 바로 다음 쪽에 둡니다 */
       if(b.k==='full' && b.defer){
         const grp = b.spread ? [0,1].map(h=>({kind:'art',sec:sec.id,cls:sec.cls,label:b.label,work:b.work,half:h,cap:h===0?b.cap:''})) : [{kind:b.kind,sec:sec.id,cls:sec.cls,label:b.label,dg:b.dg,lang:b.lang,work:b.work,cap:b.cap,alone:b.alone,end:b.end}];
+        if(b.refs && b.refs.length){   /* 사진이 오른쪽 쪽이면 지금 쪽이, 왼쪽 쪽이면 다음 본문 쪽이 마주 봅니다. 지금 쪽에 자리가 없으면 다음 본문 쪽으로 */
+          const facing = cur && (pages.length+2)%2===1, was=XN; let here=false;
+          if(facing){ XN=[...XN,...b.refs]; here=!over(); if(!here){ XN=was; fnUpdate(); } }
+          if(!here) XNEXT.push(...b.refs); }
         pendFull.push(grp); if(b.now) flushPend(true); else if(!cur) flushPend(false); continue; }   /* now: 본문보다 먼저(간지) */
       if(b.k==='full'){ close(); flushDef(sec); push({kind:b.kind,sec:sec.id,label:b.label,work:b.work,half:b.half,pid:b.pid,lang:b.lang,part:b.part,op:b.op}); continue; }
       if(ED1 && b.sh && cur && deferred.some(n=>n.querySelector('.sndn'))){ close(); while(deferred.length){ if(cur) close(); open(sec); } }   /* 1번 에디션부터: 미뤄 둔 스펙트로그램 묶음을 다 놓은 뒤에 다음 제목을 둡니다 */
@@ -1668,7 +1680,7 @@ function paginate(){
     };
     /* 규칙 4: 글의 마지막 쪽이 너무 짧으면, 가까운 펼침면부터 앞 쪽들을 한 줄씩 짧게 잡아 다시 흘립니다 */
     const snap={n:pages.length, last:pages.length?{...pages[pages.length-1]}:null, pend:pendFull.map(g=>g.slice()), tks:{...TKS}};
-    const restore=()=>{ pages.length=snap.n; if(snap.last) pages[snap.n-1]=snap.last; pendFull=snap.pend.map(g=>g.slice()); for(const k in TKS) delete TKS[k]; Object.assign(TKS,snap.tks); carryN=[]; deferred=[]; cur=null; };
+    const restore=()=>{ pages.length=snap.n; if(snap.last) pages[snap.n-1]=snap.last; pendFull=snap.pend.map(g=>g.slice()); for(const k in TKS) delete TKS[k]; Object.assign(TKS,snap.tks); carryN=[]; deferred=[]; cur=null; XN=[]; XNEXT=[]; };
     SHORTSET=null; TPN=0; SHORT=0; runBlocks();
     const tps=()=>{ const a=pages.slice(snap.n).map((p,i)=>({p,no:snap.n+i+1})).filter(x=>x.p.kind==='text'&&x.p.sec===sec.id), k=a.findIndex(x=>x.p.nb); return k>0 ? a.slice(0,k) : a; };   /* 글 끝 각주가 있으면 그 앞 본문의 마지막 쪽을 봅니다 */
     let T=tps();
@@ -2128,7 +2140,7 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
       h+=`<div class="full ttl">${tt?`<img src="${tt.src}" data-ct="${tt.key}" alt="System for Subsonic Skills" style="position:absolute;left:0;top:0;width:${PW}mm;height:${PH}mm">`:''}${ST.lang!=='en'&&tt?`<small style="top:${(tt.bottom+9).toFixed(2)}mm">아음속 기량을 위한 시스템</small>`:''}<img class="ttl-mk" data-mk="sss" src="${D.mark}" alt="SSS"></div>`; }
   } else if(pg.kind==='art' && pg.work){
     { const aw=ARTMAP[pg.work], pb=aw&&(aw.bleed?aw.bg:aw.pbg); h+=`<div class="full art"${pb?` style="background:${pb}"`:''}>${artImg(pg)}${pg.fade?`<div class="fade" style="${pg.fade.side==='r'?'right':'left'}:0;width:${(FADE*100).toFixed(1)}%;background:${fadeCss(pg.fade)}"></div>`:''}</div>`;
-      if(pg.cap) h+=`<div class="pcap keepc${aw&&!coverDark(pb||'#fcfbf8')?' lt':''}${pg.cls==='g2'?' g2':''}${ED1&&/<br>(출처|Source): /.test(pg.cap)?' src':''}"${aw&&aw.mfit?` style="left:${ST.mo}mm;right:${ST.mi}mm;bottom:${ST.mb}mm"`:''}>${pg.cap}</div>`; }   /* mfit 그림의 캡션은 판면 안, 아래 끝에 맞춥니다 */   /* 밝은 바탕에서는 캡션을 잉크색으로 */
+      if(pg.cap) h+=`<div class="pcap keepc${aw&&!coverDark(pb||'#fcfbf8')?' lt':''}${pg.cls==='g2'?' g2':''}"${aw&&aw.mfit?` style="left:${ST.mo}mm;right:${ST.mi}mm;bottom:${ST.mb}mm"`:''}>${pg.cap}</div>`; }   /* mfit 그림의 캡션은 판면 안, 아래 끝에 맞춥니다 */   /* 밝은 바탕에서는 캡션을 잉크색으로 */
   } else if(pg.kind==='art' && worksMode()){   /* 간지 여백: 박지수 간지와 같은 파란 바탕 */
     h+=`<div class="full art" style="background:${ZINE_BLUE}"></div>`;
   } else if(pg.kind==='art'){
