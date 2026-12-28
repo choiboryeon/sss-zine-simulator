@@ -150,6 +150,12 @@ body.flatm #view{display:none}
 .barrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
 .barrow .modesw{margin:0;flex:none}
 .barrow .modesw button{flex:none;padding:3px 12px;font-size:12.5px}
+.edsw{display:flex;align-items:center;gap:8px;flex:none}
+.edlbl{font-size:12px;color:var(--ink-2)}
+.edsw .seg{margin:0}
+.edsw .seg button{flex:none;padding:3px 10px;font-size:12.5px;white-space:nowrap}
+.grp[inert],.grp .seg[inert]{opacity:.45}
+.ednote{font-size:12.5px;color:var(--ink-2);margin:0}
 .barrow .tabs{flex:1;min-width:0;align-items:center}
 /* 문서 개요: 설정 칸 아래쪽에 작게 붙여 둡니다 */
 .ovw{position:sticky;bottom:0;margin:auto -16px 0;padding:8px 16px 10px;background:var(--paper);border-top:1px solid var(--rule)}
@@ -429,8 +435,11 @@ body.flatm #view{display:none}
 .tx tr > :first-child{white-space:nowrap}
 .tx .sfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5mm 4mm;margin:calc(var(--lh) * .8em) 0 calc(var(--lh) * 1em);break-inside:avoid}
 .tx .sfg figure{margin:0;break-inside:avoid}
+.tx .sfg p.sndn{grid-column:1/-1;margin:0;text-indent:0;text-align:left}   /* 묶음 설명문(1번 에디션부터 묶음 안에) */
+.tx pre.eq{padding-left:3.2em}   /* 수식 들여쓰기(1번 에디션, VKHNC). pre 글자가 본문의 .68배라 본문 약 2.2em */
 .pcap.lt{color:#3b3530;text-shadow:none}
 .pcap.g2{font-family:var(--F-g2l)}
+.pcap.src{right:auto;max-width:calc(100% - 14mm);padding:.9mm 1.4mm;background:#fcfbf8;color:#141210;text-shadow:none}   /* 출처를 적은 전면 사진의 설명: 그림 위에서도 주소가 읽히게 종이색 바탕 */
 .tx .sym{font-family:"STIX Two Math","STIXGeneral",var(--F-en)}   /* 본문 글꼴에 없는 수학 기호(∝ 등): 세리프 수학 글꼴로 (영문 교정 P5-11) */
 .tx.g2 .op-t,.tx.ko.g2 .op-t,.tx.en.g2 .op-t{font-family:var(--F-g2);font-weight:700;font-synthesis:none}   /* 유령2 발표 제목도 HY울릉도B로 통일 */   /* 유령2 원고의 사진 설명도 HY울릉도(얇은 체) */
 .pcap{position:absolute;left:7mm;right:7mm;bottom:6mm;color:#fff;font:6.5pt/1.4 var(--F-ko);text-shadow:0 0 2px rgba(0,0,0,.7),0 0 6px rgba(0,0,0,.5);text-align:left}
@@ -724,6 +733,7 @@ body.flatm #view{display:none}
       <div id="pdfProg" class="pdfprog" hidden><progress id="pdfBar" max="1" value="0"></progress><div class="pdfrow"><span id="pdfMsg"></span><span id="pdfEta"></span></div><button type="button" id="pdfStop">멈추기</button></div>
       <label class="fld"><span>해상도</span><select id="pdfDpi"><option value="300">300dpi (인쇄용)</option><option value="200">200dpi</option><option value="150">150dpi (교정용, 가벼움)</option></select></label>
       <p class="hint" data-en="Text PDF: the print dialog opens; choose ‘Save as PDF’ as the destination. The fonts go into the file, so the text can be selected and searched. Image PDF: downloads straight away, with each page baked into an image, so the text cannot be selected. Both are the format size plus 3mm bleed on every side.">글자 살린 PDF: 인쇄 창이 열리면 대상을 'PDF로 저장'으로 고르세요. 서체가 파일에 들어가 글자를 선택하고 검색할 수 있습니다. 이미지 PDF: 바로 내려받으며, 쪽마다 이미지로 굽기 때문에 글자는 선택되지 않습니다. 둘 다 판형에 사방 도련 3mm를 더한 크기입니다.</p>
+      <p class="hint" id="edHint"></p>
       <p class="hint" id="pdfHint"></p>
     </div>
     <div class="ovw" role="group" aria-label="문서 개요"><div class="stats" id="stats"></div></div>
@@ -732,6 +742,7 @@ body.flatm #view{display:none}
   <main class="main">
     <div class="bar">
       <div id="alerts"></div>
+      <p class="ednote" id="edNote" hidden></p>
       <div class="barrow">
       <div class="seg modesw" role="group" aria-label="보기 방식">
         <button data-mode="sim" aria-pressed="true">시뮬레이터</button>
@@ -745,6 +756,7 @@ body.flatm #view{display:none}
         <button role="tab" id="tab-fold" data-v="fold">접지 단면</button>
         <span id="status" aria-live="polite"></span>
       </div>
+      <div class="edsw"><span class="edlbl" id="edLbl">에디션</span><div class="seg" role="group" aria-labelledby="edLbl" id="edSeg"></div></div>
       </div>
     </div>
     <div class="view" id="view"></div>
@@ -784,6 +796,7 @@ body.flatm #view{display:none}
 <script src="data/proofing_b.js"></script>
 <script src="data/proofing_ko_a.js"></script>
 <script src="data/proofing_ko_b.js"></script>
+<script src="data/edition_1.js"></script>
 <script>
 const MM = 96/25.4;
 const D = window.DATA;
@@ -795,13 +808,35 @@ const D = window.DATA;
    - n: 바꿀 횟수. 실제로 찾은 횟수가 다르면 그 항목은 적용하지 않고 PROOF_LOG에 남깁니다. '*'이면 1회 이상 모두.
    - re: true면 find를 정규식으로(flags 기본 'g').
    - lang: 'ko'면 한국어판 항목(기본 'en'). 한국어판 교정은 data/proofing_ko_*.js
+   - op:'mark', op:'cap', op:'move': 에디션 수정에서 씁니다(아래 코드 참조).
    - op:'insert': path가 가리키는 배열의 at 번째(또는 after 문자열이 든 항목 다음)에 value를 넣습니다.
    PROOF_ON은 코드 쪽 교정(줄 끝 하이픈 등)도 켜고 끕니다. 교정 전에는 지금까지와 똑같이 조판됩니다. */
+/* ── 에디션 ─────────────────────────────────────────────────
+   n번 에디션은 교정 후 원고에 data/edition_1.js … edition_n.js를 차례로 덮어쓴 것입니다. 주소 끝의 ?ed=en-0 처럼 고르고, 없으면 최신입니다.
+   0번(영문)은 2026년 12월 15일에 20부 인쇄한 판입니다. st에 인쇄 때의 설정을 그대로 적어 두어, 나중에 기본 설정이 바뀌어도 그대로 보입니다(깃 태그 edition-0이 그때의 코드 전체).
+   PDF와 인쇄본은 어느 에디션을 보고 있든 늘 최신 에디션으로 만듭니다(toLatest).
+   조판 규칙을 바꿀 때는 ED1 같은 조건을 달아 인쇄한 에디션의 쪽이 움직이지 않게 합니다. */
+const EDITIONS=[
+  {id:'en-0', lang:'en', n:0, name:'영문 0번', printed:'2026.12.15 인쇄, 20부', st:{dgFill:'#141210', dgOn:'#ffffff', dgInk:'#141210', dgM:6, dgS:1, notes:'page', opPage:'page', foPos:'top', coloPos:'front', size:'urb', cw:115, ch:175, cover:'self', paper:'m100', cal:0.11, ccal:0.26, fs:9.5, lh:1.72, mt:15, mb:15, mi:15, mo:12, cred:true, photoSpread:true, bind:'perfect', parts:true, gut:4, start:'page',
+    fEn:'IM Fell DW Pica', fKo:'Nanum Myeongjo', fHd:'IM Fell French Canon', fHdKo:'Nanum Myeongjo', fG2:'HY울릉도B', fG2L:'HY울릉도L', koLat:false, kolh:0.08, fn:0.78, h2s:1.16, ttl:2, fo:8, rhs:6.5, ind:1.5, align:'justify', hyph:true,
+    order:['pref','hangsi','ghost2','agnes','anikin','aditya','boryeon','rohit','arc'], on:{pref:true,hangsi:true,ghost2:true,agnes:false,anikin:true,aditya:true,boryeon:true,rohit:true,arc:true},
+    agnesN:4, artPct:10, artSrc:'works', cov1:'cv_wrap_ink', cov4:'cv_back', anikin:'quarter', figs:true, supp:false, toc:true, bios:true, colo:true}},
+  {id:'ko-1', lang:'ko', n:1, name:'한글 1번'},
+  {id:'en-1', lang:'en', n:1, name:'영문 1번'},
+];
+const ED_LATEST=Math.max(...EDITIONS.map(e=>e.n));
+const ED_Q=EDITIONS.find(e=>e.id===new URLSearchParams(location.search).get('ed'))||null;
 const PROOF_KEY='sss-proof';
-const PROOF_ON = (()=>{ try{ return localStorage.getItem(PROOF_KEY)!=='before'; }catch(e){ return true; } })();
+const PROOF_ON = !!ED_Q || (()=>{ try{ return localStorage.getItem(PROOF_KEY)!=='before'; }catch(e){ return true; } })();
+const EDN = !PROOF_ON ? -1 : ED_Q ? ED_Q.n : ED_LATEST;   /* 지금 읽어 들인 에디션 번호. 교정 전은 에디션이 아니므로 -1 */
+const ED1 = EDN>=1;
+const FROZEN = ED_Q && ED_Q.st ? ED_Q : null;   /* 인쇄한 에디션: 설정을 바꾸지 않고 인쇄한 그대로 봅니다 */
+const edNow = () => EDITIONS.find(e=>e.n===EDN && e.lang===ST.lang) || null;
+const edURL = id => { const u=new URL(location.href); if(id) u.searchParams.set('ed',id); else u.searchParams.delete('ed'); return u.href; };
 const PROOF_LOG=[];
 (function applyProof(){
   if(!PROOF_ON) return;
+  const LIST=[...(window.PROOF||[])]; for(let n=1;n<=EDN;n++) LIST.push(...(window['EDITION_'+n]||[]));
   const isLang = lg => k => k===lg || new RegExp('^'+lg+'_').test(k) || new RegExp('_'+lg+'$').test(k);
   const get = (o,path) => path ? path.split('.').reduce((a,k)=>a==null?a:a[k], o) : o;
   let isEn = isLang('en');
@@ -810,7 +845,7 @@ const PROOF_LOG=[];
     if(Array.isArray(node)) node.forEach((v,i)=>visit(v,inEn,fn,node,i));
     else if(node && typeof node==='object') for(const k of Object.keys(node)) visit(node[k], inEn||isEn(k), fn, node, k);
   };
-  for(const e of (window.PROOF||[])){
+  for(const e of LIST){
     isEn = isLang(e.lang||'en');   /* lang:'ko'면 한국어 갈래(ko, ko_*, *_ko)에서 찾습니다 */
     const piece= e.piece==='paper' ? D.paper : (D.pieces||[]).find(p=>p.id===e.piece);   /* 'paper': 아니킨 논문 본문(D.paper의 en, en_short, en_quarter) */
     if(!piece){ PROOF_LOG.push({id:e.id, ok:false, why:'no piece '+e.piece}); continue; }
@@ -819,6 +854,15 @@ const PROOF_LOG=[];
       const at = e.at!=null ? e.at : (e.after!=null ? arr.findIndex(x=>JSON.stringify(x).includes(e.after))+1 : 0);
       if(at<=0 && e.at==null){ PROOF_LOG.push({id:e.id, ok:false, why:'after not found'}); continue; }
       arr.splice(at,0,e.value); PROOF_LOG.push({id:e.id, ok:true, n:1}); continue; }
+    /* mark: has 열쇠가 있는 덩어리마다 key를 value로. cap: 그 언어 갈래에서 img 그림의 설명 끝에 add를 붙임 */
+    /* move: path 배열에서 has가 든 항목부터 count개를 before가 든 항목 앞으로 */
+    if(e.op==='move'){ const arr=get(piece,e.path)||[], at=t=>arr.findIndex(x=>JSON.stringify(x).includes(t)), i=at(e.has); if(i<0||at(e.before)<0){ PROOF_LOG.push({id:e.id, ok:false, why:'not found'}); continue; }
+      const cut=arr.splice(i,e.count||1); arr.splice(at(e.before),0,...cut); PROOF_LOG.push({id:e.id, ok:true, n:cut.length}); continue; }
+    if(e.op==='mark'||e.op==='cap'){ let k=0; const go=(o,inL)=>{ if(!o||typeof o!=='object') return;
+        if(e.op==='mark'){ if(!Array.isArray(o) && o[e.has]!=null){ o[e.key]=e.value; k++; } }
+        else if(inL && o.img===e.img && typeof o.cap==='string'){ o.cap+=e.add; k++; return; }
+        for(const q of Object.keys(o)) go(o[q], inL||(!Array.isArray(o)&&isEn(q))); };
+      go(e.op==='mark'?piece.body:piece,false); PROOF_LOG.push(k?{id:e.id, ok:true, n:k}:{id:e.id, ok:false, why:'not found'}); continue; }
     const root = e.path ? get(piece,e.path) : piece, inEn = !!e.path;
     if(root==null){ PROOF_LOG.push({id:e.id, ok:false, why:'no path '+e.path}); continue; }
     const mk = () => e.re ? new RegExp(e.find, e.flags||'g') : null;
@@ -874,11 +918,13 @@ const DEF = {dgFill:'#141210', dgOn:'#ffffff', dgInk:'#141210', dgM:6, dgS:1, no
   on:{pref:true,hangsi:true,ghost2:true,agnes:false,anikin:true,aditya:true,boryeon:true,rohit:true,arc:true},
   agnesN:4, artPct:10, artSrc:'works', cov1:'cv_wrap_ink', cov4:'cv_back', anikin:'quarter', figs:true, supp:false, toc:true, bios:true, colo:true, guides:false, creep:true, view:'3d', mode:'sim', ft:2, fz:'fit', fdark:true, fat:0, at:0, turn:0, ax:22, ay:-18, zoom:1, focus:'c'};
 let ST = load();
+const stBase = () => JSON.parse(JSON.stringify(FROZEN ? {...DEF,...FROZEN.st} : DEF));
+if(FROZEN) ST=stBase(); if(ED_Q) ST.lang=ED_Q.lang;
 /* 예전 설정: 판형만 바꾸고 여백은 A5 그대로였다면 한 번 판형에 맞춥니다 */
 if(ST._fit){ delete ST._fit; if(['mt','mb','mi','mo'].every(k=>ST[k]===DEF[k])) fitMargins(); }
 const KEY='sss-a5-sim-2';
 function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s){ if(!(s.tv>=2)){ ['fs','lh','mt','mb','mi','mo'].forEach(k=>delete s[k]); s.tv=2; } if(!(s.tv>=3)){ delete s.anikin; delete s.artSrc; s.tv=3; } if(!(s.tv>=4)){ s.bind='perfect'; s.tv=4; } if(!(s.tv>=5)){ s.on={...(s.on||{}),agnes:false}; s.tv=5; } if(!(s.tv>=6)){ s.lang='both'; s.tv=6; } if(!(s.tv>=7)){ s.lang='en'; s.tv=7; } if(!(s.tv>=8)){ s._fit=1; s.tv=8; } if(!(s.tv>=9)){ s.notes='page'; s.opPage='page'; s.foPos='top'; s.coloPos='front'; s.tv=9; } if(!(s.tv>=10)){ s.artSrc='avlive'; s.tv=10; } if(!(s.tv>=11)){ s.photoSpread=true; s.tv=11; } if(!(s.tv>=12)){ s.cred=true; s.tv=12; } if(!(s.tv>=13)){ if(s.size==='a5'){ s.size='urb'; s.cw=115; s.ch=175; s._fit=1; } s.tv=13; } if(!(s.tv>=14)){ s.artSrc='mix'; s.tv=14; } if(!(s.tv>=15)){ s.order=['pref',...(s.order||[]).filter(x=>x!=='pref')]; s.colo=false; s.tv=15; } if(!(s.tv>=16)){ s.artSrc='works'; s.cov1='cv_front'; s.cov4='cv_back'; s.tv=16; } if(!(s.tv>=17)){ Object.assign(s,{mt:15,mb:15,mi:15,mo:12}); s.tv=17; } if(!(s.tv>=18)){ s.cov1='cv_wrap'; s.tv=18; } if(!(s.tv>=19)){ if(!s.fG2||s.fG2==='HY울릉도B') s.fG2='동그라미재단B'; s.tv=19; } if(!(s.tv>=20)){ s.cov1='cv_wrap_blue'; s.tv=20; } if(!(s.tv>=21)){ s.fG2='HY울릉도B'; s.tv=21; } if(!(s.tv>=22)){ s.cov1='cv_wrap_ink'; s.tv=22; } if(!(s.tv>=23)){ if(s.fKo==='Gowun Batang') s.fKo='Nanum Myeongjo'; if(s.fHdKo==='Song Myung') s.fHdKo='Nanum Myeongjo'; s.tv=23; } if(!(s.tv>=24)){ s.fG2L='HY울릉도L'; s.tv=24; } if(!(s.tv>=25)){ s.colo=true; s.coloPos='front'; s.tv=25; } const o={...DEF,...s,on:{...DEF.on,...(s.on||{})}}; o.order=o.order.filter(id=>DEF.order.includes(id)); DEF.order.forEach(id=>{ if(!o.order.includes(id)) o.order.push(id); }); return o; } }catch(e){} return JSON.parse(JSON.stringify(DEF)); }
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify(ST)); }catch(e){} }
+function save(){ if(FROZEN) return; try{ localStorage.setItem(KEY,JSON.stringify(ST)); }catch(e){} }
 const P = Object.fromEntries(D.pieces.map(p=>[p.id,p]));
 const L = o => o ? (o[ST.lang] ?? o.ko ?? '') : '';
 /* 합본일 때 앞뒤 쪽(속표지, 차례, 판권)의 조판 언어 */
@@ -898,6 +944,8 @@ function bodyBlocks(arr, notes){   /* notes: 측면 각주를 모을 객체. 없
   const mk = h => notes ? h.replace(/<sup>(\d+)<\/sup>/g,(m,n)=>notes[n]?`<sup class="nref" data-n="${n}">${n}</sup>`:m) : h;
   const inl0=inl; const inl1 = s => mk(inl0(s));
   const hk = h => ST.lang==='ko' || (PROOF_ON && ST.lang==='en') ? mk(h) : h;   /* 한국어판은 늘, 영문판은 교정 후에: 제목에 달린 각주 번호(VKHNC 3·14·21·23)도 쪽 아래·측면 각주로 모읍니다. 교정 전에는 예전처럼 번호만 찍힙니다 */
+  /* 1번 에디션부터: 스펙트로그램 묶음과 바로 뒤의 묶음 설명문은 한 덩어리로 두어 쪽을 넘어 갈라지지 않게 합니다 */
+  if(ED1) arr=(arr||[]).reduce((a,b)=>{ const p=a[a.length-1]; if(b&&b.sndnote&&p&&p.sndgrid&&!p.note) a[a.length-1]={...p,note:b.sndnote}; else a.push(b); return a; },[]);
   for(const b of arr||[]){ const inl=inl1;
     if(typeof b==='string'){ out.push({k:'p',html:inl(b),cls:after?'first':''}); after=false; continue; }
     if(b.h){ out.push({k:'h2',html:hk(b.h),keep:1}); after=true; continue; }
@@ -915,12 +963,12 @@ function bodyBlocks(arr, notes){   /* notes: 측면 각주를 모을 객체. 없
     if(b.spk){ const f=D.figs[b.spk]; if(out.length) out.push({k:'pb'}); out.push({k:'spk',html:`<img alt="" data-fig="${b.spk}" src="${f.src}" style="aspect-ratio:${f.w}/${f.h}"><div class="talks"><h4>${b.st}</h4><p>${inl(b.sp)}</p></div>`}); after=true; continue; }
     if(b.dl && b.cr){ out.push({k:'dl',cls:'cr',nobrk:1,html:(b.head?`<dt class="ch">${b.head}</dt>`:'')+b.dl.map(([t,d])=>`<dt>${t}</dt><dd>${inl(d)}</dd>`).join('')}); continue; }
     if(b.dl){ out.push({k:'dl',html:b.dl.map(([t,d])=>`<dt>${t}</dt><dd>${inl(d)}</dd>`).join('')}); continue; }
-    if(b.f){ out.push({k:'pre',html:b.f.replace(/<br\s*\/?>/gi,'\n')}); continue; }   /* 원고의 수식은 <br>로 줄을 나누고 &nbsp;로 맞춥니다 */
+    if(b.f){ out.push({k:'pre',cls:b.ind?'eq':'',html:b.f.replace(/<br\s*\/?>/gi,'\n')}); continue; }   /* 원고의 수식은 <br>로 줄을 나누고 &nbsp;로 맞춥니다 */
     if(b.ul){ b.ul.forEach((x,i)=>out.push({k:'ul',html:inl(x),cls:(i===0?'s':'')+(i===b.ul.length-1?' z':'')})); continue; }
     if(b.num){ b.num.forEach((x,i)=>out.push({k:'oe',html:inl(x),start:i+1,cls:(i===0?'s':'')+(i===b.num.length-1?' z':'')})); continue; }
     if(b.ol){ b.ol.forEach((x,i)=>out.push({k:'notes',html:x,start:i+1})); continue; }
     if(b.sndpair){ out.push(sfg(b.sndpair)); continue; }
-    if(b.sndgrid){ out.push(sfg(b.sndgrid)); continue; }
+    if(b.sndgrid){ out.push(sfg(b.sndgrid, b.note?inl(b.note):'')); continue; }
     if(b.sndnote){ out.push({k:'p',cls:'flush sndn',html:inl(b.sndnote)}); after=true; continue; }
     if(b.h4){ out.push({k:'h4',html:hk(b.h4),keep:1}); after=true; continue; }
     if(b.talks){ b.talks.forEach(x=>out.push({k:'talks',html:`<h4>${x.h}</h4><p>${inl(x.p)}</p>`})); after=true; continue; }   /* 발표별 소개: 발간회 설명 바로 아래에 작은 글씨로. 발표 하나가 한 덩어리라 남는 자리만큼 이 쪽에 들어가고 나머지는 다음 쪽으로 이어집니다 */
@@ -936,11 +984,11 @@ function bodyBlocks(arr, notes){   /* notes: 측면 각주를 모을 객체. 없
   return out;
 }
 /* 소리 스니펫 스펙트로그램 묶음. 그림이 없으면 예전처럼 자리 표시로 */
-function sfg(ids){
+function sfg(ids, note){
   const SND=D.snd||{};
   if(!ids.every(id=>SND[id])) return {k:'sbox',n:ids.length,html:ST.lang==='ko'?`소리 스니펫 ${ids.length}개의 스펙트로그램 자리`:`Spectrograms of ${ids.length} sound snippets`};
-  const html=ids.map(id=>{ const g=SND[id]; return `<figure><img alt="" data-snd="${id}" width="${g.w}" height="${g.h}" src="${g.src}"><figcaption>${L(g.cap)}</figcaption></figure>`; }).join('');
-  return {k:'sfg',float:1,html};   /* 남은 자리에 안 들어가면 본문은 이어 흐르고 그림은 다음 쪽 위로 */
+  const html=ids.map(id=>{ const g=SND[id]; return `<figure><img alt="" data-snd="${id}" width="${g.w}" height="${g.h}" src="${g.src}"><figcaption>${ED1?L(g.cap).replace(/(중첩도|overlap) (\d)$/,'$1\u00a0$2'):L(g.cap)}</figcaption></figure>`; }).join('');
+  return {k:'sfg',float:1,html:html+(note?`<p class="sndn">${note}</p>`:'')};   /* 남은 자리에 안 들어가면 본문은 이어 흐르고 그림은 다음 쪽 위로 */
 }
 function paperBlocks(){
   const src = ST.anikin==='quarter' ? (D.paper[ST.lang+'_quarter'] || D.paper.ko_quarter) : ST.anikin==='short' ? D.paper[ST.lang+'_short'] : D.paper[ST.lang];
@@ -1128,7 +1176,7 @@ function make(b){
     case 'op': e=document.createElement('div'); e.className='op'+(b.cls?' '+b.cls:''); e.innerHTML=b.html; break;
     case 'note': e=document.createElement('div'); e.className='note'; e.innerHTML=b.html; break;
     case 'dl': e=document.createElement('dl'); if(b.cls) e.className=b.cls; e.innerHTML=b.html; break;
-    case 'pre': e=document.createElement('pre'); e.innerHTML=b.html; break;
+    case 'pre': e=document.createElement('pre'); if(b.cls) e.className=b.cls; e.innerHTML=b.html; break;
     case 'ul': e=document.createElement('ul'); e.className='b '+(b.cls||''); e.innerHTML=`<li>${b.html}</li>`; break;
     case 'oe': e=document.createElement('ol'); e.className='e '+(b.cls||''); e.start=b.start; e.innerHTML=`<li>${b.html}</li>`; break;
     case 'notes': e=document.createElement('ol'); e.className='notes'+(b.start===1?' h':''); e.start=b.start; e.innerHTML=`<li>${b.html}</li>`; break;
@@ -1590,6 +1638,7 @@ function paginate(){
         const grp = b.spread ? [0,1].map(h=>({kind:'art',sec:sec.id,cls:sec.cls,label:b.label,work:b.work,half:h,cap:h===0?b.cap:''})) : [{kind:b.kind,sec:sec.id,cls:sec.cls,label:b.label,dg:b.dg,lang:b.lang,work:b.work,cap:b.cap,alone:b.alone,end:b.end}];
         pendFull.push(grp); if(b.now) flushPend(true); else if(!cur) flushPend(false); continue; }   /* now: 본문보다 먼저(간지) */
       if(b.k==='full'){ close(); flushDef(sec); push({kind:b.kind,sec:sec.id,label:b.label,work:b.work,half:b.half,pid:b.pid,lang:b.lang,part:b.part,op:b.op}); continue; }
+      if(ED1 && b.sh && cur && deferred.some(n=>n.querySelector('.sndn'))){ close(); while(deferred.length){ if(cur) close(); open(sec); } }   /* 1번 에디션부터: 미뤄 둔 스펙트로그램 묶음을 다 놓은 뒤에 다음 제목을 둡니다 */
       if(!cur){ open(sec); if(firstPage){ cur.first=!!sec.toc||!!(P[sec.id]&&P[sec.id].preface); firstPage=false; }   /* 옆 날개 제목은 차례와 서문 첫 쪽(제목이 바로 그 쪽에 있음)만 빼고 모든 본문 쪽에 */ }
       let node=make(b), guard=0; if(b.keep || /\bmeta\b/.test(b.cls||'')) node.dataset.keep='1';
       if(b.float && cur.top){ TOPD.push(node); continue; }
@@ -1821,14 +1870,15 @@ const COLO = {
 /* 사업 크레딧: 책의 마지막 쪽. 홍보 문안과 판권 정보에서 확인한 것만 적습니다 */
 function credHTML(){
   const ids=ST.order.filter(id=>ST.on[id] && P[id] && P[id].bio);
+  const B2 = ED1 ? ['2b','2b'] : ['<a href="https://2bpencil.online" target="_blank" rel="noopener">2bpencil.online</a>','vegetable wife'];   /* 1번 에디션: 기록·송출, 편집, 마스터링·녹취 모두 2b */
   const T={
     ko:{h:'크레딧', p:'SSS(System for Subsonic Skills)<br>아음속 기량을 위한 시스템',
-      rows:[['기획 총괄, 사운드 디자인','최보련'],['호기심 에이전트 개발','아디탸 슈클라'],['아트웍(사진과 회화)','박지수'],['제작 및 설치','최주원'],['영상 기록 및 실시간 송출','<a href="https://2bpencil.online" target="_blank" rel="noopener">2bpencil.online</a>'],['영상 편집','박재형'],['마스터링 및 녹취','vegetable wife'],['장소','Wess+(서울), 공간 힘(부산)'],['웹사이트','<a href="https://systemforsubsonicskills.com" target="_blank" rel="noopener">systemforsubsonicskills.com</a>']],
+      rows:[['기획 총괄, 사운드 디자인','최보련'],['호기심 에이전트 개발','아디탸 슈클라'],['아트웍(사진과 회화)','박지수'],['제작 및 설치','최주원'],['영상 기록 및 실시간 송출',B2[0]],['영상 편집',ED1?'2b':'박재형'],['마스터링 및 녹취',B2[1]],['장소','Wess+(서울), 공간 힘(부산)'],['웹사이트','<a href="https://systemforsubsonicskills.com" target="_blank" rel="noopener">systemforsubsonicskills.com</a>']],
       f:'〈7〉', frows:[['감독','주민경'],['가은 역 배우','김가은'],['PD','오예슬'],['타입 디자인','전수빈'],['음악','최보련, 아디탸 슈클라']],
       z:'SSS 진 Vol.1', zrows:[['필자',ids.map(id=>P[id].plain.ko.replace(/ /g,'\u00a0')).join(', ')]],
       sup:'이 책과 SSS 프로젝트는 예술경영지원센터 아트코리아랩의 2026 AI 창제작 프로젝트 지원사업으로 만들어졌습니다.', logo:'예술경영지원센터, 아트코리아랩 로고 자리'},
     en:{h:'Credits', p:'SSS (System for Subsonic Skills)',
-      rows:[['Concept and sound design',BCHOI()],['Curiosity agent development','Aditya Shukla'],['Artwork (photography and painting)',KRN('Park','Jisu')],['Fabrication and installation',KRN('Choi','Joowon')],['Video documentation and live streaming','<a href="https://2bpencil.online" target="_blank" rel="noopener">2bpencil.online</a>'],['Video editing',KRN('Park','Jaehyung')],['Mastering and recording','vegetable wife'],['Venues','Wess+ (Seoul), Space Heem (Busan)'],['Website','<a href="https://systemforsubsonicskills.com" target="_blank" rel="noopener">systemforsubsonicskills.com</a>']],
+      rows:[['Concept and sound design',BCHOI()],['Curiosity agent development','Aditya Shukla'],['Artwork (photography and painting)',KRN('Park','Jisu')],['Fabrication and installation',KRN('Choi','Joowon')],['Video documentation and live streaming',B2[0]],['Video editing',ED1?'2b':KRN('Park','Jaehyung')],['Mastering and recording',B2[1]],['Venues','Wess+ (Seoul), Space Heem (Busan)'],['Website','<a href="https://systemforsubsonicskills.com" target="_blank" rel="noopener">systemforsubsonicskills.com</a>']],
       f:'<i>7</i>', frows:[['Director',KRN('Joo','Minkyeong')],['Cast (Gaeun)',KRN('Kim','Gaeun')],['Producer',KRN('Oh','Yeseul')],['Type design',KRN('Jeon','Subin')],['Music',BCHOI()+', Aditya Shukla']],
       z:'SSS Zine Vol. 1', zrows:[['Contributors',ids.map(id=>P[id].plain.en.replace(/ /g,'\u00a0')).join(', ')]],
       sup:'This book and the SSS project were supported by the 2026 Arts Korea Lab AI Creative Production Project Support Program of the Korea Arts Management Service.', logo:'Logo area: Korea Arts Management Service, Arts Korea Lab'}
@@ -1874,11 +1924,30 @@ function buildPrint(kind){
 function pdfName(kind){
   const sz=(SIZES.find(x=>x[0]===ST.size)||[0,'custom'])[1].replace(/\s+/g,'');
   const ed={both:'합본',en:'영어',ko:'한국어'}[ST.lang]||ST.lang;
-  return kind==='inner' ? `SSS_본문_${ed}_${sz}_${BOOK.pages.length}p` : kind==='all' ? `SSS_표지+본문_${ed}_${sz}_${BOOK.pages.length+4}p` : `SSS_표지_${ed}_${sz}_책등${calc().spine.toFixed(1)}mm`;
+  const en=EDN>=0?`${EDN}번에디션_`:'';
+  return kind==='inner' ? `SSS_본문_${ed}_${en}${sz}_${BOOK.pages.length}p` : kind==='all' ? `SSS_표지+본문_${ed}_${en}${sz}_${BOOK.pages.length+4}p` : `SSS_표지_${ed}_${en}${sz}_책등${calc().spine.toFixed(1)}mm`;
 }
 /* 웹 글꼴은 쓰이는 글자 묶음만 그때그때 받아 오므로, 인쇄할 쪽을 다 깐 뒤 글꼴이 다 들어올 때까지 기다립니다 */
 async function fontsSettled(){ for(let i=0;i<3;i++){ await document.fonts.ready; await new Promise(r=>setTimeout(r,250)); } }
+/* 인쇄본과 PDF는 늘 최신 에디션으로: 지난 에디션(이나 교정 전)을 보다가 누르면 최신 에디션을 다시 읽어 들인 뒤 이어서 만듭니다 */
+const JOBKEY='sss-job';
+function toLatest(type,kind){
+  if(EDN===ED_LATEST) return false;
+  const to=EDITIONS.find(e=>e.n===ED_LATEST && e.lang===TL());
+  try{ sessionStorage.setItem(JOBKEY,JSON.stringify({type,kind,lang:ST.lang,dpi:($('#pdfDpi')||{}).value})); }catch(e){}
+  location.assign(edURL(to.id)); return true;
+}
+async function runJob(){
+  let j=null; try{ j=JSON.parse(sessionStorage.getItem(JOBKEY)||'null'); sessionStorage.removeItem(JOBKEY); }catch(e){}
+  if(!j || EDN!==ED_LATEST) return;
+  if(j.lang==='both'){ ST.lang='both'; changed(); }
+  $('#status').textContent='최신 에디션으로 인쇄 파일 준비 중'; if(j.dpi) $('#pdfDpi').value=j.dpi;
+  await fontsSettled(); let v=-1; while(v!==BOOKVER){ v=BOOKVER; await new Promise(r=>setTimeout(r,1500)); }   /* 글꼴이 다 들어와 쪽 나누기가 멈출 때까지 */
+  $('#status').textContent='';
+  if(j.type==='print') printPDF(j.kind); else exportPDF(j.kind);
+}
 async function printPDF(kind){
+  if(toLatest('print',kind)) return;
   const r=buildPrint(kind); if(!r) return;
   const st=$('#status'); if(st) st.textContent='인쇄 파일 준비 중';
   await fontsSettled(); if(st) st.textContent='';
@@ -1947,7 +2016,7 @@ const prog={
 };
 /* kind: inner(본문), cover(표지 펼침 두 면), all(표1·표2·본문·표3·표4를 한 쪽씩 차례대로) */
 async function exportPDF(kind){
-  if(EXPORTING) return; if(kind!=='inner' && !BOOK.cover) return;
+  if(EXPORTING) return; if(toLatest('pdf',kind)) return; if(kind!=='inner' && !BOOK.cover) return;
   EXPORTING=true; PDFSTOP=false; const btns=$$('[data-pdf]'); btns.forEach(b=>b.disabled=true); prog.show();
   await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));   /* 막대가 먼저 그려지게 */
   const dpi=+(($('#pdfDpi')||{}).value||300), pxmm=dpi/25.4, B=BLEED, out=[];
@@ -2059,7 +2128,7 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
       h+=`<div class="full ttl">${tt?`<img src="${tt.src}" data-ct="${tt.key}" alt="System for Subsonic Skills" style="position:absolute;left:0;top:0;width:${PW}mm;height:${PH}mm">`:''}${ST.lang!=='en'&&tt?`<small style="top:${(tt.bottom+9).toFixed(2)}mm">아음속 기량을 위한 시스템</small>`:''}<img class="ttl-mk" data-mk="sss" src="${D.mark}" alt="SSS"></div>`; }
   } else if(pg.kind==='art' && pg.work){
     { const aw=ARTMAP[pg.work], pb=aw&&(aw.bleed?aw.bg:aw.pbg); h+=`<div class="full art"${pb?` style="background:${pb}"`:''}>${artImg(pg)}${pg.fade?`<div class="fade" style="${pg.fade.side==='r'?'right':'left'}:0;width:${(FADE*100).toFixed(1)}%;background:${fadeCss(pg.fade)}"></div>`:''}</div>`;
-      if(pg.cap) h+=`<div class="pcap keepc${aw&&!coverDark(pb||'#fcfbf8')?' lt':''}${pg.cls==='g2'?' g2':''}"${aw&&aw.mfit?` style="left:${ST.mo}mm;right:${ST.mi}mm;bottom:${ST.mb}mm"`:''}>${pg.cap}</div>`; }   /* mfit 그림의 캡션은 판면 안, 아래 끝에 맞춥니다 */   /* 밝은 바탕에서는 캡션을 잉크색으로 */
+      if(pg.cap) h+=`<div class="pcap keepc${aw&&!coverDark(pb||'#fcfbf8')?' lt':''}${pg.cls==='g2'?' g2':''}${ED1&&/<br>(출처|Source): /.test(pg.cap)?' src':''}"${aw&&aw.mfit?` style="left:${ST.mo}mm;right:${ST.mi}mm;bottom:${ST.mb}mm"`:''}>${pg.cap}</div>`; }   /* mfit 그림의 캡션은 판면 안, 아래 끝에 맞춥니다 */   /* 밝은 바탕에서는 캡션을 잉크색으로 */
   } else if(pg.kind==='art' && worksMode()){   /* 간지 여백: 박지수 간지와 같은 파란 바탕 */
     h+=`<div class="full art" style="background:${ZINE_BLUE}"></div>`;
   } else if(pg.kind==='art'){
@@ -2621,7 +2690,7 @@ function rasterPage(x,opts={}){
   /* 글자 */
   const rg=document.createRange(), tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
   const word=(txt,q,snd,size)=>{ const r=rel(q), m=c.measureText(txt), asc=m.fontBoundingBoxAscent ?? size*.8;
-    c.fillText(txt,r.x,r.y+asc); };
+    c.fillText(txt.replace(/\u00ad/g,''),r.x,r.y+asc); };   /* 줄바꿈 자리 표시(U+00AD)는 찍지 않습니다 */
   let n;
   while((n=tw.nextNode())){
     const p=n.parentElement; if(!p||p.closest('.gd')||p.closest('.rh')) continue; const s=n.data; if(!s.trim()) continue;
@@ -2646,7 +2715,7 @@ function rasterPage(x,opts={}){
         let q=null; if(i<b){ rg.setStart(n,i); rg.setEnd(n,i+1); { const qs=rg.getClientRects(); q=qs[qs.length-1]; }  /* 줄 끝 하이픈 상자가 앞 글자에 묻어 나오므로 마지막 상자를 씁니다 */ }
         if(i===b || (q && top!==null && Math.abs(q.top-top)>2)){
           rg.setStart(n,st); rg.setEnd(n,i); const gqs=[...rg.getClientRects()].filter(z=>z.width>0); const gq = st===a ? gqs[0] : gqs[gqs.length-1];
-          let txt=s.slice(st,i); if(i<b && en && !/[-‐–\/]$/.test(txt)) txt+='-';
+          let txt=s.slice(st,i); if(i<b && (/\u00ad$/.test(txt) || s[i]==='\u00ad' || en && !/[-‐–\/]$/.test(txt))) txt+='-';   /* 한국어판에서는 U+00AD 자리에서 끊긴 낱말에만 */
           if(gq) word(txt,gq,snd,size); st=i; top=q?q.top:null;
         } else if(q && top===null) top=q.top;
       }
@@ -2966,7 +3035,22 @@ function render3D(){
 function turnTo(n){ if(GL&&GL.turnTo) GL.turnTo(n); }
 
 /* ---------- 설정 패널 ---------- */
+function syncEdition(){
+  const cur=edNow(), sg=$('#edSeg');
+  if(!sg.children.length) sg.innerHTML=EDITIONS.map(e=>`<button type="button" data-ed="${e.id}"${e.printed?` title="${e.printed}"`:''}>${e.name}</button>`).join('');
+  $$('[data-ed]').forEach(b=>b.setAttribute('aria-pressed',!!cur&&b.dataset.ed===cur.id));
+  const nt=$('#edNote'); nt.hidden=!FROZEN; if(FROZEN) nt.textContent='0번 에디션(영문): 2026년 12월 15일 인쇄, 20부. 인쇄한 그대로 보여 주므로 설정은 바꿀 수 없습니다.';
+  $('#edHint').textContent = EDN===ED_LATEST ? 'PDF와 인쇄본은 늘 최신 에디션으로 만듭니다.' : 'PDF와 인쇄본은 늘 최신 에디션으로 만듭니다. 누르면 최신 에디션으로 옮겨 가서 만듭니다.';
+  if(FROZEN){ $$('.side .grp').forEach(g=>{ if(!g.querySelector('[data-lang],[data-pdf],#guides')) g.inert=true; }); $$('.side .seg').forEach(g=>{ if(g.querySelector('[data-bind],[data-cover]')) g.inert=true; }); }
+  if(EDN===ED_LATEST){ try{ const u=edURL(cur?cur.id:null); if(u!==location.href) history.replaceState(null,'',u); }catch(e){} }   /* 고른 에디션을 주소에 남겨 그대로 나눌 수 있게 */
+}
+function setEdition(id){
+  const e=EDITIONS.find(x=>x.id===id); if(!e) return; const cur=edNow(); if(cur&&cur.id===id) return;
+  if(e.n===EDN){ ST.lang=e.lang; changed(); return; }
+  location.assign(edURL(id));   /* 에디션이 다르면 원고를 처음부터 다시 읽어야 하므로 새로 불러옵니다 */
+}
 function syncControls(){
+  syncEdition();
   $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===ST.lang));
   $$('[data-proof]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.proof==='after')===PROOF_ON));
   $$('[data-bind]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bind===ST.bind));
@@ -3089,8 +3173,10 @@ document.addEventListener('click',e=>{
   if(t.id==='mgFit'){ fitMargins(); changed(); return; }
   if(t.id==='fReset'){ FONTKEYS.forEach(k=>{ ST[k]=DEF[k]; }); fontsChanged(); return; }
   if(t.dataset.size){ ST.size=t.dataset.size; fitMargins(); ST.at=0; ST.turn=0; $('#sizePick').hidden=true; $('#sizeBtn').setAttribute('aria-expanded','false'); changed(); return; }
+  if(t.dataset.ed){ setEdition(t.dataset.ed); return; }
+  if(t.dataset.lang && FROZEN){ if(t.dataset.lang!==ST.lang) location.assign(edURL((EDITIONS.find(e=>e.n===ED_LATEST&&e.lang===t.dataset.lang)||{}).id)); return; }   /* 0번 에디션은 영문뿐이라 다른 언어는 최신 에디션으로 */
   if(t.dataset.lang){ ST.lang=t.dataset.lang; changed(); }
-  else if(t.dataset.proof){ const on=t.dataset.proof==='after'; if(on!==PROOF_ON){ try{ localStorage.setItem(PROOF_KEY,on?'after':'before'); }catch(_){} location.reload(); } }   /* 교정 전/후는 원본 데이터를 다시 읽어야 하므로 새로 불러옵니다 */
+  else if(t.dataset.proof){ const on=t.dataset.proof==='after'; if(on!==PROOF_ON){ try{ localStorage.setItem(PROOF_KEY,on?'after':'before'); }catch(_){} const u=edURL(null); if(u===location.href) location.reload(); else location.assign(u); } }   /* 교정 전/후는 원본 데이터를 다시 읽어야 하므로 새로 불러옵니다 */
   else if(t.dataset.notes){ ST.notes=t.dataset.notes; changed(); }
   else if(t.dataset.cover){ ST.cover=t.dataset.cover; ST.at=0; changed(); }
   else if(t.dataset.bind){ ST.bind=t.dataset.bind; ST.at=0; ST.turn=0; changed(); }
@@ -3105,7 +3191,7 @@ document.addEventListener('click',e=>{
   else if(t.dataset.pdf){ exportPDF(t.dataset.pdf); }
   else if(t.id==='pdfStop'){ PDFSTOP=true; }
   else if(t.dataset.print){ printPDF(t.dataset.print); }
-  else if(t.id==='reset'){ const v=ST.view; ST=JSON.parse(JSON.stringify(DEF)); delete ST._fit; ST.view=v; changed(); }   /* 기본 여백: 위 15, 아래 15, 안쪽 15, 바깥 12mm */
+  else if(t.id==='reset'){ const v=ST.view; const lg=ST.lang; ST=stBase(); if(ED_Q) ST.lang=lg; delete ST._fit; ST.view=v; changed(); }   /* 기본 여백: 위 15, 아래 15, 안쪽 15, 바깥 12mm */
 });
 document.addEventListener('change',e=>{
   const t=e.target, id=t.id;
@@ -3169,7 +3255,7 @@ let rz=0; window.addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout
       new Promise(r=>setTimeout(r,4000))
     ]);
   }catch(e){}
-  fontWarn(); rebuild();
+  fontWarn(); rebuild(); runJob();
 })();
 
 /* 화면 언어 (한국어 / English)
@@ -3181,7 +3267,14 @@ const UI = { lang: (()=>{ const q=new URLSearchParams(location.search).get('ui')
 const UI_EN = {
 "설정": "Settings",
 "SSS 제본 시뮬레이터": "SSS Binding Simulator",
-"판본": "Edition",
+"판본": "Version",
+"에디션": "Edition",
+"영문 0번": "English 0", "한글 1번": "Korean 1", "영문 1번": "English 1",
+"2026.12.15 인쇄, 20부": "Printed 15 December 2026, 20 copies",
+"0번 에디션(영문): 2026년 12월 15일 인쇄, 20부. 인쇄한 그대로 보여 주므로 설정은 바꿀 수 없습니다.": "Edition 0 (English): printed 15 December 2026, 20 copies. Shown as printed, so the settings are locked.",
+"PDF와 인쇄본은 늘 최신 에디션으로 만듭니다.": "PDFs and print files are always made from the latest edition.",
+"PDF와 인쇄본은 늘 최신 에디션으로 만듭니다. 누르면 최신 에디션으로 옮겨 가서 만듭니다.": "PDFs and print files are always made from the latest edition. Pressing a button moves to the latest edition and makes them there.",
+"최신 에디션으로 인쇄 파일 준비 중": "Preparing print files from the latest edition",
 "언어": "Language",
 "한국어": "Korean",
 "한영 합본": "Bilingual",
