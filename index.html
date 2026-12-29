@@ -460,6 +460,11 @@ body.flatm #view{display:none}
 .tx .toc.ns .ek{white-space:nowrap} .tx .toc.ns .t i{text-wrap:balance}   /* 두 줄 제목의 끝에 한 낱말만 남지 않게 */
 .tx.ns,.tx.ko.ns,.tx.en.ns,.tx.ns .op-t,.fr.opp.ns .op-by,.fr.opp.ns .op-meta{font-family:"Noto Sans","Noto Sans KR",sans-serif}   /* 1번 에디션의 서문과 아카이브 행사 소개 쪽: 크레딧, 목차와 같은 글꼴 */
 .tx.ns:not(.opp){font-size:calc(var(--fs) * .9)}
+/* 발간회 소개 쪽: 설명과 발표별 소개를 같은 크기, 같은 줄간격으로 */
+.tx.ns .op.evh.one~p,.tx.ns .op.evh.one~.talks{font-size:.92em;line-height:1.62}
+.tx.en.ns .op.evh.one~p,.tx.en.ns .op.evh.one~.talks{font-size:.87em;line-height:1.5}
+.tx.ns .op.evh.one~.talks h4{margin:0}
+.tx.ns .op.evh.one~p+.talks,.tx.ns .op.evh.one~.talks+.talks,.tx.en.ns .op.evh.one~p+.talks,.tx.en.ns .op.evh.one~.talks+.talks{margin-top:.81em}
 .tx.ns .op-meta{word-break:keep-all;text-wrap:balance} .tx.ns .talks p{text-wrap:pretty}
 .tx.ko.ns p.op-meta:not(.op-by):not(.meta):not(.verse){word-break:keep-all}
 .tx.ns h4{text-wrap:pretty;font-style:normal;font-weight:700}   /* 한글 Noto Sans에는 기울임체가 없으므로 크레딧의 소제목처럼 굵게 */
