@@ -7,6 +7,9 @@ window.EDITION_1=[
 {id:'E1-7-en', piece:'arc', find:'goes out of focus and ends in the sky', repl:'goes out of focus and moves toward the sky'},
 /* 한글판 《7》 소개: 세션 3은 새 쪽에서(두 줄만 다음 쪽으로 넘어가지 않게) */
 {id:'E1-7-pb-ko', op:'insert', lang:'ko', piece:'arc', path:'body.chunks.7.t.ko', at:7, value:{pb:1}},
+/* 차례: 유령2의 토크 원고를 발간회 소개, 사진과 따로 찾아갈 수 있게 */
+{id:'E1-toc-g2a', op:'set', piece:'arc', path:'events.1', key:'subs', value:[{tk:'arc2a', tag:1, ko:'유령2, 〈알고 싶은 것들이 많이 있어〉', en:'ghost2, <i>There Are Many Things I Want to Know</i>', sko:'토크', sen:'Talk'}]},
+{id:'E1-toc-g2b', op:'set', piece:'arc', path:'body.chunks.6', key:'tks', value:'arc2a'},
 /* 차례: 《7》의 갈래 이름 */
 {id:'E1-toc7-ko', lang:'ko', piece:'arc', path:'events.2.tko', find:'영화', repl:'상영, 발표, 연주'},
 {id:'E1-toc7-en', piece:'arc', path:'events.2.ten', find:'Film', repl:'Screening, presentations, performance'},
