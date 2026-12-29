@@ -367,6 +367,9 @@ body.flatm #view{display:none}
 .fotop .fo{bottom:auto;top:var(--mt)}
 .fotop .rh{top:calc(var(--mt) + 9mm);max-height:calc(var(--ph) - var(--mt) - var(--mb) - 9mm)}
 .fotop .pg.v .rh,.pg.v.fotop .rh{bottom:auto;top:calc(var(--mt) + 9mm)}
+/* 1번 에디션부터: 왼쪽 쪽 세로 머리글도 오른쪽 쪽처럼 위에서 아래로 읽습니다 */
+.pg.v.rhd .rh{transform:none;bottom:auto;top:var(--mt)}
+.pg.v.rhd.fotop .rh{top:calc(var(--mt) + 9mm)}
 .tx .op{padding-top:calc(var(--ph) * .17);margin:0 0 calc(var(--lh) * 3em)}
 .tx .op-by{font-size:.86em;line-height:1.4;letter-spacing:.06em;text-indent:0;text-align:left;color:#3b3530}
 .tx .op-by small{font-size:.9em;margin-left:.5em;letter-spacing:.1em}
@@ -2121,7 +2124,7 @@ function sizePick(){
 function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 표지면 null */
   const e=document.createElement('div'); applyVars(e);
   const right = idx==null ? (pg.label==='표1'||pg.label==='표3') : idx%2===1;
-  e.className='pg '+(right?'r':'v')+' k-'+pg.kind+(ST.foPos==='top'?' fotop':'');
+  e.className='pg '+(right?'r':'v')+' k-'+pg.kind+(ST.foPos==='top'?' fotop':'')+(ED1?' rhd':'');
   let h='';
   if(pg.kind==='text'){
     if(!pg.first && pg.rh) h+=`<div class="rh">${esc(right?pg.rh[1]:pg.rh[0])}</div>`;
@@ -2752,15 +2755,15 @@ function rasterPage(x,opts={}){
       }
     }
   }
-  /* 세로 머리글: 오른쪽 쪽은 위에서 아래로, 왼쪽 쪽은 아래에서 위로 */
+  /* 세로 머리글: 위에서 아래로. 0번 에디션의 왼쪽 쪽만 아래에서 위로 */
   const rh=el.querySelector('.rh');
   if(rh && rh.textContent.trim()){
     const cs=getComputedStyle(rh), r=rel(rh.getBoundingClientRect()), size=parseFloat(cs.fontSize)*Z;
     c.save(); c.font=`${cs.fontStyle} ${cs.fontWeight} ${size}px ${cs.fontFamily}`; c.fillStyle='#57504a'; c.textBaseline='middle';
     if('letterSpacing' in c) c.letterSpacing=(parseFloat(cs.letterSpacing)||0)*Z+'px';
     let s=rh.textContent.trim(); const maxL=r.h; while(s.length>1 && c.measureText(s).width>maxL) s=s.slice(0,-2)+'…';
-    const recto=el.classList.contains('r');
-    if(recto){ c.translate(r.x+r.w/2, r.y); c.rotate(Math.PI/2); }
+    const down=ED1||el.classList.contains('r');
+    if(down){ c.translate(r.x+r.w/2, r.y); c.rotate(Math.PI/2); }
     else { c.translate(r.x+r.w/2, r.y+r.h); c.rotate(-Math.PI/2); }
     c.fillText(s,0,0); c.restore();
   }
