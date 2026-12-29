@@ -1224,7 +1224,6 @@ function typoFix(e){
 /* 2부 제목 쪽 아래의 작은 차례: 아카이브의 행사와 그 안의 발표 */
 /* 차례의 행사 이름 옆에 적는 종류 */
 const EVK = e => { const ko=e.tko||e.sko.split(' 및 ')[0], en=e.ten||e.sen.split(' and ')[0];   /* tko, ten: 차례에서만 쓰는 갈래 이름 */ return `<span class="ek">${BOTH()?`${en} / ${ko}`:ST.lang==='ko'?ko:en}</span>`; };
-const tocSubs = e => ED1 ? [] : e.subs||[];   /* 1번 에디션부터 행사 안의 발표는 차례에 따로 올리지 않습니다(글로 이동 목록에는 남음) */
 /* 차례의 발표: 진 필자처럼 이름 아래에 발표명을 작게. '이름, 〈발표명〉'에서 나눕니다 */
 function talkTOC(u){
   const cut=x=>{ const m=String(x).match(/^(.+?),\s*(?:〈|<i>)([\s\S]+?)(?:〉|<\/i>)\s*$/); return m?[m[1],m[2]]:[x,'']; }, e=cut(u.en), k=cut(u.ko), one=BOTH()?null:ST.lang==='ko'?k:e;
@@ -1236,7 +1235,7 @@ function arcTocHTML(){
   let h='<div class="toc arc-toc">';
   a.events.forEach((e,k)=>{ const nm=BOTH()?`${strip(e.en)} / ${e.ko}`:ko?e.ko:strip(e.en), sb=BOTH()?`${e.sen} / ${e.sko}`:ko?e.sko:e.sen;
     h+=`<div class="t">${nm}${EVK(e)}</div><div class="n">${n('arc'+(k+1))}</div>`;
-    tocSubs(e).forEach(u=>{ h+=`<div class="t">${talkTOC(u)}</div><div class="n">${n(u.tk)}</div>`; }); });
+    (e.subs||[]).forEach(u=>{ h+=`<div class="t">${talkTOC(u)}</div><div class="n">${n(u.tk)}</div>`; }); });
   return h+'</div>';
 }
 function tocHTML(){
@@ -1253,7 +1252,7 @@ function tocHTML(){
     if(p.events){ p.events.forEach((e,k)=>{ const nm=BOTH()?`${strip(e.en)} / ${e.ko}`:ko?e.ko:strip(e.en), sb=BOTH()?`${e.sen} / ${e.sko}`:ko?e.sko:e.sen;
       h+=`<div class="t${k?' ev':''}">${nm}${EVK(e)}</div><div class="n${k?' ev':''}" data-toc="arc${k+1}">00</div>`;
       /* 행사 안의 발표도 독립된 세션이므로 들여쓰지 않고, 진 필자처럼 이름과 발표명 두 줄로 */
-      tocSubs(e).forEach(u=>{ h+=`<div class="t ev">${talkTOC(u)}</div><div class="n ev" data-toc="${u.tk}">00</div>`; }); }); continue; }
+      (e.subs||[]).forEach(u=>{ h+=`<div class="t ev">${talkTOC(u)}</div><div class="n ev" data-toc="${u.tk}">00</div>`; }); }); continue; }
     const tt = BOTH() ? `<i>${p.title.en}</i><i>${p.title.ko}</i>` : `<i>${L(p.title)}</i>`;
     h+=`<div class="t">${strip(BOTH()?p.plain.en:L(p.plain))}${tt}</div><div class="n" data-toc="${id}">00</div>`; }
   return h+'</div>';
