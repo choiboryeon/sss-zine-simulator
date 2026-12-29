@@ -19,6 +19,7 @@ window.DATA.hires={
 "cv_wrap_wessb": "img/cv_wrap_wessb.jpg",
 "cv_wrap_wessy": "img/cv_wrap_wessy.jpg",
 "cv_wrap_wessr": "img/cv_wrap_wessr.jpg",
+"cv_wrap_wessry": "img/cv_wrap_wessr.jpg",
 "cv_wrap": "img/cv_wrap.jpg",
 "cv_wrap_blue": "img/cv_wrap_blue.jpg",
 "cv_front": "img/cv_front.jpg",
