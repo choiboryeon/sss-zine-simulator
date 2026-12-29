@@ -458,6 +458,11 @@ body.flatm #view{display:none}
 .tx .toc-h.ns,.tx .toc.ns,.tx .toc.ns .n{font-family:"Noto Sans","Noto Sans KR",sans-serif}   /* 1번 에디션 목차: 크레딧, 판권면과 같은 글꼴 */
 .tx .toc.ns{font-size:.9em} .tx .toc-h.ns{font-size:1.44em}   /* 항목이 줄어도 전과 비슷한 크기로(전에는 한 쪽에 맞추느라 .86~.93배로 줄었음) */
 .tx .toc.ns .ek{white-space:nowrap} .tx .toc.ns .t i{text-wrap:balance}   /* 두 줄 제목의 끝에 한 낱말만 남지 않게 */
+.tx.ns,.tx.ko.ns,.tx.en.ns,.tx.ns .op-t,.fr.opp.ns .op-by,.fr.opp.ns .op-meta{font-family:"Noto Sans","Noto Sans KR",sans-serif}   /* 1번 에디션의 서문과 아카이브 행사 소개 쪽: 크레딧, 목차와 같은 글꼴 */
+.tx.ns:not(.opp){font-size:calc(var(--fs) * .9)}
+.tx.ns .op-meta{word-break:keep-all;text-wrap:balance} .tx.ns .talks p{text-wrap:pretty}
+.tx.ko.ns p.op-meta:not(.op-by):not(.meta):not(.verse){word-break:keep-all}
+.tx.ns h4{text-wrap:pretty;font-style:normal;font-weight:700}   /* 한글 Noto Sans에는 기울임체가 없으므로 크레딧의 소제목처럼 굵게 */
 .tx .toc .ev{margin-top:-.3em}   /* 2부의 항목은 조금 더 촘촘하게 */
 .fr.opp .arc-toc{max-width:calc(100% - var(--mi) + var(--mo));margin:calc(var(--lh) * 2.5em) auto 0;font-size:.86em;gap:.55em 1.2em}   /* 2부 제목 쪽의 아카이브 차례 */
 .tx .bio{text-indent:0;text-align:left;margin-bottom:calc(var(--lh) * 1em)}
@@ -1108,14 +1113,14 @@ function sections(){
             if(c.ev && src[0] && src[0].h && EV[c.ev-1]){ const e=EV[c.ev-1], by=lg==='ko'?e.sko:e.sen, mt=src[1]&&src[1].meta||'', m2=mt.startsWith(by+', ')?mt.slice(by.length+2):mt;
               /* c.inl: 제목 쪽을 따로 세우지 않고 설명 첫머리에 제목부(종류, 큰 제목, 일시와 장소)를 붙입니다 */
               if(c.inl) bl.push({k:'op',cls:'evh'+(c.noby?' one':''),keep:1,html:`${c.noby?'':`<p class="op-by">${by}</p>`}<h1 class="op-t">${src[0].h.replace(/^[〈《]|[〉》]$/g,'').replace(/<\/?i>/g,'')}</h1>${m2?`<p class="op-meta">${inl(m2)}</p>`:''}`});
-              else { evop={k:'full',kind:'talkop',lang:lg,op:{by,t:src[0].h,meta:m2},label:'행사 제목'}; bl.push(evop); }
+              else { evop={k:'full',kind:'talkop',lang:lg,op:{by,t:src[0].h,meta:m2,ns:ED1},label:'행사 제목'}; bl.push(evop); }
               src=src.slice(src[1]&&src[1].meta?2:1); }
             bl.push(...bodyBlocks(src));
             /* 한 언어 판에서는 설명 쪽(왼쪽) 맞은편에 그 행사 사진 한 장을 한 쪽 가득 둡니다. 합본은 맞은편이 다른 언어의 설명 쪽입니다 */
             if(c.face && !both) bl.push({k:'full',kind:'art',work:c.face,half:-1,cap:c.fcap?(c.fcap[lg]||c.fcap.ko):'',label:'사진'});
             if(c.join && lastT[lg]){ const B=lastT[lg].blocks, fi=B.findIndex(x=>x.k==='full'&&x.kind==='art'&&x.half===-1);   /* 맞은편 사진보다 앞에 */
               if(bl[0] && !tkDone[c.ev]) bl[0].tk='arc'+c.ev; if(bl[0]) bl[0].rh=rhOf(c,lg); B.splice(fi<0?B.length:fi, 0, ...bl); tkDone[c.ev]=1; continue; }   /* c.join: 앞 행사 설명에 이어 붙임(새 쪽 없이) */
-            S.push(lastT[lg]={id,start:evop?'recto':opened?((c.face && (!both||lg===L0[0]))?'verso':'page'):(opp?'recto':ST.start),blocks:bl,lang:lg,nk:`${id}:${ci}:${lg}`,rh:rhOf(c,lg),tk:(c.ev&&!tkDone[c.ev])?(tkDone[c.ev]=1,'arc'+c.ev):undefined,opp:!opened&&opp}); opened=true; } }
+            S.push(lastT[lg]={id,start:evop?'recto':opened?((c.face && (!both||lg===L0[0]))?'verso':'page'):(opp?'recto':ST.start),blocks:bl,lang:lg,nk:`${id}:${ci}:${lg}`,rh:rhOf(c,lg),cls:ED1&&(c.t[lg]||[])[0]&&c.t[lg][0].h?'ns':undefined,tk:(c.ev&&!tkDone[c.ev])?(tkDone[c.ev]=1,'arc'+c.ev):undefined,opp:!opened&&opp}); opened=true; } }
         else if(c.f){ for(const lg of L0){ ST.lang=lg;
             /* 유령2 토크: 슬라이드는 다음 왼쪽 쪽에 펼침면으로 놓이고 원고는 이어 흐릅니다. 합본의 두 번째 언어에는 슬라이드를 다시 넣지 않습니다 */
             let src=(c.f[lg]||[]).filter(b=>!(b.slide && lg!==L0[0]));
@@ -1168,7 +1173,7 @@ function sections(){
     const lang = id==='anikin' && ST.anikin==='quarter' && !D.paper[lg+'_quarter'] ? 'ko' : lg;
     const PL = lg==='ko'?'서문':'Preface';
     blocks.forEach(b=>{ if(/^h[234]$/.test(b.k)) b.sh=1; });
-    S.push({id,start:p.preface?'verso':opp?'recto':ST.start,blocks,lang,nk:id+':'+lg,rh:p.preface?[PL,PL]:[strip(L(p.plain)),strip(L(p.title))],opp:opp&&!p.preface,fit:p.preface?2:0});   /* 모든 글의 제목 쪽은 오른쪽에 둡니다. 앞의 간지 쪽수로 짝을 맞춰 흰 쪽이 덜 생기게 합니다 */
+    S.push({id,start:p.preface?'verso':opp?'recto':ST.start,blocks,lang,nk:id+':'+lg,rh:p.preface?[PL,PL]:[strip(L(p.plain)),strip(L(p.title))],opp:opp&&!p.preface,cls:ED1&&p.preface?'ns':undefined,fit:p.preface?2:0});   /* 모든 글의 제목 쪽은 오른쪽에 둡니다. 앞의 간지 쪽수로 짝을 맞춰 흰 쪽이 덜 생기게 합니다 */
     }
     ST.lang=keep;
   });
@@ -1520,8 +1525,9 @@ function ensureFont(name){
   return new Promise(res=>{ l.onload=l.onerror=()=>res(); document.head.append(l); setTimeout(res,5000); })
     .then(()=>Promise.race([Promise.all([document.fonts.load(`10pt ${q(name)}`,'Aa가'),document.fonts.load(`italic 10pt ${q(name)}`,'Aa')]),new Promise(r=>setTimeout(r,5000))])).catch(()=>{});
 }
-const NOTOTX=()=>[...new Set((JSON.stringify(COLO)+credHTML().replace(/src="[^"]*"/g,'')).replace(/<[^>]+>/g,''))].join('');
-async function ensureFonts(){ await Promise.all([ST.fEn,ST.fKo,ST.fHd,ST.fHdKo,ST.fG2,ST.fG2L,'Noto Sans KR','Noto Sans','Instrument Serif'].map(ensureFont).concat([ST.fG2,ST.fG2L].flatMap(g=>G2ALIAS[g]||[]).map(n=>document.fonts.load(`10pt ${q(n)}`,'가A').catch(()=>{})))); await Promise.all(['Noto Sans','Noto Sans KR'].flatMap(n=>['','700 ','italic 700 '].map(b=>document.fonts.load(`${b}10pt ${q(n)}`,NOTOTX()).catch(()=>{})))); }
+/* 1번 에디션은 목차, 서문, 아카이브 행사 소개도 Noto Sans이므로 그 글자까지 미리 불러와야 쪽 나누기가 맞습니다 */
+const NOTOTX=()=>[...new Set((JSON.stringify(COLO)+(ED1?JSON.stringify([Object.values(P).map(p=>[p.plain,p.title,p.events,p.preface?p.body:0]),PARTS,((P.arc&&P.arc.body||{}).chunks||[]).map(c=>c.t||0)])+'목차Contents서문Preface':'')+credHTML().replace(/src="[^"]*"/g,'')).replace(/<[^>]+>/g,''))].join('');
+async function ensureFonts(){ await Promise.all([ST.fEn,ST.fKo,ST.fHd,ST.fHdKo,ST.fG2,ST.fG2L,'Noto Sans KR','Noto Sans','Instrument Serif'].map(ensureFont).concat([ST.fG2,ST.fG2L].flatMap(g=>G2ALIAS[g]||[]).map(n=>document.fonts.load(`10pt ${q(n)}`,'가A').catch(()=>{})))); await Promise.all(['Noto Sans','Noto Sans KR'].flatMap(n=>['','700 ','italic 700 ',...(ED1?['italic ']:[])].map(b=>document.fonts.load(`${b}10pt ${q(n)}`,NOTOTX()).catch(()=>{})))); }
 /* 서체가 실제로 있는지: 대체 글꼴 두 가지와 너비가 모두 같으면 없는 것으로 봅니다 */
 function fontAvail(name){
   if(!name) return false;
@@ -2130,7 +2136,7 @@ function pageEl(pg, idx){   /* idx: 책 안에서의 물리적 순번(1부터). 
     h+=`<div class="full" style="background:${pg.bg}"></div>`;
   } else if(pg.kind==='talkop'){   /* 발표 제목 쪽: '이름, 〈제목〉'을 나눠 진 원고의 제목 쪽처럼 세웁니다 */
     const lg=pg.lang||TL(), t=pg.op.h3||pg.op.t, k=pg.op.by!=null?-1:t.indexOf(', '), by=pg.op.by!=null?pg.op.by:k>0?t.slice(0,k):'', ti=(k>0?t.slice(k+2):t).replace(/^[〈《]|[〉》]$/g,'').replace(/<\/?i>/g,'');
-    h+=`<div class="fr tx ${lg} opp" lang="${lg}"><div class="op">${mkImg(talkMk(by))}${by?`<p class="op-by">${KN(by)}</p>`:''}<h1 class="op-t">${ti}</h1>${pg.op.meta?`<p class="op-meta">${inl(pg.op.meta)}</p>`:''}</div></div>`;
+    h+=`<div class="fr tx ${lg} opp${pg.op.ns?' ns':''}" lang="${lg}"><div class="op">${mkImg(talkMk(by))}${by?`<p class="op-by">${KN(by)}</p>`:''}<h1 class="op-t">${ti}</h1>${pg.op.meta?`<p class="op-meta">${inl(pg.op.meta)}</p>`:''}</div></div>`;
   } else if(pg.kind==='opener'){
     const keep=ST.lang; ST.lang=pg.lang||keep; const o=opener(pg.pid); ST.lang=keep;
     h+=`<div class="fr tx ${pg.lang||TL()} opp" lang="${pg.lang||TL()}"><div class="op">${o.html}</div></div>`;

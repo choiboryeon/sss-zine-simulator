@@ -5,6 +5,8 @@ window.EDITION_1=[
 /* ── 주민경: 〈7〉 감독 노트 ── */
 {id:'E1-7-ko', lang:'ko', piece:'arc', find:'포커스 아웃되며 하늘에서 마치는', repl:'포커스 아웃되며 하늘로 향하는'},
 {id:'E1-7-en', piece:'arc', find:'goes out of focus and ends in the sky', repl:'goes out of focus and moves toward the sky'},
+/* 한글판 《7》 소개: 세션 3은 새 쪽에서(두 줄만 다음 쪽으로 넘어가지 않게) */
+{id:'E1-7-pb-ko', op:'insert', lang:'ko', piece:'arc', path:'body.chunks.7.t.ko', at:7, value:{pb:1}},
 /* 차례: 《7》의 갈래 이름 */
 {id:'E1-toc7-ko', lang:'ko', piece:'arc', path:'events.2.tko', find:'영화', repl:'상영, 발표, 연주'},
 {id:'E1-toc7-en', piece:'arc', path:'events.2.ten', find:'Film', repl:'Screening, presentations, performance'},
