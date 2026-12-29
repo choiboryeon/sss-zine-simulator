@@ -15,6 +15,8 @@ window.DATA.hires={
 "p_det2": "img/art_p_det2.webp",
 "cv_wrap_ink": "img/cv_wrap_ink.jpg",
 "cv_wrap_inv": "img/cv_wrap_inv.jpg",
+"cv_wrap_wessw": "img/cv_wrap_wessw.jpg",
+"cv_wrap_wessb": "img/cv_wrap_wessb.jpg",
 "cv_wrap": "img/cv_wrap.jpg",
 "cv_wrap_blue": "img/cv_wrap_blue.jpg",
 "cv_front": "img/cv_front.jpg",
