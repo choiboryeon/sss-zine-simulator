@@ -3156,7 +3156,7 @@ async function settleFonts(){
 function changed(re=true){ save(); syncControls(); if(re){ clearTimeout(timer); $('#status').textContent='쪽을 다시 나누는 중'; timer=setTimeout(rebuild,180); } else draw(); }
 function rebuild(){ applySize(); BOOKVER++; TEXCACHE.clear(); build(); $('#status').textContent=''; draw(); settleFonts(); }
 /* 표지 시안 줄. [표지 이미지, 이름, 뒤표지 이미지(감싸지 않는 표지일 때)] 새 시안은 data/cover.js에 넣고 여기 한 줄을 더합니다 */
-const COVDRAFTS=[['cv_wrap_inv','색 반전'],['cv_wrap_ink','먹선 원본'],['cv_wrap_wessb','푸른 바탕, 흰 선'],['cv_wrap_wessy','푸른 바탕, 노란 선'],['cv_wrap_wessr','푸른 바탕, 붉은 선'],['cv_wrap_wessry','붉은 선, 노란 글자'],['cv_wrap_wessw','흰 바탕, 푸른 선'],['cv_wrap','박지수 작업 4'],['cv_wrap_blue','작업 4, 푸른색'],['cv_front','작업 4, 확대','cv_back']];
+const COVDRAFTS=[['cv_wrap_inv','색 반전'],['cv_wrap_ink','먹선 원본'],['cv_wrap_wessb','푸른 바탕, 흰 선'],['cv_wrap_wessy','푸른 바탕, 노란 선'],['cv_wrap_wessr','푸른 바탕, 붉은 선'],['cv_wrap_wessry','붉은 선, 노란 글자'],['cv_wrap_wessw','흰 바탕, 푸른 선']];
 function renderCovs(){
   const box=$('#covs'), on=ST.mode!=='flat' && !FROZEN && ['3d','spread','sheets'].includes(ST.view); box.hidden=!on; if(!on) return;
   const L=COVDRAFTS.filter(c=>ARTMAP[c[0]]);
@@ -3505,9 +3505,6 @@ const UI_EN = {
 "푸른 바탕, 붉은 선": "Blue, red lines",
 "붉은 선, 노란 글자": "Red lines, yellow title",
 "흰 바탕, 푸른 선": "White, blue lines",
-"박지수 작업 4": "Park Jisu work 4",
-"작업 4, 푸른색": "Work 4, blue",
-"작업 4, 확대": "Work 4, enlarged",
 "펼침면": "Spreads",
 "구성표": "Plan",
 "인쇄 대지": "Press sheets",
